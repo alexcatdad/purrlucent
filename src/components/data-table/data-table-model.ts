@@ -20,14 +20,14 @@ export function filterRows(
   );
 }
 
-/** The number of pages, at least 1; a `pageSize` of 0 or less is one page. */
+/** The number of pages, at least 1; pagination requires a positive `pageSize`. */
 export function pageCount(total: number, pageSize: number): number {
   return pageSize > 0 ? wholeTotal(Math.ceil(total / pageSize)) : 1;
 }
 
-/** The rows of a 1-based `page`, clamped to the last page; a `pageSize` of 0 or less returns all. */
+/** The rows of a 1-based `page`, clamped to the last page; pagination requires a positive `pageSize`. */
 export function pageRows<T>(rows: T[], page: number, pageSize: number): T[] {
-  if (pageSize <= 0) return rows;
+  if (!(pageSize > 0)) return rows;
   const start =
     (clampPage(page, pageCount(rows.length, pageSize)) - 1) * pageSize;
   return rows.slice(start, start + pageSize);

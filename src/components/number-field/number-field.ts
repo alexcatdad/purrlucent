@@ -165,7 +165,7 @@ export class PlNumberField extends LitElement {
     return {
       min: this.min ?? undefined,
       max: this.max ?? undefined,
-      step: this.step > 0 ? this.step : 1,
+      step: Number.isFinite(this.step) && this.step > 0 ? this.step : 1,
     };
   }
 
@@ -241,7 +241,7 @@ export class PlNumberField extends LitElement {
     if (input) input.value = this.#text;
   }
 
-  // The value is always a finite number on the step grid and inside the range.
+  // A finite value is snapped to the step grid or one of its bounds.
   protected override willUpdate() {
     if (this.value !== null)
       this.value = Number.isFinite(this.value)

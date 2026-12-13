@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import {
   clampMonth,
+  monthTime,
   parseMonth,
   parseRange,
   toMonth,
@@ -35,8 +36,25 @@ test("a range value is ordered whichever month came first", () => {
 });
 
 test("clamping keeps a month inside min and max", () => {
-  expect(clampMonth(5, 10, 20)).toBe(10);
-  expect(clampMonth(25, 10, 20)).toBe(20);
-  expect(clampMonth(15, 10, 20)).toBe(15);
+  expect(clampMonth(10, 14, 20)).toBe(14);
+  expect(clampMonth(25, 14, 20)).toBe(20);
+  expect(clampMonth(15, 14, 20)).toBe(15);
   expect(clampMonth(15)).toBe(15);
+});
+
+test("clamping defaults to the first and last representable months", () => {
+  const first = parseMonth("0001-01")!;
+  const last = parseMonth("9999-12")!;
+  expect(clampMonth(first - 1)).toBe(first);
+  expect(clampMonth(last + 1)).toBe(last);
+  expect(toRange(clampMonth(first - 12), clampMonth(last + 12))).toBe(
+    "0001-01/9999-12",
+  );
+});
+
+test("monthTime preserves early Gregorian years at UTC midnight", () => {
+  for (const month of ["0001-01", "0099-12", "0100-06", "9999-12"]) {
+    const time = monthTime(parseMonth(month)!);
+    expect(new Date(time).toISOString()).toBe(`${month}-01T00:00:00.000Z`);
+  }
 });

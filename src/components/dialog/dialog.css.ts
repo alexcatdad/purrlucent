@@ -43,7 +43,7 @@ export const dialogStyles = css`
     --_material: var(--pl-material-panel);
     --_filter: var(--pl-material-panel-filter);
     --_elevation: var(--pl-elevation-panel);
-    --_width: calc(var(--pl-spacing) * 65);
+    --_width: var(--pl-dialog-width, calc(var(--pl-spacing) * 90));
     --_icon: calc(var(--pl-spacing) * 18);
   }
 
@@ -132,6 +132,20 @@ export const dialogStyles = css`
     align-items: stretch;
     gap: var(--pl-space-3);
     padding-inline: var(--pl-space-1-5);
+  }
+
+  :host([variant="alert"][closable]) [part="header"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  :host([variant="alert"][closable]) [part="close"] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  :host([variant="alert"][closable]) [part="text"] {
+    grid-column: 1;
   }
 
   ::slotted([slot="icon"]) {
@@ -279,6 +293,7 @@ export const dialogStyles = css`
   }
 
   :host([variant="alert"]) [part="actions"] {
+    align-items: stretch;
     flex-wrap: nowrap;
     margin-block-start: var(--pl-space-3);
   }

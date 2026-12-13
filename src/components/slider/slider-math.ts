@@ -1,20 +1,22 @@
+import {
+  clamp,
+  moveOnStepGrid,
+  snapToStep,
+} from "../../behaviors/step-grid.ts";
+
+export { clamp };
+
 export interface Range {
   min: number;
   max: number;
   step: number | "any";
 }
 
-export const clamp = (value: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, value));
-
-const decimals = (n: number) => (String(n).split(".")[1] ?? "").length;
-
-/** The nearest value on the step grid that starts at `min`, kept inside the range. With `step` "any" the value is only clamped, after rounding away floating point noise. */
+/** Snaps to the step grid and keeps the endpoints exact. With `step` "any", clamps after rounding away floating point noise. */
 export function snap(value: number, { min, max, step }: Range) {
-  if (step === "any") return clamp(Number(value.toPrecision(12)), min, max);
-  const places = Math.max(decimals(step), decimals(min));
-  const onGrid = min + Math.round((value - min) / step) * step;
-  return clamp(Number(onGrid.toFixed(places)), min, max);
+  if (step !== "any") return snapToStep(value, { min, max, step });
+  if (value <= min || value >= max) return clamp(value, min, max);
+  return clamp(Number(value.toPrecision(12)), min, max);
 }
 
 /** A usable range from attribute input: a bad bound or step falls back, and max never sits below min. */
@@ -24,7 +26,7 @@ export function toRange(min: number, max: number, step: number | "any"): Range {
   return {
     min: lo,
     max: Math.max(lo, hi),
-    step: step === "any" || step > 0 ? step : 1,
+    step: step === "any" || (Number.isFinite(step) && step > 0) ? step : 1,
   };
 }
 
@@ -43,6 +45,8 @@ export const fractionOf = (value: number, { min, max }: Range) =>
 export function valueAt(position: number, range: Range, rtl: boolean) {
   const along = clamp(position, 0, 1);
   const fraction = rtl ? 1 - along : along;
+  if (fraction === 0) return range.min;
+  if (fraction === 1) return range.max;
   return snap(range.min + fraction * (range.max - range.min), range);
 }
 
@@ -68,5 +72,9 @@ export function valueAfterKey(
   };
   if (key === "Home") return range.min;
   if (key === "End") return range.max;
-  return key in delta ? snap(value + delta[key]!, range) : undefined;
+  const move = delta[key];
+  if (move === undefined) return undefined;
+  return any
+    ? snap(value + move, range)
+    : moveOnStepGrid(value, move, { min: range.min, max: range.max, step });
 }

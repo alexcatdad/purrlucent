@@ -5,6 +5,8 @@
  */
 
 const MONTH = /^(\d{4})-(\d{2})$/;
+export const FIRST_MONTH = 12;
+export const LAST_MONTH = 9999 * 12 + 11;
 
 /** The index of a `yyyy-mm` month, or undefined when it is not one. */
 export function parseMonth(value: string | null | undefined) {
@@ -33,8 +35,10 @@ export const toRange = (a: number, b: number) =>
   `${toMonth(Math.min(a, b))}/${toMonth(Math.max(a, b))}`;
 
 /** The month of an index at UTC midnight on its first day, for Intl. */
-export const monthTime = (index: number) =>
-  Date.UTC(Math.floor(index / 12), index % 12, 1);
+export function monthTime(index: number) {
+  const date = new Date(0);
+  return date.setUTCFullYear(Math.floor(index / 12), index % 12, 1);
+}
 
 /** The index of the current month in the viewer's time zone. */
 export function thisMonth() {
@@ -42,9 +46,8 @@ export function thisMonth() {
   return now.getFullYear() * 12 + now.getMonth();
 }
 
-export const clampMonth = (index: number, min?: number, max?: number) =>
-  min !== undefined && index < min
-    ? min
-    : max !== undefined && index > max
-      ? max
-      : index;
+export const clampMonth = (
+  index: number,
+  min = FIRST_MONTH,
+  max = LAST_MONTH,
+) => (index < min ? min : index > max ? max : index);

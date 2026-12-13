@@ -338,6 +338,46 @@ test("virtual screen reader speaks the role, name and state", async ({
   expect(spoken).toContain("checkbox, Tags, partially checked");
 });
 
+for (const contrastMode of ["no-preference", "more"] as const)
+  for (const theme of ["light", "dark"])
+    test(`unchecked box and radio boundaries contrast with their face and page (${theme}, ${contrastMode})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ contrast: contrastMode });
+      const controls = [
+        { role: "checkbox", name: "Shared", storyId: story("states") },
+        {
+          role: "radio",
+          name: "New windows",
+          storyId: "forms-radio-group--preselected",
+        },
+      ] as const;
+      for (const { role, name, storyId } of controls) {
+        await gotoStory(page, storyId, `theme:${theme}`);
+        const { fill, shadow } = await page
+          .getByRole(role, { name })
+          .evaluate((el) => {
+            const style = getComputedStyle(
+              el.shadowRoot!.querySelector("[part=box]")!,
+            );
+            return { fill: style.backgroundColor, shadow: style.boxShadow };
+          });
+        const line = /(?:rgba?|color)\([^)]*\)/.exec(shadow)?.[0];
+        expect(line, role).toBeDefined();
+        const { page: base } = await resolveColors(page, {
+          page: "var(--pl-color-background)",
+        });
+        const [face] = await compositeOver(page, fill, [
+          `rgb(${base!.join(",")})`,
+        ]);
+        const [outline] = await compositeOver(page, line!, [
+          `rgb(${face!.join(",")})`,
+        ]);
+        expect(contrast(outline!, face!), role).toBeGreaterThanOrEqual(3);
+        expect(contrast(outline!, base!), role).toBeGreaterThanOrEqual(3);
+      }
+    });
+
 // Disabled controls are exempt from WCAG 1.4.11; increased contrast is the mode
 // where the disabled color is dark enough to reach 3:1, and the outline must use it.
 test("disabled unchecked checkbox border meets 3:1 non-text contrast", async ({

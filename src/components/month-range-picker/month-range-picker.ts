@@ -10,6 +10,8 @@ import "../popover/popover.ts";
 import type { PlPopover } from "../popover/popover.ts";
 import { monthRangePickerStyles } from "./month-range-picker.css.ts";
 import {
+  FIRST_MONTH,
+  LAST_MONTH,
   clampMonth,
   monthTime,
   parseMonth,
@@ -240,11 +242,11 @@ export class PlMonthRangePicker extends LitElement {
   }
 
   get #min() {
-    return parseMonth(this.min);
+    return parseMonth(this.min) ?? FIRST_MONTH;
   }
 
   get #max() {
-    return parseMonth(this.max);
+    return parseMonth(this.max) ?? LAST_MONTH;
   }
 
   /** The month with the tab stop: the last chosen or moved to, else the start, else this month, inside min and max. */
@@ -257,11 +259,7 @@ export class PlMonthRangePicker extends LitElement {
   }
 
   #unavailable(index: number) {
-    const min = this.#min;
-    const max = this.#max;
-    return (
-      (min !== undefined && index < min) || (max !== undefined && index > max)
-    );
+    return index < this.#min || index > this.#max;
   }
 
   get #trigger() {
@@ -338,11 +336,7 @@ export class PlMonthRangePicker extends LitElement {
   /** A year button is off when no month of the year it leads to can be chosen. */
   #navOff(years: number) {
     const year = Math.floor(this.#focusMonth / 12);
-    const min = this.#min;
-    const max = this.#max;
-    return years < 0
-      ? min !== undefined && min >= year * 12
-      : max !== undefined && max <= year * 12 + 11;
+    return years < 0 ? this.#min >= year * 12 : this.#max <= year * 12 + 11;
   }
 
   #shift(years: number) {
