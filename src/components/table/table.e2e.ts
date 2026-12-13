@@ -7,8 +7,12 @@ import { gotoStory } from "../../../e2e/helpers/story.ts";
 
 const story = "data-table--default";
 
-const open = async (page: import("@playwright/test").Page, id = story) => {
-  const root = await gotoStory(page, id);
+const open = async (
+  page: import("@playwright/test").Page,
+  id = story,
+  globals = "",
+) => {
+  const root = await gotoStory(page, id, globals);
   await expect(page.locator("pl-table table")).toHaveCount(1);
   return root;
 };
@@ -352,10 +356,83 @@ test("striped fills even body rows, and selection overrides the fill", async ({
     background(page, "#row-2 > td"),
     background(page, "#row-4 > td"),
   ]);
+  expect(even).toBe(
+    await resolve(page, "background-color", "var(--pl-color-muted-1)"),
+  );
   expect(even).not.toBe(odd);
   expect(selected).not.toBe(even);
   expect(await background(page, "#row-3 > td")).toBe(odd);
 });
+
+for (const theme of ["light", "dark"])
+  test(`custom stripes follow the theme and yield to hover and selection (${theme})`, async ({
+    page,
+  }) => {
+    await open(page, "data-table--custom-stripes", `theme:${theme}`);
+    const evenCell = "#row-2 > td";
+    const selectedCell = "#row-4 > td";
+    const stripe = await resolve(
+      page,
+      "background-color",
+      `var(--pl-color-muted-${theme === "light" ? 5 : 2})`,
+    );
+    const hover = await resolve(
+      page,
+      "background-color",
+      "var(--pl-color-muted-3)",
+    );
+    const selectedFill = await resolve(
+      page,
+      "background-color",
+      "color-mix(in srgb, var(--pl-color-selected) 16%, transparent)",
+    );
+    const odd = await background(page, "#row-1 > td");
+    expect(await background(page, evenCell)).toBe(stripe);
+    expect(await background(page, "#row-2 > th")).toBe(stripe);
+    expect(await background(page, selectedCell)).toBe(selectedFill);
+
+    const nestedBox = "#row-2 pl-checkbox [part=box]";
+    const boxFill = await resolve(
+      page,
+      "background-color",
+      "var(--pl-color-muted-1)",
+    );
+    expect(await background(page, nestedBox)).toBe(boxFill);
+
+    await page.locator(evenCell).first().hover();
+    expect(await background(page, evenCell)).toBe(hover);
+    await page.locator(selectedCell).first().hover();
+    expect(await background(page, selectedCell)).toBe(selectedFill);
+    expect(await background(page, evenCell)).toBe(stripe);
+
+    await page
+      .locator(evenCell)
+      .first()
+      .evaluate((el) => {
+        const nested = document.createElement("pl-table");
+        nested.innerHTML = `<table><tbody>
+        <tr><td>First</td></tr><tr><td>Second</td></tr>
+      </tbody></table>`;
+        el.append(nested);
+      });
+    expect(
+      await background(page, "pl-table pl-table tr:nth-child(2) > td"),
+    ).toBe(odd);
+
+    const table = page.locator("#control");
+    await table.evaluate((el) => {
+      el.style.setProperty(
+        "--pl-table-stripe-background",
+        "var(--pl-color-muted-4)",
+      );
+    });
+    expect(await background(page, evenCell)).toBe(
+      await resolve(page, "background-color", "var(--pl-color-muted-4)"),
+    );
+    await table.evaluate((el) => el.removeAttribute("striped"));
+    expect(await background(page, evenCell)).toBe(odd);
+    expect(await background(page, nestedBox)).toBe(boxFill);
+  });
 
 test("a row without striped has no alternate fill", async ({ page }) => {
   await open(page);
@@ -474,7 +551,12 @@ test("a plain link takes the accent and is underlined at rest", async ({
   const link = page.locator("#plain-link");
   const style = await link.evaluate((el) => {
     const s = getComputedStyle(el);
-    return { color: s.color, weight: s.fontWeight, line: s.textDecorationLine };
+    return {
+      color: s.color,
+      weight: s.fontWeight,
+      line: s.textDecorationLine,
+      thickness: s.textDecorationThickness,
+    };
   });
   expect(style.color).toBe(
     await resolve(page, "color", "var(--pl-color-accent-text)"),
@@ -486,10 +568,35 @@ test("a plain link takes the accent and is underlined at rest", async ({
     .poll(() => link.evaluate((el) => getComputedStyle(el).textDecorationLine))
     .toBe("underline");
   expect(
+    await link.evaluate((el) => getComputedStyle(el).textDecorationThickness),
+  ).not.toBe(style.thickness);
+  expect(
     await page
       .locator("#row-link")
       .evaluate((el) => getComputedStyle(el).color),
   ).not.toBe(style.color);
+});
+
+test("plain links opt out of underlines on hover and retain keyboard focus and activation", async ({
+  page,
+}) => {
+  await open(page, "data-table--link-decoration");
+  const link = page.getByRole("link", { name: "Ada Lovelace" });
+  await expect(link).toHaveCSS("font-weight", "700");
+  await expect(link).toHaveCSS("text-decoration-line", "none");
+  await link.hover();
+  await expect(link).toHaveCSS("text-decoration-line", "none");
+
+  await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
+  const focus = await link.evaluate((el) => {
+    const { outlineStyle, outlineWidth } = getComputedStyle(el);
+    return { outlineStyle, outlineWidth: Number.parseFloat(outlineWidth) };
+  });
+  expect(focus.outlineStyle).not.toBe("none");
+  expect(focus.outlineWidth).toBeGreaterThan(0);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#ada$/);
 });
 
 test("the header and link weights follow their custom properties", async ({
@@ -509,16 +616,19 @@ test("the header and link weights follow their custom properties", async ({
   expect(await weight("#plain-link")).toBe("400");
 });
 
-test("a stretched link still covers its row beside plain links", async ({
+test("a stretched link still covers and activates its row with plain-link overrides", async ({
   page,
 }) => {
-  await open(page, "data-table--links");
+  await open(page, "data-table--link-decoration");
   const box = (await page.locator("#row-linked").boundingBox())!;
+  const point = [box.x + box.width - 4, box.y + box.height / 2] as const;
   const covers = await page.evaluate(
-    ([x, y]) => document.elementFromPoint(x!, y!)?.id,
-    [box.x + box.width - 4, box.y + box.height / 2],
+    ([x, y]) => document.elementFromPoint(x, y)?.id,
+    point,
   );
   expect(covers).toBe("row-link");
+  await page.mouse.click(...point);
+  await expect(page).toHaveURL(/#grace$/);
 });
 
 test("compact density gives shorter rows than regular", async ({ page }) => {

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { html } from "lit";
 import { expect, userEvent, waitFor } from "storybook/test";
 import "./accordion.ts";
-import type { PlAccordion } from "./accordion.ts";
+import type { PlAccordion, PlAccordionItem } from "./accordion.ts";
 import { underGlass } from "../../../.storybook/under-glass.ts";
 
 import { playground } from "../../../.storybook/playground.ts";
@@ -41,7 +41,11 @@ const control = async (canvasElement: HTMLElement) => {
 const render = () => accordion(false);
 
 export const Playground: Story = {
-  ...playground({ multiple: false }, ["pl-toggle"]),
+  ...playground({ multiple: false }, [
+    "pl-before-toggle",
+    "pl-toggle",
+    "pl-after-close",
+  ]),
   render: ({ multiple }) => accordion(multiple),
 };
 
@@ -61,6 +65,84 @@ export const Preselected: Story = {
       </pl-accordion-item>
       <pl-accordion-item value="warranty" heading="Warranty">
         <p>Every product has a two year warranty.</p>
+      </pl-accordion-item>
+    </pl-accordion>
+  `,
+};
+
+/** An application can wait for navigation to commit before updating the open item. */
+export const ControlledSelection: Story = {
+  render: () => {
+    let pending: { item: PlAccordionItem; open: boolean } | undefined;
+    return html`
+      <div>
+        <pl-accordion
+          id="control"
+          @pl-before-toggle=${(event: CustomEvent<{ open: boolean }>) => {
+            event.preventDefault();
+            pending = {
+              item: event.target as PlAccordionItem,
+              open: event.detail.open,
+            };
+            (
+              event.currentTarget as HTMLElement
+            ).nextElementSibling!.removeAttribute("disabled");
+          }}
+        >
+          <pl-accordion-item value="overview" heading="Overview" open>
+            <p>View your account details.</p>
+          </pl-accordion-item>
+          <pl-accordion-item value="preferences" heading="Preferences">
+            <p>Manage your email preferences.</p>
+          </pl-accordion-item>
+        </pl-accordion>
+        <button
+          type="button"
+          disabled
+          @click=${(event: MouseEvent) => {
+            if (!pending) return;
+            pending.item.open = pending.open;
+            pending.item.focus();
+            pending = undefined;
+            (event.currentTarget as HTMLButtonElement).disabled = true;
+          }}
+        >
+          Apply requested change
+        </button>
+      </div>
+    `;
+  },
+};
+
+/** Mount the draft form on open and remove it after the panel has finished closing. */
+export const LazyPanel: Story = {
+  render: () => html`
+    <pl-accordion id="control">
+      <pl-accordion-item
+        value="draft"
+        heading="Draft"
+        @pl-before-toggle=${(event: CustomEvent<{ open: boolean }>) => {
+          const item = event.currentTarget as PlAccordionItem;
+          if (event.detail.open && !item.querySelector("form")) {
+            const template = item.querySelector("template")!;
+            item.append(template.content.cloneNode(true));
+          }
+        }}
+        @pl-after-close=${(event: Event) => {
+          (event.currentTarget as PlAccordionItem)
+            .querySelector("form")
+            ?.remove();
+        }}
+      >
+        <template>
+          <form>
+            <label for="draft-note">Note</label>
+            <input id="draft-note" name="note" />
+          </form>
+        </template>
+      </pl-accordion-item>
+      <pl-accordion-item value="instructions" heading="Instructions">
+        <p>Open the draft to edit a note.</p>
       </pl-accordion-item>
     </pl-accordion>
   `,

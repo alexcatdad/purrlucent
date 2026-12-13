@@ -12,7 +12,8 @@ const MAX_REGIONS = 6;
  * One section of a `pl-accordion`: a heading that holds a disclosure button,
  * and a panel the button shows and hides. The default slot is the panel
  * content. Give every item a `heading` (or a `heading` slot) and a `value`.
- * A closed panel is hidden from sight and from assistive technology.
+ * A closing panel stays visible during its transition and becomes inert as
+ * soon as it starts closing.
  *
  * @attr {string} heading - The text of the disclosure button. For richer content use the `heading` slot.
  * @attr {string} value - Identifies the item in `pl-toggle`.
@@ -26,7 +27,9 @@ const MAX_REGIONS = 6;
  * @csspart label - The wrapper around the button text.
  * @csspart panel - The region that holds the content.
  * @csspart content - The padded content box inside the panel.
+ * @fires {CustomEvent<{ value: string, open: boolean }>} pl-before-toggle - The person requested the state in `detail.open`. Cancel with `preventDefault()` to leave this item and its siblings as they are, then set `open` from code if the application later accepts the request. Bubbles from the item.
  * @fires {CustomEvent<{ value: string, open: boolean }>} pl-toggle - The person opened or closed this item. `detail.value` is the item's value and `detail.open` the new state. It bubbles, so the accordion can listen for it.
+ * @fires {CustomEvent<{ value: string }>} pl-after-close - The panel finished closing after a user action, a change to `open`, or another item opening. Fires after the update when there is no transition. A reopen that interrupts the close suppresses the event. Bubbles from the item.
  */
 export class PlAccordionItem extends LitElement {
   // Focusing the item, as the accordion's arrow keys do, focuses its button.
@@ -56,6 +59,7 @@ export class PlAccordionItem extends LitElement {
 
   // Text of the heading slot, which names the panel region.
   #slotted = "";
+  #closeSequence = 0;
 
   #onHeadingSlot = (event: Event) => {
     this.#slotted = (event.target as HTMLSlotElement)
@@ -68,7 +72,19 @@ export class PlAccordionItem extends LitElement {
   };
 
   #toggle = () => {
-    this.open = !this.open;
+    if (this.disabled) return;
+    const open = !this.open;
+    const proceed = this.dispatchEvent(
+      new CustomEvent("pl-before-toggle", {
+        detail: { value: this.value, open },
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    if (!proceed) return;
+
+    this.open = open;
     this.dispatchEvent(
       new CustomEvent("pl-toggle", {
         detail: { value: this.value, open: this.open },
@@ -78,10 +94,50 @@ export class PlAccordionItem extends LitElement {
     );
   };
 
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.#closeSequence++;
+  }
+
+  protected override willUpdate(changed: PropertyValues<this>) {
+    if (changed.get("open") !== true || this.open) return;
+    if (this.renderRoot.querySelector("#panel:focus-within"))
+      this.renderRoot
+        .querySelector<HTMLButtonElement>("#trigger")
+        ?.focus({ preventScroll: true });
+  }
+
   protected override updated(changed: PropertyValues<this>) {
+    if (!changed.has("open") || changed.get("open") === this.open) return;
+    const sequence = ++this.#closeSequence;
     // Opening one item, from a click or from code, closes the others.
-    if (changed.has("open") && this.open)
+    if (this.open) {
       this.closest("pl-accordion")?.closeOthers(this);
+    } else if (changed.get("open") === true) {
+      void this.#afterClose(sequence);
+    }
+  }
+
+  async #afterClose(sequence: number) {
+    const value = this.value;
+    const panel = this.renderRoot.querySelector<HTMLElement>("#panel")!;
+    const transitions = panel.getAnimations().filter((animation) => {
+      const property = (animation as CSSTransition).transitionProperty;
+      return property === "grid-template-rows" || property === "visibility";
+    });
+    // Disabling motion mid-close may cancel the transitions while leaving the panel shut.
+    await Promise.allSettled(
+      transitions.map((animation) => animation.finished),
+    );
+    if (this.open || sequence !== this.#closeSequence || !this.isConnected)
+      return;
+    this.dispatchEvent(
+      new CustomEvent("pl-after-close", {
+        detail: { value },
+        bubbles: true,
+        composed: true,
+      }),
+    );
   }
 
   override render() {
@@ -113,6 +169,7 @@ export class PlAccordionItem extends LitElement {
         id="panel"
         class="panel"
         part="panel"
+        ?inert=${!this.open}
         role=${region ? "region" : nothing}
         aria-label=${region ? `${this.heading} ${this.#slotted}`.trim() : nothing}
       >
@@ -136,7 +193,9 @@ export class PlAccordionItem extends LitElement {
  * @attr {boolean} multiple - Several items may be open at once.
  * @attr {number} level - The heading level, 1 to 6, of every item's heading. Defaults to 3.
  * @slot - `pl-accordion-item` elements.
- * @fires {CustomEvent<{ value: string, open: boolean }>} pl-toggle - The person opened or closed an item. It bubbles from the item; `detail.value` is the item's value and `detail.open` the new state. In single mode the items it closes fire nothing.
+ * @fires {CustomEvent<{ value: string, open: boolean }>} pl-before-toggle - Bubbles from the item before a user toggle. Cancel with `preventDefault()` to keep the current selection.
+ * @fires {CustomEvent<{ value: string, open: boolean }>} pl-toggle - The person opened or closed an item. It bubbles from the item; `detail.value` is the item's value and `detail.open` the new state. Siblings that close in single mode do not fire `pl-toggle`.
+ * @fires {CustomEvent<{ value: string }>} pl-after-close - Bubbles from each item once its panel has completed closing.
  */
 export class PlAccordion extends LitElement {
   static override styles = accordionStyles;

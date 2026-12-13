@@ -4,6 +4,7 @@ import {
   expectNoOverflowAtTextZoom,
 } from "../../../e2e/helpers/a11y.ts";
 import { gotoStory } from "../../../e2e/helpers/story.ts";
+import type { PlAccordion, PlAccordionItem } from "./accordion.ts";
 
 const story = "containers-accordion--default";
 
@@ -14,6 +15,8 @@ const open = async (page: Page, id = story, globals = "") => {
 };
 
 const header = (page: Page, name: string) => page.getByRole("button", { name });
+const item = (page: Page, value: string) =>
+  page.locator(`pl-accordion-item[value=${value}]`);
 
 const openValues = (page: Page) =>
   page
@@ -23,6 +26,27 @@ const openValues = (page: Page) =>
         .filter((i) => (i as HTMLElement & { open: boolean }).open)
         .map((i) => (i as HTMLElement & { value: string }).value),
     );
+
+const recordLifecycle = (page: Page) =>
+  page.locator("#control").evaluate((el) => {
+    const events: unknown[] = [];
+    Object.assign(window, { accordionEvents: events });
+    for (const name of ["pl-before-toggle", "pl-toggle", "pl-after-close"])
+      el.addEventListener(name, (event) =>
+        events.push([name, (event as CustomEvent).detail]),
+      );
+  });
+
+const lifecycle = (page: Page) =>
+  page.evaluate(
+    () => (window as Window & { accordionEvents?: unknown[] }).accordionEvents,
+  );
+
+const setOpen = (page: Page, value: string, open: boolean) =>
+  item(page, value).evaluate(async (el: PlAccordionItem, open) => {
+    el.open = open;
+    await el.updateComplete;
+  }, open);
 
 test("aria snapshot", async ({ page }) => {
   const root = await open(page);
@@ -94,6 +118,182 @@ test("opening a section closes the others", async ({ page }) => {
     "false",
   );
   expect(await openValues(page)).toEqual(["warranty"]);
+});
+
+test("click, Enter and Space request a toggle before changing either item", async ({
+  page,
+}) => {
+  await open(page, "containers-accordion--preselected");
+  await recordLifecycle(page);
+  await page.locator("#control").evaluate((el: PlAccordion) => {
+    const requests: unknown[] = [];
+    Object.assign(window, { accordionRequests: requests });
+    el.addEventListener("pl-before-toggle", (event) => {
+      requests.push({
+        from: el.items.filter((item) => item.open).map((item) => item.value),
+        cancelable: event.cancelable,
+        composed: event.composed,
+      });
+      if (!el.hasAttribute("data-accept-toggle")) event.preventDefault();
+    });
+  });
+
+  const warranty = header(page, "Warranty");
+  await warranty.click();
+  await warranty.press("Enter");
+  await warranty.press("Space");
+  await expect(header(page, "Returns")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await expect(warranty).toHaveAttribute("aria-expanded", "false");
+  expect(await openValues(page)).toEqual(["returns"]);
+  const request = ["pl-before-toggle", { value: "warranty", open: true }];
+  expect(await lifecycle(page)).toEqual([request, request, request]);
+  expect(
+    await page.evaluate(
+      () =>
+        (window as Window & { accordionRequests?: unknown[] })
+          .accordionRequests,
+    ),
+  ).toEqual(
+    Array(3).fill({ from: ["returns"], cancelable: true, composed: true }),
+  );
+
+  await header(page, "Returns").press("Space");
+  expect(await openValues(page)).toEqual(["returns"]);
+  const closeRequest = ["pl-before-toggle", { value: "returns", open: false }];
+  expect(await lifecycle(page)).toEqual([
+    request,
+    request,
+    request,
+    closeRequest,
+  ]);
+
+  await page.locator("#control").evaluate((el) => {
+    el.setAttribute("data-accept-toggle", "");
+  });
+  await warranty.press("Enter");
+  await expect(warranty).toHaveAttribute("aria-expanded", "true");
+  await expect(header(page, "Returns")).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  expect((await lifecycle(page))?.slice(0, 6)).toEqual([
+    request,
+    request,
+    request,
+    closeRequest,
+    request,
+    ["pl-toggle", { value: "warranty", open: true }],
+  ]);
+});
+
+test("an application can commit the requested selection later", async ({
+  page,
+}) => {
+  await open(page, "containers-accordion--controlled-selection");
+  const commit = header(page, "Apply requested change");
+  await expect(commit).toBeDisabled();
+  await header(page, "Preferences").click();
+  expect(await openValues(page)).toEqual(["overview"]);
+  await commit.click();
+  await expect.poll(() => openValues(page)).toEqual(["preferences"]);
+});
+
+for (const source of ["user", "programmatic", "sibling"] as const) {
+  test(`a ${source} close completes with reduced motion`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "containers-accordion--preselected");
+    await recordLifecycle(page);
+    if (source === "programmatic") await setOpen(page, "returns", false);
+    else await header(page, source === "user" ? "Returns" : "Warranty").click();
+
+    const toggled =
+      source === "user"
+        ? { value: "returns", open: false }
+        : { value: "warranty", open: true };
+    const expected =
+      source === "programmatic"
+        ? []
+        : [
+            ["pl-before-toggle", toggled],
+            ["pl-toggle", toggled],
+          ];
+    await expect
+      .poll(() => lifecycle(page))
+      .toEqual([...expected, ["pl-after-close", { value: "returns" }]]);
+  });
+}
+
+test("closing makes the form inert before the panel finishes and keeps it mounted until then", async ({
+  page,
+}) => {
+  await open(page, "containers-accordion--lazy-panel");
+  const draft = item(page, "draft");
+  const panel = draft.locator("[part=panel]");
+  const note = draft.locator("input");
+  await header(page, "Draft").click();
+  await note.fill("Keep this during collapse");
+  await expect
+    .poll(() => panel.evaluate((el) => el.getAnimations().length))
+    .toBe(0);
+  await draft.evaluate((el) => el.style.setProperty("--pl-duration", "30s"));
+  await recordLifecycle(page);
+
+  await setOpen(page, "draft", false);
+  await expect(panel).toHaveAttribute("inert", "");
+  await expect(header(page, "Draft")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(header(page, "Instructions")).toBeFocused();
+  await expect(note).toHaveValue("Keep this during collapse");
+  expect(await lifecycle(page)).toEqual([]);
+
+  const animated = await panel.evaluate((el) => {
+    const transitions = el.getAnimations();
+    for (const transition of transitions) transition.finish();
+    return transitions.some(
+      (animation) =>
+        (animation as CSSTransition).transitionProperty ===
+        "grid-template-rows",
+    );
+  });
+  expect(animated).toBe(true);
+  await expect(note).toHaveCount(0);
+  expect(await lifecycle(page)).toEqual([
+    ["pl-after-close", { value: "draft" }],
+  ]);
+});
+
+test("reopening interrupts the close and a later close can complete", async ({
+  page,
+}) => {
+  await open(page, "containers-accordion--lazy-panel");
+  const draft = item(page, "draft");
+  const panel = draft.locator("[part=panel]");
+  const note = draft.locator("input");
+  await header(page, "Draft").click();
+  await note.fill("Keep the reopened draft");
+  await expect
+    .poll(() => panel.evaluate((el) => el.getAnimations().length))
+    .toBe(0);
+  await draft.evaluate((el) => el.style.setProperty("--pl-duration", "30s"));
+  await recordLifecycle(page);
+
+  await setOpen(page, "draft", false);
+  const closing = await panel.evaluate((el) => el.getAnimations().length);
+  expect(closing).toBeGreaterThan(0);
+  await setOpen(page, "draft", true);
+  await expect(panel).not.toHaveAttribute("inert", "");
+  await expect(note).toHaveValue("Keep the reopened draft");
+  expect(await lifecycle(page)).toEqual([]);
+
+  await setOpen(page, "draft", false);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect
+    .poll(() => lifecycle(page))
+    .toEqual([["pl-after-close", { value: "draft" }]]);
+  await expect(note).toHaveCount(0);
 });
 
 test("multiple keeps several sections open", async ({ page }) => {
