@@ -17,8 +17,19 @@ export const treeStyles = css`
     padding: 0;
   }
 
+  /* The tree itself takes focus when it has no rows. */
+  [part="tree"][tabindex="0"] {
+    min-block-size: max(var(--pl-size-md), var(--pl-size-hit-min));
+  }
+
   [part="group"] {
-    padding-inline-start: var(--pl-space-4);
+    /* Stop indenting before the disclosure and label run out of room. */
+    --_row-min: calc(
+      var(--pl-size-hit-min) + var(--pl-space-2) + var(--pl-pad-control) +
+        var(--pl-gap-icon) + 4 * var(--pl-text-sm)
+    );
+
+    padding-inline-start: clamp(0%, 100% - var(--_row-min), var(--pl-indent));
   }
 
   [part="row"] {

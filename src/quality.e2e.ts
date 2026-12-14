@@ -98,7 +98,31 @@ for (const id of stories)
 // Layout that fits is not a matter of engine or theme, so one browser covers
 // it: playwright.config.ts leaves these out of the other projects. Each width
 // needs its own viewport, so these load a fresh page.
-for (const id of stories.filter((story) => story.startsWith("patterns-")))
+// Exercise standalone controls as well as composed patterns. Explicit story
+// IDs make a renamed or removed fixture fail instead of silently losing coverage.
+const responsiveStories = [
+  ...stories.filter((story) => story.startsWith("patterns-")),
+  "actions-async-button--default",
+  "actions-chip--removable",
+  "actions-fab--extended",
+  "actions-speed-dial--default",
+  "cards-lists-list--default",
+  "containers-image-list--default",
+  "containers-masonry--default",
+  "containers-surface--default",
+  "data-timeline--default",
+  "forms-date-time-picker--in-form",
+  "forms-rating--default",
+  "forms-slide-to-confirm--default",
+  "forms-time-picker--in-form",
+  "forms-transfer-list--default",
+  "navigation-bottom-navigation--default",
+  "navigation-tree--default",
+  "text-icon--default",
+  "text-link--default",
+];
+
+for (const id of responsiveStories)
   for (const width of [320, 768])
     test(
       `no story element overflows its parent at ${width}px: ${id}`,

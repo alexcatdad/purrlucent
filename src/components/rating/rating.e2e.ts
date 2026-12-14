@@ -33,3 +33,28 @@ test("rating clamps to its new limit and zero clears the selection", async ({
   await el.evaluate((node) => node.setAttribute("value", "0"));
   await expect(root.getByRole("radio", { checked: true })).toHaveCount(0);
 });
+
+test("reset inside pl-change restores submission and checked state", async ({
+  page,
+}) => {
+  const root = await gotoStory(page, story);
+  const submitted = await root.locator("form").evaluate((node) => {
+    const form = node as HTMLFormElement;
+    const rating = form.querySelector("pl-rating")!;
+    let result: FormDataEntryValue | null = null;
+    rating.addEventListener(
+      "pl-change",
+      () => {
+        form.reset();
+        result = new FormData(form).get("quality");
+      },
+      { once: true },
+    );
+    rating
+      .shadowRoot!.querySelector<HTMLInputElement>('input[value="4"]')!
+      .click();
+    return result;
+  });
+  expect(submitted).toBe("3");
+  await expect(root.getByRole("radio", { name: "3" })).toBeChecked();
+});
