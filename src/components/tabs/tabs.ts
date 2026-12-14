@@ -1,5 +1,5 @@
 import { LensController } from "../../behaviors/lens.ts";
-import { LitElement, html } from "lit";
+import { LitElement, html, type PropertyValues } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { interactionStyles } from "../../behaviors/interaction.css.ts";
 import { fireNative } from "../../behaviors/native-events.ts";
@@ -204,8 +204,7 @@ export class PlTabs extends LitElement {
     // After the roving focus controller's own keydown listener, so focus has moved.
     this.addEventListener("keydown", this.#onKeydown);
     // A reconnect does not render again, so the list is observed again here.
-    const list = this.renderRoot?.querySelector("[part=list]");
-    if (list) this.#resize.observe(list);
+    this.#observeSize();
   }
 
   override disconnectedCallback() {
@@ -214,7 +213,46 @@ export class PlTabs extends LitElement {
     this.#resize.disconnect();
   }
 
-  readonly #resize = new ResizeObserver(() => this.#edges());
+  readonly #resize = new ResizeObserver(() => {
+    this.#syncPill();
+    this.#edges();
+  });
+
+  #observeSize() {
+    this.#resize.disconnect();
+    const list = this.renderRoot?.querySelector("[part=list]");
+    if (!list) return;
+    this.#resize.observe(list);
+    if (this.variant === "segmented") {
+      for (const tab of this.#tabs) this.#resize.observe(tab);
+    }
+  }
+
+  /** Position the pill in the track's own coordinates, which scroll with it. */
+  #syncPill() {
+    if (this.variant !== "segmented") return;
+    const track =
+      this.renderRoot.querySelector<HTMLElement>("[data-tab-track]")!;
+    const selected = this.#tabs.find((tab) => tab.value === this.value);
+    const face = selected?.getBoundingClientRect();
+    if (!face?.width || !face.height) {
+      track.removeAttribute("data-pill-ready");
+      return;
+    }
+
+    const bounds = track.getBoundingClientRect();
+    const inline = this.matches(":dir(rtl)")
+      ? bounds.right - face.right
+      : face.left - bounds.left;
+    track.style.setProperty("--_pill-inline-start", `${inline}px`);
+    track.style.setProperty(
+      "--_pill-block-start",
+      `${face.top - bounds.top}px`,
+    );
+    track.style.setProperty("--_pill-inline-size", `${face.width}px`);
+    track.style.setProperty("--_pill-block-size", `${face.height}px`);
+    track.toggleAttribute("data-pill-ready", true);
+  }
 
   /** A segmented list fades the edges it can scroll toward. */
   #edges = () => {
@@ -233,6 +271,7 @@ export class PlTabs extends LitElement {
     this.#tabs = (event.target as HTMLSlotElement)
       .assignedElements()
       .filter((el): el is PlTab => el instanceof PlTab);
+    if (this.variant === "segmented") this.#observeSize();
     this.requestUpdate();
   };
 
@@ -248,7 +287,7 @@ export class PlTabs extends LitElement {
       this.value = this.#enabled[0]?.value ?? this.value;
   }
 
-  protected override updated() {
+  protected override updated(changed: PropertyValues<this>) {
     for (const tab of this.#tabs) {
       tab.selected = tab.value === this.value;
       const panel = this.#panels.find((p) => p.value === tab.value);
@@ -267,8 +306,13 @@ export class PlTabs extends LitElement {
         this.#inerted.add(panel);
       } else if (this.#inerted.delete(panel)) panel.inert = false;
     }
-    const list = this.renderRoot.querySelector("[part=list]")!;
-    this.#resize.observe(list);
+    if (changed.has("variant")) this.#observeSize();
+    if (
+      changed.has("variant") ||
+      changed.has("orientation") ||
+      changed.has("value")
+    )
+      this.#syncPill();
     this.#edges();
     // The tab stop is the selected tab, or the first enabled one.
     this.#roving.activate(
@@ -294,7 +338,10 @@ export class PlTabs extends LitElement {
           this.orientation === "vertical" ? "vertical" : "horizontal"
         }
       >
-        <slot name="tab" @slotchange=${this.#onTabsChange}></slot>
+        <div data-tab-track>
+          <div data-tab-pill aria-hidden="true"></div>
+          <slot name="tab" @slotchange=${this.#onTabsChange}></slot>
+        </div>
       </div>
       <div part="panels">
         <slot @slotchange=${this.#onPanelsChange}></slot>

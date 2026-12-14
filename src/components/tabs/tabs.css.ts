@@ -58,8 +58,13 @@ export const tabsStyles = css`
     --_tab-radius: var(--pl-radius-control-inner);
     --_tab-selected-text: var(--pl-color-foreground);
     --_pill: light-dark(var(--pl-color-raised), var(--pl-color-muted-pressed));
-    --_pill-shadow: 0 calc(var(--pl-spacing) / 4) var(--pl-spacing)
-      color-mix(in srgb, var(--pl-color-shade) 20%, transparent);
+    --_pill-shadow-size: 0 calc(var(--pl-spacing) / 4) var(--pl-spacing);
+    --_pill-shadow-color: color-mix(
+      in srgb,
+      var(--pl-color-shade) 20%,
+      transparent
+    );
+    --_pill-shadow: var(--_pill-shadow-size) var(--_pill-shadow-color);
     --_fade: calc(var(--pl-spacing) * 6);
     --_fade-dir: to right;
     --_fade-start: 0px;
@@ -87,6 +92,64 @@ export const tabsStyles = css`
       Canvas calc(100% - var(--_fade-end)),
       transparent
     );
+  }
+
+  [data-tab-track] {
+    display: contents;
+  }
+
+  [data-tab-pill] {
+    display: none;
+  }
+
+  /* The pill scrolls with the tabs. Clip its overflow so its intermediate
+     bounds cannot extend the scroll range while the track is resizing. */
+  :host([variant="segmented"]) [data-tab-track] {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: none;
+    flex-direction: inherit;
+    gap: inherit;
+    overflow: clip;
+    overflow-clip-margin: var(--pl-space-0-5);
+  }
+
+  :host([variant="segmented"]) [data-tab-track][data-pill-ready] {
+    --_pill-fade: calc(var(--pl-segmented-travel, 0) * 100%);
+    --_pill-local: color-mix(
+      in srgb,
+      var(--_pill),
+      transparent var(--_pill-fade)
+    );
+    --_pill-local-shadow: var(--_pill-shadow-size)
+      color-mix(
+        in srgb,
+        var(--_pill-shadow-color),
+        transparent var(--_pill-fade)
+      );
+  }
+
+  :host([variant="segmented"]) [data-pill-ready] [data-tab-pill] {
+    --_pill-duration: calc(var(--pl-duration) * var(--pl-segmented-travel, 0));
+
+    position: absolute;
+    z-index: -1;
+    display: block;
+    inset-inline-start: var(--_pill-inline-start);
+    inset-block-start: var(--_pill-block-start);
+    inline-size: var(--_pill-inline-size);
+    block-size: var(--_pill-block-size);
+    border-radius: var(--_tab-radius);
+    background: var(--_pill);
+    box-shadow: var(--_pill-shadow), var(--pl-material-edge);
+    opacity: var(--pl-segmented-travel, 0);
+    pointer-events: none;
+    transition:
+      inset-inline-start var(--_pill-duration) var(--pl-ease-out),
+      inset-block-start var(--_pill-duration) var(--pl-ease-out),
+      inline-size var(--_pill-duration) var(--pl-ease-out),
+      block-size var(--_pill-duration) var(--pl-ease-out);
   }
 
   :host([variant="segmented"]:dir(rtl)) [part="list"] {
@@ -170,8 +233,8 @@ export const tabStyles = css`
   /* The raised pill matches the bounds and radius of the interaction face. */
   :host([selected]) {
     border-radius: var(--_tab-radius, 0);
-    background-color: var(--_pill, transparent);
-    box-shadow: var(--_pill-shadow, none);
+    background-color: var(--_pill-local, var(--_pill, transparent));
+    box-shadow: var(--_pill-local-shadow, var(--_pill-shadow, none));
   }
 
   [part="label"] {
