@@ -64,8 +64,17 @@ export const transferListStyles = css`
   /* Native selection colors vary by platform and can lose contrast on focus. */
   @media (forced-colors: none) {
     select:enabled option:enabled:checked {
-      background-color: var(--pl-color-accent);
-      color: var(--pl-color-accent-foreground);
+      background-color: var(--pl-color-selected);
+      color: var(--pl-color-selected-foreground);
+    }
+
+    /* Firefox forces the system selection fill on focused list boxes.
+       Paint inside that fill, keeping the native focus outline visible. */
+    @supports (-moz-appearance: none) {
+      select:focus option:enabled:checked {
+        color: var(--pl-color-paper);
+        box-shadow: inset 0 0 0 100vmax var(--pl-color-ink);
+      }
     }
   }
 
