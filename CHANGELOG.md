@@ -1,5 +1,12 @@
 # purrlucent
 
+## 0.35.1
+
+### Patch Changes
+
+- ea52e33: Allow assistive technology to activate tree items directly. Restore the submitted rating immediately on form reset and keep the checked star in sync when a change handler resets the form.
+- ea52e33: Keep deep tree labels within narrow panels and give empty trees a visible focus target. Let bottom navigation shrink in flex layouts and scroll focused links fully into view.
+
 ## 0.35.0
 
 ### Minor Changes
