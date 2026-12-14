@@ -1,5 +1,16 @@
 # purrlucent
 
+## 0.35.0
+
+### Minor Changes
+
+- 0e38976: Add a keyboard-navigable tree, a two-way transfer list, bottom navigation, a floating action button and speed dial. Use the async button for pending actions or slide to confirm for deliberate confirmation with a keyboard alternative.
+- 397f0ee: Add native time and local date-time pickers, a form-associated star rating, grouped lists and timelines.
+
+### Patch Changes
+
+- 497477d: Light the shared button group rim, open glass menus and popovers from their fitted side, and soften accordion expansion and toast entry. Keep reduced-motion and solid surfaces stable.
+
 ## 0.34.0
 
 ### Minor Changes
