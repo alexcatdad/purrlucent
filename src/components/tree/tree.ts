@@ -192,6 +192,7 @@ export class PlTree extends LitElement {
   #renderItems(
     items: readonly PlTreeItem[],
     level: number,
+    path = "group",
   ): ReturnType<typeof repeat> {
     return repeat(
       items,
@@ -199,32 +200,37 @@ export class PlTree extends LitElement {
       (item, index) => {
         const branch = !!item.children?.length;
         const open = branch && this.#open.has(item.value);
+        // Keep the child labels out of the parent row's accessible name.
+        const groupId = `${path}-${index}`;
         return html`
-          <li
-            part="item"
-            role="treeitem"
-            data-value=${item.value}
-            tabindex=${item.value === this.#active ? 0 : -1}
-            aria-label=${item.label}
-            aria-selected=${String(item.value === this.selected)}
-            aria-expanded=${branch ? String(open) : nothing}
-            aria-level=${level}
-            aria-posinset=${index + 1}
-            aria-setsize=${items.length}
-          >
+          <li role="none">
             <div
-              part="row"
-              @click=${(event: MouseEvent) => this.#onClick(event, item)}
+              part="item"
+              role="treeitem"
+              data-value=${item.value}
+              tabindex=${item.value === this.#active ? 0 : -1}
+              aria-label=${item.label}
+              aria-owns=${open ? groupId : nothing}
+              aria-selected=${String(item.value === this.selected)}
+              aria-expanded=${branch ? String(open) : nothing}
+              aria-level=${level}
+              aria-posinset=${index + 1}
+              aria-setsize=${items.length}
             >
-              <span part="disclosure" aria-hidden="true"
-                >${branch ? chevron : nothing}</span
+              <div
+                part="row"
+                @click=${(event: MouseEvent) => this.#onClick(event, item)}
               >
-              <span part="label">${item.label}</span>
+                <span part="disclosure" aria-hidden="true"
+                  >${branch ? chevron : nothing}</span
+                >
+                <span part="label">${item.label}</span>
+              </div>
             </div>
             ${
               open
-                ? html`<ul role="group" part="group">
-                    ${this.#renderItems(item.children!, level + 1)}
+                ? html`<ul id=${groupId} role="group" part="group">
+                    ${this.#renderItems(item.children!, level + 1, groupId)}
                   </ul>`
                 : nothing
             }

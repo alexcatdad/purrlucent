@@ -53,7 +53,7 @@ export const slideToConfirmStyles = css`
   }
 
   :host([disabled]) [part="track"] {
-    color: var(--pl-color-disabled-foreground);
+    color: var(--pl-color-muted-foreground);
   }
 
   :host([disabled]) [part="thumb"] {

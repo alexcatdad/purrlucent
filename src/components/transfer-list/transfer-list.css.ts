@@ -61,6 +61,14 @@ export const transferListStyles = css`
     outline-offset: var(--pl-ring-offset);
   }
 
+  /* Native selection colors vary by platform and can lose contrast on focus. */
+  @media (forced-colors: none) {
+    select:enabled option:enabled:checked {
+      background-color: var(--pl-color-accent);
+      color: var(--pl-color-accent-foreground);
+    }
+  }
+
   select:disabled,
   option:disabled {
     color: var(--pl-color-disabled-foreground);

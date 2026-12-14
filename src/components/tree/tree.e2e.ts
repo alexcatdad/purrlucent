@@ -20,9 +20,13 @@ test("the named tree exposes branch hierarchy and a single tab stop", async ({
   await expect(projects).toBeFocused();
   await projects.press("ArrowRight");
   await expect(projects).toHaveAttribute("aria-expanded", "true");
-  await expect(projects.getByRole("group").getByRole("treeitem")).toHaveCount(
-    2,
+  const children = tree.getByRole("group");
+  await expect(children.getByRole("treeitem")).toHaveCount(2);
+  await expect(projects).toHaveAttribute(
+    "aria-owns",
+    (await children.getAttribute("id"))!,
   );
+  await expect(projects).toHaveAccessibleName("Projects");
   await expect(row(page, "Design")).toHaveAttribute("aria-level", "2");
   await projects.press("ArrowRight");
   await expect(row(page, "Design")).toBeFocused();
