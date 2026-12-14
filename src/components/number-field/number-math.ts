@@ -1,25 +1,11 @@
-export interface Bounds {
-  min?: number;
-  max?: number;
-  step: number;
-}
+import { moveOnStepGrid, type StepGrid } from "../../behaviors/step-grid.ts";
 
-export const clamp = (value: number, min = -Infinity, max = Infinity) =>
-  Math.min(max, Math.max(min, value));
-
-const decimals = (n: number) => (String(n).split(".")[1] ?? "").length;
-
-/** The nearest value on the step grid that starts at `min` (or 0), kept inside the bounds. */
-export function snap(value: number, { min, max, step }: Bounds) {
-  const base = min ?? 0;
-  const places = Math.max(decimals(step), decimals(base));
-  const onGrid = base + Math.round((value - base) / step) * step;
-  return clamp(Number(onGrid.toFixed(places)), min, max);
-}
+export type Bounds = StepGrid;
+export { clamp, snapToStep as snap } from "../../behaviors/step-grid.ts";
 
 /** The value after moving `steps` steps; an empty field starts from 0. */
 export const stepBy = (value: number | null, steps: number, bounds: Bounds) =>
-  snap((value ?? 0) + steps * bounds.step, bounds);
+  moveOnStepGrid(value ?? 0, steps * bounds.step, bounds);
 
 /** The decimal separator of a locale; an unknown locale tag falls back to the browser's. */
 export function decimalSeparator(locale?: string) {

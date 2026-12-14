@@ -995,8 +995,8 @@ A modal dialog. A native `<dialog>` inside opened with `showModal()` gives the t
 | `variant`     | `"alert" \| "sheet"` | `"sheet"` | `sheet` (default) or `alert`.                                                                                               |
 | `label`       | `string`             | `""`      | The accessible name when there is no slotted title.                                                                         |
 | `description` | `string`             | `""`      | The accessible description when nothing is slotted for it: the `description` slot of a sheet, the default slot of an alert. |
-| `dismissible` | `boolean`            | `false`   | A sheet also closes when the backdrop is pressed. An alert never does.                                                      |
-| `closable`    | `boolean`            | `false`   | A sheet shows a close button in its header. It asks to close like Escape.                                                   |
+| `dismissible` | `boolean`            | `false`   | A backdrop press requests dismissal. Alerts use the cancel action when present.                                             |
+| `closable`    | `boolean`            | `false`   | Shows a close button in the header. It asks to close like Escape.                                                           |
 | `close-label` | `string`             | `""`      | The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English "Close".           |
 | `nonmodal`    | `boolean`            | `false`   | Opens without blocking the page: no scrim, inert page or scroll lock. Set it before opening.                                |
 
@@ -1023,18 +1023,18 @@ A modal dialog. A native `<dialog>` inside opened with `showModal()` gives the t
 - `dialog`: The native dialog.
 - `surface`: The padded panel inside it.
 - `header`: The icon and title.
-- `close`: The close button of a closable sheet.
+- `close`: The close button of a closable dialog.
 - `body`: The scrolling content.
 - `actions`: The row or column of actions.
 
 **CSS properties**
 
-- `--pl-dialog-width`: The width of a sheet. Defaults to 390px (97.5 spacing units) and is capped at the viewport width minus the page margin. An alert ignores it.
+- `--pl-dialog-width`: Dialog width, capped at the viewport minus the page margin. Defaults to 390px for sheets and 360px for alerts.
 
 **Events**
 
 - `name`:
-- `pl-cancel`: Escape, the close button, or the backdrop of a dismissible sheet, asked to close. Cancelable: `preventDefault()` keeps the dialog open.
+- `pl-cancel`: A dismissal requested closure without going through a cancel action. Sheet backdrop presses always use this event when dismissible. Calling `preventDefault()` keeps the dialog open.
 - `pl-close`: The dialog closed. `detail.returnValue` holds the value it closed with. `detail.reason` is `user` for Escape, an action, the backdrop or the close button, and `programmatic` for `close()` or `open` set to false. It does not fire when `open` is set again before the close completes.
 
 ## Drawer
