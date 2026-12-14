@@ -25,7 +25,7 @@ const images = () =>
       width="300"
       height=${height}
       alt=${title}
-      src="${"data:image/svg+xml," + encodeURIComponent(image)}/"
+      src=${"data:image/svg+xml," + encodeURIComponent(image)}
     />`;
   });
 export const Default: Story = {

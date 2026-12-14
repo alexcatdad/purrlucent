@@ -30,6 +30,12 @@ test("snap avoids floating point noise and stays in range", () => {
   expect(snap(99, { min: 0, max: 90, step: 25 })).toBe(90);
 });
 
+test("tiny steps and fractional grid origins retain their precision", () => {
+  expect(stepBy(null, 1, { step: 1e-7 })).toBe(1e-7);
+  expect(snap(3.2e-7, { min: 2.5e-8, step: 1e-7 })).toBe(3.25e-7);
+  expect(stepBy(2e-120, 1, { step: 1e-120 })).toBe(3e-120);
+});
+
 test("stepBy moves by steps, starts an empty field at 0 and stops at the ends", () => {
   expect(stepBy(5, 1, bounds)).toBe(6);
   expect(stepBy(5, -10, bounds)).toBe(0);
@@ -89,4 +95,13 @@ test("Home and End go to the bounds only when they are set", () => {
   expect(valueAfterKey("End", 40, bounds)).toBe(100);
   expect(valueAfterKey("Home", 40, { step: 1 })).toBeUndefined();
   expect(valueAfterKey("a", 10, bounds)).toBeUndefined();
+});
+
+test("End works at an off-grid maximum and stepping down visits the last grid point", () => {
+  const stepped = { min: 0, max: 10, step: 3 };
+  const end = valueAfterKey("End", 9, stepped)!;
+  expect(end).toBe(10);
+  expect(snap(end, stepped)).toBe(10);
+  expect(stepBy(9, 1, stepped)).toBe(10);
+  expect(stepBy(end, -1, stepped)).toBe(9);
 });

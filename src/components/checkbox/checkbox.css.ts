@@ -56,12 +56,18 @@ export const boxStyles = css`
     border-radius: var(--_r);
     background-color: var(--_off);
     backdrop-filter: var(--pl-lens,) var(--pl-material-control-filter);
-    box-shadow: var(--pl-material-edge);
+    box-shadow: var(--_off-outline, 0 0 transparent), var(--pl-material-edge);
     color: var(--pl-color-selected-foreground);
     user-select: none;
     transition:
       background-color var(--pl-duration-fast) var(--pl-ease-out),
       opacity var(--pl-duration-fast) var(--pl-ease-out);
+  }
+
+  /* The empty box has a boundary over its translucent face. */
+  :host(:not(:state(disabled), :state(checked), :state(indeterminate)))
+    [part="box"] {
+    --_off-outline: inset 0 0 0 1px var(--pl-color-input-border);
   }
 
   /* Increased contrast outlines the box instead of lighting its edge. */
@@ -184,6 +190,7 @@ export const boxStyles = css`
     [part="box"] {
       border: 1px solid ButtonText;
       background: Canvas;
+      box-shadow: var(--pl-material-edge);
       color: HighlightText;
       forced-color-adjust: none;
     }

@@ -535,22 +535,29 @@ test("no horizontal overflow at 200% text zoom", async ({ page }) => {
   await expectNoOverflowAtTextZoom(await gotoStory(page, story("open")));
 });
 
-test("submenu text meets contrast", async ({ page, browserName }) => {
-  // The submenu often fails to open on load in WebKit: issue #171.
-  test.fixme(
-    browserName === "webkit",
-    "Submenu does not open on load in WebKit",
-  );
-  for (const theme of ["light", "dark"])
-    for (const material of ["solid", "glass"]) {
+for (const theme of ["light", "dark"])
+  for (const material of ["solid", "glass"]) {
+    test(`submenu text meets contrast in ${material} ${theme}`, async ({
+      page,
+    }) => {
       await gotoStory(
         page,
-        story("submenu"),
+        story("default"),
         `material:${material};theme:${theme}`,
       );
-      await expect(menu(page, "Find")).toBeVisible();
-      // A row that is not highlighted; the submenu's second row has focus.
+      // Open it from the test so each key starts from a known focus target.
+      await openByKey(page, "ArrowUp");
+      await expect(item(page, "Find")).toBeFocused();
+      await page.keyboard.press("ArrowRight");
+      const submenu = menu(page, "Find");
+      await expect(submenu).toBeVisible();
       const row = item(page, "Find…");
+      await expect(row).toBeFocused();
+      await page.keyboard.press("ArrowDown");
+      await expect(item(page, "Find Next")).toBeFocused();
+      await expect(submenu).toHaveCSS("opacity", "1");
+      // The unhighlighted row's text is drawn over the submenu surface.
+      await expect(row).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
       const text = await row.evaluate((el) => getComputedStyle(el).color);
       const { page: base, text: ink } = await resolveColors(page, {
         page: "var(--pl-color-background)",
@@ -559,12 +566,9 @@ test("submenu text meets contrast", async ({ page, browserName }) => {
       const [surface] = await compositeOver(page, "var(--pl-material-panel)", [
         `rgb(${base!.join(",")})`,
       ]);
-      expect(
-        contrast(ink!, surface!),
-        `${material} ${theme}`,
-      ).toBeGreaterThanOrEqual(4.5);
-    }
-});
+      expect(contrast(ink!, surface!)).toBeGreaterThanOrEqual(4.5);
+    });
+  }
 
 test("virtual screen reader speaks the items of the open menu", async ({
   page,

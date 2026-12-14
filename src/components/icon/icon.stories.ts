@@ -16,7 +16,8 @@ export const Default: Story = {
     html`<pl-icon name="back"></pl-icon> Back
       <pl-icon name="success" label="Saved" size="lg"></pl-icon>
       <pl-icon label="Add"
-        ><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" /></svg
+        ><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 4v16M4 12h16" /></svg
       ></pl-icon>`,
   play: async ({ canvasElement }) => {
     const [back, saved] = canvasElement.querySelectorAll("pl-icon");

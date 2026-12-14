@@ -329,6 +329,60 @@ test("the pressed state is visible on the button", async ({ page }) => {
   expect(await face()).toBe(resting);
 });
 
+test("the glass rim responds to hover, pointer press and Space", async ({
+  page,
+}) => {
+  const root = await gotoStory(
+    page,
+    "actions-button--variants",
+    "material:glass",
+  );
+  const button = root.getByRole("button", { name: "Duplicate" });
+  const rim = () =>
+    button.evaluate((el) => getComputedStyle(el, "::before").boxShadow);
+  const resting = await rim();
+
+  await button.hover();
+  const hovered = await rim();
+  expect(hovered).not.toBe(resting);
+  await page.mouse.down();
+  const pressed = await rim();
+  expect(pressed).not.toBe(resting);
+  expect(pressed).not.toBe(hovered);
+  await page.mouse.up();
+  expect(await rim()).toBe(hovered);
+
+  await page.mouse.move(0, 0);
+  expect(await rim()).toBe(resting);
+  await button.focus();
+  await page.keyboard.down("Space");
+  expect(await rim()).toBe(pressed);
+  await page.keyboard.up("Space");
+  expect(await rim()).toBe(resting);
+});
+
+test("the glass rim keeps its boundary in increased contrast", async ({
+  page,
+}) => {
+  await page.emulateMedia({ contrast: "more" });
+  const root = await gotoStory(
+    page,
+    "actions-button--variants",
+    "material:glass",
+  );
+  const button = root.getByRole("button", { name: "Duplicate" });
+  const rim = () =>
+    button.evaluate((el) => getComputedStyle(el, "::before").boxShadow);
+  const resting = await rim();
+  expect(resting).not.toBe("none");
+
+  await button.hover();
+  expect(await rim()).toBe(resting);
+  await page.mouse.down();
+  expect(await rim()).toBe(resting);
+  await page.mouse.up();
+});
+
 test("no horizontal overflow at 200% text zoom", async ({ page }) => {
   await expectNoOverflowAtTextZoom(
     await gotoStory(page, "actions-button--variants"),

@@ -94,12 +94,11 @@ export const tableDocumentStyles = css`
     cursor: var(--pl-cursor-interactive);
   }
 
-  /* A plain link in a cell takes the accent and is underlined, so it reads as
-     a link among text; a stretched link keeps the row. */
+  /* A plain link in a cell takes the accent and defaults to an underline. */
   pl-table a:not([data-stretched]) {
     color: var(--pl-color-accent-text);
     font-weight: var(--pl-table-link-weight);
-    text-decoration: underline;
+    text-decoration: var(--pl-table-link-decoration, underline);
     text-underline-offset: 0.2em;
   }
 
@@ -193,9 +192,13 @@ export const tableDocumentStyles = css`
     --_sort-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='gray' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6-6'/%3E%3C/svg%3E");
   }
 
-  /* Zero specificity here, so hover and selection override the stripe. */
-  pl-table[striped] :where(tbody > tr:nth-child(even)) > :is(th, td) {
-    background: var(--pl-color-muted-1);
+  /* Keep the stripe below hover and selection. */
+  pl-table[striped]
+    > :where(table)
+    > :where(tbody)
+    > :where(tr:nth-child(even))
+    > :is(th, td) {
+    background: var(--pl-table-stripe-background, var(--pl-color-muted-1));
   }
 
   pl-table tr:is([data-selected], [aria-selected="true"]) > :is(th, td) {

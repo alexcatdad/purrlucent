@@ -390,6 +390,63 @@ test.describe("segmented", () => {
     expect((await look("Parties")).fill).toBe("rgba(0, 0, 0, 0)");
   });
 
+  for (const dir of ["ltr", "rtl"]) {
+    test(`hover and press fill the same rounded tab face as selection (${dir})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, "navigation-tabs--segmented", `dir:${dir}`);
+      const parties = tab(page, "Parties");
+      const face = () =>
+        parties.evaluate((el) => {
+          const style = getComputedStyle(el, "::before");
+          return {
+            fill: style.backgroundColor,
+            edges: [style.top, style.right, style.bottom, style.left],
+            radius: style.borderRadius,
+          };
+        });
+      const rest = await face();
+      await parties.hover();
+      await expect.poll(async () => (await face()).fill).not.toBe(rest.fill);
+      const hover = await face();
+      await page.mouse.down();
+      await expect.poll(async () => (await face()).fill).not.toBe(hover.fill);
+      const pressed = await face();
+      await page.mouse.up();
+      await expect(parties).toHaveAttribute("aria-selected", "true");
+      const selectedRadius = await parties.evaluate(
+        (el) => getComputedStyle(el).borderRadius,
+      );
+
+      expect(selectedRadius).not.toBe("0px");
+      for (const state of [hover, pressed]) {
+        expect(state.edges).toEqual(["0px", "0px", "0px", "0px"]);
+        expect(state.radius).toBe(selectedRadius);
+      }
+    });
+
+    test(`the gap between faces matches the capsule padding (${dir})`, async ({
+      page,
+    }) => {
+      await open(page, "navigation-tabs--segmented", `dir:${dir}`);
+      const track = (await list(page).boundingBox())!;
+      const [first, second, third] = await Promise.all(
+        ["Overview", "Parties", "Terms"].map((name) =>
+          tab(page, name).boundingBox(),
+        ),
+      );
+      const start = (box: typeof track) =>
+        dir === "rtl" ? box.x + box.width : box.x;
+      const end = (box: typeof track) =>
+        dir === "rtl" ? box.x : box.x + box.width;
+      const padding = Math.abs(start(first!) - start(track));
+      expect(padding).toBeGreaterThan(0);
+      expect(Math.abs(start(second!) - end(first!))).toBeCloseTo(padding, 1);
+      expect(Math.abs(start(third!) - end(second!))).toBeCloseTo(padding, 1);
+    });
+  }
+
   test("a list wider than its room scrolls, fades the cut edge, and the keyboard still selects", async ({
     page,
   }) => {

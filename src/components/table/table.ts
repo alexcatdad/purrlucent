@@ -30,8 +30,9 @@ function adoptTableStyles(root: Node) {
  * glyph that follows `aria-sort`; the page owns the sorting. A row with
  * `aria-selected="true"` or `data-selected` gets the selection tint. A `td` or
  * `th` with `align="end"` or `data-numeric` is right-aligned with tabular
- * figures. A plain link in a cell takes the accent colour, is semibold and
- * underlines on hover; an `a[data-stretched]` link keeps the row behaviour.
+ * figures. A plain link in a cell takes the accent colour and defaults to
+ * semibold and underlined. Its underline thickens on hover. An
+ * `a[data-stretched]` link keeps the row behaviour.
  *
  * @attr {string} label - The accessible name of the scroll area. Defaults to the table's caption.
  * @attr {boolean} striped - Even body rows get a faint alternate fill; hover and selection override it.
@@ -40,6 +41,8 @@ function adoptTableStyles(root: Node) {
  * @slot - A native `<table>`.
  * @cssprop [--pl-table-header-weight=600] - The font weight of header cells. Set it on the `pl-table`, a `th` or `:root`; the table's rules are unlayered, so a utility class on a cell does not override them.
  * @cssprop [--pl-table-link-weight=600] - The font weight of a plain link in a cell. Set it on the `pl-table`, a cell, the link or `:root`.
+ * @cssprop [--pl-table-link-decoration=underline] - The text decoration for plain cell links. Use `none` on a table or theme scope to remove the underline at rest and on hover when the cell context makes the link clear.
+ * @cssprop [--pl-table-stripe-background=var(--pl-color-muted-1)] - The background of even body rows on striped tables. Set it on a table or theme scope. Hover and selection take precedence.
  * @csspart scroller - The scroll container.
  */
 export class PlTable extends LitElement {

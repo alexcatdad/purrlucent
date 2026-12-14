@@ -2,6 +2,7 @@ import { css } from "lit";
 
 export const linkStyles = css`
   a {
+    padding-block: var(--pl-space-0-5);
     color: inherit;
     overflow-wrap: anywhere;
   }

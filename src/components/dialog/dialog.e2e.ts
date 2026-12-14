@@ -411,6 +411,44 @@ test("pressing the backdrop does not close an alert", async ({ page }) => {
   expect(await recorded(page)).toEqual([]);
 });
 
+for (const source of ["close button", "backdrop"]) {
+  test(`an alert can opt into cancellation through the ${source}`, async ({
+    page,
+  }) => {
+    await openDefault(page);
+    await dialogEl(page).evaluate((el) => {
+      el.setAttribute("closable", "");
+      el.setAttribute("dismissible", "");
+    });
+    const close = page.getByRole("button", { name: "Close" });
+    await expect(close).toBeVisible();
+    if (source === "backdrop") await page.mouse.click(5, 5);
+    else await close.click();
+    await expect
+      .poll(() => recorded(page))
+      .toEqual([["pl-close", { returnValue: "cancel", reason: "user" }]]);
+    await expect(page.locator("#trigger")).toBeFocused();
+  });
+}
+
+test("wrapped alert actions have equal heights", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoStory(page, story("open-alert"));
+  await dialogEl(page).evaluate((el) => {
+    el.style.setProperty("--pl-dialog-width", "260px");
+    el.querySelector('[slot="actions"][default]')!.textContent =
+      "Discard all unsaved changes";
+  });
+  await expect(alert(page)).toHaveCSS("width", "260px");
+  const heights = await dialogEl(page)
+    .locator('[slot="actions"]')
+    .evaluateAll((buttons) =>
+      buttons.map((button) => button.getBoundingClientRect().height),
+    );
+  expect(heights).toHaveLength(2);
+  expect(heights[0]).toBe(heights[1]);
+});
+
 test("pressing the backdrop does not close a sheet that is not dismissible", async ({
   page,
 }) => {

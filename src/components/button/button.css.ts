@@ -135,7 +135,42 @@ export const buttonStyles = css`
   }
 
   :host(:not([variant="ghost"]))::before {
-    box-shadow: var(--pl-material-edge);
+    box-shadow:
+      inset 0 1px 0
+        color-mix(
+          in srgb,
+          var(--pl-material-highlight, transparent) var(--_rim-top-strength, 0%),
+          transparent
+        ),
+      inset 0 -1px 0
+        color-mix(
+          in srgb,
+          var(--pl-material-highlight, transparent)
+            var(--_rim-bottom-strength, 0%),
+          transparent
+        ),
+      var(--pl-material-edge);
+  }
+
+  /* Catch the light at the top on hover and at the bottom on press. Keep it
+     to the rim so it stays clear of the label. Solid material supplies a
+     transparent highlight. */
+  @media (hover: hover) {
+    :host(
+      :not(
+        [disabled],
+        :disabled,
+        :state(disabled),
+        [busy],
+        :state(pressed)
+      ):hover
+    ) {
+      --_rim-top-strength: 55%;
+    }
+  }
+
+  :host(:not([disabled], :disabled, :state(disabled), [busy]):state(pressed)) {
+    --_rim-bottom-strength: 80%;
   }
 
   @media (prefers-contrast: more) {

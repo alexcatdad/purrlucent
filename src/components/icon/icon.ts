@@ -44,7 +44,7 @@ export class PlIcon extends LitElement {
       role=${label ? "img" : nothing}
       aria-label=${label || nothing}
       aria-hidden=${label ? nothing : "true"}
-      >${this.name && Object.hasOwn(glyphs, this.name) ? glyphs[this.name] : html`<slot></slot>`}</span
+      >${this.name && Object.hasOwn(glyphs, this.name) ? glyphs[this.name] : html`<span aria-hidden="true"><slot></slot></span>`}</span
     >`;
   }
 }
