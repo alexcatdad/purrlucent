@@ -13,7 +13,7 @@ const placement: Record<string, readonly string[]> = {
     "Interaction",
     "Localization",
   ],
-  Actions: ["Button", "Button Group", "Toggle", "Toggle Group"],
+  Actions: ["Chip", "Button", "Button Group", "Toggle", "Toggle Group"],
   Forms: [
     "Field",
     "Input",
@@ -32,7 +32,7 @@ const placement: Record<string, readonly string[]> = {
     "Calendar",
     "Month Range Picker",
   ],
-  Text: ["Badge", "Kbd", "Marker"],
+  Text: ["Link", "Icon", "Badge", "Kbd", "Marker"],
   Navigation: [
     "Sidebar",
     "Toolbar",
@@ -55,6 +55,9 @@ const placement: Record<string, readonly string[]> = {
   ],
   "Cards & Lists": ["Card", "Item", "Avatar", "Attachment"],
   Containers: [
+    "Image List",
+    "Masonry",
+    "Surface",
     "Accordion",
     "Collapsible",
     "Carousel",
