@@ -99,7 +99,7 @@ export class PlRating extends LitElement {
                 .checked=${this.value === i + 1}
                 aria-label=${format.format(i + 1)}
                 @input=${(event: Event) => event.stopPropagation()}
-                @change="${this.#change}/"
+                @change=${this.#change}
               />
               <svg
                 aria-hidden="true"
