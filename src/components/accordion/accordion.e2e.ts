@@ -492,3 +492,17 @@ test("no horizontal overflow at 200% text zoom", async ({ page }) => {
     await open(page, "containers-accordion--preselected"),
   );
 });
+
+test("glass only uses the settling curve when expanding", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await open(page, story, "material:glass");
+  const first = page.locator("pl-accordion-item").first();
+  const panel = first.locator('[part="panel"]');
+  const curve = () =>
+    panel.evaluate((el) => getComputedStyle(el).transitionTimingFunction);
+  const closed = await curve();
+  await first.getByRole("button").click();
+  await expect.poll(curve).not.toBe(closed);
+  await first.getByRole("button").click();
+  await expect.poll(curve).toBe(closed);
+});

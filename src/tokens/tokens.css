@@ -476,6 +476,8 @@
     --pl-material-sidebar-filter: none;
     --pl-material-panel-filter: none;
     --pl-material-sheet-filter: none;
+    --pl-material-entry-animation: none;
+    --pl-material-settle: var(--pl-ease-out);
     --pl-material-highlight: transparent;
     --pl-material-edge: 0 0 transparent;
     --pl-material-chrome-text: initial;
@@ -586,6 +588,10 @@
       --pl-material-sidebar-filter: var(--pl-material-bar-filter);
       --pl-material-panel-filter: var(--pl-material-bar-filter);
       --pl-material-sheet-filter: var(--pl-material-bar-filter);
+      --pl-material-entry-animation: pl-glass-entry;
+
+      /* Just past the resting position before settling on it. */
+      --pl-material-settle: cubic-bezier(0.22, 0.9, 0.34, 1.18);
 
       /* The text color for text-only buttons on a thin bar. A bar or toolbar
          hands it to the buttons in it as --pl-material-ghost-text, so a
@@ -743,6 +749,8 @@
       --pl-material-sidebar-filter: none;
       --pl-material-panel-filter: none;
       --pl-material-sheet-filter: none;
+      --pl-material-entry-animation: none;
+      --pl-material-settle: var(--pl-ease-out);
       --pl-material-highlight: transparent;
       --pl-material-edge: 0 0 transparent;
       --pl-material-chrome-text: initial;

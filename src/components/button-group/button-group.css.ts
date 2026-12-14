@@ -25,11 +25,47 @@ export const buttonGroupStyles = css`
 
   /* The group, not each button, carries the light shadow of glass. */
   :host {
+    position: relative;
+    isolation: isolate;
     border-radius: var(--pl-radius-control);
     box-shadow: var(--pl-elevation-control);
   }
 
+  /* The joined face has one lit edge. The individual buttons still light up
+     where they are pressed, and their focus rings paint over this layer. */
+  :host::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1px var(--_group-rim-feedback, transparent),
+      var(--pl-material-edge);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    :host(:hover)::before {
+      --_group-rim-feedback: color-mix(
+        in srgb,
+        var(--pl-material-highlight) 35%,
+        transparent
+      );
+    }
+  }
+
+  :host(:active)::before {
+    --_group-rim-feedback: color-mix(
+      in srgb,
+      var(--pl-material-highlight) 55%,
+      transparent
+    );
+  }
+
   ::slotted(pl-button) {
+    --_button-edge: 0 0 transparent;
+
     border-radius: 0;
     box-shadow: none;
   }

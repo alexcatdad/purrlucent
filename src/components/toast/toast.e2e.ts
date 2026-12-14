@@ -429,3 +429,25 @@ test.describe("coarse pointer on a wide screen", () => {
     }
   });
 });
+
+test("glass stack entries settle without animating opacity past its range", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await gotoStory(page, story("stack"), "material:glass");
+  const toast = toasts(page).last();
+  await expect(toast).toBeVisible();
+  const curves = await toast.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return [
+      style.transitionTimingFunction,
+      style.getPropertyValue("--pl-ease-out").trim(),
+      style.getPropertyValue("--pl-material-settle").trim(),
+    ];
+  });
+  const [timing, fade, settle] = curves.map((value) =>
+    value.replaceAll(" ", ""),
+  );
+  expect(settle).not.toBe(fade);
+  expect(timing).toBe([fade, settle].join(","));
+});

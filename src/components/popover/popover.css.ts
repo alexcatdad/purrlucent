@@ -21,6 +21,8 @@ export const popoverStyles = css`
   }
 
   [part="panel"] {
+    --_entry-duration: var(--pl-duration-slow);
+
     box-sizing: border-box;
     /* As wide as the content, no narrower than the arrow needs between the corners, no wider than the cap or the viewport. */
     inline-size: fit-content;

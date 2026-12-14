@@ -116,6 +116,9 @@ export const itemStyles = css`
 
   :host([open]) .panel {
     grid-template-rows: 1fr;
+    /* The return to zero keeps its monotone ease so a closing panel never rebounds. */
+    transition-timing-function:
+      var(--pl-material-settle, var(--pl-ease-out)), ease;
     visibility: visible;
   }
 
