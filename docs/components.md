@@ -26,6 +26,7 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 - [Data table](#data-table): `pl-data-table`
 - [Date picker](#date-picker): `pl-date-picker`
 - [Date range](#date-range): `pl-date-range`
+- [Date time picker](#date-time-picker): `pl-date-time-picker`
 - [Dialog](#dialog): `pl-dialog`
 - [Drawer](#drawer): `pl-drawer`
 - [Empty](#empty): `pl-empty`
@@ -38,6 +39,7 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 - [Input otp](#input-otp): `pl-input-otp`
 - [Item](#item): `pl-item`
 - [Kbd](#kbd): `pl-kbd`
+- [List](#list): `pl-list-group`, `pl-list`
 - [Marker](#marker): `pl-marker`
 - [Menu](#menu): `pl-menu-item`, `pl-menu-separator`, `pl-menu-label`, `pl-menu`
 - [Menubar](#menubar): `pl-menubar`
@@ -51,6 +53,7 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 - [Progress](#progress): `pl-progress`
 - [Prompt input](#prompt-input): `pl-prompt-input`
 - [Radio group](#radio-group): `pl-radio`, `pl-radio-group`
+- [Rating](#rating): `pl-rating`
 - [Resizable](#resizable): `pl-resizable-handle`, `pl-resizable-panel`, `pl-resizable`
 - [Scroll area](#scroll-area): `pl-scroll-area`
 - [Select](#select): `pl-option`, `pl-select`
@@ -64,6 +67,8 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 - [Table](#table): `pl-table`
 - [Tabs](#tabs): `pl-tab`, `pl-tab-panel`, `pl-tabs`
 - [Textarea](#textarea): `pl-textarea`
+- [Time picker](#time-picker): `pl-time-picker`
+- [Timeline](#timeline): `pl-timeline-event`, `pl-timeline`
 - [Toast](#toast): `pl-toast`, `pl-toaster`
 - [Toggle](#toggle): `pl-toggle`
 - [Toggle group](#toggle-group): `pl-toggle-group-item`, `pl-toggle-group`
@@ -979,6 +984,54 @@ Pairs two date pickers. When both fields are enabled and contain available dates
 - `start`: The `pl-date-picker` for the first day of the range.
 - `end`: The `pl-date-picker` for the last day of the range.
 
+## Date time picker
+
+```ts
+import "purrlucent/date-time-picker";
+```
+
+### `<pl-date-time-picker>`
+
+A field for a date and time together. The browser provides locale-aware editing, keyboard navigation and a native picker where supported. The value represents wall-clock time, with no time zone or UTC offset. It participates in forms and a reset restores the starting value.
+
+| Attribute  | Type                            | Default | Description                                                                                                                                                                  |
+| ---------- | ------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`    | `string`                        |         | The starting local date and time, `yyyy-mm-ddTHH:mm` with optional seconds and fractional seconds. The `value` property holds the current date and time, or an empty string. |
+| `label`    | `string \| undefined`           |         | The accessible name when there is no slotted label. A native `<label for>` can also name the field.                                                                          |
+| `name`     | `string`                        | `""`    | The name used in form submission.                                                                                                                                            |
+| `min`      | `string \| undefined`           |         | The earliest allowed local date and time.                                                                                                                                    |
+| `max`      | `string \| undefined`           |         | The latest allowed local date and time.                                                                                                                                      |
+| `step`     | `string \| number \| undefined` |         | The increment in seconds. Defaults to 60. Use `any` to accept any valid date and time.                                                                                       |
+| `required` | `boolean`                       | `false` | The form is invalid while the field is empty.                                                                                                                                |
+| `readonly` | `boolean`                       | `false` | The date and time can be read but cannot be edited.                                                                                                                          |
+| `disabled` | `boolean`                       | `false` | No focus, no editing, and no form value.                                                                                                                                     |
+| `size`     | `"sm" \| "md" \| "lg" \| "xl"`  | `"md"`  | `sm`, `md` (default), `lg` or `xl`.                                                                                                                                          |
+
+**Methods**
+
+- `checkValidity()`
+- `reportValidity()`
+- `setCustomValidity(message: string)`
+
+**Slots**
+
+- default: The visible label.
+
+**Parts**
+
+- `label`: The visible label.
+- `field`: The shell around the native input.
+- `control`: The native date and time input.
+- `message`: The validation message.
+
+**Events**
+
+- `pl-input`: The date and time changed through the native control. `detail.value` holds it.
+- `pl-change`: The native control committed an edit. `detail.value` holds the new date and time.
+- `input`: The native input event after `pl-input`.
+- `change`: A native-style change event after `pl-change`.
+- `name`:
+
 ## Dialog
 
 ```ts
@@ -1462,6 +1515,46 @@ A key or a shortcut, shown in a keycap style. It is presentational: it takes no 
 **Parts**
 
 - `key`: The `kbd` element.
+
+## List
+
+```ts
+import "purrlucent/list";
+```
+
+### `<pl-list-group>`
+
+A group within a `pl-list`. Its heading also names the nested list. Give each group a short heading and set its level to fit the page outline.
+
+| Attribute | Type     | Default | Description                                          |
+| --------- | -------- | ------- | ---------------------------------------------------- |
+| `heading` | `string` | `""`    | A visible heading and accessible name for the group. |
+| `level`   | `number` | `3`     | Heading level, 1 through 6. Defaults to 3.           |
+
+**Slots**
+
+- default: The group's `pl-item` rows.
+
+**Parts**
+
+- `heading`: The group's heading.
+- `list`: The list of rows in this group.
+
+### `<pl-list>`
+
+A list of `pl-item` rows, optionally grouped with `pl-list-group`. Row links and controls keep their normal Tab order and behavior.
+
+| Attribute | Type     | Default | Description                      |
+| --------- | -------- | ------- | -------------------------------- |
+| `label`   | `string` | `""`    | An accessible name for the list. |
+
+**Slots**
+
+- default: Direct `pl-item` rows or `pl-list-group` groups.
+
+**Parts**
+
+- `list`: The outer list.
 
 ## Marker
 
@@ -2061,6 +2154,30 @@ A set of radios that offers one choice, as a native radio group does. Tab enters
 - `input`: After pl-change, as a native radio fires it.
 - `change`: After input, as a native radio fires it.
 
+## Rating
+
+```ts
+import "purrlucent/rating";
+```
+
+### `<pl-rating>`
+
+A whole-star rating with one native radio button per choice. Choose a value with the arrow keys or a pointer. Give the group a visible label.
+
+| Attribute  | Type      | Default | Description                                                    |
+| ---------- | --------- | ------- | -------------------------------------------------------------- |
+| `label`    | `string`  | `""`    | The group legend.                                              |
+| `value`    | `number`  | `0`     | Selected rating. Zero means no selection and submits no value. |
+| `max`      | `number`  | `5`     | Number of stars from 1 to 10. Defaults to 5.                   |
+| `name`     | `string`  | `""`    | The form entry name.                                           |
+| `disabled` | `boolean` | `false` | Prevents changes and submission.                               |
+
+**Events**
+
+- `pl-change`: A new value was selected.
+- `input`: Follows pl-change.
+- `change`: Follows input.
+
 ## Resizable
 
 ```ts
@@ -2591,6 +2708,98 @@ A multi-line text field. A native textarea inside does the editing, so typing, s
 - `pl-change`: The value was committed (blur after an edit). `detail.value` holds it.
 - `input`: After each pl-input, as a native textarea fires it.
 - `change`: After each pl-change, as a native textarea fires it.
+
+## Time picker
+
+```ts
+import "purrlucent/time-picker";
+```
+
+### `<pl-time-picker>`
+
+A field for a local time of day. The browser provides the editing and picker interface, including its locale and keyboard conventions. The field value uses 24-hour time even when the browser displays a 12-hour clock. It participates in forms and a reset restores the starting value.
+
+| Attribute  | Type                            | Default | Description                                                                                                                               |
+| ---------- | ------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`    | `string`                        |         | The starting time, `HH:mm` with optional seconds and fractional seconds. The `value` property holds the current time, or an empty string. |
+| `label`    | `string \| undefined`           |         | The accessible name when there is no slotted label. A native `<label for>` can also name the field.                                       |
+| `name`     | `string`                        | `""`    | The name used in form submission.                                                                                                         |
+| `min`      | `string \| undefined`           |         | The earliest allowed time. A minimum later than the maximum accepts a range that crosses midnight.                                        |
+| `max`      | `string \| undefined`           |         | The latest allowed time.                                                                                                                  |
+| `step`     | `string \| number \| undefined` |         | The increment in seconds. Defaults to 60. Use `any` to accept any valid time.                                                             |
+| `required` | `boolean`                       | `false` | The form is invalid while the field is empty.                                                                                             |
+| `readonly` | `boolean`                       | `false` | The time can be read but cannot be edited.                                                                                                |
+| `disabled` | `boolean`                       | `false` | No focus, no editing, and no form value.                                                                                                  |
+| `size`     | `"sm" \| "md" \| "lg" \| "xl"`  | `"md"`  | `sm`, `md` (default), `lg` or `xl`.                                                                                                       |
+
+**Methods**
+
+- `checkValidity()`
+- `reportValidity()`
+- `setCustomValidity(message: string)`
+
+**Slots**
+
+- default: The visible label.
+
+**Parts**
+
+- `label`: The visible label.
+- `field`: The shell around the native input.
+- `control`: The native time input.
+- `message`: The validation message.
+
+**Events**
+
+- `pl-input`: The time changed through the native control. `detail.value` holds it.
+- `pl-change`: The native control committed an edit. `detail.value` holds the new time.
+- `input`: The native input event after `pl-input`.
+- `change`: A native-style change event after `pl-change`.
+- `name`:
+
+## Timeline
+
+```ts
+import "purrlucent/timeline";
+```
+
+### `<pl-timeline-event>`
+
+One event in a `pl-timeline`. Supply a machine-readable datetime and, optionally, a display label already formatted for the reader.
+
+| Attribute  | Type     | Default | Description                                                                                |
+| ---------- | -------- | ------- | ------------------------------------------------------------------------------------------ |
+| `datetime` | `string` | `""`    | The datetime attribute of the event's native time element, such as `2026-04-03T09:30:00Z`. |
+| `time`     | `string` | `""`    | The visible time label. Defaults to the datetime text.                                     |
+| `heading`  | `string` | `""`    | A short title for the event.                                                               |
+
+**Slots**
+
+- default: Event details, including links or other controls.
+
+**Parts**
+
+- `marker`: The decorative dot and connector at inline start.
+- `body`: The wrapper for the time, heading and details.
+- `time`: The visible timestamp.
+- `heading`: The title of the event.
+- `content`: The wrapper for the details slot.
+
+### `<pl-timeline>`
+
+A chronological list of `pl-timeline-event` children. Events are shown in the supplied order, and the marker rail follows the logical start edge.
+
+| Attribute | Type     | Default | Description                          |
+| --------- | -------- | ------- | ------------------------------------ |
+| `label`   | `string` | `""`    | An accessible name for the timeline. |
+
+**Slots**
+
+- default: Direct `pl-timeline-event` children in the order to read them.
+
+**Parts**
+
+- `list`: The ordered list of events.
 
 ## Toast
 
