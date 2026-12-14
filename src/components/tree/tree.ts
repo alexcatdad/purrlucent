@@ -207,6 +207,7 @@ export class PlTree extends LitElement {
             <div
               part="item"
               role="treeitem"
+              @click=${(event: MouseEvent) => this.#onClick(event, item)}
               data-value=${item.value}
               tabindex=${item.value === this.#active ? 0 : -1}
               aria-label=${item.label}
@@ -217,10 +218,7 @@ export class PlTree extends LitElement {
               aria-posinset=${index + 1}
               aria-setsize=${items.length}
             >
-              <div
-                part="row"
-                @click=${(event: MouseEvent) => this.#onClick(event, item)}
-              >
+              <div part="row">
                 <span part="disclosure" aria-hidden="true"
                   >${branch ? chevron : nothing}</span
                 >

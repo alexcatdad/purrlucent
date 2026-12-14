@@ -1,3 +1,4 @@
+import { live } from "lit/directives/live.js";
 import { LitElement, html } from "lit";
 import { styles } from "./rating.css.ts";
 import { fireNative } from "../../behaviors/native-events.ts";
@@ -51,12 +52,19 @@ export class PlRating extends LitElement {
     this.requestUpdate();
   }
   formResetCallback() {
-    this.value = Number(this.getAttribute("value"));
+    this.#restore(Number(this.getAttribute("value")));
   }
   formStateRestoreCallback(state: string) {
-    this.value = Number(state);
+    this.#restore(Number(state));
+  }
+  #restore(value: number) {
+    this.value = value;
+    this.#normalizeAndSync();
   }
   protected override willUpdate() {
+    this.#normalizeAndSync();
+  }
+  #normalizeAndSync() {
     this.max = Number.isFinite(this.max)
       ? Math.min(10, Math.max(1, Math.trunc(this.max)))
       : 5;
@@ -96,7 +104,7 @@ export class PlRating extends LitElement {
                 type="radio"
                 name="rating"
                 value=${i + 1}
-                .checked=${this.value === i + 1}
+                .checked=${live(this.value === i + 1)}
                 aria-label=${format.format(i + 1)}
                 @input=${(event: Event) => event.stopPropagation()}
                 @change=${this.#change}

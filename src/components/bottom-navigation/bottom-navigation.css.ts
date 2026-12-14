@@ -3,6 +3,7 @@ import { css } from "lit";
 export const bottomNavigationStyles = css`
   :host {
     display: block;
+    min-inline-size: 0;
   }
 
   :host([hidden]) {
@@ -62,7 +63,12 @@ export const bottomNavigationStyles = css`
 
   ::slotted(a[href]:focus-visible) {
     outline: var(--pl-ring-width) solid var(--pl-color-ring);
-    outline-offset: var(--pl-ring-offset);
+    /* Keyboard scrolling can place a link flush against the scrollport. */
+    outline-offset: calc(-1 * var(--pl-ring-width));
+  }
+
+  ::slotted(a[href][aria-current="page"]:focus-visible) {
+    outline-color: var(--pl-color-selected-foreground);
   }
 
   @media (prefers-contrast: more) {
@@ -84,6 +90,10 @@ export const bottomNavigationStyles = css`
 
     ::slotted(a[href]:focus-visible) {
       outline-color: Highlight;
+    }
+
+    ::slotted(a[href][aria-current="page"]:focus-visible) {
+      outline-color: HighlightText;
     }
   }
 `;

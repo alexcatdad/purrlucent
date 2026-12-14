@@ -128,3 +128,13 @@ test("typeahead searches visible items without selecting them", async ({
   await expect(design).toBeFocused();
   await expect(design).toHaveAttribute("aria-selected", "false");
 });
+
+test("activation targeting the treeitem itself selects it", async ({
+  page,
+}) => {
+  await gotoStory(page, story());
+  const help = row(page, "Help");
+  await help.dispatchEvent("click");
+  await expect(help).toBeFocused();
+  await expect(help).toHaveAttribute("aria-selected", "true");
+});
