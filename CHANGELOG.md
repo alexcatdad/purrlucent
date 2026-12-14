@@ -1,5 +1,15 @@
 # purrlucent
 
+## 0.33.0
+
+### Minor Changes
+
+- 6c20906: Alerts now support closable, dismissible and --pl-dialog-width. They open wider by default and keep paired actions the same height when labels wrap.
+
+  Improve segmented tab alignment, unchecked control contrast and glass button feedback. Fix numeric stepping, invalid table page sizes and month range boundaries.
+
+- 83e8215: Use pl-before-toggle to control accordion selection and pl-after-close to unmount a closed panel safely. Tables now accept --pl-table-stripe-background and --pl-table-link-decoration.
+
 ## 0.32.0
 
 ### Minor Changes
