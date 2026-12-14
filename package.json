@@ -60,6 +60,10 @@
       "types": "./dist/types/components/aspect-ratio/aspect-ratio.d.ts",
       "default": "./dist/aspect-ratio.js"
     },
+    "./async-button": {
+      "types": "./dist/types/components/async-button/async-button.d.ts",
+      "default": "./dist/async-button.js"
+    },
     "./attachment": {
       "types": "./dist/types/components/attachment/attachment.d.ts",
       "default": "./dist/attachment.js"
@@ -75,6 +79,10 @@
     "./banner": {
       "types": "./dist/types/components/banner/banner.d.ts",
       "default": "./dist/banner.js"
+    },
+    "./bottom-navigation": {
+      "types": "./dist/types/components/bottom-navigation/bottom-navigation.d.ts",
+      "default": "./dist/bottom-navigation.js"
     },
     "./breadcrumb": {
       "types": "./dist/types/components/breadcrumb/breadcrumb.d.ts",
@@ -155,6 +163,10 @@
     "./error-summary": {
       "types": "./dist/types/components/error-summary/error-summary.d.ts",
       "default": "./dist/error-summary.js"
+    },
+    "./fab": {
+      "types": "./dist/types/components/fab/fab.d.ts",
+      "default": "./dist/fab.js"
     },
     "./field": {
       "types": "./dist/types/components/field/field.d.ts",
@@ -264,9 +276,17 @@
       "types": "./dist/types/components/skeleton/skeleton.d.ts",
       "default": "./dist/skeleton.js"
     },
+    "./slide-to-confirm": {
+      "types": "./dist/types/components/slide-to-confirm/slide-to-confirm.d.ts",
+      "default": "./dist/slide-to-confirm.js"
+    },
     "./slider": {
       "types": "./dist/types/components/slider/slider.d.ts",
       "default": "./dist/slider.js"
+    },
+    "./speed-dial": {
+      "types": "./dist/types/components/speed-dial/speed-dial.d.ts",
+      "default": "./dist/speed-dial.js"
     },
     "./spinner": {
       "types": "./dist/types/components/spinner/spinner.d.ts",
@@ -311,6 +331,14 @@
     "./tooltip": {
       "types": "./dist/types/components/tooltip/tooltip.d.ts",
       "default": "./dist/tooltip.js"
+    },
+    "./transfer-list": {
+      "types": "./dist/types/components/transfer-list/transfer-list.d.ts",
+      "default": "./dist/transfer-list.js"
+    },
+    "./tree": {
+      "types": "./dist/types/components/tree/tree.d.ts",
+      "default": "./dist/tree.js"
     },
     "./react": {
       "types": "./dist/react.d.ts",

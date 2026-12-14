@@ -6,10 +6,12 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 
 - [Accordion](#accordion): `pl-accordion-item`, `pl-accordion`
 - [Aspect ratio](#aspect-ratio): `pl-aspect-ratio`
+- [Async button](#async-button): `pl-async-button`
 - [Attachment](#attachment): `pl-attachment`, `pl-attachment-group`
 - [Avatar](#avatar): `pl-avatar`
 - [Badge](#badge): `pl-badge`
 - [Banner](#banner): `pl-banner`
+- [Bottom navigation](#bottom-navigation): `pl-bottom-navigation`
 - [Breadcrumb](#breadcrumb): `pl-breadcrumb-item`, `pl-breadcrumb`
 - [Bubble](#bubble): `pl-bubble`, `pl-bubble-reactions`, `pl-bubble-group`
 - [Button](#button): `pl-button`
@@ -30,6 +32,7 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 - [Drawer](#drawer): `pl-drawer`
 - [Empty](#empty): `pl-empty`
 - [Error summary](#error-summary): `pl-error-summary`
+- [Fab](#fab): `pl-fab`
 - [Field](#field): `pl-field`, `pl-fieldset`
 - [File input](#file-input): `pl-file-input`
 - [Hover card](#hover-card): `pl-hover-card`
@@ -57,7 +60,9 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 - [Separator](#separator): `pl-separator`
 - [Sidebar](#sidebar): `pl-sidebar-item`, `pl-sidebar-section`, `pl-sidebar`
 - [Skeleton](#skeleton): `pl-skeleton`
+- [Slide to confirm](#slide-to-confirm): `pl-slide-to-confirm`
 - [Slider](#slider): `pl-slider`
+- [Speed dial](#speed-dial): `pl-speed-dial`
 - [Spinner](#spinner): `pl-spinner`
 - [Step indicator](#step-indicator): `pl-step-indicator`
 - [Switch](#switch): `pl-switch`
@@ -69,6 +74,8 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 - [Toggle group](#toggle-group): `pl-toggle-group-item`, `pl-toggle-group`
 - [Toolbar](#toolbar): `pl-toolbar-separator`, `pl-toolbar-spacer`, `pl-toolbar-title`, `pl-toolbar-group`, `pl-toolbar`
 - [Tooltip](#tooltip): `pl-tooltip`
+- [Transfer list](#transfer-list): `pl-transfer-list`
+- [Tree](#tree): `pl-tree`
 
 ## Accordion
 
@@ -147,6 +154,36 @@ A box that keeps its content at a fixed width-to-height ratio. Slotted media fil
 **Slots**
 
 - default: The media, such as an image, a video or a map.
+
+## Async button
+
+```ts
+import "purrlucent/async-button";
+```
+
+### `<pl-async-button>`
+
+Runs an application-provided action once per activation. The button keeps focus while busy and can retry after failure. Assign a promise-returning function to the action property.
+
+| Attribute  | Type      | Default | Description          |
+| ---------- | --------- | ------- | -------------------- |
+| `disabled` | `boolean` | `false` | Prevents activation. |
+
+**Properties**
+
+- `action: (signal: AbortSignal) => Promise<unknown>` Called on activation with a signal aborted when the button disconnects.
+
+**Slots**
+
+- default: Idle button label.
+- `pending`: Progress label, replacing the idle label when supplied.
+- `success`: Success label, replacing the idle label when supplied.
+- `error`: Failure or retry label, replacing the idle label when supplied.
+
+**Events**
+
+- `pl-success`: The action resolved. Detail is the result.
+- `pl-error`: The action failed. Detail is the thrown error.
 
 ## Attachment
 
@@ -277,6 +314,28 @@ A notification banner: an icon, a title, a message, optional actions and a close
 **Events**
 
 - `pl-close`: The user closed the banner.
+
+## Bottom navigation
+
+```ts
+import "purrlucent/bottom-navigation";
+```
+
+### `<pl-bottom-navigation>`
+
+A bar of links to the main destinations in a view. Give every link a visible label and mark the current destination with aria-current="page". Keep the bar in the page layout so it does not cover the main content.
+
+| Attribute | Type     | Default | Description                           |
+| --------- | -------- | ------- | ------------------------------------- |
+| `label`   | `string` | `""`    | The name of this navigation landmark. |
+
+**Slots**
+
+- default: Native anchors, with visible text and optional decorative icons.
+
+**Parts**
+
+- `navigation`: The navigation landmark and bar.
 
 ## Breadcrumb
 
@@ -1154,6 +1213,34 @@ A summary of form errors with links to the named controls. Place it near the sta
 - `heading`: The group's visible title.
 - `list`: The list of errors.
 - `link`: Each link to a form control.
+
+## Fab
+
+```ts
+import "purrlucent/fab";
+```
+
+### `<pl-fab>`
+
+A floating button for the main action in a view. Place it where it can be reached without covering content. The button exposes its label in either size, and app code handles the action.
+
+| Attribute  | Type      | Default | Description                                        |
+| ---------- | --------- | ------- | -------------------------------------------------- |
+| `label`    | `string`  | `""`    | The name of the action. Required for every button. |
+| `extended` | `boolean` | `false` | Shows the label beside the icon.                   |
+| `disabled` | `boolean` | `false` | Disables the action.                               |
+
+**Slots**
+
+- `icon`: A decorative svg for the action. Defaults to a plus.
+
+**Parts**
+
+- `button`: The native button.
+
+**Events**
+
+- `pl-press`: The button was activated.
 
 ## Field
 
@@ -2333,6 +2420,38 @@ A placeholder shown in the place of content that is still loading. It is hidden 
 | `shape`   | `"rect" \| "circle"` | `"rect"` | `rect` (default) or `circle`.                                               |
 | `shimmer` | `boolean`            | `false`  | A light band sweeps across it. It stops when the user asks for less motion. |
 
+## Slide to confirm
+
+```ts
+import "purrlucent/slide-to-confirm";
+```
+
+### `<pl-slide-to-confirm>`
+
+Confirms an action when the thumb is dragged at least 90% toward the inline end and released. A separate button opens a keyboard- and pointer-operable Confirm/Cancel step without a drag. Destructive mode requires that explicit final confirmation after a completed drag as well. Releasing early or interrupting the drag resets it. Escape dismisses the confirmation step and returns focus to the non-drag button.
+
+| Attribute           | Type      | Default                      | Description                                                                               |
+| ------------------- | --------- | ---------------------------- | ----------------------------------------------------------------------------------------- |
+| `label`             | `string`  | `"Slide to confirm"`         | The visible instruction and accessible group name. Defaults to "Slide to confirm".        |
+| `alternative-label` | `string`  | `"Confirm without dragging"` | The text of the non-drag button. Defaults to "Confirm without dragging".                  |
+| `confirm-label`     | `string`  | `"Confirm"`                  | The text of the final confirmation button. Defaults to "Confirm".                         |
+| `cancel-label`      | `string`  | `"Cancel"`                   | The text of the button that dismisses confirmation. Defaults to "Cancel".                 |
+| `destructive`       | `boolean` | `false`                      | Requires the final confirmation after a drag and marks the confirm button as destructive. |
+| `disabled`          | `boolean` | `false`                      | Disables both ways to confirm.                                                            |
+
+**Parts**
+
+- `track`: The drag track.
+- `thumb`: The draggable thumb.
+- `actions`: The wrapper of the non-drag actions.
+- `alternative`: The button that starts confirmation without dragging.
+- `confirm`: The final confirmation button.
+- `cancel`: The button that dismisses confirmation.
+
+**Events**
+
+- `pl-confirm`: The user confirmed the action. The source identifies the route that started confirmation.
+
 ## Slider
 
 ```ts
@@ -2369,6 +2488,35 @@ A slider: one value chosen on a track, following the WAI-ARIA slider pattern. Th
 - `pl-change`: The user committed a changed value, on release or on a key. `detail.value` holds it.
 - `input`: After each pl-input, as a native range input fires it.
 - `change`: After each pl-change, as a native range input fires it.
+
+## Speed dial
+
+```ts
+import "purrlucent/speed-dial";
+```
+
+### `<pl-speed-dial>`
+
+A floating button that reveals a small group of related actions. Place it beside the content the actions affect. The trigger retains focus on open, and Tab reaches the actions in order. Escape closes and returns focus.
+
+| Attribute | Type      | Default | Description                                                                                  |
+| --------- | --------- | ------- | -------------------------------------------------------------------------------------------- |
+| `label`   | `string`  | `""`    | The trigger and group name. Defaults to the page language's text, in English "Show options". |
+| `open`    | `boolean` | `false` | The actions are shown.                                                                       |
+
+**Slots**
+
+- default: The actions, as buttons or links.
+- `icon`: A decorative svg for the trigger. Defaults to an ellipsis.
+
+**Parts**
+
+- `button`: The native button.
+- `actions`: The action group.
+
+**Events**
+
+- `pl-toggle`: The group opened or closed.
 
 ## Spinner
 
@@ -2828,3 +2976,79 @@ Shows `text` in a small bubble beside its content (the target): after a delay on
 
 - `--pl-tooltip-open-delay`: How long the pointer must rest on the target before the bubble shows. Default `560ms`. Keyboard focus shows it at once.
 - `--pl-tooltip-max-inline-size`: The widest the bubble grows before its content wraps. Default `calc(var(--pl-spacing) * 60)`.
+
+## Transfer list
+
+```ts
+import "purrlucent/transfer-list";
+```
+
+### `<pl-transfer-list>`
+
+Moves options between two lists. Use standard multi-select keys to select rows, then activate the button for the destination. After a move the destination list gets focus and highlights the moved rows. Both lists follow the original order of `options`. Disabled options stay where the application placed them.
+
+| Attribute         | Type                        | Default               | Description                                                                                        |
+| ----------------- | --------------------------- | --------------------- | -------------------------------------------------------------------------------------------------- |
+| `options`         | `readonly TransferOption[]` | `[]`                  | An array of unique values, their labels, and optional disabled states. In HTML, pass a JSON array. |
+| `value`           | `readonly string[]`         | `[]`                  | The values in the Selected column. In HTML, pass a JSON array.                                     |
+| `label`           | `string`                    | `"Transfer items"`    | The visible name of the group. Defaults to "Transfer items".                                       |
+| `available-label` | `string`                    | `"Available"`         | The name of the source list. Defaults to "Available".                                              |
+| `selected-label`  | `string`                    | `"Selected"`          | The name of the destination list. Defaults to "Selected".                                          |
+| `add-label`       | `string`                    | `"Move to selected"`  | The label of the button that moves rows to Selected.                                               |
+| `remove-label`    | `string`                    | `"Move to available"` | The label of the button that moves rows to Available.                                              |
+| `disabled`        | `boolean`                   | `false`               | Disables both lists and both move buttons.                                                         |
+
+**Parts**
+
+- `group`: The native fieldset.
+- `legend`: The group label.
+- `available`: The Available listbox.
+- `selected`: The Selected listbox.
+- `actions`: The wrapper of the move buttons.
+- `add`: The button that moves rows to Selected.
+- `remove`: The button that moves rows to Available.
+
+**Events**
+
+- `pl-change`: A user moved rows. Detail includes the new value and the IDs and origin of the rows moved.
+- `input`: After pl-change.
+- `change`: After input.
+
+## Tree
+
+```ts
+import "purrlucent/tree";
+```
+
+### `<pl-tree>`
+
+A single-selection tree view for hierarchical data. Each item has a unique `value`, a text `label`, and optional `children`. Up and Down move through visible rows. Home and End go to the ends, the forward arrow opens a branch or enters it, and the back arrow closes a branch or moves to its parent. Left and Right swap under RTL. Typing moves to a matching label. Enter and Space select the focused item. The disclosure arrow changes expansion without changing selection.
+
+| Attribute  | Type                  | Default | Description                                                         |
+| ---------- | --------------------- | ------- | ------------------------------------------------------------------- |
+| `label`    | `string`              | `""`    | The tree's accessible name.                                         |
+| `selected` | `string \| undefined` |         | The selected item's value. Set the property to change it from code. |
+
+**Properties**
+
+- `items: readonly PlTreeItem[]` The hierarchical items. Assign a new array when items change.
+- `expanded: readonly string[]` The values of expanded branches. Assign a new array to expand or collapse them from code.
+
+**Methods**
+
+- `focus(options?: FocusOptions)`
+
+**Parts**
+
+- `tree`: The root list with the tree role.
+- `item`: A tree item, including its child group.
+- `row`: The visible row for an item.
+- `disclosure`: The disclosure hit area and its corresponding spacer on leaf rows.
+- `chevron`: The disclosure arrow for a branch.
+- `label`: The label of an item.
+- `group`: A branch's visible child group.
+
+**Events**
+
+- `pl-change`: The user selected a different item. `detail.value` is its value.
+- `pl-toggle`: The user expanded or collapsed a branch. `detail.value` is its value and `detail.expanded` its new state.

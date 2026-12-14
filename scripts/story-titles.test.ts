@@ -13,8 +13,18 @@ const placement: Record<string, readonly string[]> = {
     "Interaction",
     "Localization",
   ],
-  Actions: ["Button", "Button Group", "Toggle", "Toggle Group"],
+  Actions: [
+    "Speed Dial",
+    "Fab",
+    "Async Button",
+    "Button",
+    "Button Group",
+    "Toggle",
+    "Toggle Group",
+  ],
   Forms: [
+    "Slide To Confirm",
+    "Transfer List",
     "Field",
     "Input",
     "Input Group",
@@ -34,6 +44,8 @@ const placement: Record<string, readonly string[]> = {
   ],
   Text: ["Badge", "Kbd", "Marker"],
   Navigation: [
+    "Tree",
+    "Bottom Navigation",
     "Sidebar",
     "Toolbar",
     "Navigation Menu",
