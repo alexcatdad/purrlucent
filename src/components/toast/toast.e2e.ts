@@ -437,17 +437,20 @@ test("glass stack entries settle without animating opacity past its range", asyn
   await gotoStory(page, story("stack"), "material:glass");
   const toast = toasts(page).last();
   await expect(toast).toBeVisible();
-  const curves = await toast.evaluate((el) => {
+  const { actual, expected, fade, settle } = await toast.evaluate((el) => {
     const style = getComputedStyle(el);
-    return [
-      style.transitionTimingFunction,
-      style.getPropertyValue("--pl-ease-out").trim(),
-      style.getPropertyValue("--pl-material-settle").trim(),
-    ];
+    const fade = style.getPropertyValue("--pl-ease-out").trim();
+    const settle = style.getPropertyValue("--pl-material-settle").trim();
+    // Serialize the tokens through CSSOM so .2 and 0.2 compare equally.
+    const probe = document.createElement("div").style;
+    probe.transitionTimingFunction = [fade, settle].join(", ");
+    return {
+      actual: style.transitionTimingFunction,
+      expected: probe.transitionTimingFunction,
+      fade,
+      settle,
+    };
   });
-  const [timing, fade, settle] = curves.map((value) =>
-    value.replaceAll(" ", ""),
-  );
   expect(settle).not.toBe(fade);
-  expect(timing).toBe([fade, settle].join(","));
+  expect(actual).toBe(expected);
 });
