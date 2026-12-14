@@ -144,6 +144,10 @@
       "types": "./dist/types/components/date-range/date-range.d.ts",
       "default": "./dist/date-range.js"
     },
+    "./date-time-picker": {
+      "types": "./dist/types/components/date-time-picker/date-time-picker.d.ts",
+      "default": "./dist/date-time-picker.js"
+    },
     "./dialog": {
       "types": "./dist/types/components/dialog/dialog.d.ts",
       "default": "./dist/dialog.js"
@@ -204,6 +208,10 @@
       "types": "./dist/types/components/link/link.d.ts",
       "default": "./dist/link.js"
     },
+    "./list": {
+      "types": "./dist/types/components/list/list.d.ts",
+      "default": "./dist/list.js"
+    },
     "./marker": {
       "types": "./dist/types/components/marker/marker.d.ts",
       "default": "./dist/marker.js"
@@ -260,6 +268,10 @@
       "types": "./dist/types/components/radio-group/radio-group.d.ts",
       "default": "./dist/radio-group.js"
     },
+    "./rating": {
+      "types": "./dist/types/components/rating/rating.d.ts",
+      "default": "./dist/rating.js"
+    },
     "./resizable": {
       "types": "./dist/types/components/resizable/resizable.d.ts",
       "default": "./dist/resizable.js"
@@ -315,6 +327,14 @@
     "./textarea": {
       "types": "./dist/types/components/textarea/textarea.d.ts",
       "default": "./dist/textarea.js"
+    },
+    "./time-picker": {
+      "types": "./dist/types/components/time-picker/time-picker.d.ts",
+      "default": "./dist/time-picker.js"
+    },
+    "./timeline": {
+      "types": "./dist/types/components/timeline/timeline.d.ts",
+      "default": "./dist/timeline.js"
     },
     "./toast": {
       "types": "./dist/types/components/toast/toast.d.ts",

@@ -15,6 +15,9 @@ const placement: Record<string, readonly string[]> = {
   ],
   Actions: ["Chip", "Button", "Button Group", "Toggle", "Toggle Group"],
   Forms: [
+    "Rating",
+    "Date Time Picker",
+    "Time Picker",
     "Field",
     "Input",
     "Input Group",
@@ -53,7 +56,7 @@ const placement: Record<string, readonly string[]> = {
     "Empty",
     "Error Summary",
   ],
-  "Cards & Lists": ["Card", "Item", "Avatar", "Attachment"],
+  "Cards & Lists": ["List", "Card", "Item", "Avatar", "Attachment"],
   Containers: [
     "Image List",
     "Masonry",
@@ -66,7 +69,7 @@ const placement: Record<string, readonly string[]> = {
     "Resizable",
     "Aspect Ratio",
   ],
-  Data: ["Table", "Data Table", "Chart"],
+  Data: ["Timeline", "Table", "Data Table", "Chart"],
   "AI & Chat": ["Prompt Input", "Message", "Bubble", "Message Scroller"],
   Patterns: ["Chat", "Dashboard", "Mail", "Settings", "Sign-in"],
 };
