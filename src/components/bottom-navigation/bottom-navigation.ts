@@ -25,8 +25,29 @@ export class PlBottomNavigation extends LitElement {
     );
   }
 
+  // Chromium can leave a partially visible link clipped after Tab. Move
+  // only this bar, using physical edges so the same delta works in RTL.
+  #revealLink(event: FocusEvent) {
+    const bar = event.currentTarget as HTMLElement;
+    const link = event.target;
+    if (
+      !(link instanceof HTMLAnchorElement) ||
+      bar.scrollWidth <= bar.clientWidth
+    )
+      return;
+    const bounds = bar.getBoundingClientRect();
+    const item = link.getBoundingClientRect();
+    if (item.left < bounds.left) bar.scrollBy(item.left - bounds.left, 0);
+    else if (item.right > bounds.right)
+      bar.scrollBy(item.right - bounds.right, 0);
+  }
+
   override render() {
-    return html`<nav part="navigation" aria-label=${this.label || nothing}>
+    return html`<nav
+      @focusin=${this.#revealLink}
+      part="navigation"
+      aria-label=${this.label || nothing}
+    >
       <slot></slot>
     </nav>`;
   }
