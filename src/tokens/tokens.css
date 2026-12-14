@@ -478,6 +478,7 @@
     --pl-material-sheet-filter: none;
     --pl-material-highlight: transparent;
     --pl-material-edge: 0 0 transparent;
+    --pl-segmented-travel: 0;
     --pl-material-chrome-text: initial;
     --pl-material-control: var(--pl-color-secondary);
     --pl-material-control-pressed: var(--pl-color-secondary-pressed);
@@ -619,6 +620,7 @@
         inset 0 calc(var(--pl-spacing) * 4) calc(var(--pl-spacing) * 6)
           calc(var(--pl-spacing) * -4) var(--pl-material-glow);
       --pl-material-control: var(--pl-material-glass-thin);
+      --pl-segmented-travel: 1;
 
       /* Pressed, the thin face thickens halfway to the thick fill and takes a
          little of the text color, so the press shows and its text gains
@@ -745,6 +747,7 @@
       --pl-material-sheet-filter: none;
       --pl-material-highlight: transparent;
       --pl-material-edge: 0 0 transparent;
+      --pl-segmented-travel: 0;
       --pl-material-chrome-text: initial;
       --pl-material-control: var(--pl-color-secondary);
       --pl-material-control-pressed: var(--pl-color-secondary-pressed);

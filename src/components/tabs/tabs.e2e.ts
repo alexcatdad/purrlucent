@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import {
   expectAccessible,
   expectNoOverflowAtTextZoom,
@@ -369,6 +369,108 @@ test.describe("stable-height", () => {
 
 test.describe("segmented", () => {
   const list = (page: Page) => page.locator("#control [part=list]");
+  const pill = (page: Page) => list(page).locator("[data-tab-pill]");
+
+  const expectPillAt = async (target: Locator) => {
+    await expect
+      .poll(() =>
+        target.evaluate((tab) => {
+          const pill = tab
+            .closest("pl-tabs")!
+            .shadowRoot!.querySelector("[data-tab-pill]")!;
+          const face = tab.getBoundingClientRect();
+          const lens = pill.getBoundingClientRect();
+          return Math.max(
+            Math.abs(lens.left - face.left),
+            Math.abs(lens.right - face.right),
+            Math.abs(lens.top - face.top),
+            Math.abs(lens.bottom - face.bottom),
+          );
+        }),
+      )
+      .toBeLessThan(0.5);
+  };
+
+  test("glass moves the pill to the selected tab without another tab stop", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await open(page, "navigation-tabs--segmented", "material:glass");
+    const overview = tab(page, "Overview");
+    const parties = tab(page, "Parties");
+    await expect(pill(page)).toHaveCSS("opacity", "1");
+    await expectPillAt(overview);
+    await pill(page).evaluate((el) => {
+      el.addEventListener(
+        "transitionrun",
+        () => el.setAttribute("data-transition-ran", ""),
+        { once: true },
+      );
+    });
+
+    await overview.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(parties).toBeFocused();
+    await expect(parties).toHaveAttribute("aria-selected", "true");
+    await expect(pill(page)).toHaveAttribute("data-transition-ran", "");
+    await expectPillAt(parties);
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("tabpanel", { name: "Parties" })).toBeFocused();
+  });
+
+  test("the glass pill follows the selection through RTL scrolling and resizing", async ({
+    page,
+  }) => {
+    await open(
+      page,
+      "navigation-tabs--segmented-overflow",
+      "material:glass;dir:rtl",
+    );
+    await tab(page, "Overview").focus();
+    await page.keyboard.press("End");
+    const notes = tab(page, "Notes");
+    await expect(notes).toBeFocused();
+    await expect(list(page)).toHaveAttribute("data-scrollable", "start");
+    await expectPillAt(notes);
+
+    await list(page).evaluate((el) => (el.scrollLeft = 0));
+    await expect(list(page)).toHaveAttribute("data-scrollable", "end");
+    await expectPillAt(notes);
+
+    await tab(page, "Overview").evaluate((el) => {
+      el.textContent = "Contract overview and amendments";
+    });
+    await expectPillAt(notes);
+  });
+
+  test("reduced motion moves the glass pill without a transition", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "navigation-tabs--segmented", "material:glass");
+    const duration = await pill(page).evaluate(
+      (el) => getComputedStyle(el).transitionDuration,
+    );
+    expect(duration.split(",").every((value) => value.trim() === "0s")).toBe(
+      true,
+    );
+    await tab(page, "Parties").click();
+    await expectPillAt(tab(page, "Parties"));
+  });
+
+  test("solid material and increased contrast keep the static selection", async ({
+    page,
+  }) => {
+    await open(page, "navigation-tabs--segmented");
+    await expect(pill(page)).toHaveCSS("opacity", "0");
+    await page.emulateMedia({ contrast: "more" });
+    await open(page, "navigation-tabs--segmented", "material:glass");
+    await expect(pill(page)).toHaveCSS("opacity", "0");
+    await expect(tab(page, "Overview")).not.toHaveCSS(
+      "background-color",
+      "rgba(0, 0, 0, 0)",
+    );
+  });
 
   test("the list is a capsule as wide as its tabs, the selected tab a raised pill with no underline", async ({
     page,
