@@ -72,8 +72,9 @@ export const transferListStyles = css`
        Paint inside that fill, keeping the native focus outline visible. */
     @supports (-moz-appearance: none) {
       select:focus option:enabled:checked {
-        color: var(--pl-color-paper);
-        box-shadow: inset 0 0 0 100vmax var(--pl-color-ink);
+        color: light-dark(var(--pl-color-paper), var(--pl-color-ink));
+        box-shadow: inset 0 0 0 100vmax
+          light-dark(var(--pl-color-ink), var(--pl-color-paper));
       }
     }
   }
