@@ -11,17 +11,21 @@ test("lists expose named groups, headings and rows in reading order", async ({
   page,
 }) => {
   const root = await gotoStory(page, story("grouped"));
-  const list = root.getByRole("list", { name: "Files" });
-  await expect(list.getByRole("heading", { level: 2 })).toHaveText([
-    "Recent",
-    "Shared",
-  ]);
-  await expect(
-    list.getByRole("list", { name: "Recent" }).getByRole("link"),
-  ).toHaveText(["Budget", "Roadmap"]);
-  await expect(
-    list.getByRole("list", { name: "Shared" }).getByRole("listitem"),
-  ).toHaveCount(1);
+  await expect(root).toMatchAriaSnapshot(`
+    - list "Files":
+      - listitem:
+        - heading "Recent" [level=2]
+        - list "Recent":
+          - listitem:
+            - link "Budget"
+          - listitem:
+            - link "Roadmap"
+      - listitem:
+        - heading "Shared" [level=2]
+        - list "Shared":
+          - listitem:
+            - link "Meeting notes"
+  `);
   await expectAccessible(root);
 });
 
@@ -54,9 +58,17 @@ test("a row can move between groups and keeps an author-provided role", async ({
     el.closest("pl-list")!.querySelectorAll("pl-list-group")[1]!.append(el);
   });
   const shared = root.getByRole("list", { name: "Shared" });
-  await expect(shared.getByRole("listitem")).toHaveCount(2);
+  await expect(shared).toMatchAriaSnapshot(`
+    - list "Shared":
+      - listitem:
+        - link "Meeting notes"
+      - listitem:
+        - link "Budget"
+  `);
 
-  const moved = shared.getByRole("listitem").filter({ hasText: "Budget" });
+  const rows = root.locator("pl-list-group").nth(1).getByRole("listitem");
+  await expect(rows).toHaveCount(2);
+  const moved = rows.filter({ hasText: "Budget" });
   await moved.evaluate((el) => document.body.append(el));
   const detached = page.locator("body > pl-item");
   await expect(detached).not.toHaveAttribute("role");

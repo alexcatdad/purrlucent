@@ -103,8 +103,8 @@ export const itemStyles = css`
     transform: scaleX(-1) rotate(90deg);
   }
 
-  /* The panel grows from zero height. Hidden visibility keeps a closed
-     panel out of the tab order and the accessibility tree once it is shut. */
+  /* The panel grows from zero height. Visibility follows the transition;
+     inert removes interaction as soon as the panel starts closing. */
   .panel {
     display: grid;
     grid-template-rows: 0fr;

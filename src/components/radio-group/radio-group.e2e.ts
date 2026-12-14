@@ -291,6 +291,20 @@ test("under rtl, ArrowLeft chooses the next radio and ArrowRight the previous", 
   expect(await chosen(page)).toBe("tabs");
 });
 
+test("the unchecked radio keeps a distinct boundary on glass", async ({
+  page,
+}) => {
+  await gotoStory(page, story("preselected"), "material:glass");
+  const shadow = (name: string) =>
+    radio(page, name).evaluate(
+      (el) =>
+        getComputedStyle(el.shadowRoot!.querySelector("[part=box]")!).boxShadow,
+    );
+  const unchecked = await shadow("New windows");
+  expect(unchecked).not.toBe(await shadow("Tabs"));
+  expect(unchecked).not.toBe(await shadow("Split view"));
+});
+
 test("the chosen radio stays visible under forced colors", async ({ page }) => {
   await gotoStory(page, story("preselected"));
   await page.emulateMedia({ forcedColors: "active" });

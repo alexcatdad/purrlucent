@@ -74,11 +74,11 @@ type CloseReason = "user" | "programmatic";
  * @attr {string} variant - `sheet` (default) or `alert`.
  * @attr {string} label - The accessible name when there is no slotted title.
  * @attr {string} description - The accessible description when nothing is slotted for it: the `description` slot of a sheet, the default slot of an alert.
- * @attr {boolean} dismissible - A sheet also closes when the backdrop is pressed. An alert never does.
- * @attr {boolean} closable - A sheet shows a close button in its header. It asks to close like Escape.
+ * @attr {boolean} dismissible - A backdrop press requests dismissal. Alerts use the cancel action when present.
+ * @attr {boolean} closable - Shows a close button in the header. It asks to close like Escape.
  * @attr {string} close-label - The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English "Close".
  * @attr {boolean} nonmodal - Opens without blocking the page: no scrim, inert page or scroll lock. Set it before opening.
- * @cssprop --pl-dialog-width - The width of a sheet. Defaults to 390px (97.5 spacing units) and is capped at the viewport width minus the page margin. An alert ignores it.
+ * @cssprop --pl-dialog-width - Dialog width, capped at the viewport minus the page margin. Defaults to 390px for sheets and 360px for alerts.
  * @slot icon - An `svg` shown as a tile.
  * @slot title - The heading.
  * @slot description - A short explanation under the sheet's title.
@@ -88,10 +88,10 @@ type CloseReason = "user" | "programmatic";
  * @csspart dialog - The native dialog.
  * @csspart surface - The padded panel inside it.
  * @csspart header - The icon and title.
- * @csspart close - The close button of a closable sheet.
+ * @csspart close - The close button of a closable dialog.
  * @csspart body - The scrolling content.
  * @csspart actions - The row or column of actions.
- * @fires pl-cancel - Escape, the close button, or the backdrop of a dismissible sheet, asked to close. Cancelable: `preventDefault()` keeps the dialog open.
+ * @fires pl-cancel - A dismissal requested closure without going through a cancel action. Sheet backdrop presses always use this event when dismissible. Calling `preventDefault()` keeps the dialog open.
  * @fires {CustomEvent<{ returnValue: string, reason: "user" | "programmatic" }>} pl-close - The dialog closed. `detail.returnValue` holds the value it closed with. `detail.reason` is `user` for Escape, an action, the backdrop or the close button, and `programmatic` for `close()` or `open` set to false. It does not fire when `open` is set again before the close completes.
  */
 export class PlDialog extends LitElement {
@@ -336,11 +336,12 @@ export class PlDialog extends LitElement {
     if (
       event.target === this.#dialog &&
       this.#pressedBackdrop &&
-      this.variant === "sheet" &&
       this.dismissible &&
       !this.nonmodal
-    )
-      this.#requestClose();
+    ) {
+      if (this.variant === "alert") this.#dismiss();
+      else this.#requestClose();
+    }
   };
 
   #onActivate = (event: Event) => {
@@ -442,7 +443,7 @@ export class PlDialog extends LitElement {
             }
           </div>
           ${
-            this.closable && !alert
+            this.closable
               ? html`<button
                   part="close"
                   type="button"

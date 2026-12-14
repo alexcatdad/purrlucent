@@ -38,3 +38,8 @@ test("pageRows with size 0 returns everything", () => {
   expect(pageRows(some, 2, 0)).toEqual(some);
   expect(pageCount(3, 0)).toBe(1);
 });
+
+test("pageRows with a nonnumeric size returns everything", () => {
+  expect(pageRows(rows, 2, Number.NaN)).toBe(rows);
+  expect(pageCount(rows.length, Number.NaN)).toBe(1);
+});

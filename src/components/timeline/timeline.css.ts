@@ -2,9 +2,6 @@ import { css } from "lit";
 
 export const timelineStyles = css`
   :host {
-    --_timeline-connector: none;
-    --_timeline-spacing: 0;
-
     display: block;
     color: var(--pl-color-foreground);
     font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
@@ -18,11 +15,6 @@ export const timelineStyles = css`
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  ::slotted(pl-timeline-event:has(~ pl-timeline-event:not([hidden]))) {
-    --_timeline-connector: "";
-    --_timeline-spacing: var(--pl-space-4);
   }
 `;
 
@@ -59,8 +51,8 @@ export const eventStyles = css`
     background-color: var(--pl-color-accent-mark);
   }
 
-  [part="marker"]::after {
-    content: var(--_timeline-connector, none);
+  :host(:state(connector)) [part="marker"]::after {
+    content: "";
     inset-block: calc((1lh + var(--pl-space-2)) / 2)
       calc((var(--pl-space-2) - 1lh) / 2);
     inline-size: 1px;
@@ -69,8 +61,11 @@ export const eventStyles = css`
   }
 
   [part="body"] {
-    padding-block-end: var(--_timeline-spacing, 0);
     overflow-wrap: anywhere;
+  }
+
+  :host(:state(connector)) [part="body"] {
+    padding-block-end: var(--pl-space-4);
   }
 
   [part="time"] {

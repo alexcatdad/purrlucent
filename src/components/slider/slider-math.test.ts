@@ -29,6 +29,13 @@ test("snap avoids floating point noise and stays in range", () => {
   expect(snap(99, { min: 0, max: 90, step: 25 })).toBe(90);
 });
 
+test("tiny steps and fractional grid origins retain their precision", () => {
+  const tiny = { min: 2.5e-8, max: 1, step: 1e-7 };
+  expect(snap(3.2e-7, tiny)).toBe(3.25e-7);
+  expect(valueAfterKey("ArrowRight", tiny.min, tiny, false)).toBe(1.25e-7);
+  expect(snap(3.2e-120, { min: 0, max: 1, step: 1e-120 })).toBe(3e-120);
+});
+
 test("toRange replaces bad bounds and keeps max at or above min", () => {
   expect(toRange(Number.NaN, Number.NaN, 1)).toEqual(range);
   expect(toRange(10, 5, 1)).toEqual({ min: 10, max: 10, step: 1 });
@@ -66,6 +73,18 @@ test("arrow keys move by one step, and left and right swap under rtl", () => {
 test("Home and End jump to the ends", () => {
   expect(valueAfterKey("Home", 40, range, false)).toBe(0);
   expect(valueAfterKey("End", 40, range, false)).toBe(100);
+});
+
+test("an off-grid maximum is reachable by keyboard and pointer and remains current", () => {
+  const stepped = { min: 0, max: 10, step: 3 };
+  const end = valueAfterKey("End", 9, stepped, false)!;
+  expect(end).toBe(10);
+  expect(currentValue(end, stepped)).toBe(10);
+  expect(valueAfterKey("ArrowRight", 9, stepped, false)).toBe(10);
+  expect(valueAfterKey("ArrowLeft", end, stepped, false)).toBe(9);
+  expect(valueAt(1, stepped, false)).toBe(10);
+  expect(valueAt(0, stepped, true)).toBe(10);
+  expect(valueAt(1, { min: -1, max: 0.15, step: 1 }, false)).toBe(0.15);
 });
 
 test("page keys move by 10% of the range, at least one step", () => {

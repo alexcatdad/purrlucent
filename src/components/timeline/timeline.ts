@@ -1,6 +1,8 @@
 import { html, LitElement, nothing } from "lit";
 import { eventStyles, timelineStyles } from "./timeline.css.ts";
 
+const setConnector = Symbol("setConnector");
+
 /**
  * One event in a `pl-timeline`. Supply a machine-readable datetime and,
  * optionally, a display label already formatted for the reader.
@@ -22,6 +24,7 @@ export class PlTimelineEvent extends LitElement {
   declare datetime: string;
   declare time: string;
   declare heading: string;
+  readonly #internals = this.attachInternals();
 
   constructor() {
     super();
@@ -33,6 +36,17 @@ export class PlTimelineEvent extends LitElement {
   override connectedCallback() {
     super.connectedCallback();
     if (!this.hasAttribute("role")) this.setAttribute("role", "listitem");
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this[setConnector](false);
+  }
+
+  /** @private */
+  [setConnector](connects: boolean) {
+    if (connects) this.#internals.states.add("connector");
+    else this.#internals.states.delete("connector");
   }
 
   override render() {
@@ -68,16 +82,45 @@ export class PlTimeline extends LitElement {
   static override properties = { label: {} };
 
   declare label: string;
+  readonly #visibility = new MutationObserver((records) => {
+    if (records.some(({ target }) => target.parentNode === this))
+      this.#syncRail();
+  });
 
   constructor() {
     super();
     this.label = "";
   }
 
+  override connectedCallback() {
+    super.connectedCallback();
+    this.#visibility.observe(this, {
+      attributes: true,
+      attributeFilter: ["hidden"],
+      subtree: true,
+    });
+    this.#syncRail();
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.#visibility.disconnect();
+  }
+
+  #syncRail = () => {
+    let hasNext = false;
+    for (const child of Array.from(this.children).reverse()) {
+      if (!(child instanceof PlTimelineEvent)) continue;
+      const visible = !child.hidden && !child.slot;
+      child[setConnector](visible && hasNext);
+      hasNext ||= visible;
+    }
+  };
+
   override render() {
     return html`
       <ol part="list" role="list" aria-label=${this.label || nothing}>
-        <slot></slot>
+        <slot @slotchange=${this.#syncRail}></slot>
       </ol>
     `;
   }

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { html } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { expect, waitFor } from "storybook/test";
+import "../checkbox/checkbox.ts";
 import "./table.ts";
 import type { PlTable } from "./table.ts";
 import { underGlass } from "../../../.storybook/under-glass.ts";
@@ -283,6 +284,47 @@ export const Striped: Story = {
   `,
 };
 
+/** A theme-scoped stripe fill can vary by color scheme. */
+export const CustomStripes: Story = {
+  render: () => html`
+    <div
+      style="--pl-table-stripe-background: light-dark(var(--pl-color-muted-5), var(--pl-color-muted-2));"
+    >
+      <pl-table id="control" striped>
+        <table>
+          <caption>
+            Pioneers
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Role</th>
+              <th scope="col">Compare</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${people.slice(0, 4).map(
+              ([name, role], i) => html`
+                <tr
+                  id=${`row-${i + 1}`}
+                  ?data-interactive=${i === 1 || i === 3}
+                  ?data-selected=${i === 3}
+                >
+                  <th scope="row">${name}</th>
+                  <td>${role}</td>
+                  <td>
+                    <pl-checkbox aria-label=${`Compare ${name}`}></pl-checkbox>
+                  </td>
+                </tr>
+              `,
+            )}
+          </tbody>
+        </table>
+      </pl-table>
+    </div>
+  `,
+};
+
 /** `aria-selected="true"` and `data-selected` give the same selection tint. */
 export const SelectedRows: Story = {
   render: () => html`
@@ -311,31 +353,37 @@ export const SelectedRows: Story = {
   `,
 };
 
-/** Plain links take the accent and underline on hover; a stretched link keeps the row. */
-export const Links: Story = {
-  render: () => html`
-    <pl-table id="control" label="Pioneers">
-      <table>
-        ${header}
-        <tbody>
-          <tr>
-            <th scope="row">
-              <a href="#ada" id="plain-link">Ada Lovelace</a>
-            </th>
-            <td>Mathematician</td>
-            <td data-numeric>36</td>
-          </tr>
-          <tr id="row-linked">
-            <th scope="row">
-              <a href="#grace" data-stretched id="row-link">Grace Hopper</a>
-            </th>
-            <td>Rear admiral</td>
-            <td data-numeric>85</td>
-          </tr>
-        </tbody>
-      </table>
-    </pl-table>
-  `,
+const links = (style?: string) => html`
+  <pl-table id="control" label="Pioneers" style=${ifDefined(style)}>
+    <table>
+      ${header}
+      <tbody>
+        <tr>
+          <th scope="row">
+            <a href="#ada" id="plain-link">Ada Lovelace</a>
+          </th>
+          <td>Mathematician</td>
+          <td data-numeric>36</td>
+        </tr>
+        <tr id="row-linked">
+          <th scope="row">
+            <a href="#grace" data-stretched id="row-link">Grace Hopper</a>
+          </th>
+          <td>Rear admiral</td>
+          <td data-numeric>85</td>
+        </tr>
+      </tbody>
+    </table>
+  </pl-table>
+`;
+
+/** Plain links take the accent and keep an underline at rest and on hover. */
+export const Links: Story = { render: () => links() };
+
+/** Dedicated record links can use the accent and bold weight without an underline. */
+export const LinkDecoration: Story = {
+  render: () =>
+    links("--pl-table-link-decoration: none; --pl-table-link-weight: 700;"),
 };
 
 /** `density="compact"` tightens the row height and padding. */

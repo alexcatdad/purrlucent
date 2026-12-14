@@ -11,9 +11,14 @@ test("an ordered list exposes the supplied event order and native time values", 
   page,
 }) => {
   const root = await gotoStory(page, story("default"));
-  const events = root
-    .getByRole("list", { name: "Order history" })
-    .getByRole("listitem");
+  await expect(root).toMatchAriaSnapshot(`
+    - list "Order history":
+      - listitem
+      - listitem:
+        - link "Track the package"
+      - listitem
+  `);
+  const events = root.getByRole("listitem");
   await expect(events).toHaveCount(3);
   await expect(events.locator('[part="heading"]')).toHaveText([
     "Order received",

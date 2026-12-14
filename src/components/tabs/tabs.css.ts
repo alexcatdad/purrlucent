@@ -54,6 +54,7 @@ export const tabsStyles = css`
   :host([variant="segmented"]) [part="list"] {
     --_ind-block-size: 0px;
     --_ind-inline-size: 0px;
+    --_tab-face-inset: 0px;
     --_tab-radius: var(--pl-radius-control-inner);
     --_tab-selected-text: var(--pl-color-foreground);
     --_pill: light-dark(var(--pl-color-raised), var(--pl-color-muted-pressed));
@@ -67,7 +68,7 @@ export const tabsStyles = css`
     align-self: flex-start;
     max-inline-size: 100%;
     box-sizing: border-box;
-    gap: 0;
+    gap: var(--pl-space-0-5);
     padding: var(--pl-space-0-5);
     border: 0;
     border-radius: var(--pl-radius-control);
@@ -150,7 +151,7 @@ export const tabsStyles = css`
 
 export const tabStyles = css`
   :host {
-    --pl-face-inset: var(--pl-space-0-5);
+    --pl-face-inset: var(--_tab-face-inset, var(--pl-space-0-5));
 
     flex: none;
     gap: var(--pl-gap-icon);
@@ -166,7 +167,7 @@ export const tabStyles = css`
     border-radius: var(--_tab-radius, var(--pl-radius-control));
   }
 
-  /* The raised pill of a segmented list. */
+  /* The raised pill matches the bounds and radius of the interaction face. */
   :host([selected]) {
     border-radius: var(--_tab-radius, 0);
     background-color: var(--_pill, transparent);
