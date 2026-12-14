@@ -17,6 +17,7 @@ const placement: Record<string, readonly string[]> = {
     "Speed Dial",
     "Fab",
     "Async Button",
+    "Chip",
     "Button",
     "Button Group",
     "Toggle",
@@ -42,7 +43,7 @@ const placement: Record<string, readonly string[]> = {
     "Calendar",
     "Month Range Picker",
   ],
-  Text: ["Badge", "Kbd", "Marker"],
+  Text: ["Link", "Icon", "Badge", "Kbd", "Marker"],
   Navigation: [
     "Tree",
     "Bottom Navigation",
@@ -67,6 +68,9 @@ const placement: Record<string, readonly string[]> = {
   ],
   "Cards & Lists": ["Card", "Item", "Avatar", "Attachment"],
   Containers: [
+    "Image List",
+    "Masonry",
+    "Surface",
     "Accordion",
     "Collapsible",
     "Carousel",
