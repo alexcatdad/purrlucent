@@ -1,5 +1,15 @@
 # purrlucent
 
+## 0.34.0
+
+### Minor Changes
+
+- 11c5f40: Add selectable and removable chips, native text links, inline icons, raised surfaces, responsive image lists and column-based masonry layouts.
+
+### Patch Changes
+
+- 5e07b1b: Move the selection between segmented glass tabs while keeping focus and selection immediate. Respect reduced motion, increased contrast and solid material settings.
+
 ## 0.33.0
 
 ### Minor Changes
