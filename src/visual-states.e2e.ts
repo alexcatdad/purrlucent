@@ -59,8 +59,8 @@ for (const dir of ["ltr", "rtl"]) {
     });
     const nav = root.getByRole("navigation");
     await expect(nav).toHaveCSS("width", "112px");
-    const last = nav.getByRole("link").last();
-    await nav.getByRole("link").nth(1).press("Tab");
+    const last = root.getByRole("link", { name: "Profile" });
+    await root.getByRole("link", { name: "Inbox" }).press("Tab");
     await expect(last).toBeFocused();
     await expect(last).toBeInViewport({ ratio: 0.99 });
     expect(
