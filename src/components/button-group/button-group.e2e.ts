@@ -102,6 +102,23 @@ test("the buttons touch with no gap", async ({ page }) => {
   expect(boxes[2]!.left).toBeCloseTo(boxes[1]!.right, 0);
 });
 
+test("the glass group lights one rim across its buttons", async ({ page }) => {
+  const root = await gotoStory(page, story, "material:glass");
+  const group = root.getByRole("group", { name: "Document actions" });
+  const rim = () =>
+    group.evaluate((el) => getComputedStyle(el, "::before").boxShadow);
+  const resting = await rim();
+  await root.getByRole("button", { name: "Cut" }).hover();
+  const hovered = await rim();
+  expect(hovered).not.toBe(resting);
+  await root.getByRole("button", { name: "Paste" }).hover();
+  expect(await rim()).toBe(hovered);
+  await page.mouse.down();
+  expect(await rim()).not.toBe(hovered);
+  await page.mouse.up();
+  expect(await rim()).toBe(hovered);
+});
+
 test("each button is its own tab stop", async ({ page }) => {
   await gotoStory(page, story);
   for (const name of ["Cut", "Copy", "Paste"]) {

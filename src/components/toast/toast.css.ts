@@ -50,7 +50,8 @@ export const toastStyles = css`
     font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
     transition:
       opacity var(--pl-duration-slow) var(--pl-ease-out),
-      transform var(--pl-duration-slow) var(--pl-ease-out);
+      transform var(--pl-duration-slow)
+        var(--pl-material-settle, var(--pl-ease-out));
   }
 
   :host([hidden]) {

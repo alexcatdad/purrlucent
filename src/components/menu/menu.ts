@@ -1,6 +1,7 @@
 import { LitElement, html, nothing } from "lit";
 import type { PropertyValues } from "lit";
 import { DismissController } from "../../behaviors/dismiss.ts";
+import { glassEntryStyles } from "../../behaviors/glass-entry.css.ts";
 import { LensController } from "../../behaviors/lens.ts";
 import { position } from "../../behaviors/position.ts";
 import type { Placement } from "../../behaviors/position.ts";
@@ -265,7 +266,7 @@ export class PlMenuLabel extends LitElement {
  * @fires {CustomEvent<{ open: boolean }>} pl-toggle - The menu opened or closed. `detail.open` says which. A submenu fires it on itself and it does not bubble.
  */
 export class PlMenu extends LitElement {
-  static override styles = menuStyles;
+  static override styles = [glassEntryStyles, menuStyles];
   static override properties = {
     label: { reflect: true },
     open: { type: Boolean, reflect: true },
@@ -534,26 +535,29 @@ export class PlMenu extends LitElement {
     const list = this.#list;
     const parent = this.#parent;
     if (!parent) {
+      const trigger = this.#trigger;
       const anchor = this.#atPoint
         ? this.shadowRoot!.querySelector("[part=point]")!
-        : (this.#trigger ?? this.shadowRoot!.querySelector("[part=point]")!);
+        : (trigger ?? this.shadowRoot!.querySelector("[part=point]")!);
       // A point has no edge to keep clear of; a trigger gets the list's margin as a gap.
       list.style.marginBlock = this.#atPoint ? "0" : "";
       const placement = this.#atPoint ? "bottom-start" : this.placement;
       // A sidebar row clears the sidebar's edge, not its own, past the padding and glass edge.
       const sidebar =
-        /^(start|end)/.test(placement) &&
-        this.#trigger?.matches("pl-sidebar-item")
-          ? this.#trigger.closest("pl-sidebar")
+        /^(start|end)/.test(placement) && trigger?.matches("pl-sidebar-item")
+          ? trigger.closest("pl-sidebar")
           : null;
       const edge =
         sidebar?.shadowRoot?.querySelector("dialog[open]") ?? sidebar;
       // A side placement has no gap of its own: an aligned one, or one off a sidebar, takes the block gap.
       list.style.marginInline =
         edge || /^(start|end)-/.test(placement) ? "var(--pl-space-1)" : "";
-      position(anchor, list, placement, edge ?? anchor);
+      const side = position(anchor, list, placement, edge ?? anchor);
+      if (trigger && !this.#atPoint) list.dataset.glassEntry = side;
+      else delete list.dataset.glassEntry;
       return;
     }
+    delete list.dataset.glassEntry;
     const anchor = parent.shadowRoot!.querySelector("[part=anchor]")!;
     position(anchor, list, "bottom-start");
     // The viewport clamp moved it off the anchor: slide it to the row's other side.

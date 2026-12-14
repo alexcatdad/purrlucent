@@ -2,6 +2,7 @@ import { LitElement, html, nothing } from "lit";
 import type { PropertyValues } from "lit";
 import { AnchoredController } from "../../behaviors/anchored.ts";
 import { DismissController } from "../../behaviors/dismiss.ts";
+import { glassEntryStyles } from "../../behaviors/glass-entry.css.ts";
 import { LensController } from "../../behaviors/lens.ts";
 import { withAlign } from "../../behaviors/position.ts";
 import type { Align, Side } from "../../behaviors/position.ts";
@@ -30,7 +31,7 @@ import { popoverStyles } from "./popover.css.ts";
  * @fires {CustomEvent<{ open: boolean }>} pl-toggle - The panel opened or closed. `detail.open` says which.
  */
 export class PlPopover extends LitElement {
-  static override styles = popoverStyles;
+  static override styles = [glassEntryStyles, popoverStyles];
   static override properties = {
     label: { reflect: true },
     placement: { reflect: true },
@@ -110,8 +111,12 @@ export class PlPopover extends LitElement {
   /** Points the arrow at the middle of the trigger, measured from the panel's own edge. */
   #aim(side: Side) {
     const anchor = this.#trigger?.getBoundingClientRect();
-    if (!anchor) return;
     const panel = this.#panel;
+    if (!anchor) {
+      delete panel.dataset.glassEntry;
+      return;
+    }
+    panel.dataset.glassEntry = side;
     const box = panel.getBoundingClientRect();
     const along =
       side === "top" || side === "bottom"

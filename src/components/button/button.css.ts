@@ -149,7 +149,7 @@ export const buttonStyles = css`
             var(--_rim-bottom-strength, 0%),
           transparent
         ),
-      var(--pl-material-edge);
+      var(--_button-edge, var(--pl-material-edge));
   }
 
   /* Catch the light at the top on hover and at the bottom on press. Keep it

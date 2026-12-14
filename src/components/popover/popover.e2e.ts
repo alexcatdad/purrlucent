@@ -61,6 +61,41 @@ test("Enter and Space on the trigger open it", async ({ page }) => {
   }
 });
 
+test("the glass panel enters from the trigger after a placement flip", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await gotoStory(page, story("default"), "material:glass");
+  await page.locator("#popover").evaluate((el) => {
+    el.style.cssText = "position:fixed;top:8px;left:40px";
+    el.setAttribute("placement", "top");
+  });
+  await page.addStyleTag({
+    content: "pl-popover::part(panel) { animation-play-state: paused; }",
+  });
+
+  await trigger(page).click();
+  const panel = dialog(page);
+  await expect(panel).toHaveAttribute("data-side", "bottom");
+  await expect(panel).toHaveCSS("animation-name", "pl-glass-entry");
+  const translation = await panel.evaluate((el) =>
+    getComputedStyle(el).translate.split(" ").map(parseFloat),
+  );
+  expect(translation[0]).toBe(0);
+  expect(translation[1]).toBeLessThan(0);
+  await expect(inside(page)).toBeFocused();
+});
+
+test("glass popovers skip the entry animation under reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoStory(page, story("default"), "material:glass");
+  await trigger(page).click();
+  await expect(dialog(page)).toHaveCSS("animation-name", "none");
+  await expect(inside(page)).toBeFocused();
+});
+
 test("Escape closes the panel and focus returns to the trigger", async ({
   page,
 }) => {

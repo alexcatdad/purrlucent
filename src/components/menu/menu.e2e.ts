@@ -77,6 +77,29 @@ test("a click opens the menu with the first item focused and a second click clos
   await expect(trigger(page)).toBeFocused();
 });
 
+test("glass moves the pull-down from its trigger, while a context menu keeps its fade", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await gotoStory(page, story("default"), "material:glass");
+  await page.addStyleTag({
+    content: "pl-menu::part(menu) { animation-play-state: paused; }",
+  });
+  await openByKey(page, "ArrowDown");
+  const list = menu(page);
+  await expect(list).toHaveCSS("animation-name", "pl-glass-entry");
+  const translation = await list.evaluate((el) =>
+    getComputedStyle(el).translate.split(" ").map(parseFloat),
+  );
+  expect(translation[0]).toBe(0);
+  expect(translation[1]).toBeLessThan(0);
+  await expect(item(page, "Undo ⌘Z")).toBeFocused();
+
+  await gotoStory(page, story("context-menu"), "material:glass");
+  await expect(menu(page, "File actions")).toBeVisible();
+  await expect(menu(page, "File actions")).toHaveCSS("animation-name", "none");
+});
+
 test("Enter, Space and ArrowDown focus the first item, ArrowUp the last", async ({
   page,
 }) => {
