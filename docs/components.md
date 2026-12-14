@@ -78,7 +78,7 @@ import "purrlucent/accordion";
 
 ### `<pl-accordion-item>`
 
-One section of a `pl-accordion`: a heading that holds a disclosure button, and a panel the button shows and hides. The default slot is the panel content. Give every item a `heading` (or a `heading` slot) and a `value`. A closed panel is hidden from sight and from assistive technology.
+One section of a `pl-accordion`: a heading that holds a disclosure button, and a panel the button shows and hides. The default slot is the panel content. Give every item a `heading` (or a `heading` slot) and a `value`. A closing panel stays visible during its transition and becomes inert as soon as it starts closing.
 
 | Attribute  | Type      | Default | Description                                                                                    |
 | ---------- | --------- | ------- | ---------------------------------------------------------------------------------------------- |
@@ -103,6 +103,8 @@ One section of a `pl-accordion`: a heading that holds a disclosure button, and a
 
 **Events**
 
+- `pl-after-close`: The panel finished closing after a user action, a change to `open`, or another item opening. Fires after the update when there is no transition. A reopen that interrupts the close suppresses the event. Bubbles from the item.
+- `pl-before-toggle`: The person requested the state in `detail.open`. Cancel with `preventDefault()` to leave this item and its siblings as they are, then set `open` from code if the application later accepts the request. Bubbles from the item.
 - `pl-toggle`: The person opened or closed this item. `detail.value` is the item's value and `detail.open` the new state. It bubbles, so the accordion can listen for it.
 
 ### `<pl-accordion>`
@@ -124,7 +126,9 @@ A stack of disclosure sections: each `pl-accordion-item` is a heading with a but
 
 **Events**
 
-- `pl-toggle`: The person opened or closed an item. It bubbles from the item; `detail.value` is the item's value and `detail.open` the new state. In single mode the items it closes fire nothing.
+- `pl-before-toggle`: Bubbles from the item before a user toggle. Cancel with `preventDefault()` to keep the current selection.
+- `pl-toggle`: The person opened or closed an item. It bubbles from the item; `detail.value` is the item's value and `detail.open` the new state. Siblings that close in single mode do not fire `pl-toggle`.
+- `pl-after-close`: Bubbles from each item once its panel has completed closing.
 
 ## Aspect ratio
 
@@ -2456,7 +2460,7 @@ import "purrlucent/table";
 
 ### `<pl-table>`
 
-Styles a native table. Slot one `<table>` (with `<caption>`, `<thead>`, `<tbody>`, `<th scope>`) and it keeps its table semantics: a custom element cannot sit inside `<table>`, so this one wraps it instead of replacing it. The rules are adopted as a stylesheet into the root the element is in. The wrapper scrolls when the table is wider or taller than the space it gets, and then takes a tab stop so the keyboard can scroll it. It is named by `label`, or else by the table's caption; without either, the scroll area has no accessible name. Set a `max-block-size` on the element to make `sticky-header` useful. A static table is not a grid: do not add `role=grid`. A row with `data-interactive`, or one holding an `a[data-stretched]` link that covers the row, gets a hover tint, a focus ring and a pointer. Prefer the stretched link: other controls in that row need `position: relative` and `z-index: 1` to stay above its overlay. The page owns the role and the Enter/Space handling of a focusable `data-interactive` row. A `<th aria-sort>` holding a `<button>` is styled as a sort control, with a glyph that follows `aria-sort`; the page owns the sorting. A row with `aria-selected="true"` or `data-selected` gets the selection tint. A `td` or `th` with `align="end"` or `data-numeric` is right-aligned with tabular figures. A plain link in a cell takes the accent colour, is semibold and underlines on hover; an `a[data-stretched]` link keeps the row behaviour.
+Styles a native table. Slot one `<table>` (with `<caption>`, `<thead>`, `<tbody>`, `<th scope>`) and it keeps its table semantics: a custom element cannot sit inside `<table>`, so this one wraps it instead of replacing it. The rules are adopted as a stylesheet into the root the element is in. The wrapper scrolls when the table is wider or taller than the space it gets, and then takes a tab stop so the keyboard can scroll it. It is named by `label`, or else by the table's caption; without either, the scroll area has no accessible name. Set a `max-block-size` on the element to make `sticky-header` useful. A static table is not a grid: do not add `role=grid`. A row with `data-interactive`, or one holding an `a[data-stretched]` link that covers the row, gets a hover tint, a focus ring and a pointer. Prefer the stretched link: other controls in that row need `position: relative` and `z-index: 1` to stay above its overlay. The page owns the role and the Enter/Space handling of a focusable `data-interactive` row. A `<th aria-sort>` holding a `<button>` is styled as a sort control, with a glyph that follows `aria-sort`; the page owns the sorting. A row with `aria-selected="true"` or `data-selected` gets the selection tint. A `td` or `th` with `align="end"` or `data-numeric` is right-aligned with tabular figures. A plain link in a cell takes the accent colour and defaults to semibold and underlined. Its underline thickens on hover. An `a[data-stretched]` link keeps the row behaviour.
 
 | Attribute       | Type                                  | Default | Description                                                                  |
 | --------------- | ------------------------------------- | ------- | ---------------------------------------------------------------------------- |
@@ -2477,6 +2481,8 @@ Styles a native table. Slot one `<table>` (with `<caption>`, `<thead>`, `<tbody>
 
 - `--pl-table-header-weight`: The font weight of header cells. Set it on the `pl-table`, a `th` or `:root`; the table's rules are unlayered, so a utility class on a cell does not override them.
 - `--pl-table-link-weight`: The font weight of a plain link in a cell. Set it on the `pl-table`, a cell, the link or `:root`.
+- `--pl-table-link-decoration`: The text decoration for plain cell links. Use `none` on a table or theme scope to remove the underline at rest and on hover when the cell context makes the link clear.
+- `--pl-table-stripe-background`: The background of even body rows on striped tables. Set it on a table or theme scope. Hover and selection take precedence.
 
 ## Tabs
 
