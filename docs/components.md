@@ -19,6 +19,7 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 - [Carousel](#carousel): `pl-carousel-item`, `pl-carousel`
 - [Chart](#chart): `pl-chart`
 - [Checkbox](#checkbox): `pl-checkbox`
+- [Chip](#chip): `pl-chip`
 - [Collapsible](#collapsible): `pl-collapsible`
 - [Combobox](#combobox): `pl-combobox`
 - [Command](#command): `pl-command-item`, `pl-command-group`, `pl-command`
@@ -33,12 +34,16 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 - [Field](#field): `pl-field`, `pl-fieldset`
 - [File input](#file-input): `pl-file-input`
 - [Hover card](#hover-card): `pl-hover-card`
+- [Icon](#icon): `pl-icon`
+- [Image list](#image-list): `pl-image-list`
 - [Input](#input): `pl-input`
 - [Input group](#input-group): `pl-input-group`
 - [Input otp](#input-otp): `pl-input-otp`
 - [Item](#item): `pl-item`
 - [Kbd](#kbd): `pl-kbd`
+- [Link](#link): `pl-link`
 - [Marker](#marker): `pl-marker`
+- [Masonry](#masonry): `pl-masonry`
 - [Menu](#menu): `pl-menu-item`, `pl-menu-separator`, `pl-menu-label`, `pl-menu`
 - [Menubar](#menubar): `pl-menubar`
 - [Message](#message): `pl-message`, `pl-message-group`
@@ -60,6 +65,7 @@ This page is generated from the code by `bun scripts/component-docs.ts`. Each co
 - [Slider](#slider): `pl-slider`
 - [Spinner](#spinner): `pl-spinner`
 - [Step indicator](#step-indicator): `pl-step-indicator`
+- [Surface](#surface): `pl-surface`
 - [Switch](#switch): `pl-switch`
 - [Table](#table): `pl-table`
 - [Tabs](#tabs): `pl-tab`, `pl-tab-panel`, `pl-tabs`
@@ -649,6 +655,37 @@ A checkbox: a choice that is on, off or mixed. The slotted text is its label and
 - `pl-change`: The user changed the box. `detail.checked` holds the new state.
 - `input`: After pl-change, as a native checkbox fires it.
 - `change`: After input, as a native checkbox fires it.
+
+## Chip
+
+```ts
+import "purrlucent/chip";
+```
+
+### `<pl-chip>`
+
+A compact label for a tag or filter. A selectable chip is a toggle button with a stable name and aria-pressed state. A removable chip has a separate button so removing the chip does not toggle it.
+
+| Attribute    | Type      | Default | Description                               |
+| ------------ | --------- | ------- | ----------------------------------------- |
+| `selectable` | `boolean` | `false` | Makes the label a toggle button.          |
+| `selected`   | `boolean` | `false` | The toggle's current state.               |
+| `removable`  | `boolean` | `false` | Shows a remove button named for the chip. |
+| `disabled`   | `boolean` | `false` | Disables both actions.                    |
+
+**Slots**
+
+- default: The chip's label text. Keep it short and descriptive.
+
+**Parts**
+
+- `label`: The label or toggle button.
+- `remove`: The remove button.
+
+**Events**
+
+- `pl-change`: A selection change with its proposed state. Cancel it to keep the current state.
+- `pl-remove`: The remove button was activated. The app removes the chip and chooses where focus goes next.
 
 ## Collapsible
 
@@ -1292,6 +1329,45 @@ Supplementary content that previews what its trigger points at: a floating card 
 
 - `pl-toggle`: The card opened or closed. `detail.open` says which.
 
+## Icon
+
+```ts
+import "purrlucent/icon";
+```
+
+### `<pl-icon>`
+
+Sizes an inline SVG to match nearby controls. Decorative by default. Give a standalone icon a label. With adjacent text, keep the icon decorative.
+
+| Attribute | Type                               | Default | Description                                                                              |
+| --------- | ---------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
+| `name`    | `keyof typeof glyphs \| undefined` |         | Built-in glyph, one of back, close, error, success or warning. Omit for slotted artwork. |
+| `size`    | `"sm" \| "md" \| "lg"`             | `"md"`  | sm, md (default) or lg.                                                                  |
+| `label`   | `string`                           | `""`    | Accessible name when the icon carries meaning.                                           |
+
+**Slots**
+
+- default: A non-interactive SVG with a viewBox.
+
+## Image list
+
+```ts
+import "purrlucent/image-list";
+```
+
+### `<pl-image-list>`
+
+A responsive grid. Direct images crop to a common ratio. Wrap captioned content in a figure to manage its proportions independently.
+
+**Slots**
+
+- default: Images with appropriate alt text or self-contained items.
+
+**CSS properties**
+
+- `--pl-image-list-min`: Minimum column width, capped by available space.
+- `--pl-image-list-ratio`: Aspect ratio for images, square by default.
+
 ## Input
 
 ```ts
@@ -1467,6 +1543,31 @@ A key or a shortcut, shown in a keycap style. It is presentational: it takes no 
 
 - `key`: The `kbd` element.
 
+## Link
+
+```ts
+import "purrlucent/link";
+```
+
+### `<pl-link>`
+
+An inline text link with a native anchor. Give it text that describes its destination. With no href the content is plain text.
+
+| Attribute  | Type             | Default | Description                                                                          |
+| ---------- | ---------------- | ------- | ------------------------------------------------------------------------------------ |
+| `href`     | `string \| null` | `null`  | The destination, as on a native anchor.                                              |
+| `target`   | `string \| null` | `null`  | Where to open the link, as on a native anchor.                                       |
+| `rel`      | `string \| null` | `null`  | The link relationship.                                                               |
+| `download` | `string \| null` | `null`  | As on a native anchor, an empty value requests a download with the default filename. |
+
+**Slots**
+
+- default: The link text.
+
+**Parts**
+
+- `link`: The native anchor.
+
 ## Marker
 
 ```ts
@@ -1496,6 +1597,24 @@ A row in a conversation that is not a message: a status such as "Thinking…" or
 - `icon`: The wrapper around the icon.
 - `label`: The wrapper around the text.
 - `control`: The link or button, when the row is one.
+
+## Masonry
+
+```ts
+import "purrlucent/masonry";
+```
+
+### `<pl-masonry>`
+
+Balances variable-height items in columns. Reading and keyboard order runs down each column before moving to the next. Use a grid when row order matters.
+
+**Slots**
+
+- default: Images with appropriate alt text or self-contained items.
+
+**CSS properties**
+
+- `--pl-masonry-width`: Preferred column width.
 
 ## Menu
 
@@ -2412,6 +2531,24 @@ Shows where a person is in an ordered process. Place it near the current step's 
 - `list`: The ordered list.
 - `step`: Each step in the list.
 - `number`: The visible number of each step.
+
+## Surface
+
+```ts
+import "purrlucent/surface";
+```
+
+### `<pl-surface>`
+
+A plain background for grouped content. The raised variant follows the surrounding material and elevation settings. Supply your own padding and semantics.
+
+| Attribute | Type      | Default | Description                        |
+| --------- | --------- | ------- | ---------------------------------- |
+| `raised`  | `boolean` | `false` | Use the panel material and shadow. |
+
+**Slots**
+
+- default: Content on the surface.
 
 ## Switch
 

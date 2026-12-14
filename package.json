@@ -112,6 +112,10 @@
       "types": "./dist/types/components/checkbox/checkbox.d.ts",
       "default": "./dist/checkbox.js"
     },
+    "./chip": {
+      "types": "./dist/types/components/chip/chip.d.ts",
+      "default": "./dist/chip.js"
+    },
     "./collapsible": {
       "types": "./dist/types/components/collapsible/collapsible.d.ts",
       "default": "./dist/collapsible.js"
@@ -168,6 +172,14 @@
       "types": "./dist/types/components/hover-card/hover-card.d.ts",
       "default": "./dist/hover-card.js"
     },
+    "./icon": {
+      "types": "./dist/types/components/icon/icon.d.ts",
+      "default": "./dist/icon.js"
+    },
+    "./image-list": {
+      "types": "./dist/types/components/image-list/image-list.d.ts",
+      "default": "./dist/image-list.js"
+    },
     "./input": {
       "types": "./dist/types/components/input/input.d.ts",
       "default": "./dist/input.js"
@@ -188,9 +200,17 @@
       "types": "./dist/types/components/kbd/kbd.d.ts",
       "default": "./dist/kbd.js"
     },
+    "./link": {
+      "types": "./dist/types/components/link/link.d.ts",
+      "default": "./dist/link.js"
+    },
     "./marker": {
       "types": "./dist/types/components/marker/marker.d.ts",
       "default": "./dist/marker.js"
+    },
+    "./masonry": {
+      "types": "./dist/types/components/masonry/masonry.d.ts",
+      "default": "./dist/masonry.js"
     },
     "./menu": {
       "types": "./dist/types/components/menu/menu.d.ts",
@@ -275,6 +295,10 @@
     "./step-indicator": {
       "types": "./dist/types/components/step-indicator/step-indicator.d.ts",
       "default": "./dist/step-indicator.js"
+    },
+    "./surface": {
+      "types": "./dist/types/components/surface/surface.d.ts",
+      "default": "./dist/surface.js"
     },
     "./switch": {
       "types": "./dist/types/components/switch/switch.d.ts",
