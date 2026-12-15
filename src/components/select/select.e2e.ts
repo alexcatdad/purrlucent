@@ -666,3 +666,48 @@ test.describe("coarse pointer on a wide screen", () => {
     }
   });
 });
+
+test("only omitted option values fall back to the label", async ({ page }) => {
+  await gotoStory(page, story("default"));
+  await mount(
+    page,
+    `<form id="form"><pl-select name="project" label="Project" value="demo" required>
+      <pl-option value="">All projects</pl-option>
+      <pl-option value="demo">Demo</pl-option>
+      <pl-option>Personal</pl-option>
+    </pl-select></form>`,
+  );
+  const select = page.locator("#form pl-select");
+  const button = trigger(page, "Project");
+  const label = selectedLabel(page, "Project");
+  await expect(label).toHaveText("Demo");
+  await select.evaluate((el) => {
+    el.addEventListener("pl-change", (event) => {
+      el.setAttribute("data-change", (event as CustomEvent).detail.value);
+    });
+  });
+  await button.click();
+  await option(page, "All projects").click();
+  await expect(select).toHaveAttribute("data-change", "");
+  await expect(select).toHaveJSProperty("value", "");
+  await expect(label).toHaveText("All projects");
+  expect(await submitted(page)).toEqual([["project", ""]]);
+  expect(await select.evaluate((el) => el.matches(":invalid"))).toBe(true);
+
+  await button.click();
+  await expect(option(page, "All projects")).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await option(page, "Personal").click();
+  await expect(select).toHaveJSProperty("value", "Personal");
+  expect(await submitted(page)).toEqual([["project", "Personal"]]);
+  expect(await select.evaluate((el) => el.matches(":valid"))).toBe(true);
+
+  await select.evaluate((el) => {
+    (el as HTMLElementTagNameMap["pl-select"]).value = "";
+  });
+  await expect(label).toHaveText("All projects");
+  expect(await submitted(page)).toEqual([["project", ""]]);
+  await expect(select).toHaveAttribute("data-change", "Personal");
+});

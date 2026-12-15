@@ -15,7 +15,7 @@ const TYPE_AHEAD_MS = 500;
  * One choice in a `pl-select`. Its text is the label. The select marks the
  * chosen option with `aria-selected`; this element does nothing alone.
  *
- * @attr {string} value - What the select submits when this option is chosen. Defaults to the label.
+ * @attr {string} value - What the select submits. Omit the attribute to use the label. An explicit empty string stays empty.
  * @attr {boolean} selected - The select's starting choice.
  * @attr {boolean} disabled - Cannot be chosen.
  * @attr {boolean} action - In a `pl-combobox`, a row that fires `pl-action` with the typed text instead of choosing a value.
@@ -32,7 +32,16 @@ export class PlOption extends LitElement {
     chosen: { state: true },
   };
 
-  declare value: string;
+  #value?: string;
+
+  get value(): string {
+    return this.#value ?? "";
+  }
+
+  set value(value: string) {
+    this.#value = value;
+  }
+
   declare selected: boolean;
   declare disabled: boolean;
   declare action: boolean;
@@ -40,7 +49,6 @@ export class PlOption extends LitElement {
 
   constructor() {
     super();
-    this.value = "";
     this.selected = false;
     this.disabled = false;
     this.action = false;
@@ -52,7 +60,7 @@ export class PlOption extends LitElement {
   }
 
   get optionValue(): string {
-    return this.value || this.label;
+    return this.#value ?? this.label;
   }
 
   override connectedCallback() {
@@ -183,9 +191,7 @@ export class PlSelect extends LitElement {
   }
 
   get #chosen(): PlOption | undefined {
-    return this.value
-      ? this.#options.find((o) => o.optionValue === this.value)
-      : undefined;
+    return this.#options.find((o) => o.optionValue === this.value);
   }
 
   get #trigger(): HTMLElement {
@@ -331,7 +337,7 @@ export class PlSelect extends LitElement {
     for (const option of this.#options) option.chosen = option === chosen;
     this.#internals.setFormValue(chosen ? this.value : null);
     this.#internals.setValidity(
-      { valueMissing: this.required && !chosen },
+      { valueMissing: this.required && (!chosen || this.value === "") },
       nativeMessage(this, "select", "selectRequired"),
       this.#trigger,
     );

@@ -2477,12 +2477,12 @@ import "purrlucent/select";
 
 One choice in a `pl-select`. Its text is the label. The select marks the chosen option with `aria-selected`; this element does nothing alone.
 
-| Attribute  | Type      | Default | Description                                                                                       |
-| ---------- | --------- | ------- | ------------------------------------------------------------------------------------------------- |
-| `value`    | `string`  | `""`    | What the select submits when this option is chosen. Defaults to the label.                        |
-| `selected` | `boolean` | `false` | The select's starting choice.                                                                     |
-| `disabled` | `boolean` | `false` | Cannot be chosen.                                                                                 |
-| `action`   | `boolean` | `false` | In a `pl-combobox`, a row that fires `pl-action` with the typed text instead of choosing a value. |
+| Attribute  | Type      | Default | Description                                                                                         |
+| ---------- | --------- | ------- | --------------------------------------------------------------------------------------------------- |
+| `value`    | `string`  |         | What the select submits. Omit the attribute to use the label. An explicit empty string stays empty. |
+| `selected` | `boolean` | `false` | The select's starting choice.                                                                       |
+| `disabled` | `boolean` | `false` | Cannot be chosen.                                                                                   |
+| `action`   | `boolean` | `false` | In a `pl-combobox`, a row that fires `pl-action` with the typed text instead of choosing a value.   |
 
 **Slots**
 
