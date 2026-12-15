@@ -1,5 +1,11 @@
 # purrlucent
 
+## 0.35.2
+
+### Patch Changes
+
+- 28be3cf: Preserve explicit empty values in `pl-select` change events and form submissions. Only options that omit `value` fall back to their label. An empty value still fails required validation.
+
 ## 0.35.1
 
 ### Patch Changes
