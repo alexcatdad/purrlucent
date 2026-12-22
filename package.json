@@ -411,6 +411,9 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test"
   },
+  "overrides": {
+    "plist": "5.2.2"
+  },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
     "@axe-core/playwright": "4.14.1",
