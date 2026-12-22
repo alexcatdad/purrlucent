@@ -411,6 +411,9 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test"
   },
+  "overrides": {
+    "plist": "5.2.2"
+  },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
     "@axe-core/playwright": "4.14.1",
@@ -429,7 +432,7 @@
     "@types/bun": "1.4.5",
     "@types/react": "19.3.3",
     "@typescript/native": "npm:typescript@7.0.2",
-    "@vitest/browser-playwright": "5.1.1",
+    "@vitest/browser-playwright": "5.1.2",
     "eslint": "10.15.0",
     "eslint-plugin-lit": "2.3.1",
     "lefthook": "2.2.2",
@@ -442,7 +445,7 @@
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-eslint": "8.75.0",
     "vite": "8.3.8",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "dependencies": {
     "lit": "3.3.3"
