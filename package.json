@@ -440,7 +440,7 @@
     "playwright": "1.65.1",
     "publint": "0.3.25",
     "storybook": "11.0.6",
-    "stylelint": "18.1.0",
+    "stylelint": "18.2.0",
     "stylelint-config-standard": "41.1.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-eslint": "8.75.0",
