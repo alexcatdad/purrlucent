@@ -4,7 +4,8 @@ export const errorSummaryStyles = css`
   :host {
     display: block;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]),
@@ -23,7 +24,7 @@ export const errorSummaryStyles = css`
     margin: 0;
     color: var(--pl-color-destructive-text);
     font-size: var(--pl-text-base);
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
     line-height: var(--pl-leading-body);
   }
 

@@ -69,8 +69,8 @@ export const chartStyles = css`
     --ts-chart-tooltip-max-width: calc(var(--pl-spacing) * 60);
     --ts-chart-tooltip-shadow:
       var(--pl-material-edge), var(--pl-elevation-panel);
-    --ts-chart-tooltip-font: 400 var(--pl-text-xs) / var(--pl-leading-tight)
-      var(--pl-font-sans);
+    --ts-chart-tooltip-font: var(--pl-weight-regular) var(--pl-text-xs) /
+      var(--pl-leading-tight) var(--pl-font-sans);
     --ts-chart-tooltip-active-row-background: var(--pl-color-muted-1);
     --ts-chart-tooltip-active-row-shadow: none;
 
@@ -79,7 +79,8 @@ export const chartStyles = css`
     box-sizing: border-box;
     padding: var(--pl-space-2);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-xs) / var(--pl-leading-tight) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-xs) / var(--pl-leading-tight)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -179,14 +180,15 @@ export const chartStyles = css`
     inline-size: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     text-align: start;
   }
 
   caption {
     padding: var(--pl-space-2) 0;
     color: var(--pl-color-foreground);
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
     text-align: start;
   }
 
@@ -200,7 +202,7 @@ export const chartStyles = css`
 
   thead th {
     color: var(--pl-color-muted-foreground);
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   td {

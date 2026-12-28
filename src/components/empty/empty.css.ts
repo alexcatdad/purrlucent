@@ -13,7 +13,8 @@ export const emptyStyles = css`
     box-sizing: border-box;
     padding: var(--pl-space-8) var(--pl-space-4);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     text-align: center;
   }
 
@@ -25,7 +26,7 @@ export const emptyStyles = css`
   [part="title"] {
     font-size: var(--pl-text-lg);
     line-height: var(--pl-leading-body);
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
   }
 
   slot[name="description"] {

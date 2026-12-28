@@ -16,7 +16,8 @@ export const markerStyles = [
       box-sizing: border-box;
       gap: var(--pl-gap-icon);
       color: var(--pl-color-muted-foreground);
-      font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+      font: var(--pl-weight-regular) var(--pl-text-sm) /
+        var(--pl-leading-normal) var(--pl-font-sans);
     }
 
     :host([hidden]) {

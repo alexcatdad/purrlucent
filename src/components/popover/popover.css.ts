@@ -45,7 +45,8 @@ export const popoverStyles = css`
       inset 0 0 0 1px var(--pl-color-edge),
       var(--pl-elevation-panel);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     transition: opacity var(--pl-duration-slow) var(--pl-ease-out);
   }
 

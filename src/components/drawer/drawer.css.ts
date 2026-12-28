@@ -37,7 +37,8 @@ export const drawerStyles = css`
     backdrop-filter: var(--pl-lens,) var(--_filter);
     box-shadow: var(--pl-material-edge), var(--_elevation);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     translate: var(--_off);
     transition:
       translate var(--pl-duration-slow) var(--pl-ease-out),
@@ -215,7 +216,7 @@ export const drawerStyles = css`
   }
 
   [part="title"] {
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
     font-size: var(--pl-text-base);
     line-height: var(--pl-leading-body);
   }
@@ -227,7 +228,7 @@ export const drawerStyles = css`
   }
 
   [part="description"] {
-    font-weight: 400;
+    font-weight: var(--pl-weight-regular);
     font-size: var(--pl-text-xs);
   }
 

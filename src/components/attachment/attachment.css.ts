@@ -28,7 +28,8 @@ export const attachmentStyles = css`
     border: 1px solid var(--pl-color-border);
     border-radius: var(--pl-radius-control);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     transition: background-color var(--pl-duration-fast) var(--pl-ease-out);
   }
 
@@ -124,7 +125,7 @@ export const attachmentStyles = css`
   [part="label"] {
     display: block;
     color: var(--_tone);
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
     text-decoration: none;
   }
 
@@ -136,7 +137,7 @@ export const attachmentStyles = css`
     border: 0;
     background: none;
     font: inherit;
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
     text-align: start;
     cursor: var(--pl-cursor-interactive);
   }

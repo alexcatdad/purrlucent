@@ -12,7 +12,8 @@ export const itemStyles = [
     :host {
       position: relative;
       gap: var(--pl-space-3);
-      font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+      font: var(--pl-weight-regular) var(--pl-text-sm) /
+        var(--pl-leading-normal) var(--pl-font-sans);
       transition: background-color var(--pl-duration-fast) var(--pl-ease-out);
     }
 
@@ -34,7 +35,7 @@ export const itemStyles = [
     [part="link"] {
       display: block;
       color: inherit;
-      font-weight: 700;
+      font-weight: var(--pl-weight-bold);
       text-decoration: none;
     }
 

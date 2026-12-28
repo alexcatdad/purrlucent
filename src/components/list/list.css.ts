@@ -4,7 +4,8 @@ export const listStyles = css`
   :host {
     display: block;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]),
@@ -24,7 +25,7 @@ export const groupStyles = [
   css`
     [part="heading"] {
       padding: var(--pl-space-3) var(--pl-space-4) var(--pl-space-1);
-      font-weight: 700;
+      font-weight: var(--pl-weight-bold);
       overflow-wrap: anywhere;
     }
   `,

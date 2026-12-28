@@ -33,7 +33,8 @@ export const dialogStyles = css`
     backdrop-filter: var(--pl-lens,) var(--_filter);
     box-shadow: var(--pl-material-edge), var(--_elevation);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     transition:
       opacity var(--pl-duration-slow) var(--pl-ease-out),
       scale var(--pl-duration-slow) var(--pl-ease-out);
@@ -174,7 +175,7 @@ export const dialogStyles = css`
 
   /* A sheet's title is a step above its body text, so the header reads as one. */
   [part="title"] {
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
     font-size: var(--pl-text-lg);
     line-height: var(--pl-leading-body);
   }
@@ -193,7 +194,7 @@ export const dialogStyles = css`
      preflight) outranks a margin set on the slotted element. */
   [part="description"] {
     margin-block-start: var(--pl-space-1-5);
-    font-weight: 400;
+    font-weight: var(--pl-weight-regular);
     font-size: var(--pl-text-xs);
   }
 

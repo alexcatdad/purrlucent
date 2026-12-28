@@ -5,7 +5,8 @@ export const transferListStyles = css`
     display: block;
     container-type: inline-size;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -21,7 +22,7 @@ export const transferListStyles = css`
 
   legend {
     padding: 0;
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
     overflow-wrap: anywhere;
   }
 
@@ -39,7 +40,7 @@ export const transferListStyles = css`
   }
 
   label {
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
     overflow-wrap: anywhere;
   }
 

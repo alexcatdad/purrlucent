@@ -10,7 +10,8 @@ export const fieldStyles = css`
   :host {
     display: block;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -61,7 +62,7 @@ export const fieldStyles = css`
   [part="label"] {
     grid-area: label;
     margin-block-end: var(--_label-gap);
-    font-weight: 500;
+    font-weight: var(--pl-weight-medium);
     overflow-wrap: anywhere;
   }
 

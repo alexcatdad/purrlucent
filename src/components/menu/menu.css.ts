@@ -43,7 +43,8 @@ export const menuStyles = css`
     backdrop-filter: var(--pl-lens,) var(--pl-material-panel-filter);
     box-shadow: var(--pl-material-edge), var(--pl-elevation-panel);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     transition: opacity var(--pl-duration) var(--pl-ease-out);
   }
 
@@ -315,7 +316,7 @@ export const labelStyles = css`
     block-size: var(--pl-size-row);
     padding-inline: var(--pl-pad-item);
     color: var(--pl-color-muted-foreground);
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
     white-space: nowrap;
   }
 

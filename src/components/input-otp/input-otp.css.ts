@@ -16,7 +16,8 @@ export const inputOtpStyles = css`
     gap: var(--pl-gap-form);
     max-inline-size: 100%;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -88,7 +89,7 @@ export const inputOtpStyles = css`
     outline: 0;
     background: none;
     opacity: 0;
-    font: 400 var(--pl-text-xl) / 1 var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-xl) / 1 var(--pl-font-sans);
     cursor: inherit;
     appearance: none;
   }
@@ -106,7 +107,7 @@ export const inputOtpStyles = css`
       0 0 0 1px var(--_edge);
     outline: var(--pl-ring-width) solid transparent;
     outline-offset: var(--pl-ring-offset);
-    font: 500 var(--pl-text-xl) / 1 var(--pl-font-sans);
+    font: var(--pl-weight-medium) var(--pl-text-xl) / 1 var(--pl-font-sans);
     font-variant-numeric: tabular-nums;
     transition:
       background-color var(--pl-duration-fast) var(--pl-ease-out),

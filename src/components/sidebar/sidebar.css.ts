@@ -105,7 +105,8 @@ export const sidebarStyles = [
       inline-size: calc(var(--pl-spacing) * 64);
       max-inline-size: 100%;
       padding: 0 var(--pl-space-3) var(--pl-space-4);
-      font: 400 var(--_text) / var(--_leading) var(--pl-font-sans);
+      font: var(--pl-weight-regular) var(--_text) / var(--_leading)
+        var(--pl-font-sans);
       transition:
         inline-size var(--pl-duration) var(--pl-ease-out),
         padding-inline var(--pl-duration) var(--pl-ease-out);
@@ -298,13 +299,13 @@ export const itemStyles = [
     :host([size="md"]) {
       ${rowMd}
 
-      font: 400 var(--_text) / var(--_leading) var(--pl-font-sans);
+      font: var(--pl-weight-regular) var(--_text) / var(--_leading) var(--pl-font-sans);
     }
 
     :host([size="lg"]) {
       ${rowLg}
 
-      font: 400 var(--_text) / var(--_leading) var(--pl-font-sans);
+      font: var(--pl-weight-regular) var(--_text) / var(--_leading) var(--pl-font-sans);
     }
 
     /* Every row reserves the chevron column, so level 1 labels share a leading
@@ -328,7 +329,7 @@ export const itemStyles = [
     }
 
     :host([expandable]) .control {
-      font-weight: 400;
+      font-weight: var(--pl-weight-regular);
     }
 
     /* Beside a link, the disclosure button covers the link's chevron column,
@@ -371,7 +372,7 @@ export const itemStyles = [
       text-overflow: ellipsis;
       font-size: var(--pl-text-xs);
       line-height: var(--pl-leading-tight);
-      font-weight: 400;
+      font-weight: var(--pl-weight-regular);
       color: var(--pl-color-muted-foreground);
     }
 
@@ -533,7 +534,7 @@ export const itemStyles = [
     ::slotted([slot="detail"]) {
       grid-column: 4;
       margin-inline-start: var(--pl-space-2);
-      font-weight: 400;
+      font-weight: var(--pl-weight-regular);
       color: var(--pl-color-muted-foreground);
     }
 
@@ -708,6 +709,7 @@ export const sectionStyles = css`
     min-block-size: var(--_head);
     padding-inline: var(--pl-pad-item);
     color: var(--pl-color-muted-foreground);
-    font: 700 var(--_head-text) / var(--_head-leading) var(--pl-font-sans);
+    font: var(--pl-weight-bold) var(--_head-text) / var(--_head-leading)
+      var(--pl-font-sans);
   }
 `;

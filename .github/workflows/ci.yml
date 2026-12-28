@@ -50,8 +50,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           bun-version: ${{ env.BUN_VERSION }}
-      # Pending rules need an explicit reason, which is printed in the job log.
-      - run: bun run hig:check -- --allow-pending
+      - run: bun run hig:check
 
   build:
     runs-on: ubuntu-latest

@@ -4,7 +4,8 @@ export const stepIndicatorStyles = css`
   :host {
     display: block;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -42,7 +43,7 @@ export const stepIndicatorStyles = css`
 
   [aria-current="step"] {
     color: var(--pl-color-foreground);
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
   }
 
   [aria-current="step"] [part="number"] {

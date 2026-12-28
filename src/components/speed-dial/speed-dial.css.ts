@@ -37,7 +37,8 @@ export const speedDialStyles = css`
     border-radius: var(--pl-radius-control);
     background-color: var(--pl-color-secondary);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     text-align: start;
     overflow-wrap: anywhere;
     cursor: var(--pl-cursor-interactive);

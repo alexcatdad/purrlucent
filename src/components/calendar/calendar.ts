@@ -303,39 +303,41 @@ export class PlCalendar extends LitElement {
           ${forwardGlyph}
         </button>
       </div>
-      <table
-        part="grid"
-        role="grid"
-        aria-labelledby="title"
-        @keydown=${this.#onKeydown}
-      >
-        <thead>
-          <tr>
-            ${Array.from({ length: 7 }, (_, i) => {
-              const weekday = addDays(MONDAY, (firstDay - 1 + i) % 7);
-              return html`<th part="weekday" scope="col">
-                <abbr title=${long.format(parseIso(weekday)!)}
-                  >${names.format(parseIso(weekday)!)}</abbr
-                >
-              </th>`;
-            })}
-          </tr>
-        </thead>
-        <tbody>
-          ${Array.from(
-            { length: rows },
-            (_, row) =>
-              html`<tr>
-                ${Array.from({ length: 7 }, (_, col) => {
-                  const day = row * 7 + col - lead + 1;
-                  return day < 1 || day > length
-                    ? html`<td role="presentation"></td>`
-                    : cell(day);
-                })}
-              </tr>`,
-          )}
-        </tbody>
-      </table>`;
+      <div class="days">
+        <table
+          part="grid"
+          role="grid"
+          aria-labelledby="title"
+          @keydown=${this.#onKeydown}
+        >
+          <thead>
+            <tr>
+              ${Array.from({ length: 7 }, (_, i) => {
+                const weekday = addDays(MONDAY, (firstDay - 1 + i) % 7);
+                return html`<th part="weekday" scope="col">
+                  <abbr title=${long.format(parseIso(weekday)!)}
+                    >${names.format(parseIso(weekday)!)}</abbr
+                  >
+                </th>`;
+              })}
+            </tr>
+          </thead>
+          <tbody>
+            ${Array.from(
+              { length: rows },
+              (_, row) =>
+                html`<tr>
+                  ${Array.from({ length: 7 }, (_, col) => {
+                    const day = row * 7 + col - lead + 1;
+                    return day < 1 || day > length
+                      ? html`<td role="presentation"></td>`
+                      : cell(day);
+                  })}
+                </tr>`,
+            )}
+          </tbody>
+        </table>
+      </div>`;
   }
 }
 

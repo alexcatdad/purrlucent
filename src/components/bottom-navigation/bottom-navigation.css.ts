@@ -37,7 +37,8 @@ export const bottomNavigationStyles = css`
     padding: var(--pl-space-1);
     border-radius: var(--pl-radius-control);
     color: inherit;
-    font: 400 var(--pl-text-xs) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-xs) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     text-align: center;
     text-decoration: none;
     overflow-wrap: anywhere;
@@ -58,7 +59,7 @@ export const bottomNavigationStyles = css`
   ::slotted(a[href][aria-current="page"]) {
     background-color: var(--pl-color-selected);
     color: var(--pl-color-selected-foreground);
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   ::slotted(a[href]:focus-visible) {

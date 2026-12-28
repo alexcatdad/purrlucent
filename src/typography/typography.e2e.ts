@@ -254,3 +254,21 @@ test("virtual screen reader speaks the headings", async ({ page }) => {
   expect(spoken).toContain("Caring for a cat");
   expect(spoken).toContain("heading");
 });
+
+test.describe("touch typography", () => {
+  test.use({ hasTouch: true });
+  test("body text reaches 17 pixels on touch screens", async ({ page }) => {
+    const root = await gotoStory(page, story("default"));
+    expect(
+      (await style(page, "#prose > p:not(.lead)")).size,
+    ).toBeGreaterThanOrEqual(17);
+    const sizes = await root
+      .locator("#prose *")
+      .evaluateAll((els) =>
+        els
+          .filter((el) => el.getClientRects().length && el.textContent?.trim())
+          .map((el) => parseFloat(getComputedStyle(el).fontSize)),
+      );
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(11);
+  });
+});

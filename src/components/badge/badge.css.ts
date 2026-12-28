@@ -21,7 +21,7 @@ export const badgeStyles = css`
     border-radius: var(--pl-radius-full);
     background: var(--_fill);
     color: var(--_text);
-    font: 600 var(--pl-text-xs) / 1 var(--pl-font-sans);
+    font: var(--pl-weight-semibold) var(--pl-text-xs) / 1 var(--pl-font-sans);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     vertical-align: middle;

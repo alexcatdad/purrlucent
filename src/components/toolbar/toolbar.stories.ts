@@ -146,7 +146,6 @@ const chrome = (size: "md" | "xl") =>
         display: block;
       }
       /* Back points toward the start of the line and Forward toward the end. */
-      pl-toolbar:dir(rtl) [aria-label="Back"] svg,
       pl-toolbar:dir(rtl) [aria-label="Forward"] svg {
         transform: scaleX(-1);
       }
@@ -217,9 +216,6 @@ export const Spacers: Story = {
     html`<style>
         pl-toolbar svg {
           display: block;
-        }
-        pl-toolbar:dir(rtl) [aria-label="Back"] svg {
-          transform: scaleX(-1);
         }
       </style>
       <pl-toolbar id="toolbar" label="Window">

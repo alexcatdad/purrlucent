@@ -62,7 +62,8 @@ export const tooltipStyles = css`
       inset 0 0 0 1px var(--pl-color-edge),
       var(--pl-elevation-panel);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-xs) / var(--pl-leading-tight) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-xs) / var(--pl-leading-tight)
+      var(--pl-font-sans);
   }
 
   /* A block, not the inline span it is made as: Firefox reports an inline box's text as overflow. */

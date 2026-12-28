@@ -2,8 +2,8 @@ import { css } from "lit";
 
 /*
  * A month is a table of seven equal columns. The cell token sets the day
- * height and preferred width, and the columns share the available space
- * when the container is narrower. Selected, today and disabled
+ * height and preferred width. On touch screens only the day grid scrolls
+ * when seven full targets cannot fit. Selected, today and disabled
  * days are told apart by more than colour: the selected day is filled, today is
  * bold, a disabled day is dimmed and not pressable.
  */
@@ -16,7 +16,8 @@ export const calendarStyles = css`
     max-inline-size: 100%;
     min-inline-size: 0;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -34,7 +35,7 @@ export const calendarStyles = css`
   [part="title"] {
     flex: 1;
     min-inline-size: 0;
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
     text-align: center;
     overflow-wrap: anywhere;
   }
@@ -94,11 +95,32 @@ export const calendarStyles = css`
     inline-size: 100%;
   }
 
+  /* Keep the header stationary and allow local scrolling on narrow phones.
+     The grid's roving tab stop brings each focused day into view. */
+  @media (pointer: coarse) {
+    :host {
+      inline-size: calc(7 * var(--_cell) + 8 * 1px);
+    }
+
+    .days {
+      overflow-x: auto;
+    }
+
+    [part="grid"] {
+      border-spacing: 1px;
+      min-inline-size: calc(7 * var(--pl-touch-min) + 8 * 1px);
+    }
+
+    [part="day"]:focus-visible {
+      outline-offset: calc(-1 * var(--pl-ring-width));
+    }
+  }
+
   [part="weekday"] {
     padding: 0 0 var(--pl-space-1);
     color: var(--pl-color-muted-foreground);
     font-size: var(--pl-text-xs);
-    font-weight: 400;
+    font-weight: var(--pl-weight-regular);
     text-align: center;
     overflow-wrap: anywhere;
   }
@@ -133,7 +155,7 @@ export const calendarStyles = css`
 
   [part="day"][aria-current="date"] {
     color: var(--pl-color-accent-text);
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   [part="day"][aria-selected="true"] {

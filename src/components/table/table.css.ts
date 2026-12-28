@@ -43,7 +43,7 @@ export const tableDocumentStyles = css`
     caption-side: block-start;
     padding: var(--pl-space-3) var(--pl-pad-panel);
     color: var(--pl-color-foreground);
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
     text-align: start;
   }
 
@@ -259,7 +259,8 @@ export const tableStyles = css`
     box-sizing: border-box;
     max-inline-size: 100%;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {

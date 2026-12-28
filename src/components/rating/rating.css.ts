@@ -3,7 +3,8 @@ export const styles = css`
   :host {
     display: inline-block;
     max-inline-size: 100%;
-    font: 400 var(--pl-text-sm)/var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm)/var(--pl-leading-normal)
+      var(--pl-font-sans);
     color: var(--pl-color-foreground);
   }
   fieldset {

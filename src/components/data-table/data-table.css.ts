@@ -4,7 +4,8 @@ export const dataTableStyles = css`
   :host {
     display: block;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -168,7 +169,7 @@ export const dataTableStyles = css`
       var(--pl-color-foreground) 6%,
       var(--pl-color-background)
     );
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   table.model tr[data-selected] > :is(td, th),
@@ -187,7 +188,7 @@ export const dataTableStyles = css`
   table.model tfoot td {
     border-block-start: 1px solid var(--pl-color-border);
     border-block-end: 0;
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   /* The first cell holds the indent, the disclosure button and the text. */
@@ -235,7 +236,7 @@ export const dataTableStyles = css`
 
   .count {
     margin-inline-start: var(--pl-space-2);
-    font-weight: 400;
+    font-weight: var(--pl-weight-regular);
     font-variant-numeric: tabular-nums;
   }
 
@@ -316,7 +317,7 @@ export const dataTableStyles = css`
     inline-size: 100%;
     min-inline-size: 0;
     margin-block-start: var(--pl-space-1);
-    font-weight: 400;
+    font-weight: var(--pl-weight-regular);
   }
 
   /* The handle has the strip at the heading's trailing edge to itself, wide enough to grab. */

@@ -21,7 +21,8 @@ export const monthRangePickerStyles = css`
 
     display: inline-block;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -67,7 +68,8 @@ export const monthRangePickerStyles = css`
       var(--pl-material-edge),
       0 0 0 1px var(--pl-color-input-border);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     text-align: start;
     cursor: var(--pl-cursor-interactive);
     transition:
@@ -194,7 +196,7 @@ export const monthRangePickerStyles = css`
   [part="title"] {
     flex: 1;
     min-inline-size: 0;
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
     font-variant-numeric: tabular-nums;
     text-align: center;
   }

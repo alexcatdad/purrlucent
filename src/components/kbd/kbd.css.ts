@@ -26,7 +26,7 @@ export const kbdStyles = css`
     border-radius: var(--pl-radius-control-inner);
     background: var(--pl-color-muted-2);
     color: var(--pl-color-foreground);
-    font: 500 var(--pl-text-xs) / 1 var(--pl-font-sans);
+    font: var(--pl-weight-medium) var(--pl-text-xs) / 1 var(--pl-font-sans);
     white-space: nowrap;
     /* Keys read left to right in every language: ⌘K stays ⌘K. */
     direction: ltr;

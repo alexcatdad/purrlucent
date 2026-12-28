@@ -25,7 +25,8 @@ export const boxStyles = css`
     padding-block: max(0px, calc((var(--_h) - 1lh) / 2));
     min-inline-size: var(--pl-size-hit-min);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     cursor: var(--pl-cursor-interactive);
   }
 

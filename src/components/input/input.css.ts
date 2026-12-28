@@ -16,7 +16,8 @@ export const fieldStyles = css`
     gap: var(--pl-gap-form);
     inline-size: calc(var(--pl-spacing) * 40);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -153,6 +154,37 @@ export const fieldStyles = css`
     backdrop-filter: none;
     box-shadow: none;
     outline-color: transparent;
+  }
+
+  @media (pointer: coarse) and (forced-colors: none) {
+    :host(:disabled) [part="field"] {
+      --_small-fill: var(--pl-color-muted-disabled);
+      --_small-edge: 0 0 0 1px var(--pl-color-border);
+    }
+
+    :host([size="sm"]:not([data-grouped])) [part="field"] {
+      position: relative;
+      isolation: isolate;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    :host([size="sm"]:not([data-grouped])) [part="field"]::before {
+      content: "";
+      position: absolute;
+      inset: calc((var(--_h) - var(--pl-visual-sm)) / 2) 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      backdrop-filter: var(--pl-lens,) var(--pl-material-control-filter);
+      background: var(--_small-fill, var(--pl-material-field));
+      box-shadow: var(
+        --_small-edge,
+        var(--pl-material-edge),
+        0 0 0 1px var(--_edge)
+      );
+    }
   }
 
   @media (forced-colors: active) {

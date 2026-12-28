@@ -2,7 +2,7 @@
   source: https://developer.apple.com/design/human-interface-guidelines/accessibility
   rule: Text and icons can be enlarged to at least 200 percent without clipping or overlap.
   check: automated
-  pending: Zoom checks measure horizontal overflow without verifying that meaningful icons grow or detecting overlapping elements.
+  test: src/hig.e2e.ts > icons and labels scale together without clipping or overlap at 200 percent
   layer: components
 - id: accessibility/2
   source: https://developer.apple.com/design/human-interface-guidelines/accessibility
@@ -25,7 +25,7 @@
   source: https://developer.apple.com/design/human-interface-guidelines/accessibility
   rule: Every control is at least 44 by 44 CSS pixels to hit, with room between neighbors, on coarse pointers.
   check: automated
-  pending: The wide-screen probe in src/behaviors/interaction.e2e.ts verifies one 44-by-44 touch target. Calendar days can be narrower in small containers, and adjacent target spacing remains unmeasured.
+  test: src/behaviors/interaction.e2e.ts > calendar targets keep 44 pixels and separation in narrow containers
   layer: behaviors
 - id: accessibility/6
   source: https://developer.apple.com/design/human-interface-guidelines/accessibility
@@ -42,7 +42,7 @@
   source: https://developer.apple.com/design/human-interface-guidelines/accessibility
   rule: Every control exposes a name, role and state that a screen reader can announce.
   check: automated
-  pending: Per-component screen reader and role tests exist, but they do not establish coverage for every control and state.
+  test: src/hig.e2e.ts > controls retain their role and name while keyboard actions change state
   layer: components
 - id: accessibility/9
   source: https://developer.apple.com/design/human-interface-guidelines/accessibility
@@ -53,5 +53,5 @@
   source: https://developer.apple.com/design/human-interface-guidelines/accessibility
   rule: Fast or blinking animation is avoided, and the reduced-motion preference is honored.
   check: automated
-  pending: Reduced-motion tests exist, but there is no check for flashing or high-frequency animation across components.
+  test: scripts/hig-check.coverage.test.ts > repeating animations avoid rapid cycles and flashing keyframes
   layer: behaviors
