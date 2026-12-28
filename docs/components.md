@@ -3275,7 +3275,7 @@ Related symbol items, such as icon-only buttons with an `aria-label`, on one sha
 
 ### `<pl-toolbar>`
 
-A bar of controls with one tab stop and arrow-key navigation. A `<pl-input type="search">` takes the toolbar's material; give it the `size` of the toolbar. Inside it the caret keys edit the text, and an arrow at the edge of the text moves on to the next item. For a Back or Close item, import `backGlyph` or `closeGlyph` from `purrlucent` and slot it into an icon `pl-button` with an `aria-label`. The Back chevron points left; mirror it with `scaleX(-1)` under right-to-left.
+A bar of controls with one tab stop and arrow-key navigation. A `<pl-input type="search">` takes the toolbar's material; give it the `size` of the toolbar. Inside it the caret keys edit the text, and an arrow at the edge of the text moves on to the next item. For a Back or Close item, import `backGlyph` or `closeGlyph` from `purrlucent` and slot it into an icon `pl-button` with an `aria-label`. The Back chevron automatically mirrors in right-to-left layouts.
 
 | Attribute  | Type           | Default | Description                                                            |
 | ---------- | -------------- | ------- | ---------------------------------------------------------------------- |

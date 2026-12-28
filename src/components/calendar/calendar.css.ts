@@ -16,7 +16,8 @@ export const calendarStyles = css`
     max-inline-size: 100%;
     min-inline-size: 0;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -34,7 +35,7 @@ export const calendarStyles = css`
   [part="title"] {
     flex: 1;
     min-inline-size: 0;
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
     text-align: center;
     overflow-wrap: anywhere;
   }
@@ -94,11 +95,28 @@ export const calendarStyles = css`
     inline-size: 100%;
   }
 
+  /* Keep the header stationary and allow local scrolling on narrow phones.
+     The grid's roving tab stop brings each focused day into view. */
+  @media (pointer: coarse) {
+    .days {
+      overflow-x: auto;
+    }
+
+    [part="grid"] {
+      border-spacing: 1px;
+      min-inline-size: calc(7 * var(--pl-touch-min) + 8 * 1px);
+    }
+
+    [part="day"]:focus-visible {
+      outline-offset: calc(-1 * var(--pl-ring-width));
+    }
+  }
+
   [part="weekday"] {
     padding: 0 0 var(--pl-space-1);
     color: var(--pl-color-muted-foreground);
     font-size: var(--pl-text-xs);
-    font-weight: 400;
+    font-weight: var(--pl-weight-regular);
     text-align: center;
     overflow-wrap: anywhere;
   }
@@ -133,7 +151,7 @@ export const calendarStyles = css`
 
   [part="day"][aria-current="date"] {
     color: var(--pl-color-accent-text);
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   [part="day"][aria-selected="true"] {

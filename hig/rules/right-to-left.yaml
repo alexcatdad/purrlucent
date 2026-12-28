@@ -18,7 +18,7 @@
   source: https://developer.apple.com/design/human-interface-guidelines/right-to-left
   rule: Progress and sequence controls such as sliders and back buttons mirror.
   check: automated
-  pending: Progress indicators and sliders have tests. The exported Back glyph leaves mirroring to its caller.
+  test: src/components/toolbar/toolbar.e2e.ts > the exported Back chevron follows direction changes without caller styles
   layer: components
 - id: right-to-left/5
   source: https://developer.apple.com/design/human-interface-guidelines/right-to-left

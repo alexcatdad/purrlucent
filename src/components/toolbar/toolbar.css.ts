@@ -18,7 +18,8 @@ export const toolbarStyles = css`
     position: relative;
     min-block-size: var(--_bar);
     padding: calc((var(--_bar) - var(--_ctl)) / 2) var(--pl-space-3);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([size="md"]) {
@@ -155,7 +156,8 @@ export const toolbarTitleStyles = css`
     margin-block: calc(var(--_clip) * -1);
     overflow: hidden;
     text-overflow: ellipsis;
-    font: 700 var(--pl-text-lg) / var(--pl-text-lg) var(--pl-font-sans);
+    font: var(--pl-weight-bold) var(--pl-text-lg) / var(--pl-text-lg)
+      var(--pl-font-sans);
   }
 
   /* Primary label color: the subtitle sits over scrolling content, where the
@@ -165,7 +167,8 @@ export const toolbarTitleStyles = css`
     max-inline-size: 100%;
     overflow: hidden;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-xs) / var(--pl-leading-tight) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-xs) / var(--pl-leading-tight)
+      var(--pl-font-sans);
   }
 
   /* A block box reports its own width in every engine; an inline one does not. */

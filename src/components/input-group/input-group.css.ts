@@ -29,7 +29,8 @@ export const inputGroupStyles = css`
     min-inline-size: min-content;
     max-inline-size: 100%;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {

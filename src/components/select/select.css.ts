@@ -20,7 +20,8 @@ export const selectStyles = css`
     inline-size: calc(var(--pl-spacing) * 40);
     vertical-align: middle;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -68,7 +69,8 @@ export const selectStyles = css`
     backdrop-filter: var(--pl-lens,) var(--pl-material-control-filter);
     box-shadow: var(--pl-material-edge);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     text-align: start;
     cursor: var(--pl-cursor-interactive);
     transition:
@@ -79,23 +81,27 @@ export const selectStyles = css`
   /* Increased contrast outlines the trigger instead of lighting its edge. */
   @media (prefers-contrast: more) {
     [part="trigger"] {
+      --_small-edge: var(--pl-boundary);
       box-shadow: var(--pl-boundary);
     }
   }
 
   @media (hover: hover) {
     [part="trigger"]:hover {
+      --_small-fill: var(--_face-hover);
       background: var(--_face-hover);
     }
   }
 
   [part="trigger"]:active,
   [part="trigger"][aria-expanded="true"] {
+    --_small-fill: var(--_face-pressed);
     background: var(--_face-pressed);
   }
 
   [part="trigger"][aria-disabled="true"] {
     cursor: var(--pl-cursor-disabled);
+    --_small-fill: var(--pl-color-secondary-disabled);
     background: var(--pl-color-secondary-disabled);
     color: var(--pl-color-disabled-foreground);
   }
@@ -132,6 +138,28 @@ export const selectStyles = css`
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  @media (pointer: coarse) and (forced-colors: none) {
+    :host([size="sm"]:not([data-grouped])) [part="trigger"] {
+      position: relative;
+      isolation: isolate;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    :host([size="sm"]:not([data-grouped])) [part="trigger"]::before {
+      content: "";
+      position: absolute;
+      inset: calc((var(--_size) - var(--pl-visual-sm)) / 2) 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      backdrop-filter: var(--pl-lens,) var(--pl-material-control-filter);
+      background: var(--_small-fill, var(--_face));
+      box-shadow: var(--_small-edge, var(--pl-material-edge));
+    }
   }
 
   @media (forced-colors: active) {
@@ -183,7 +211,8 @@ export const listboxStyles = css`
     backdrop-filter: var(--pl-lens,) var(--pl-material-panel-filter);
     box-shadow: var(--pl-material-edge), var(--pl-elevation-panel);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     transition: opacity var(--pl-duration) var(--pl-ease-out);
   }
 

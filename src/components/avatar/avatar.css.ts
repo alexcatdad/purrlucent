@@ -21,7 +21,7 @@ export const avatarStyles = css`
     color: var(--pl-color-foreground);
     font-family: var(--pl-font-sans);
     font-size: calc(var(--_s) * 0.4);
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
     line-height: 1;
     user-select: none;
   }

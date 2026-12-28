@@ -14,6 +14,11 @@
 }
 
 @layer pl.tokens {
+  /* Standalone backGlyph in light DOM. Component shadows style their own SVGs. */
+  :dir(rtl) > svg[data-pl-back] {
+    transform: scaleX(-1);
+  }
+
   :root {
     color-scheme: light dark;
 
@@ -43,9 +48,17 @@
        a dark page it is the pink lifted toward white. */
     --pl-color-accent: var(--pl-color-hot-pink);
     --pl-color-accent-text: light-dark(
-      oklch(from var(--pl-color-hot-pink) 48% c h),
+      color-mix(in srgb, var(--pl-color-hot-pink) 60%, black),
       color-mix(in srgb, var(--pl-color-hot-pink), white 45%)
     );
+
+    @supports (color: oklch(from red l c h)) {
+      --pl-color-accent-text: light-dark(
+        oklch(from var(--pl-color-hot-pink) 48% c h),
+        color-mix(in srgb, var(--pl-color-hot-pink), white 45%)
+      );
+    }
+
     --pl-color-destructive: color-mix(in srgb, var(--pl-color-red) 90%, black);
     --pl-color-destructive-text: light-dark(
       color-mix(in srgb, var(--pl-color-red) 62%, black),
@@ -81,9 +94,17 @@
       transparent
     );
     --pl-color-accent-mark: light-dark(
-      oklch(from var(--pl-color-hot-pink) 57% c h),
+      color-mix(in srgb, var(--pl-color-hot-pink) 74%, black),
       var(--pl-color-hot-pink)
     );
+
+    @supports (color: oklch(from red l c h)) {
+      --pl-color-accent-mark: light-dark(
+        oklch(from var(--pl-color-hot-pink) 57% c h),
+        var(--pl-color-hot-pink)
+      );
+    }
+
     --pl-color-success-mark: light-dark(
       var(--pl-color-sea-green),
       color-mix(in srgb, var(--pl-color-sea-green), white 30%)
@@ -254,8 +275,8 @@
     --pl-popover-max-inline-size: calc(var(--pl-spacing) * 45);
     --pl-tooltip-max-inline-size: calc(var(--pl-spacing) * 60);
     --pl-tooltip-open-delay: 560ms;
-    --pl-table-header-weight: 600;
-    --pl-table-link-weight: 600;
+    --pl-table-header-weight: var(--pl-weight-semibold);
+    --pl-table-link-weight: var(--pl-weight-semibold);
     --pl-indent: var(--pl-space-4);
     --pl-ring-width: calc(var(--pl-spacing) / 2);
     --pl-ring-offset: calc(var(--pl-ring-width) / 2);
@@ -265,6 +286,10 @@
     --pl-duration: 200ms;
     --pl-duration-slow: 280ms;
     --pl-ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --pl-weight-regular: 400;
+    --pl-weight-medium: 500;
+    --pl-weight-semibold: 600;
+    --pl-weight-bold: 700;
     --pl-text-xs: 0.75rem;
     --pl-text-sm: 0.8125rem;
 
@@ -305,9 +330,17 @@
         var(--pl-color-paper)
       );
       --pl-color-accent-text: light-dark(
-        oklch(from var(--pl-color-hot-pink) 40% c h),
+        color-mix(in srgb, var(--pl-color-hot-pink) 45%, black),
         color-mix(in srgb, var(--pl-color-hot-pink), white 70%)
       );
+
+      @supports (color: oklch(from red l c h)) {
+        --pl-color-accent-text: light-dark(
+          oklch(from var(--pl-color-hot-pink) 40% c h),
+          color-mix(in srgb, var(--pl-color-hot-pink), white 70%)
+        );
+      }
+
       --pl-color-frame: var(--pl-color-border);
       --pl-color-destructive: color-mix(
         in srgb,
@@ -448,6 +481,7 @@
 
     :root {
       --pl-radius-control: calc(var(--pl-spacing) * 3);
+      --pl-text-base: 1.0625rem;
       --pl-text-field: max(1rem, var(--pl-text-sm));
     }
   }
@@ -493,9 +527,17 @@
        backdrop, and on every solid ground. They follow the app's accent.
        Increased contrast gives them its own ring and selection colors. */
     --pl-material-ring: light-dark(
-      oklch(from var(--pl-color-accent) 26% c h),
-      oklch(from var(--pl-color-accent) 92% c h)
+      color-mix(in srgb, var(--pl-color-accent) 28%, black),
+      color-mix(in srgb, var(--pl-color-accent) 20%, white)
     );
+
+    @supports (color: oklch(from red l c h)) {
+      --pl-material-ring: light-dark(
+        oklch(from var(--pl-color-accent) 26% c h),
+        oklch(from var(--pl-color-accent) 92% c h)
+      );
+    }
+
     --pl-material-selected: var(--pl-material-ring);
 
     /* The text on the glass selection: white on the deepened fill in light,

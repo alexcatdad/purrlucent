@@ -33,5 +33,5 @@
   source: https://developer.apple.com/design/human-interface-guidelines/dark-mode
   rule: Text uses the label color tokens that adapt to each appearance.
   check: automated
-  pending: Token and rendered contrast are checked separately, but the rendered text checks do not verify which token a component uses.
+  test: scripts/hig-check.coverage.test.ts > component text uses adaptive label tokens or system colors
   layer: components

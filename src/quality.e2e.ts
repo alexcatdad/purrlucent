@@ -65,6 +65,17 @@ for (const id of stories)
         reducedMotion: "reduce",
       });
       await show(page, id);
+      // Check every rendered story, including popups mounted outside the canvas.
+      // State transitions are exercised separately in hig.e2e.ts.
+      const tree = await page.locator("body").ariaSnapshot();
+      const unnamed = tree
+        .split("\n")
+        .filter((line) =>
+          /^\s*- (?:button|checkbox|combobox|link|menuitem(?:checkbox|radio)?|radio|searchbox|slider|spinbutton|switch|tab|textbox|treeitem)(?:$|:| \[)/.test(
+            line,
+          ),
+        );
+      expect.soft(unnamed, id).toEqual([]);
       for (const theme of ["light", "dark"] as const) {
         await page.emulateMedia({
           colorScheme: theme,

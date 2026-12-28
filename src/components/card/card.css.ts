@@ -18,7 +18,8 @@ export const cardStyles = css`
     border: 1px solid var(--pl-color-frame);
     border-radius: var(--pl-radius-control);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     overflow: clip;
     padding: var(--pl-space-4);
   }
@@ -55,7 +56,7 @@ export const cardStyles = css`
 
   slot[name="title"] {
     grid-area: title;
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
     font-size: var(--pl-text-base);
     line-height: var(--pl-leading-body);
   }

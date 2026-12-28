@@ -24,7 +24,8 @@ export const buttonStyles = css`
     padding: var(--pl-space-1) var(--pl-pad-control);
     border-radius: var(--pl-radius-control);
     color: var(--_fg);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     text-align: center;
     cursor: var(--pl-cursor-interactive);
     user-select: none;
@@ -68,6 +69,10 @@ export const buttonStyles = css`
     block-size: var(--pl-icon-md);
   }
 
+  :host(:dir(rtl)) ::slotted(svg[data-pl-back]) {
+    transform: scaleX(-1);
+  }
+
   /* The busy spinner follows the label colour on every variant. */
   pl-spinner {
     --pl-color-selected: currentColor;
@@ -88,6 +93,17 @@ export const buttonStyles = css`
     padding: var(--pl-space-1) var(--pl-space-2);
     font-size: var(--pl-text-xs);
     line-height: var(--pl-leading-tight);
+  }
+
+  /* Grow the hit box without stretching the small button face. */
+  @media (pointer: coarse) {
+    :host([size="sm"])::before {
+      inset-block: calc((var(--_size) - var(--pl-visual-sm)) / 2);
+    }
+
+    :host([size="sm"][icon])::before {
+      inset-inline: calc((var(--_size) - var(--pl-visual-sm)) / 2);
+    }
   }
 
   :host([size="sm"]) ::slotted(svg),

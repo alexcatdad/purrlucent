@@ -156,8 +156,7 @@ customElements.define("pl-toolbar-group", PlToolbarGroup);
  *
  * For a Back or Close item, import `backGlyph` or `closeGlyph` from
  * `purrlucent` and slot it into an icon `pl-button` with an `aria-label`.
- * The Back chevron points left; mirror it with `scaleX(-1)` under
- * right-to-left.
+ * The Back chevron automatically mirrors in right-to-left layouts.
  *
  * @slot - Controls, `pl-toolbar-group`s, `pl-toolbar-separator`s, `pl-toolbar-spacer`s and a `pl-toolbar-title`. At most one control may be prominent (`variant="primary"`), and it goes last.
  * @csspart items - The row that lays out the slotted controls.

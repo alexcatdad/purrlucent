@@ -4,7 +4,8 @@ export const timelineStyles = css`
   :host {
     display: block;
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -24,7 +25,8 @@ export const eventStyles = css`
     grid-template-columns: var(--pl-space-4) minmax(0, 1fr);
     gap: var(--pl-space-2);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -74,7 +76,7 @@ export const eventStyles = css`
   }
 
   [part="heading"] {
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
   }
 
   @media (forced-colors: active) {

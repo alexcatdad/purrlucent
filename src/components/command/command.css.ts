@@ -132,7 +132,7 @@ export const groupStyles = css`
     min-block-size: var(--pl-size-row);
     padding-inline: var(--pl-pad-item);
     color: var(--pl-color-muted-foreground);
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
     overflow-wrap: anywhere;
   }
 

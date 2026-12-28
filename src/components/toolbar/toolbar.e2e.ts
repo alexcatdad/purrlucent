@@ -916,3 +916,17 @@ test.describe("link buttons", () => {
     await expectAccessible(await openStory(page, "links"));
   });
 });
+
+test("the exported Back chevron follows direction changes without caller styles", async ({
+  page,
+}) => {
+  const root = await openStory(page, "links");
+  const glyph = root.locator("#back svg[data-pl-back]");
+  for (const dir of ["ltr", "rtl", "ltr"]) {
+    await root.evaluate((el, value) => el.setAttribute("dir", value), dir);
+    await expect(glyph).toHaveCSS(
+      "transform",
+      dir === "rtl" ? "matrix(-1, 0, 0, 1, 0, 0)" : "none",
+    );
+  }
+});

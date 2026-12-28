@@ -39,7 +39,7 @@
   source: https://developer.apple.com/design/human-interface-guidelines/color
   rule: Wide-gamut colors have an sRGB fallback that stays distinguishable.
   check: automated
-  pending: Contrast tests exercise resolved tokens but do not verify an sRGB fallback for the relative OKLCH values.
+  test: src/hig.e2e.ts > sRGB fallbacks keep text and marks distinct without relative colors
   layer: tokens
 - id: color/9
   source: https://developer.apple.com/design/human-interface-guidelines/color

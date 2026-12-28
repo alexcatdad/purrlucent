@@ -27,7 +27,8 @@ export const fabStyles = css`
     background-color: var(--pl-color-accent);
     color: var(--pl-color-accent-foreground);
     box-shadow: var(--pl-shadow-lg);
-    font: 600 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-semibold) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     text-align: center;
     overflow-wrap: anywhere;
     cursor: var(--pl-cursor-interactive);

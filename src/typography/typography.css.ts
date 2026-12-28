@@ -19,7 +19,7 @@ export const proseStyles = css`
     color: var(--pl-color-foreground);
     font-family: var(--pl-font-sans);
     font-size: var(--pl-text-base);
-    font-weight: 400;
+    font-weight: var(--pl-weight-regular);
     line-height: var(--pl-leading-body);
     overflow-wrap: break-word;
   }
@@ -35,7 +35,7 @@ export const proseStyles = css`
   .pl-prose :is(h1, h2, h3, h4) {
     margin-block: var(--pl-space-6) var(--pl-space-2);
     color: var(--pl-color-foreground);
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
     text-wrap: balance;
   }
 
@@ -55,7 +55,7 @@ export const proseStyles = css`
   }
 
   .pl-prose h4 {
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   .pl-prose p {
@@ -112,7 +112,7 @@ export const proseStyles = css`
   }
 
   .pl-prose th {
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   .pl-prose hr {
@@ -124,7 +124,7 @@ export const proseStyles = css`
   .pl-prose :is(h5, h6) {
     margin-block: var(--pl-space-4) var(--pl-space-1);
     font-size: var(--pl-text-base);
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
     line-height: var(--pl-leading-body);
   }
 
@@ -143,7 +143,7 @@ export const proseStyles = css`
   }
 
   .pl-prose :is(strong, b) {
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   .pl-prose :is(em, i, cite) {
@@ -201,7 +201,7 @@ export const proseStyles = css`
     border-radius: var(--pl-radius-control);
     background-color: var(--pl-color-muted-2);
     color: var(--pl-color-foreground);
-    font: 500 var(--pl-text-xs) /
+    font: var(--pl-weight-medium) var(--pl-text-xs) /
       calc(var(--pl-leading-normal) + var(--pl-space-1)) var(--pl-font-sans);
     text-align: center;
     white-space: nowrap;
@@ -213,7 +213,7 @@ export const proseStyles = css`
   }
 
   .pl-prose dt {
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   .pl-prose dd {
@@ -286,7 +286,7 @@ export const proseStyles = css`
     align-items: center;
     gap: var(--pl-gap-icon);
     min-block-size: var(--pl-size-hit-min);
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
     list-style: none;
     cursor: var(--pl-cursor-interactive);
   }

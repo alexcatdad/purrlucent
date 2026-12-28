@@ -54,3 +54,73 @@ test("the pressed state is visible while the pointer is down", async ({
   await page.mouse.up();
   expect(await face()).toBe(resting);
 });
+
+test.describe("touch sizing", () => {
+  test.use({ hasTouch: true });
+
+  test("small controls preserve their faces inside larger touch targets", async ({
+    page,
+  }) => {
+    for (const [id, selector] of [
+      ["actions-button--sizes", "pl-button[size=sm][icon]"],
+      ["forms-input--sizes", "pl-input[size=sm] [part=field]"],
+      ["forms-select--sizes", "pl-select[size=sm] [part=trigger]"],
+    ] as const) {
+      const root = await gotoStory(page, id);
+      const target = root.locator(selector);
+      for (const [density, expected] of [
+        ["compact", 24],
+        ["comfortable", 32],
+      ] as const) {
+        await root.evaluate(
+          (el, value) => el.setAttribute("data-pl-density", value),
+          density,
+        );
+        const metrics = await target.evaluate((el) => {
+          const rect = el.getBoundingClientRect();
+          const face = getComputedStyle(el, "::before");
+          return [
+            rect.height,
+            rect.height - parseFloat(face.top) - parseFloat(face.bottom),
+          ];
+        });
+        expect(metrics, selector).toEqual([44, expected]);
+      }
+    }
+  });
+
+  test("calendar targets keep 44 pixels and separation in narrow containers", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 680 });
+    for (const name of ["default", "rtl"]) {
+      const root = await gotoStory(page, "forms-calendar--" + name);
+      const cells = root.locator("[part=day], [part=nav]");
+      await expect(cells).toHaveCount(32);
+      const boxes = await cells.evaluateAll((els) =>
+        els.map((el) => el.getBoundingClientRect().toJSON()),
+      );
+      for (const [i, a] of boxes.entries()) {
+        expect(Math.min(a.width, a.height)).toBeGreaterThanOrEqual(44);
+        for (const b of boxes.slice(i + 1)) {
+          expect(
+            Math.max(
+              a.left - b.right,
+              b.left - a.right,
+              a.top - b.bottom,
+              b.top - a.bottom,
+            ),
+          ).toBeGreaterThan(0);
+        }
+      }
+      const day = root.locator('[data-date="2026-11-18"]');
+      await day.focus();
+      for (const key of ["End", "Home"]) {
+        await page.keyboard.press(key);
+        await expect(root.locator("[part=day]:focus")).toBeInViewport({
+          ratio: 0.99,
+        });
+      }
+    }
+  });
+});

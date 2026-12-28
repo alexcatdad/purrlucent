@@ -509,14 +509,17 @@ test.describe("coarse pointer at 320 pixels", () => {
   test.use({ viewport: { width: 320, height: 640 }, hasTouch: true });
 
   for (const name of ["default", "rtl"]) {
-    test(`all seven columns fit in ${name}`, async ({ page }) => {
+    test(`all seven columns are reachable in ${name}`, async ({ page }) => {
       await gotoStory(page, story(name));
       const grid = page.getByRole("grid");
-      await expect(grid).toBeInViewport({ ratio: 1 });
+      const host = page.locator("#calendar");
+      expect(
+        await host.evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeLessThanOrEqual(1);
       await expect(grid.getByRole("columnheader")).toHaveCount(7);
       const saturday = day(page, "2026-11-07");
       const box = (await saturday.boundingBox())!;
-      expect(box.width).toBeGreaterThanOrEqual(24);
+      expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.height).toBeGreaterThanOrEqual(44);
       await saturday.tap();
       await expect(page.locator("#calendar")).toHaveJSProperty(

@@ -47,7 +47,8 @@ export const toastStyles = css`
     grid-template-areas:
       "icon text close"
       ". actions actions";
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     transition:
       opacity var(--pl-duration-slow) var(--pl-ease-out),
       transform var(--pl-duration-slow)
@@ -117,7 +118,7 @@ export const toastStyles = css`
 
   [part="title"] {
     color: var(--_title);
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
   }
 
   /* Block, so an inline title (a strong) has a client width in every engine. */

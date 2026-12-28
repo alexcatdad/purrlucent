@@ -21,7 +21,8 @@ export const bubbleStyles = css`
     box-sizing: border-box;
     inline-size: fit-content;
     max-inline-size: var(--pl-bubble-max-inline-size);
-    font: 400 var(--pl-text-base) / var(--pl-leading-body) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-base) / var(--pl-leading-body)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -227,7 +228,8 @@ export const reactionsStyles = css`
     border-radius: var(--pl-radius-full);
     background: var(--pl-color-background);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {

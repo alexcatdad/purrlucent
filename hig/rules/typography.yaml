@@ -2,7 +2,7 @@
   source: https://developer.apple.com/design/human-interface-guidelines/typography
   rule: Body text is at least 13 CSS pixels on desktop and 17 on touch devices, and nothing is below 10 or 11.
   check: automated
-  pending: The body token is 16 CSS pixels at the default root size on both fine and coarse pointers.
+  test: src/typography/typography.e2e.ts > body text reaches 17 pixels on touch screens
   layer: tokens
 - id: typography/2
   source: https://developer.apple.com/design/human-interface-guidelines/typography
@@ -25,13 +25,13 @@
   source: https://developer.apple.com/design/human-interface-guidelines/typography
   rule: A named set of text styles carries size, weight and line height, and components use those styles.
   check: automated
-  pending: Size and line-height tokens exist, but component weights are often authored in the component itself.
+  test: scripts/hig-check.coverage.test.ts > component fonts use shared weights and type metrics
   layer: tokens
 - id: typography/6
   source: https://developer.apple.com/design/human-interface-guidelines/typography
   rule: Layouts adapt to every text size, with little truncation and no overlapping.
   check: automated
-  pending: Existing zoom tests check horizontal overflow without measuring text overlap or truncation.
+  test: src/hig.e2e.ts > enlarged prose stays readable without truncation or overlapping blocks
   layer: components
 - id: typography/7
   source: https://developer.apple.com/design/human-interface-guidelines/typography

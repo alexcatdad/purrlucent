@@ -5,7 +5,8 @@ export const fieldsetStyles = css`
     display: grid;
     gap: var(--pl-space-1);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -22,7 +23,7 @@ export const fieldsetStyles = css`
   [part="legend"] {
     font-size: var(--pl-text-base);
     line-height: var(--pl-leading-body);
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
     overflow-wrap: anywhere;
   }
 

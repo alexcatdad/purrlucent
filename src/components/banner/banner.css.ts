@@ -17,7 +17,8 @@ export const bannerStyles = css`
       "icon text close"
       ". actions actions";
     max-inline-size: calc(var(--pl-spacing) * 86);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     transition: opacity var(--pl-duration-slow) var(--pl-ease-out);
   }
 
@@ -78,7 +79,7 @@ export const bannerStyles = css`
 
   [part="title"] {
     color: var(--_title);
-    font-weight: 700;
+    font-weight: var(--pl-weight-bold);
   }
 
   /* Block, so an inline title (a strong) has a client width in every engine. */

@@ -8,7 +8,8 @@ export const breadcrumbStyles = css`
     background: var(--pl-material-capsule-strong);
     backdrop-filter: var(--pl-lens,) var(--pl-material-bar-filter);
     box-shadow: var(--pl-material-edge);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -88,7 +89,7 @@ export const breadcrumbItemStyles = css`
   }
 
   :host([current]) [part="link"] {
-    font-weight: 600;
+    font-weight: var(--pl-weight-semibold);
   }
 
   /* A decorative chevron; it points the other way under right-to-left. */

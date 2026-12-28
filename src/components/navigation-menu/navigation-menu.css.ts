@@ -10,7 +10,8 @@ import { css } from "lit";
 export const navigationMenuStyles = css`
   :host {
     padding: var(--pl-space-1) var(--pl-space-3);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
   }
 
   :host([hidden]) {
@@ -116,7 +117,8 @@ export const itemStyles = css`
     backdrop-filter: var(--pl-lens,) var(--pl-material-panel-filter);
     box-shadow: var(--pl-material-edge), var(--pl-elevation-panel);
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     transition: opacity var(--pl-duration) var(--pl-ease-out);
   }
 

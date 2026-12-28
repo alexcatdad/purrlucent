@@ -29,7 +29,8 @@ export const switchStyles = css`
     min-block-size: var(--_hit);
     padding-block: max(0px, calc((var(--_hit) - var(--_row)) / 2));
     color: var(--pl-color-foreground);
-    font: 400 var(--pl-text-sm) / var(--pl-leading-normal) var(--pl-font-sans);
+    font: var(--pl-weight-regular) var(--pl-text-sm) / var(--pl-leading-normal)
+      var(--pl-font-sans);
     cursor: var(--pl-cursor-interactive);
   }
 
