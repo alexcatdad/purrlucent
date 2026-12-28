@@ -1,0 +1,28 @@
+{
+  "components": {
+    "text-icon": {
+      "id": "text-icon",
+      "name": "pl-icon",
+      "path": "./src/components/icon/icon.stories.ts",
+      "stories": {
+        "text-icon--default": {
+          "id": "text-icon--default",
+          "name": "Default",
+          "snippet": "html`<pl-icon name=\"back\"></pl-icon> Back\n<pl-icon name=\"success\" label=\"Saved\" size=\"lg\"></pl-icon>\n<pl-icon label=\"Add\"\n  ><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\">\n    <path d=\"M12 4v16M4 12h16\" /></svg\n></pl-icon>`",
+          "template": [
+            "html`<pl-icon name=\"back\"></pl-icon> Back\n<pl-icon name=\"success\" label=\"Saved\" size=\"lg\"></pl-icon>\n<pl-icon label=\"Add\"\n  ><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\">\n    <path d=\"M12 4v16M4 12h16\" /></svg\n></pl-icon>`"
+          ]
+        },
+        "text-icon--rtl": {
+          "id": "text-icon--rtl",
+          "name": "Rtl",
+          "snippet": "html`<pl-icon name=\"back\"></pl-icon> Back\n<pl-icon name=\"success\" label=\"Saved\" size=\"lg\"></pl-icon>\n<pl-icon label=\"Add\"\n  ><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\">\n    <path d=\"M12 4v16M4 12h16\" /></svg\n></pl-icon>`",
+          "template": [
+            "html`<pl-icon name=\"back\"></pl-icon> Back\n<pl-icon name=\"success\" label=\"Saved\" size=\"lg\"></pl-icon>\n<pl-icon label=\"Add\"\n  ><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\">\n    <path d=\"M12 4v16M4 12h16\" /></svg\n></pl-icon>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

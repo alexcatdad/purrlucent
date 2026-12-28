@@ -1,0 +1,519 @@
+{
+  "components": {
+    "navigation-pagination": {
+      "id": "navigation-pagination",
+      "name": "pl-pagination",
+      "path": "./src/components/pagination/pagination.stories.ts",
+      "description": "Previous and next buttons and numbered pages for moving through an ordered\nlist of pages. The first and last page always show; pages in between give\nway to an ellipsis, so a long range stays seven items wide. The current page\nis marked `aria-current=\"page\"` and filled.\n\nThe host is a `navigation` landmark named by `label`; give each pagination\non a page its own `label`. Without `href-template` the items are buttons\nand the app reacts to `pl-change`. With it they are links, so each page has\nan address; `pl-change` still fires on a plain click, and a click with a\nmodifier key (open in a new tab) changes nothing. At the first page Previous\nis disabled, and at the last page Next is.\n\nUse it only for pages in a sequence. For a few peer views use\n`pl-toggle-group`; for a large hierarchy use `pl-sidebar`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The user chose another page. `detail.page` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ page: number }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ page: number }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After pl-change, as a native control fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After input, as a native control fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "list-part": {
+          "name": "list",
+          "description": "The list of items.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "previous-part": {
+          "name": "previous",
+          "description": "The Previous button or link.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "next-part": {
+          "name": "next",
+          "description": "The Next button or link.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "page-part": {
+          "name": "page",
+          "description": "A page button or link.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "current-part": {
+          "name": "current",
+          "description": "The current page, besides `page`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "gap-part": {
+          "name": "gap",
+          "description": "An ellipsis.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "hrefTemplate": {
+          "name": "hrefTemplate",
+          "description": "Makes the pages links. `{page}` is replaced by the page number, as in `/posts?page={page}`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "previousLabel": {
+          "name": "previousLabel",
+          "description": "The accessible name of the Previous button. Defaults to the page language's text (see `setMessages`), in English \"Previous page\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "nextLabel": {
+          "name": "nextLabel",
+          "description": "The accessible name of the Next button. Defaults to the page language's text (see `setMessages`), in English \"Next page\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "page": {
+          "name": "page",
+          "description": "The current page, from 1 to `total`. Defaults to 1; a value out of range is clamped.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "attributes"
+          }
+        },
+        "total": {
+          "name": "total",
+          "description": "The number of pages. Defaults to 1.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the landmark. Defaults to the page language's text (see `setMessages`), in English \"Pagination\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "href-template": {
+          "name": "href-template",
+          "description": "Makes the pages links. `{page}` is replaced by the page number, as in `/posts?page={page}`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "previous-label": {
+          "name": "previous-label",
+          "description": "The accessible name of the Previous button. Defaults to the page language's text (see `setMessages`), in English \"Previous page\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "next-label": {
+          "name": "next-label",
+          "description": "The accessible name of the Next button. Defaults to the page language's text (see `setMessages`), in English \"Next page\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlPaginationAttributes = {\n  /** The current page, from 1 to `total`. Defaults to 1; a value out of range is clamped. */\n  page?: number = 1;\n  /** The number of pages. Defaults to 1. */\n  total?: number = 1;\n  /** The accessible name of the landmark. Defaults to the page language's text (see `setMessages`), in English \"Pagination\". */\n  label?: string = \"\";\n  /** Makes the pages links. `{page}` is replaced by the page number, as in `/posts?page={page}`. */\n  'href-template'?: string = \"\"; // property: hrefTemplate\n  /** The accessible name of the Previous button. Defaults to the page language's text (see `setMessages`), in English \"Previous page\". */\n  'previous-label'?: string = \"\"; // property: previousLabel\n  /** The accessible name of the Next button. Defaults to the page language's text (see `setMessages`), in English \"Next page\". */\n  'next-label'?: string = \"\"; // property: nextLabel\n}\n```\n\n## Events\n\n```\nexport type PlPaginationEvents = {\n  /** The user chose another page. `detail.page` holds it. */\n  'pl-change': CustomEvent<{ page: number }>;\n  /** After pl-change, as a native control fires it. */\n  input: Event;\n  /** After input, as a native control fires it. */\n  change: Event;\n}\n```\n\n## CSS Parts\n\n- list: The list of items.\n- previous: The Previous button or link.\n- next: The Next button or link.\n- page: A page button or link.\n- current: The current page, besides `page`.\n- gap: An ellipsis.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Previous and next buttons and numbered pages for moving through an ordered\nlist of pages. The first and last page always show; pages in between give\nway to an ellipsis, so a long range stays seven items wide. The current page\nis marked `aria-current=\"page\"` and filled.\n\nThe host is a `navigation` landmark named by `label`; give each pagination\non a page its own `label`. Without `href-template` the items are buttons\nand the app reacts to `pl-change`. With it they are links, so each page has\nan address; `pl-change` still fires on a plain click, and a click with a\nmodifier key (open in a new tab) changes nothing. At the first page Previous\nis disabled, and at the last page Next is.\n\nUse it only for pages in a sequence. For a few peer views use\n`pl-toggle-group`; for a large hierarchy use `pl-sidebar`.",
+          "name": "PlPagination",
+          "cssParts": [
+            {
+              "description": "The list of items.",
+              "name": "list"
+            },
+            {
+              "description": "The Previous button or link.",
+              "name": "previous"
+            },
+            {
+              "description": "The Next button or link.",
+              "name": "next"
+            },
+            {
+              "description": "A page button or link.",
+              "name": "page"
+            },
+            {
+              "description": "The current page, besides `page`.",
+              "name": "current"
+            },
+            {
+              "description": "An ellipsis.",
+              "name": "gap"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "page",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "page",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "total",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hrefTemplate",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "href-template"
+            },
+            {
+              "kind": "field",
+              "name": "previousLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "previous-label"
+            },
+            {
+              "kind": "field",
+              "name": "nextLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "next-label"
+            },
+            {
+              "kind": "method",
+              "name": "#href",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#go",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "Kind"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ],
+              "description": "The user's choice; the native events follow pl-change, as on a native control."
+            },
+            {
+              "kind": "method",
+              "name": "#control",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "Kind"
+                  }
+                },
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "content",
+                  "type": {
+                    "text": "unknown"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string | undefined"
+                  }
+                },
+                {
+                  "name": "off",
+                  "default": "false"
+                },
+                {
+                  "name": "current",
+                  "default": "false"
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-change",
+              "type": {
+                "text": "CustomEvent<{ page: number }>"
+              },
+              "description": "The user chose another page. `detail.page` holds it."
+            },
+            {
+              "description": "After pl-change, as a native control fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After input, as a native control fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page, from 1 to `total`. Defaults to 1; a value out of range is clamped.",
+              "name": "page",
+              "default": "1",
+              "fieldName": "page"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The number of pages. Defaults to 1.",
+              "name": "total",
+              "default": "1",
+              "fieldName": "total"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the landmark. Defaults to the page language's text (see `setMessages`), in English \"Pagination\".",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Makes the pages links. `{page}` is replaced by the page number, as in `/posts?page={page}`.",
+              "name": "href-template",
+              "default": "\"\"",
+              "fieldName": "hrefTemplate"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the Previous button. Defaults to the page language's text (see `setMessages`), in English \"Previous page\".",
+              "name": "previous-label",
+              "default": "\"\"",
+              "fieldName": "previousLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the Next button. Defaults to the page language's text (see `setMessages`), in English \"Next page\".",
+              "name": "next-label",
+              "default": "\"\"",
+              "fieldName": "nextLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-pagination",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

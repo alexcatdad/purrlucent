@@ -1,0 +1,113 @@
+{
+  "components": {
+    "navigation-bottom-navigation": {
+      "id": "navigation-bottom-navigation",
+      "name": "pl-bottom-navigation",
+      "path": "./src/components/bottom-navigation/bottom-navigation.stories.ts",
+      "description": "A bar of links to the main destinations in a view. Give every link a visible\nlabel and mark the current destination with aria-current=\"page\". Keep the\nbar in the page layout so it does not cover the main content.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Native anchors, with visible text and optional decorative icons.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "navigation-part": {
+          "name": "navigation",
+          "description": "The navigation landmark and bar.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The name of this navigation landmark.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlBottomNavigationAttributes = {\n  /** The name of this navigation landmark. */\n  label?: string = \"\";\n}\n```\n\n## Slots\n\n- default: Native anchors, with visible text and optional decorative icons.\n\n## CSS Parts\n\n- navigation: The navigation landmark and bar.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A bar of links to the main destinations in a view. Give every link a visible\nlabel and mark the current destination with aria-current=\"page\". Keep the\nbar in the page layout so it does not cover the main content.",
+          "name": "PlBottomNavigation",
+          "cssParts": [
+            {
+              "description": "The navigation landmark and bar.",
+              "name": "navigation"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Native anchors, with visible text and optional decorative icons.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "method",
+              "name": "#revealLink",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of this navigation landmark.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-bottom-navigation",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

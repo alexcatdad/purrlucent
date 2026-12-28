@@ -1,0 +1,226 @@
+{
+  "components": {
+    "data-table": {
+      "id": "data-table",
+      "name": "pl-table",
+      "path": "./src/components/table/table.stories.ts",
+      "stories": {
+        "data-table--playground": {
+          "id": "data-table--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-table ?striped=${undefined}>${table(undefined)}</pl-table>`",
+          "template": [
+            "html`<pl-table ?striped=${",
+            {
+              "kind": "code",
+              "arg": "striped",
+              "text": "undefined"
+            },
+            "}>${table(",
+            {
+              "kind": "code",
+              "arg": "caption",
+              "text": "undefined"
+            },
+            ")}</pl-table>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ caption: \"Pioneers\", striped: false })` could not be resolved statically."
+        },
+        "data-table--default": {
+          "id": "data-table--default",
+          "name": "Default",
+          "snippet": "html`<pl-table id=\"control\">${table()}</pl-table>`",
+          "template": [
+            "html`<pl-table id=\"control\">${table()}</pl-table>`"
+          ],
+          "description": "The caption names the table, and the table keeps its native semantics."
+        },
+        "data-table--glass": {
+          "id": "data-table--glass",
+          "name": "Glass",
+          "snippet": "underGlass(render())",
+          "template": [
+            "underGlass(render())"
+          ]
+        },
+        "data-table--light": {
+          "id": "data-table--light",
+          "name": "Light",
+          "snippet": "html`<pl-table id=\"control\">${table()}</pl-table>`",
+          "template": [
+            "html`<pl-table id=\"control\">${table()}</pl-table>`"
+          ]
+        },
+        "data-table--dark": {
+          "id": "data-table--dark",
+          "name": "Dark",
+          "snippet": "html`<pl-table id=\"control\">${table()}</pl-table>`",
+          "template": [
+            "html`<pl-table id=\"control\">${table()}</pl-table>`"
+          ]
+        },
+        "data-table--more-contrast": {
+          "id": "data-table--more-contrast",
+          "name": "More Contrast",
+          "snippet": "html`<pl-table id=\"control\">${table()}</pl-table>`",
+          "template": [
+            "html`<pl-table id=\"control\">${table()}</pl-table>`"
+          ]
+        },
+        "data-table--grouped-headers": {
+          "id": "data-table--grouped-headers",
+          "name": "Grouped Headers",
+          "snippet": "html`\n  <pl-table id=\"control\">\n    <table>\n      <caption>\n        Pioneers by field\n      </caption>\n      <thead>\n        <tr>\n          <th scope=\"col\" rowspan=\"2\">Name</th>\n          <th scope=\"colgroup\" colspan=\"2\">Career</th>\n          <th scope=\"colgroup\" colspan=\"2\">Life</th>\n        </tr>\n        <tr>\n          <th scope=\"col\">Role</th>\n          <th scope=\"col\">Years active</th>\n          <th scope=\"col\" align=\"end\">Age</th>\n          <th scope=\"col\">Born</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">Ada Lovelace</th>\n          <td>Mathematician</td>\n          <td>1833 to 1852</td>\n          <td align=\"end\">36</td>\n          <td>London</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Grace Hopper</th>\n          <td>Rear admiral</td>\n          <td>1943 to 1986</td>\n          <td align=\"end\">85</td>\n          <td>New York</td>\n        </tr>\n      </tbody>\n    </table>\n  </pl-table>\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\">\n    <table>\n      <caption>\n        Pioneers by field\n      </caption>\n      <thead>\n        <tr>\n          <th scope=\"col\" rowspan=\"2\">Name</th>\n          <th scope=\"colgroup\" colspan=\"2\">Career</th>\n          <th scope=\"colgroup\" colspan=\"2\">Life</th>\n        </tr>\n        <tr>\n          <th scope=\"col\">Role</th>\n          <th scope=\"col\">Years active</th>\n          <th scope=\"col\" align=\"end\">Age</th>\n          <th scope=\"col\">Born</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">Ada Lovelace</th>\n          <td>Mathematician</td>\n          <td>1833 to 1852</td>\n          <td align=\"end\">36</td>\n          <td>London</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Grace Hopper</th>\n          <td>Rear admiral</td>\n          <td>1943 to 1986</td>\n          <td align=\"end\">85</td>\n          <td>New York</td>\n        </tr>\n      </tbody>\n    </table>\n  </pl-table>\n`"
+          ],
+          "description": "A two-row heading: the group headers span their columns with `colspan`."
+        },
+        "data-table--merged-cells": {
+          "id": "data-table--merged-cells",
+          "name": "Merged Cells",
+          "snippet": "html`\n  <pl-table id=\"control\">\n    <table>\n      <caption>\n        Pioneers by role\n      </caption>\n      <thead>\n        <tr>\n          <th scope=\"col\">Role</th>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\" align=\"end\">Age</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\" rowspan=\"2\">Mathematician</th>\n          <td>Ada Lovelace</td>\n          <td align=\"end\">36</td>\n        </tr>\n        <tr>\n          <td>Katherine Johnson</td>\n          <td align=\"end\">101</td>\n        </tr>\n        <tr>\n          <th scope=\"row\" rowspan=\"2\">Engineer</th>\n          <td>Margaret Hamilton</td>\n          <td align=\"end\">88</td>\n        </tr>\n        <tr>\n          <td>Mary Jackson</td>\n          <td align=\"end\">76</td>\n        </tr>\n      </tbody>\n    </table>\n  </pl-table>\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\">\n    <table>\n      <caption>\n        Pioneers by role\n      </caption>\n      <thead>\n        <tr>\n          <th scope=\"col\">Role</th>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\" align=\"end\">Age</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\" rowspan=\"2\">Mathematician</th>\n          <td>Ada Lovelace</td>\n          <td align=\"end\">36</td>\n        </tr>\n        <tr>\n          <td>Katherine Johnson</td>\n          <td align=\"end\">101</td>\n        </tr>\n        <tr>\n          <th scope=\"row\" rowspan=\"2\">Engineer</th>\n          <td>Margaret Hamilton</td>\n          <td align=\"end\">88</td>\n        </tr>\n        <tr>\n          <td>Mary Jackson</td>\n          <td align=\"end\">76</td>\n        </tr>\n      </tbody>\n    </table>\n  </pl-table>\n`"
+          ],
+          "description": "A cell spans rows with `rowspan`, so one group label covers several rows."
+        },
+        "data-table--overflow": {
+          "id": "data-table--overflow",
+          "name": "Overflow",
+          "snippet": "html`\n  <pl-table id=\"control\" style=\"inline-size: calc(var(--pl-spacing) * 80)\"\n    >${table(\"Pioneers\", true)}</pl-table\n  >\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\" style=\"inline-size: calc(var(--pl-spacing) * 80)\"\n    >${table(\"Pioneers\", true)}</pl-table\n  >\n`"
+          ],
+          "description": "A table wider than its space scrolls, and the scroll area takes a tab stop."
+        },
+        "data-table--sticky-header": {
+          "id": "data-table--sticky-header",
+          "name": "Sticky Header",
+          "snippet": "html`\n  <pl-table\n    id=\"control\"\n    sticky-header\n    style=\"max-block-size: calc(var(--pl-spacing) * 50)\"\n    >${table()}</pl-table\n  >\n`",
+          "template": [
+            "html`\n  <pl-table\n    id=\"control\"\n    sticky-header\n    style=\"max-block-size: calc(var(--pl-spacing) * 50)\"\n    >${table()}</pl-table\n  >\n`"
+          ],
+          "description": "With a bounded height the heading stays while the rows scroll."
+        },
+        "data-table--labelled": {
+          "id": "data-table--labelled",
+          "name": "Labelled",
+          "snippet": "html`\n  <pl-table\n    id=\"control\"\n    label=\"Pioneers\"\n    style=\"inline-size: calc(var(--pl-spacing) * 80)\"\n    >${table(\"\", true)}</pl-table\n  >\n`",
+          "template": [
+            "html`\n  <pl-table\n    id=\"control\"\n    label=\"Pioneers\"\n    style=\"inline-size: calc(var(--pl-spacing) * 80)\"\n    >${table(\"\", true)}</pl-table\n  >\n`"
+          ],
+          "description": "Without a caption, `label` names the scroll area."
+        },
+        "data-table--rtl": {
+          "id": "data-table--rtl",
+          "name": "Rtl",
+          "snippet": "html`\n  <pl-table id=\"control\" style=\"inline-size: calc(var(--pl-spacing) * 80)\"\n    >${table(\"Pioneers\", true)}</pl-table\n  >\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\" style=\"inline-size: calc(var(--pl-spacing) * 80)\"\n    >${table(\"Pioneers\", true)}</pl-table\n  >\n`"
+          ],
+          "description": "Under right-to-left the columns and the scroll origin mirror."
+        },
+        "data-table--interactive-rows": {
+          "id": "data-table--interactive-rows",
+          "name": "Interactive Rows",
+          "snippet": "html`\n  <pl-table id=\"control\" label=\"Pioneers\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr data-interactive tabindex=\"0\" id=\"row-interactive\">\n          <th scope=\"row\">Ada Lovelace</th>\n          <td>Mathematician</td>\n        </tr>\n        <tr id=\"row-linked\">\n          <th scope=\"row\">\n            <a href=\"#grace\" data-stretched id=\"row-link\">Grace Hopper</a>\n          </th>\n          <td>Rear admiral</td>\n        </tr>\n        <tr id=\"row-plain\">\n          <th scope=\"row\">Mary Jackson</th>\n          <td>Engineer</td>\n        </tr>\n      </tbody>\n    </table>\n  </pl-table>\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\" label=\"Pioneers\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr data-interactive tabindex=\"0\" id=\"row-interactive\">\n          <th scope=\"row\">Ada Lovelace</th>\n          <td>Mathematician</td>\n        </tr>\n        <tr id=\"row-linked\">\n          <th scope=\"row\">\n            <a href=\"#grace\" data-stretched id=\"row-link\">Grace Hopper</a>\n          </th>\n          <td>Rear admiral</td>\n        </tr>\n        <tr id=\"row-plain\">\n          <th scope=\"row\">Mary Jackson</th>\n          <td>Engineer</td>\n        </tr>\n      </tbody>\n    </table>\n  </pl-table>\n`"
+          ],
+          "description": "A row with `data-interactive`, or a stretched link, tints on hover and rings on focus."
+        },
+        "data-table--striped": {
+          "id": "data-table--striped",
+          "name": "Striped",
+          "snippet": "html`\n  <pl-table id=\"control\" striped label=\"Pioneers\">\n    <table>\n      ${header}\n      <tbody>\n        ${body(3)}\n      </tbody>\n    </table>\n  </pl-table>\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\" striped label=\"Pioneers\">\n    <table>\n      ${header}\n      <tbody>\n        ${body(3)}\n      </tbody>\n    </table>\n  </pl-table>\n`"
+          ],
+          "description": "Even body rows get a faint fill; hover and selection override it."
+        },
+        "data-table--custom-stripes": {
+          "id": "data-table--custom-stripes",
+          "name": "Custom Stripes",
+          "snippet": "html`\n  <div\n    style=\"--pl-table-stripe-background: light-dark(var(--pl-color-muted-5), var(--pl-color-muted-2));\"\n  >\n    <pl-table id=\"control\" striped>\n      <table>\n        <caption>\n          Pioneers\n        </caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">Name</th>\n            <th scope=\"col\">Role</th>\n            <th scope=\"col\">Compare</th>\n          </tr>\n        </thead>\n        <tbody>\n          ${people.slice(0, 4).map(\n            ([name, role], i) => html`\n              <tr\n                id=${`row-${i + 1}`}\n                ?data-interactive=${i === 1 || i === 3}\n                ?data-selected=${i === 3}\n              >\n                <th scope=\"row\">${name}</th>\n                <td>${role}</td>\n                <td>\n                  <pl-checkbox aria-label=${`Compare ${name}`}></pl-checkbox>\n                </td>\n              </tr>\n            `,\n          )}\n        </tbody>\n      </table>\n    </pl-table>\n  </div>\n`",
+          "template": [
+            "html`\n  <div\n    style=\"--pl-table-stripe-background: light-dark(var(--pl-color-muted-5), var(--pl-color-muted-2));\"\n  >\n    <pl-table id=\"control\" striped>\n      <table>\n        <caption>\n          Pioneers\n        </caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">Name</th>\n            <th scope=\"col\">Role</th>\n            <th scope=\"col\">Compare</th>\n          </tr>\n        </thead>\n        <tbody>\n          ${people.slice(0, 4).map(\n            ([name, role], i) => html`\n              <tr\n                id=${`row-${i + 1}`}\n                ?data-interactive=${i === 1 || i === 3}\n                ?data-selected=${i === 3}\n              >\n                <th scope=\"row\">${name}</th>\n                <td>${role}</td>\n                <td>\n                  <pl-checkbox aria-label=${`Compare ${name}`}></pl-checkbox>\n                </td>\n              </tr>\n            `,\n          )}\n        </tbody>\n      </table>\n    </pl-table>\n  </div>\n`"
+          ],
+          "description": "A theme-scoped stripe fill can vary by color scheme."
+        },
+        "data-table--selected-rows": {
+          "id": "data-table--selected-rows",
+          "name": "Selected Rows",
+          "snippet": "html`\n  <pl-table id=\"control\" label=\"Pioneers\">\n    <table>\n      ${header}\n      <tbody>\n        <tr id=\"row-aria\" aria-selected=\"true\">\n          <th scope=\"row\">Ada Lovelace</th>\n          <td>Mathematician</td>\n          <td data-numeric>36</td>\n        </tr>\n        <tr id=\"row-data\" data-selected>\n          <th scope=\"row\">Grace Hopper</th>\n          <td>Rear admiral</td>\n          <td data-numeric>85</td>\n        </tr>\n        <tr id=\"row-plain\">\n          <th scope=\"row\">Mary Jackson</th>\n          <td>Engineer</td>\n          <td data-numeric>76</td>\n        </tr>\n      </tbody>\n    </table>\n  </pl-table>\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\" label=\"Pioneers\">\n    <table>\n      ${header}\n      <tbody>\n        <tr id=\"row-aria\" aria-selected=\"true\">\n          <th scope=\"row\">Ada Lovelace</th>\n          <td>Mathematician</td>\n          <td data-numeric>36</td>\n        </tr>\n        <tr id=\"row-data\" data-selected>\n          <th scope=\"row\">Grace Hopper</th>\n          <td>Rear admiral</td>\n          <td data-numeric>85</td>\n        </tr>\n        <tr id=\"row-plain\">\n          <th scope=\"row\">Mary Jackson</th>\n          <td>Engineer</td>\n          <td data-numeric>76</td>\n        </tr>\n      </tbody>\n    </table>\n  </pl-table>\n`"
+          ],
+          "description": "`aria-selected=\"true\"` and `data-selected` give the same selection tint."
+        },
+        "data-table--links": {
+          "id": "data-table--links",
+          "name": "Links",
+          "snippet": "links()",
+          "template": [
+            "links()"
+          ],
+          "description": "Plain links take the accent and keep an underline at rest and on hover."
+        },
+        "data-table--link-decoration": {
+          "id": "data-table--link-decoration",
+          "name": "Link Decoration",
+          "snippet": "links(\"--pl-table-link-decoration: none; --pl-table-link-weight: 700;\")",
+          "template": [
+            "links(\"--pl-table-link-decoration: none; --pl-table-link-weight: 700;\")"
+          ],
+          "description": "Dedicated record links can use the accent and bold weight without an underline."
+        },
+        "data-table--compact": {
+          "id": "data-table--compact",
+          "name": "Compact",
+          "snippet": "html`\n  <pl-table id=\"control\" density=\"compact\" label=\"Pioneers\">\n    <table>\n      ${header}\n      <tbody>\n        ${body()}\n      </tbody>\n    </table>\n  </pl-table>\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\" density=\"compact\" label=\"Pioneers\">\n    <table>\n      ${header}\n      <tbody>\n        ${body()}\n      </tbody>\n    </table>\n  </pl-table>\n`"
+          ],
+          "description": "`density=\"compact\"` tightens the row height and padding."
+        },
+        "data-table--regular": {
+          "id": "data-table--regular",
+          "name": "Regular",
+          "snippet": "html`\n  <pl-table id=\"control\" label=\"Pioneers\">\n    <table>\n      ${header}\n      <tbody>\n        ${body()}\n      </tbody>\n    </table>\n  </pl-table>\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\" label=\"Pioneers\">\n    <table>\n      ${header}\n      <tbody>\n        ${body()}\n      </tbody>\n    </table>\n  </pl-table>\n`"
+          ],
+          "description": "The default density, for comparison."
+        },
+        "data-table--word-widths": {
+          "id": "data-table--word-widths",
+          "name": "Word Widths",
+          "snippet": "html`\n  <pl-table id=\"control\" label=\"Invoices\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\">Invoice</th>\n          <th scope=\"col\">Status</th>\n          <th scope=\"col\">Vendor</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">\n            Invoice 2026000418 settled against the October purchase order for\n            the warehouse refit, second instalment of four\n          </th>\n          <td>Approved</td>\n          <td>Presto AB</td>\n        </tr>\n      </tbody>\n    </table>\n  </pl-table>\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\" label=\"Invoices\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\">Invoice</th>\n          <th scope=\"col\">Status</th>\n          <th scope=\"col\">Vendor</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">\n            Invoice 2026000418 settled against the October purchase order for\n            the warehouse refit, second instalment of four\n          </th>\n          <td>Approved</td>\n          <td>Presto AB</td>\n        </tr>\n      </tbody>\n    </table>\n  </pl-table>\n`"
+          ],
+          "description": "Visually hidden text in a header cell stays inside the scroll area, so the page does not scroll sideways.\nA column of short words beside a wide one keeps its words whole."
+        },
+        "data-table--screen-reader-cell": {
+          "id": "data-table--screen-reader-cell",
+          "name": "Screen Reader Cell",
+          "snippet": "html`\n  <pl-table id=\"control\" label=\"Pioneers\">\n    <table style=\"min-inline-size: calc(var(--pl-spacing) * 150)\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n          <th scope=\"col\">\n            <span\n              style=\"position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap\"\n              >Actions</span\n            >\n          </th>\n        </tr>\n      </thead>\n      <tbody>\n        ${people.map(\n          ([name, role]) =>\n            html`<tr>\n              <th scope=\"row\">${name}</th>\n              <td>${role}</td>\n              <td><a href=\"#edit\">Edit</a></td>\n            </tr>`,\n        )}\n      </tbody>\n    </table>\n  </pl-table>\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\" label=\"Pioneers\">\n    <table style=\"min-inline-size: calc(var(--pl-spacing) * 150)\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n          <th scope=\"col\">\n            <span\n              style=\"position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap\"\n              >Actions</span\n            >\n          </th>\n        </tr>\n      </thead>\n      <tbody>\n        ${people.map(\n          ([name, role]) =>\n            html`<tr>\n              <th scope=\"row\">${name}</th>\n              <td>${role}</td>\n              <td><a href=\"#edit\">Edit</a></td>\n            </tr>`,\n        )}\n      </tbody>\n    </table>\n  </pl-table>\n`"
+          ]
+        },
+        "data-table--sortable-headers": {
+          "id": "data-table--sortable-headers",
+          "name": "Sortable Headers",
+          "snippet": "html`\n  <pl-table id=\"control\" label=\"Pioneers\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\" aria-sort=\"ascending\">\n            <button type=\"button\" id=\"sort-name\">Name</button>\n          </th>\n          <th scope=\"col\" aria-sort=\"none\">\n            <button type=\"button\" id=\"sort-role\">Role</button>\n          </th>\n          <th scope=\"col\" aria-sort=\"descending\" align=\"end\">\n            <button type=\"button\" id=\"sort-age\">Age</button>\n          </th>\n        </tr>\n      </thead>\n      <tbody>\n        ${people.map(\n          ([name, role, age]) =>\n            html`<tr>\n              <th scope=\"row\">${name}</th>\n              <td>${role}</td>\n              <td align=\"end\">${age}</td>\n            </tr>`,\n        )}\n      </tbody>\n    </table>\n  </pl-table>\n`",
+          "template": [
+            "html`\n  <pl-table id=\"control\" label=\"Pioneers\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\" aria-sort=\"ascending\">\n            <button type=\"button\" id=\"sort-name\">Name</button>\n          </th>\n          <th scope=\"col\" aria-sort=\"none\">\n            <button type=\"button\" id=\"sort-role\">Role</button>\n          </th>\n          <th scope=\"col\" aria-sort=\"descending\" align=\"end\">\n            <button type=\"button\" id=\"sort-age\">Age</button>\n          </th>\n        </tr>\n      </thead>\n      <tbody>\n        ${people.map(\n          ([name, role, age]) =>\n            html`<tr>\n              <th scope=\"row\">${name}</th>\n              <td>${role}</td>\n              <td align=\"end\">${age}</td>\n            </tr>`,\n        )}\n      </tbody>\n    </table>\n  </pl-table>\n`"
+          ],
+          "description": "A `th[aria-sort]` holding a button is a sort control; the glyph follows `aria-sort`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

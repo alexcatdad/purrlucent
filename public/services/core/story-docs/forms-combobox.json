@@ -1,0 +1,200 @@
+{
+  "components": {
+    "forms-combobox": {
+      "id": "forms-combobox",
+      "name": "pl-combobox",
+      "path": "./src/components/combobox/combobox.stories.ts",
+      "stories": {
+        "forms-combobox--playground": {
+          "id": "forms-combobox--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-combobox\n    label=${undefined}\n    placeholder=${undefined}\n    ?disabled=${undefined}\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox\n    label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}\n    placeholder=${",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "undefined"
+            },
+            "}\n    ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n    >${apples}</pl-combobox\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground( { label: \"Apple variety\", placeholder: \"Choose a variety\", disabled: false, }, [\"pl-input\", \"pl-change\"], )` could not be resolved statically."
+        },
+        "forms-combobox--default": {
+          "id": "forms-combobox--default",
+          "name": "Default",
+          "snippet": "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\"\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\"\n    >${apples}</pl-combobox\n  >`,\n)"
+          ]
+        },
+        "forms-combobox--preselected": {
+          "id": "forms-combobox--preselected",
+          "name": "Preselected",
+          "snippet": "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\" value=\"Fuji\"\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\" value=\"Fuji\"\n    >${apples}</pl-combobox\n  >`,\n)"
+          ]
+        },
+        "forms-combobox--placeholder": {
+          "id": "forms-combobox--placeholder",
+          "name": "Placeholder",
+          "snippet": "column(\n  html`<pl-combobox label=\"Apple variety\" placeholder=\"Search varieties\"\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox label=\"Apple variety\" placeholder=\"Search varieties\"\n    >${apples}</pl-combobox\n  >`,\n)"
+          ]
+        },
+        "forms-combobox--widths": {
+          "id": "forms-combobox--widths",
+          "name": "Widths",
+          "snippet": "widths(\n  (style, label) =>\n    html`<pl-combobox\n      style=${style}\n      label=${label}\n      placeholder=\"Search varieties\"\n      >${apples}</pl-combobox\n    >`,\n)",
+          "template": [
+            "widths(\n  (style, label) =>\n    html`<pl-combobox\n      style=${style}\n      label=${label}\n      placeholder=\"Search varieties\"\n      >${apples}</pl-combobox\n    >`,\n)"
+          ],
+          "description": "The width is the host's `inline-size`: small, medium, large and full."
+        },
+        "forms-combobox--labelled": {
+          "id": "forms-combobox--labelled",
+          "name": "Labelled",
+          "snippet": "column(\n  html`<pl-combobox value=\"Fuji\"\n    ><span slot=\"label\">Apple variety</span>${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox value=\"Fuji\"\n    ><span slot=\"label\">Apple variety</span>${apples}</pl-combobox\n  >`,\n)"
+          ]
+        },
+        "forms-combobox--sizes": {
+          "id": "forms-combobox--sizes",
+          "name": "Sizes",
+          "snippet": "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-combobox\n        label=\"Apple variety, ${size}\"\n        size=${size}\n        value=\"Fuji\"\n        >${apples}</pl-combobox\n      >`,\n  ),\n)",
+          "template": [
+            "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-combobox\n        label=\"Apple variety, ${size}\"\n        size=${size}\n        value=\"Fuji\"\n        >${apples}</pl-combobox\n      >`,\n  ),\n)"
+          ]
+        },
+        "forms-combobox--disabled": {
+          "id": "forms-combobox--disabled",
+          "name": "Disabled",
+          "snippet": "column([\n  html`<pl-combobox label=\"Apple variety\" value=\"Fuji\" disabled\n    >${apples}</pl-combobox\n  >`,\n  html`<pl-combobox\n    label=\"Apple variety, empty\"\n    placeholder=\"Search varieties\"\n    disabled\n    >${apples}</pl-combobox\n  >`,\n])",
+          "template": [
+            "column([\n  html`<pl-combobox label=\"Apple variety\" value=\"Fuji\" disabled\n    >${apples}</pl-combobox\n  >`,\n  html`<pl-combobox\n    label=\"Apple variety, empty\"\n    placeholder=\"Search varieties\"\n    disabled\n    >${apples}</pl-combobox\n  >`,\n])"
+          ]
+        },
+        "forms-combobox--allow-custom": {
+          "id": "forms-combobox--allow-custom",
+          "name": "Allow Custom",
+          "snippet": "column(\n  html`<pl-combobox\n    id=\"combo\"\n    label=\"Apple variety\"\n    placeholder=\"Pick or type your own\"\n    allow-custom\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox\n    id=\"combo\"\n    label=\"Apple variety\"\n    placeholder=\"Pick or type your own\"\n    allow-custom\n    >${apples}</pl-combobox\n  >`,\n)"
+          ]
+        },
+        "forms-combobox--in-form": {
+          "id": "forms-combobox--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-combobox id=\"apple\" name=\"apple\" label=\"Apple variety\">\n        <pl-option value=\"mc\">McIntosh</pl-option>\n        <pl-option value=\"fuji\" selected>Fuji</pl-option>\n        <pl-option value=\"gala\">Gala</pl-option>\n      </pl-combobox>\n      <pl-combobox\n        id=\"pick\"\n        name=\"pick\"\n        label=\"Required pick\"\n        placeholder=\"Choose\"\n        required\n      >\n        <pl-option value=\"a\">Alpha</pl-option>\n        <pl-option value=\"b\">Beta</pl-option>\n      </pl-combobox>\n    </fieldset>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-combobox id=\"apple\" name=\"apple\" label=\"Apple variety\">\n        <pl-option value=\"mc\">McIntosh</pl-option>\n        <pl-option value=\"fuji\" selected>Fuji</pl-option>\n        <pl-option value=\"gala\">Gala</pl-option>\n      </pl-combobox>\n      <pl-combobox\n        id=\"pick\"\n        name=\"pick\"\n        label=\"Required pick\"\n        placeholder=\"Choose\"\n        required\n      >\n        <pl-option value=\"a\">Alpha</pl-option>\n        <pl-option value=\"b\">Beta</pl-option>\n      </pl-combobox>\n    </fieldset>\n  </form>\n`"
+          ],
+          "description": "In a form the combobox submits its value like a text field and follows reset and fieldset."
+        },
+        "forms-combobox--multiple": {
+          "id": "forms-combobox--multiple",
+          "name": "Multiple",
+          "snippet": "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset id=\"fieldset\" style=\"border:0;padding:0;margin:0\">\n      <pl-combobox\n        id=\"combo\"\n        name=\"variety\"\n        placeholder=\"Search varieties\"\n        multiple\n        required\n      >\n        <span slot=\"label\">Apple varieties</span>\n        <pl-option value=\"fuji\" selected>Fuji</pl-option>\n        <pl-option value=\"gala\">Gala</pl-option>\n        <pl-option value=\"granny-smith\" selected>Granny Smith</pl-option>\n        <pl-option value=\"honeycrisp\" disabled>Honeycrisp</pl-option>\n      </pl-combobox>\n    </fieldset>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset id=\"fieldset\" style=\"border:0;padding:0;margin:0\">\n      <pl-combobox\n        id=\"combo\"\n        name=\"variety\"\n        placeholder=\"Search varieties\"\n        multiple\n        required\n      >\n        <span slot=\"label\">Apple varieties</span>\n        <pl-option value=\"fuji\" selected>Fuji</pl-option>\n        <pl-option value=\"gala\">Gala</pl-option>\n        <pl-option value=\"granny-smith\" selected>Granny Smith</pl-option>\n        <pl-option value=\"honeycrisp\" disabled>Honeycrisp</pl-option>\n      </pl-combobox>\n    </fieldset>\n  </form>\n`"
+          ],
+          "description": "Search and choose several options. A form submits the selected values under the same name."
+        },
+        "forms-combobox--open": {
+          "id": "forms-combobox--open",
+          "name": "Open",
+          "snippet": "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\" value=\"Fuji\"\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\" value=\"Fuji\"\n    >${apples}</pl-combobox\n  >`,\n)"
+          ],
+          "description": "Opens the whole list so the open look is covered by the contrast and spacing checks."
+        },
+        "forms-combobox--filtered": {
+          "id": "forms-combobox--filtered",
+          "name": "Filtered",
+          "snippet": "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\"\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\"\n    >${apples}</pl-combobox\n  >`,\n)"
+          ],
+          "description": "Typing narrows the list to the options that match."
+        },
+        "forms-combobox--no-results": {
+          "id": "forms-combobox--no-results",
+          "name": "No Results",
+          "snippet": "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\"\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\"\n    >${apples}</pl-combobox\n  >`,\n)"
+          ]
+        },
+        "forms-combobox--manual-filter": {
+          "id": "forms-combobox--manual-filter",
+          "name": "Manual Filter",
+          "snippet": "column(\n  html`<pl-combobox\n    id=\"combo\"\n    label=\"City\"\n    manual-filter\n    @pl-input=${search}\n    >${places.map((place) => html`<pl-option>${place}</pl-option>`)}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox\n    id=\"combo\"\n    label=\"City\"\n    manual-filter\n    @pl-input=${search}\n    >${places.map((place) => html`<pl-option>${place}</pl-option>`)}</pl-combobox\n  >`,\n)"
+          ],
+          "description": "With `manual-filter` the field leaves the list to the app, which replaces the options on each `pl-input`."
+        },
+        "forms-combobox--busy": {
+          "id": "forms-combobox--busy",
+          "name": "Busy",
+          "snippet": "column(\n  html`<pl-combobox\n    id=\"combo\"\n    label=\"City\"\n    manual-filter\n    busy\n    action-label\n  ></pl-combobox>`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox\n    id=\"combo\"\n    label=\"City\"\n    manual-filter\n    busy\n    action-label\n  ></pl-combobox>`,\n)"
+          ],
+          "description": "While the app's lookup runs, `busy` keeps the \"No results\" row away; the action row still shows."
+        },
+        "forms-combobox--action-label": {
+          "id": "forms-combobox--action-label",
+          "name": "Action Label",
+          "snippet": "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\" action-label\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\" action-label\n    >${apples}</pl-combobox\n  >`,\n)"
+          ],
+          "description": "`action-label` adds a row that offers the typed text; choosing it fires `pl-action`."
+        },
+        "forms-combobox--action-option": {
+          "id": "forms-combobox--action-option",
+          "name": "Action Option",
+          "snippet": "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\"\n    >${apples}<pl-option action>Add a variety…</pl-option></pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox id=\"combo\" label=\"Apple variety\"\n    >${apples}<pl-option action>Add a variety…</pl-option></pl-combobox\n  >`,\n)"
+          ],
+          "description": "A slotted `pl-option` with `action` is always listed and fires `pl-action` instead of choosing a value."
+        },
+        "forms-combobox--rtl": {
+          "id": "forms-combobox--rtl",
+          "name": "Rtl",
+          "snippet": "column(\n  html`<pl-combobox label=\"Apple variety\" value=\"Fuji\"\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox label=\"Apple variety\" value=\"Fuji\"\n    >${apples}</pl-combobox\n  >`,\n)"
+          ]
+        },
+        "forms-combobox--glass": {
+          "id": "forms-combobox--glass",
+          "name": "Glass",
+          "snippet": "column(\n  html`<pl-combobox label=\"Apple variety\" value=\"Fuji\"\n    >${apples}</pl-combobox\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-combobox label=\"Apple variety\" value=\"Fuji\"\n    >${apples}</pl-combobox\n  >`,\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

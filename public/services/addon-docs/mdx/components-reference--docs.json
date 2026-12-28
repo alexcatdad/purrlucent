@@ -1,0 +1,17 @@
+{
+  "components": {
+    "components-reference--docs": {
+      "id": "components-reference--docs",
+      "name": "components-reference--docs",
+      "docs": {
+        "components-reference--docs": {
+          "id": "components-reference--docs",
+          "name": "Docs",
+          "path": "./docs/components.mdx",
+          "title": "Components reference",
+          "content": "import { Markdown, Meta } from \"@storybook/addon-docs/blocks\";\nimport components from \"./components.md?raw\";\n\n<Meta title=\"Components reference\" />\n\n<Markdown>{components}</Markdown>\n"
+        }
+      }
+    }
+  }
+}

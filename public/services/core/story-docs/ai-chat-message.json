@@ -1,0 +1,128 @@
+{
+  "components": {
+    "ai-chat-message": {
+      "id": "ai-chat-message",
+      "name": "pl-message",
+      "path": "./src/components/message/message.stories.ts",
+      "stories": {
+        "ai-chat-message--playground": {
+          "id": "ai-chat-message--playground",
+          "name": "Playground",
+          "snippet": "thread(\n  html`<pl-message align=${undefined}\n    ><pl-avatar slot=\"avatar\" name=${undefined}></pl-avatar\n    ><span slot=\"header\">${undefined}</span>${bubble(undefined)}</pl-message\n  >`,\n)",
+          "template": [
+            "thread(\n  html`<pl-message align=${",
+            {
+              "kind": "code",
+              "arg": "align",
+              "text": "undefined"
+            },
+            "}\n    ><pl-avatar slot=\"avatar\" name=${",
+            {
+              "kind": "code",
+              "arg": "author",
+              "text": "undefined"
+            },
+            "}></pl-avatar\n    ><span slot=\"header\">${",
+            {
+              "kind": "code",
+              "arg": "author",
+              "text": "undefined"
+            },
+            "}</span>${bubble(",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "undefined"
+            },
+            ")}</pl-message\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ author: \"Alex\", text: \"Can you shorten it?\", align: [\"end\", \"start\"], })` could not be resolved statically."
+        },
+        "ai-chat-message--default": {
+          "id": "ai-chat-message--default",
+          "name": "Default",
+          "snippet": "thread(reply())",
+          "template": [
+            "thread(reply())"
+          ]
+        },
+        "ai-chat-message--own": {
+          "id": "ai-chat-message--own",
+          "name": "Own",
+          "snippet": "thread(\n  html`<pl-message align=\"end\">\n    <pl-avatar slot=\"avatar\" name=\"Alex Cat\"></pl-avatar>\n    <span slot=\"header\">Alex Cat</span>\n    ${bubble(\"Can you shorten it?\")}\n    <span slot=\"footer\">Delivered</span>\n  </pl-message>`,\n)",
+          "template": [
+            "thread(\n  html`<pl-message align=\"end\">\n    <pl-avatar slot=\"avatar\" name=\"Alex Cat\"></pl-avatar>\n    <span slot=\"header\">Alex Cat</span>\n    ${bubble(\"Can you shorten it?\")}\n    <span slot=\"footer\">Delivered</span>\n  </pl-message>`,\n)"
+          ],
+          "description": "`align=\"end\"`: the person's own message, mirrored."
+        },
+        "ai-chat-message--with-avatar-image": {
+          "id": "ai-chat-message--with-avatar-image",
+          "name": "With Avatar Image",
+          "snippet": "thread(\n  html`<pl-message>\n    <pl-avatar slot=\"avatar\" name=\"Purr Assistant\" src=${photo}></pl-avatar>\n    ${bubble(\"The avatar is a loaded image.\")}\n  </pl-message>`,\n)",
+          "template": [
+            "thread(\n  html`<pl-message>\n    <pl-avatar slot=\"avatar\" name=\"Purr Assistant\" src=${photo}></pl-avatar>\n    ${bubble(\"The avatar is a loaded image.\")}\n  </pl-message>`,\n)"
+          ],
+          "description": "A loaded avatar image, which has no text baseline."
+        },
+        "ai-chat-message--without-footer": {
+          "id": "ai-chat-message--without-footer",
+          "name": "Without Footer",
+          "snippet": "thread(\n  html`<pl-message>\n    <pl-avatar slot=\"avatar\" name=\"Purr Assistant\"></pl-avatar>\n    ${bubble(\"No header and no footer.\")}\n  </pl-message>`,\n)",
+          "template": [
+            "thread(\n  html`<pl-message>\n    <pl-avatar slot=\"avatar\" name=\"Purr Assistant\"></pl-avatar>\n    ${bubble(\"No header and no footer.\")}\n  </pl-message>`,\n)"
+          ]
+        },
+        "ai-chat-message--without-avatar": {
+          "id": "ai-chat-message--without-avatar",
+          "name": "Without Avatar",
+          "snippet": "thread(\n  html`<pl-message>${bubble(\"No avatar, no gap for it.\")}</pl-message>`,\n)",
+          "template": [
+            "thread(\n  html`<pl-message>${bubble(\"No avatar, no gap for it.\")}</pl-message>`,\n)"
+          ]
+        },
+        "ai-chat-message--footer-actions": {
+          "id": "ai-chat-message--footer-actions",
+          "name": "Footer Actions",
+          "snippet": "thread(\n  html`<pl-message>\n    <pl-avatar slot=\"avatar\" name=\"Purr Assistant\"></pl-avatar>\n    ${bubble(\"Footer actions follow the message side.\")} ${copy}\n    <pl-button slot=\"footer\" size=\"sm\" aria-label=\"Retry\">Retry</pl-button>\n  </pl-message>`,\n)",
+          "template": [
+            "thread(\n  html`<pl-message>\n    <pl-avatar slot=\"avatar\" name=\"Purr Assistant\"></pl-avatar>\n    ${bubble(\"Footer actions follow the message side.\")} ${copy}\n    <pl-button slot=\"footer\" size=\"sm\" aria-label=\"Retry\">Retry</pl-button>\n  </pl-message>`,\n)"
+          ]
+        },
+        "ai-chat-message--multiple-blocks": {
+          "id": "ai-chat-message--multiple-blocks",
+          "name": "Multiple Blocks",
+          "snippet": "thread(\n  html`<pl-message>\n    <pl-avatar slot=\"avatar\" name=\"Purr Assistant\"></pl-avatar>\n    ${bubble(\"First block.\")} ${bubble(\"Second block, stacked below.\")}\n  </pl-message>`,\n)",
+          "template": [
+            "thread(\n  html`<pl-message>\n    <pl-avatar slot=\"avatar\" name=\"Purr Assistant\"></pl-avatar>\n    ${bubble(\"First block.\")} ${bubble(\"Second block, stacked below.\")}\n  </pl-message>`,\n)"
+          ]
+        },
+        "ai-chat-message--group": {
+          "id": "ai-chat-message--group",
+          "name": "Group",
+          "snippet": "thread(\n  html`<pl-message-group label=\"Purr Assistant\">\n    ${[\"One.\", \"Two.\", \"Three.\"].map(\n      (text) =>\n        html`<pl-message>\n          <pl-avatar slot=\"avatar\" name=\"Purr Assistant\"></pl-avatar>\n          ${bubble(text)}\n        </pl-message>`,\n    )}\n  </pl-message-group>`,\n)",
+          "template": [
+            "thread(\n  html`<pl-message-group label=\"Purr Assistant\">\n    ${[\"One.\", \"Two.\", \"Three.\"].map(\n      (text) =>\n        html`<pl-message>\n          <pl-avatar slot=\"avatar\" name=\"Purr Assistant\"></pl-avatar>\n          ${bubble(text)}\n        </pl-message>`,\n    )}\n  </pl-message-group>`,\n)"
+          ],
+          "description": "Only the last message of a group shows its avatar."
+        },
+        "ai-chat-message--long-text": {
+          "id": "ai-chat-message--long-text",
+          "name": "Long Text",
+          "snippet": "thread(\n  html`<pl-message>\n    <pl-avatar slot=\"avatar\" name=\"Purr Assistant\"></pl-avatar>\n    <span slot=\"header\"\n      >A sender name that is long enough to wrap onto a second line</span\n    >\n    ${bubble(\n      \"A message that is long enough to wrap, with a veryveryveryveryvery longwordthatmustbreakinsidethebubble in it.\",\n    )}\n    <span slot=\"footer\"\n      >A status that is also long enough to wrap onto a second line</span\n    >\n  </pl-message>`,\n)",
+          "template": [
+            "thread(\n  html`<pl-message>\n    <pl-avatar slot=\"avatar\" name=\"Purr Assistant\"></pl-avatar>\n    <span slot=\"header\"\n      >A sender name that is long enough to wrap onto a second line</span\n    >\n    ${bubble(\n      \"A message that is long enough to wrap, with a veryveryveryveryvery longwordthatmustbreakinsidethebubble in it.\",\n    )}\n    <span slot=\"footer\"\n      >A status that is also long enough to wrap onto a second line</span\n    >\n  </pl-message>`,\n)"
+          ]
+        },
+        "ai-chat-message--rtl": {
+          "id": "ai-chat-message--rtl",
+          "name": "Rtl",
+          "snippet": "thread([\n  reply(true),\n  html`<pl-message align=\"end\">\n    <pl-avatar slot=\"avatar\" name=\"Alex Cat\"></pl-avatar>\n    ${bubble(\"Can you shorten it?\", true)}\n    <span slot=\"footer\">${isolate(true, \"Delivered\")}</span>\n  </pl-message>`,\n])",
+          "template": [
+            "thread([\n  reply(true),\n  html`<pl-message align=\"end\">\n    <pl-avatar slot=\"avatar\" name=\"Alex Cat\"></pl-avatar>\n    ${bubble(\"Can you shorten it?\", true)}\n    <span slot=\"footer\">${isolate(true, \"Delivered\")}</span>\n  </pl-message>`,\n])"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

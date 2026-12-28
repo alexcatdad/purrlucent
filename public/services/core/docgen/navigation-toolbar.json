@@ -1,0 +1,286 @@
+{
+  "components": {
+    "navigation-toolbar": {
+      "id": "navigation-toolbar",
+      "name": "pl-toolbar",
+      "path": "./src/components/toolbar/toolbar.stories.ts",
+      "description": "A bar of controls with one tab stop and arrow-key navigation.\n\nA `<pl-input type=\"search\">` takes the toolbar's material; give it the\n`size` of the toolbar. Inside it the caret keys edit the text, and an arrow\nat the edge of the text moves on to the next item.\n\nFor a Back or Close item, import `backGlyph` or `closeGlyph` from\n`purrlucent` and slot it into an icon `pl-button` with an `aria-label`.\nThe Back chevron automatically mirrors in right-to-left layouts.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Controls, `pl-toolbar-group`s, `pl-toolbar-separator`s, `pl-toolbar-spacer`s and a `pl-toolbar-title`. At most one control may be prominent (`variant=\"primary\"`), and it goes last.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "items-part": {
+          "name": "items",
+          "description": "The row that lays out the slotted controls.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "roving": {
+          "name": "roving",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "new RovingFocusController(this, { items: () => this.#items(), orientation: \"horizontal\", wrap: false, ignore: (event) => keepsKey(this, event), })"
+            },
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible name. Required.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "scrolled": {
+          "name": "scrolled",
+          "description": "Set while content is scrolled beneath the bar; shows the scroll edge.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`xl` (default) or the compact `md`. Give the controls the same `size`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "md",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"xl\""
+            },
+            "category": "attributes"
+          }
+        },
+        "floating": {
+          "name": "floating",
+          "description": "A capsule that floats over the content, with a shadow under glass.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlToolbarAttributes = {\n  /** Accessible name. Required. */\n  label?: string = \"\";\n  /** Set while content is scrolled beneath the bar; shows the scroll edge. */\n  scrolled?: boolean = false;\n  /** `xl` (default) or the compact `md`. Give the controls the same `size`. */\n  size?: \"md\" | \"xl\" = \"xl\";\n  /** A capsule that floats over the content, with a shadow under glass. */\n  floating?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type PlToolbarProperties = {\n  readonly roving: unknown = new RovingFocusController(this, { items: () => this.#items(), orientation: \"horizontal\", wrap: false, ignore: (event) => keepsKey(this, event), });\n}\n```\n\n## Slots\n\n- default: Controls, `pl-toolbar-group`s, `pl-toolbar-separator`s, `pl-toolbar-spacer`s and a `pl-toolbar-title`. At most one control may be prominent (`variant=\"primary\"`), and it goes last.\n\n## CSS Parts\n\n- items: The row that lays out the slotted controls.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A bar of controls with one tab stop and arrow-key navigation.\n\nA `<pl-input type=\"search\">` takes the toolbar's material; give it the\n`size` of the toolbar. Inside it the caret keys edit the text, and an arrow\nat the edge of the text moves on to the next item.\n\nFor a Back or Close item, import `backGlyph` or `closeGlyph` from\n`purrlucent` and slot it into an icon `pl-button` with an `aria-label`.\nThe Back chevron automatically mirrors in right-to-left layouts.",
+          "name": "PlToolbar",
+          "cssParts": [
+            {
+              "description": "The row that lays out the slotted controls.",
+              "name": "items"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Controls, `pl-toolbar-group`s, `pl-toolbar-separator`s, `pl-toolbar-spacer`s and a `pl-toolbar-title`. At most one control may be prominent (`variant=\"primary\"`), and it goes last.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. Required.",
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "floating",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A capsule that floats over the content, with a shadow under glass.",
+              "default": "false",
+              "attribute": "floating",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"md\" | \"xl\""
+              },
+              "description": "`xl` (default) or the compact `md`. Give the controls the same `size`.",
+              "default": "\"xl\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "scrolled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set while content is scrolled beneath the bar; shows the scroll edge.",
+              "default": "false",
+              "attribute": "scrolled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "roving",
+              "readonly": true,
+              "default": "new RovingFocusController(this, { items: () => this.#items(), orientation: \"horizontal\", wrap: false, ignore: (event) => keepsKey(this, event), })"
+            },
+            {
+              "kind": "method",
+              "name": "#slotted",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#controls",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#items",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement[]"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#watcher",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())"
+            },
+            {
+              "kind": "field",
+              "name": "#unnamed",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakSet<HTMLElement>()"
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. Required.",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "scrolled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set while content is scrolled beneath the bar; shows the scroll edge.",
+              "default": "false",
+              "fieldName": "scrolled"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"md\" | \"xl\""
+              },
+              "description": "`xl` (default) or the compact `md`. Give the controls the same `size`.",
+              "default": "\"xl\"",
+              "fieldName": "size"
+            },
+            {
+              "name": "floating",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A capsule that floats over the content, with a shadow under glass.",
+              "default": "false",
+              "fieldName": "floating"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-toolbar",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

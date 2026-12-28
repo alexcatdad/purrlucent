@@ -1,0 +1,416 @@
+{
+  "components": {
+    "feedback-toast": {
+      "id": "feedback-toast",
+      "name": "pl-toast",
+      "path": "./src/components/toast/toast.stories.ts",
+      "description": "A non-blocking status message: a title, an optional description, an\noptional action and a close button. It never takes focus when it appears.\nInside a `pl-toaster` the toaster's live region announces it, and a\ndestructive toast is a `role=\"alert\"` of its own, while success and warning\ntoasts are announced politely; outside one it is a\n`status` (or `alert`) itself.\n\nA toast without an action dismisses itself after `duration` milliseconds.\nThe countdown pauses while the pointer is over the toast or focus is inside\nit, and resumes with what is left. It does not depend on any animation, so\nreduced motion changes nothing about it. A toast with an action stays until\nit is closed, because the action may be the only way to act on it.\nEscape closes the toast that has focus and returns focus to where it was.\nA closed toast stays closed; show a new one.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-close-event": {
+          "name": "pl-close",
+          "description": "The toast closed: the close button, Escape, its time ran out, or its action was pressed.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ reason: \"close\" | \"escape\" | \"timeout\" | \"action\" }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ reason: \"close\" | \"escape\" | \"timeout\" | \"action\" }>"
+            },
+            "category": "events"
+          }
+        },
+        "close-method": {
+          "name": "close",
+          "description": "Closes the toast and fires `pl-close` with the reason.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(reason: PlToastCloseReason = \"close\")"
+            },
+            "category": "methods"
+          }
+        },
+        "title-slot": {
+          "name": "title",
+          "description": "The heading.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The description. Past a set height it scrolls.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "action-slot": {
+          "name": "action",
+          "description": "A `pl-button`. Pressing it closes the toast, unless its click is prevented.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "text-part": {
+          "name": "text",
+          "description": "The title and description.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "close-part": {
+          "name": "close",
+          "description": "The close button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Dismiss\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`neutral` (default), `destructive`, `success` or `warning`.",
+          "type": {
+            "name": "other",
+            "value": "PlToastVariant"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlToastVariant"
+            },
+            "defaultValue": {
+              "summary": "\"neutral\""
+            },
+            "category": "attributes"
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Milliseconds before it dismisses itself. Defaults to 6000. 0 keeps it. Ignored when there is an action.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "6000"
+            },
+            "category": "attributes"
+          }
+        },
+        "close-label": {
+          "name": "close-label",
+          "description": "The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Dismiss\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlToastAttributes = {\n  /** `neutral` (default), `destructive`, `success` or `warning`. */\n  variant?: PlToastVariant = \"neutral\";\n  /** Milliseconds before it dismisses itself. Defaults to 6000. 0 keeps it. Ignored when there is an action. */\n  duration?: number = 6000;\n  /** The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Dismiss\". */\n  'close-label'?: string = \"\"; // property: closeLabel\n}\n```\n\n## Events\n\n```\nexport type PlToastEvents = {\n  /** The toast closed: the close button, Escape, its time ran out, or its action was pressed. */\n  'pl-close': CustomEvent<{ reason: \"close\" | \"escape\" | \"timeout\" | \"action\" }>;\n}\n```\n\n## Methods\n\n```\nexport type PlToastMethods = {\n  /** Closes the toast and fires `pl-close` with the reason. */\n  close(reason: PlToastCloseReason = \"close\"): void;\n}\n```\n\n## Slots\n\n- title: The heading.\n- default: The description. Past a set height it scrolls.\n- action: A `pl-button`. Pressing it closes the toast, unless its click is prevented.\n\n## CSS Parts\n\n- text: The title and description.\n- close: The close button.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A non-blocking status message: a title, an optional description, an\noptional action and a close button. It never takes focus when it appears.\nInside a `pl-toaster` the toaster's live region announces it, and a\ndestructive toast is a `role=\"alert\"` of its own, while success and warning\ntoasts are announced politely; outside one it is a\n`status` (or `alert`) itself.\n\nA toast without an action dismisses itself after `duration` milliseconds.\nThe countdown pauses while the pointer is over the toast or focus is inside\nit, and resumes with what is left. It does not depend on any animation, so\nreduced motion changes nothing about it. A toast with an action stays until\nit is closed, because the action may be the only way to act on it.\nEscape closes the toast that has focus and returns focus to where it was.\nA closed toast stays closed; show a new one.",
+          "name": "PlToast",
+          "cssParts": [
+            {
+              "description": "The title and description.",
+              "name": "text"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The heading.",
+              "name": "title"
+            },
+            {
+              "description": "The description. Past a set height it scrolls.",
+              "name": ""
+            },
+            {
+              "description": "A `pl-button`. Pressing it closes the toast, unless its click is prevented.",
+              "name": "action"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "PlToastVariant"
+              },
+              "default": "\"neutral\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "6000",
+              "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "close-label"
+            },
+            {
+              "kind": "field",
+              "name": "#role",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#left",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#since",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#hovered",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#focused",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#returnTo",
+              "privacy": "private",
+              "type": {
+                "text": "Element | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "default": "new ResizeObserver(() => this.#fit())"
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "parameters": [
+                {
+                  "name": "reason",
+                  "default": "\"close\"",
+                  "type": {
+                    "text": "PlToastCloseReason"
+                  }
+                }
+              ],
+              "description": "Closes the toast and fires `pl-close` with the reason."
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#pause",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "keepRemainder",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#fit",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#observe",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#watch",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#hover",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusin",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusout",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-close",
+              "type": {
+                "text": "CustomEvent<{ reason: \"close\" | \"escape\" | \"timeout\" | \"action\" }>"
+              },
+              "description": "The toast closed: the close button, Escape, its time ran out, or its action was pressed."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "PlToastVariant"
+              },
+              "description": "`neutral` (default), `destructive`, `success` or `warning`.",
+              "name": "variant",
+              "default": "\"neutral\"",
+              "fieldName": "variant"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds before it dismisses itself. Defaults to 6000. 0 keeps it. Ignored when there is an action.",
+              "name": "duration",
+              "default": "6000",
+              "fieldName": "duration"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Dismiss\".",
+              "name": "close-label",
+              "default": "\"\"",
+              "fieldName": "closeLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-toast",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

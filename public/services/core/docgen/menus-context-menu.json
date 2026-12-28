@@ -1,0 +1,294 @@
+{
+  "components": {
+    "menus-context-menu": {
+      "id": "menus-context-menu",
+      "name": "pl-context-menu",
+      "path": "./src/components/context-menu/context-menu.stories.ts",
+      "description": "A region with a context menu. The default slot is the region. A `pl-menu`\nin the `menu` slot is the menu: it opens with its corner at the pointer on\na right-click or Control-click, at the finger after a long press, and from\nthe keyboard with Shift+F10 or the Context Menu key while the region or\nsomething in it has focus, at the start edge below the focused element. It\nflips to stay in the viewport. Escape and a press outside close it and\nfocus returns to where it came from. The items, separators, labels,\nsubmenus, keys and `pl-select` are `pl-menu`'s.\n\nThe browser's own menu is suppressed only while this one handles the event:\nnot when `disabled`, when there is no menu, or inside an inner element that\nalready handled it (a nested `pl-context-menu` wins). A long press sends a\n`contextmenu` event to the pressed element, so a listener sees every way in\nthrough one event.\n\nKeep the menu short and list only commands that also exist elsewhere in the\ninterface: a context menu is a shortcut, never the only way. Give the\n`pl-menu` a `label`; it names the menu for assistive technology.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-open-event": {
+          "name": "pl-open",
+          "description": "The menu opened. `detail.x` and `detail.y` are the viewport point it opened at.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ x: number, y: number }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ x: number, y: number }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-close-event": {
+          "name": "pl-close",
+          "description": "The menu closed, whether by Escape, a press outside, a choice, `disabled` or script.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-select-event": {
+          "name": "pl-select",
+          "description": "An item of the menu was activated. It bubbles from the `pl-menu`; `detail.value` holds its value.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The region.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "menu-slot": {
+          "name": "menu",
+          "description": "A `pl-menu` without a trigger.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "The region has no context menu: the browser's own menu shows, and an open menu closes.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlContextMenuAttributes = {\n  /** The region has no context menu: the browser's own menu shows, and an open menu closes. */\n  disabled?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlContextMenuEvents = {\n  /** The menu opened. `detail.x` and `detail.y` are the viewport point it opened at. */\n  'pl-open': CustomEvent<{ x: number, y: number }>;\n  /** The menu closed, whether by Escape, a press outside, a choice, `disabled` or script. */\n  'pl-close': Event;\n  /** An item of the menu was activated. It bubbles from the `pl-menu`; `detail.value` holds its value. */\n  'pl-select': CustomEvent<{ value: string }>;\n}\n```\n\n## Slots\n\n- default: The region.\n- menu: A `pl-menu` without a trigger.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A region with a context menu. The default slot is the region. A `pl-menu`\nin the `menu` slot is the menu: it opens with its corner at the pointer on\na right-click or Control-click, at the finger after a long press, and from\nthe keyboard with Shift+F10 or the Context Menu key while the region or\nsomething in it has focus, at the start edge below the focused element. It\nflips to stay in the viewport. Escape and a press outside close it and\nfocus returns to where it came from. The items, separators, labels,\nsubmenus, keys and `pl-select` are `pl-menu`'s.\n\nThe browser's own menu is suppressed only while this one handles the event:\nnot when `disabled`, when there is no menu, or inside an inner element that\nalready handled it (a nested `pl-context-menu` wins). A long press sends a\n`contextmenu` event to the pressed element, so a listener sees every way in\nthrough one event.\n\nKeep the menu short and list only commands that also exist elsewhere in the\ninterface: a context menu is a shortcut, never the only way. Give the\n`pl-menu` a `label`; it names the menu for assistive technology.",
+          "name": "PlContextMenu",
+          "slots": [
+            {
+              "description": "The region.",
+              "name": ""
+            },
+            {
+              "description": "A `pl-menu` without a trigger.",
+              "name": "menu"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#menu",
+              "privacy": "private",
+              "type": {
+                "text": "PlMenu | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#open",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#queued",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#focused",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null",
+              "description": "What had focus when the last press began, before the press moved it."
+            },
+            {
+              "kind": "field",
+              "name": "#point",
+              "privacy": "private",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ x: 0, y: 0 }"
+            },
+            {
+              "kind": "field",
+              "name": "#press",
+              "privacy": "private",
+              "type": {
+                "text": "{\n    id: number;\n    x: number;\n    y: number;\n    timer: ReturnType<typeof setTimeout>;\n  } | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#watch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#report())"
+            },
+            {
+              "kind": "method",
+              "name": "#inMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#show",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onContextmenu",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerdown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointermove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#cancelPress",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#report",
+              "privacy": "private",
+              "description": "Tells the page when the menu opened or closed, however that came about."
+            },
+            {
+              "kind": "field",
+              "name": "#bind",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ x: number, y: number }>"
+              },
+              "description": "The menu opened. `detail.x` and `detail.y` are the viewport point it opened at.",
+              "name": "pl-open"
+            },
+            {
+              "description": "The menu closed, whether by Escape, a press outside, a choice, `disabled` or script.",
+              "name": "pl-close"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "An item of the menu was activated. It bubbles from the `pl-menu`; `detail.value` holds its value.",
+              "name": "pl-select"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The region has no context menu: the browser's own menu shows, and an open menu closes.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-context-menu",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

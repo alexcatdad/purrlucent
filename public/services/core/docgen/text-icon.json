@@ -1,0 +1,159 @@
+{
+  "components": {
+    "text-icon": {
+      "id": "text-icon",
+      "name": "pl-icon",
+      "path": "./src/components/icon/icon.stories.ts",
+      "description": "Sizes an inline SVG to match nearby controls. Decorative by default.\nGive a standalone icon a label. With adjacent text, keep the icon decorative.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "A non-interactive SVG with a viewBox.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Built-in glyph, one of back, close, error, success or warning. Omit for slotted artwork.",
+          "type": {
+            "name": "other",
+            "value": "keyof typeof glyphs"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "keyof typeof glyphs | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "sm, md (default) or lg.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible name when the icon carries meaning.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlIconAttributes = {\n  /** Built-in glyph, one of back, close, error, success or warning. Omit for slotted artwork. */\n  name?: keyof typeof glyphs | undefined;\n  /** sm, md (default) or lg. */\n  size?: \"sm\" | \"md\" | \"lg\" = \"md\";\n  /** Accessible name when the icon carries meaning. */\n  label?: string = \"\";\n}\n```\n\n## Slots\n\n- default: A non-interactive SVG with a viewBox.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Sizes an inline SVG to match nearby controls. Decorative by default.\nGive a standalone icon a label. With adjacent text, keep the icon decorative.",
+          "name": "PlIcon",
+          "slots": [
+            {
+              "description": "A non-interactive SVG with a viewBox.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "keyof typeof glyphs | undefined"
+              },
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "keyof typeof glyphs | undefined"
+              },
+              "description": "Built-in glyph, one of back, close, error, success or warning. Omit for slotted artwork.",
+              "name": "name",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\""
+              },
+              "description": "sm, md (default) or lg.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when the icon carries meaning.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-icon",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "components": {
+    "menus-menu": {
+      "id": "menus-menu",
+      "name": "pl-menu",
+      "path": "./src/components/menu/menu.stories.ts",
+      "stories": {
+        "menus-menu--playground": {
+          "id": "menus-menu--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-menu label=${undefined} placement=${undefined}\n    >${pullDown(undefined)}<pl-menu-item>Undo</pl-menu-item\n    ><pl-menu-item>Redo</pl-menu-item></pl-menu\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-menu label=${",
+            {
+              "kind": "code",
+              "arg": "triggerLabel",
+              "text": "undefined"
+            },
+            "} placement=${",
+            {
+              "kind": "code",
+              "arg": "placement",
+              "text": "undefined"
+            },
+            "}\n    >${pullDown(",
+            {
+              "kind": "code",
+              "arg": "triggerLabel",
+              "text": "undefined"
+            },
+            ")}<pl-menu-item>Undo</pl-menu-item\n    ><pl-menu-item>Redo</pl-menu-item></pl-menu\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground( { triggerLabel: \"Edit\", placement: [\"bottom-start\", \"bottom-end\", \"top-start\", \"top-end\"], }, [\"pl-select\", \"pl-toggle\"], )` could not be resolved statically."
+        },
+        "menus-menu--default": {
+          "id": "menus-menu--default",
+          "name": "Default",
+          "snippet": "column(edit)",
+          "template": [
+            "column(edit)"
+          ]
+        },
+        "menus-menu--open": {
+          "id": "menus-menu--open",
+          "name": "Open",
+          "snippet": "column(edit)",
+          "template": [
+            "column(edit)"
+          ]
+        },
+        "menus-menu--checked": {
+          "id": "menus-menu--checked",
+          "name": "Checked",
+          "snippet": "column(view)",
+          "template": [
+            "column(view)"
+          ]
+        },
+        "menus-menu--submenu": {
+          "id": "menus-menu--submenu",
+          "name": "Submenu",
+          "snippet": "column(edit)",
+          "template": [
+            "column(edit)"
+          ],
+          "description": "The submenu opens beside its row, with its second item highlighted."
+        },
+        "menus-menu--destructive": {
+          "id": "menus-menu--destructive",
+          "name": "Destructive",
+          "snippet": "column(edit)",
+          "template": [
+            "column(edit)"
+          ]
+        },
+        "menus-menu--disabled": {
+          "id": "menus-menu--disabled",
+          "name": "Disabled",
+          "snippet": "column(html`\n  <pl-menu id=\"menu\" label=\"Actions\">\n    ${pullDown(\"Actions\")}\n    <pl-menu-item disabled>Cut</pl-menu-item>\n    <pl-menu-item>Copy</pl-menu-item>\n    <pl-menu-item disabled destructive>Delete</pl-menu-item>\n  </pl-menu>\n`)",
+          "template": [
+            "column(html`\n  <pl-menu id=\"menu\" label=\"Actions\">\n    ${pullDown(\"Actions\")}\n    <pl-menu-item disabled>Cut</pl-menu-item>\n    <pl-menu-item>Copy</pl-menu-item>\n    <pl-menu-item disabled destructive>Delete</pl-menu-item>\n  </pl-menu>\n`)"
+          ]
+        },
+        "menus-menu--context-menu": {
+          "id": "menus-menu--context-menu",
+          "name": "Context Menu",
+          "snippet": "column(html`\n  <div\n    id=\"area\"\n    tabindex=\"0\"\n    aria-label=\"File area with a context menu\"\n    style=\"box-sizing:border-box;color:var(--pl-color-foreground);font:var(--pl-text-sm) var(--pl-font-sans);inline-size:calc(var(--pl-spacing) * 90);block-size:calc(var(--pl-spacing) * 57.5);padding:var(--pl-space-3);border:1px dashed var(--pl-color-muted-foreground);border-radius:var(--pl-radius-control)\"\n    @contextmenu=${(event: MouseEvent) => {\n      event.preventDefault();\n      menuOf(document.body).showAt(event.clientX, event.clientY);\n    }}\n  >\n    Right-click here\n  </div>\n  <pl-menu id=\"menu\" label=\"File actions\">\n    <pl-menu-item>Open</pl-menu-item>\n    <pl-menu-item>Get Info</pl-menu-item>\n    <pl-menu-item>Rename</pl-menu-item>\n    <pl-menu-item disabled>Compress</pl-menu-item>\n    <pl-menu-separator></pl-menu-separator>\n    <pl-menu-item>Duplicate</pl-menu-item>\n    <pl-menu-item destructive>Move to Trash</pl-menu-item>\n  </pl-menu>\n`)",
+          "template": [
+            "column(html`\n  <div\n    id=\"area\"\n    tabindex=\"0\"\n    aria-label=\"File area with a context menu\"\n    style=\"box-sizing:border-box;color:var(--pl-color-foreground);font:var(--pl-text-sm) var(--pl-font-sans);inline-size:calc(var(--pl-spacing) * 90);block-size:calc(var(--pl-spacing) * 57.5);padding:var(--pl-space-3);border:1px dashed var(--pl-color-muted-foreground);border-radius:var(--pl-radius-control)\"\n    @contextmenu=${(event: MouseEvent) => {\n      event.preventDefault();\n      menuOf(document.body).showAt(event.clientX, event.clientY);\n    }}\n  >\n    Right-click here\n  </div>\n  <pl-menu id=\"menu\" label=\"File actions\">\n    <pl-menu-item>Open</pl-menu-item>\n    <pl-menu-item>Get Info</pl-menu-item>\n    <pl-menu-item>Rename</pl-menu-item>\n    <pl-menu-item disabled>Compress</pl-menu-item>\n    <pl-menu-separator></pl-menu-separator>\n    <pl-menu-item>Duplicate</pl-menu-item>\n    <pl-menu-item destructive>Move to Trash</pl-menu-item>\n  </pl-menu>\n`)"
+          ],
+          "description": "A menu without a trigger, placed at the pointer."
+        },
+        "menus-menu--rtl": {
+          "id": "menus-menu--rtl",
+          "name": "Rtl",
+          "snippet": "column(edit)",
+          "template": [
+            "column(edit)"
+          ]
+        },
+        "menus-menu--glass": {
+          "id": "menus-menu--glass",
+          "name": "Glass",
+          "snippet": "column(edit)",
+          "template": [
+            "column(edit)"
+          ]
+        },
+        "menus-menu--links": {
+          "id": "menus-menu--links",
+          "name": "Links",
+          "snippet": "column(account)",
+          "template": [
+            "column(account)"
+          ],
+          "description": "Items with `href` are real links: open in a new tab, copy link and middle-click work."
+        },
+        "menus-menu--description": {
+          "id": "menus-menu--description",
+          "name": "Description",
+          "snippet": "column(html`\n  <pl-menu id=\"menu\" label=\"Sharing\">\n    ${pullDown(\"Sharing\")}\n    <pl-menu-item description=\"Anyone with the link can view\"\n      >Public</pl-menu-item\n    >\n    <pl-menu-item>\n      Team\n      <span slot=\"description\">Only people in your team</span>\n    </pl-menu-item>\n    <pl-menu-item detail=\"⌘P\" description=\"Only you\">Private</pl-menu-item>\n  </pl-menu>\n`)",
+          "template": [
+            "column(html`\n  <pl-menu id=\"menu\" label=\"Sharing\">\n    ${pullDown(\"Sharing\")}\n    <pl-menu-item description=\"Anyone with the link can view\"\n      >Public</pl-menu-item\n    >\n    <pl-menu-item>\n      Team\n      <span slot=\"description\">Only people in your team</span>\n    </pl-menu-item>\n    <pl-menu-item detail=\"⌘P\" description=\"Only you\">Private</pl-menu-item>\n  </pl-menu>\n`)"
+          ],
+          "description": "The `description` slot or attribute adds a second, muted line."
+        },
+        "menus-menu--header": {
+          "id": "menus-menu--header",
+          "name": "Header",
+          "snippet": "column(account)",
+          "template": [
+            "column(account)"
+          ],
+          "description": "The `header` slot holds non-interactive content above the items."
+        },
+        "menus-menu--placement-end": {
+          "id": "menus-menu--placement-end",
+          "name": "Placement End",
+          "snippet": "html`<div\n  style=\"display:grid;place-items:center;min-block-size:calc(var(--pl-spacing) * 90)\"\n>\n  ${placed(\"end\")}\n</div>`",
+          "template": [
+            "html`<div\n  style=\"display:grid;place-items:center;min-block-size:calc(var(--pl-spacing) * 90)\"\n>\n  ${placed(\"end\")}\n</div>`"
+          ],
+          "description": "`placement` picks the side and edge the menu opens from, like `pl-popover`."
+        },
+        "menus-menu--placement-end-start": {
+          "id": "menus-menu--placement-end-start",
+          "name": "Placement End Start",
+          "snippet": "centred(\"end-start\")",
+          "template": [
+            "centred(\"end-start\")"
+          ],
+          "description": "`end-start` opens beside the trigger with the menu's top level with the trigger's."
+        },
+        "menus-menu--placement-end-end": {
+          "id": "menus-menu--placement-end-end",
+          "name": "Placement End End",
+          "snippet": "centred(\"end-end\")",
+          "template": [
+            "centred(\"end-end\")"
+          ],
+          "description": "`end-end` opens beside the trigger with the menu's bottom level with the trigger's. `start-start` and `start-end` do the same on the other side."
+        },
+        "menus-menu--from-code": {
+          "id": "menus-menu--from-code",
+          "name": "From Code",
+          "snippet": "column(edit)",
+          "template": [
+            "column(edit)"
+          ],
+          "description": "A menu opened from code with `show()` focuses its first item."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

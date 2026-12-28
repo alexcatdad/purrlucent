@@ -1,0 +1,1219 @@
+{
+  "components": {
+    "forms-input": {
+      "id": "forms-input",
+      "name": "pl-input",
+      "path": "./src/components/input/input.stories.ts",
+      "description": "A single-line text field. A native input inside does the editing, so typing,\nselection, IME, autofill and mobile keyboards behave as usual. The slotted\ntext is a visible label; without it, `label` becomes the input's accessible\nname, and without both a native `<label for>` names it. It takes part in forms like a native input: it submits `name` with its\nvalue, a reset returns it to its `value` attribute, a disabled fieldset\ndisables it, and the native validity (`required`, `pattern`, `type=email`...)\nis the element's validity. Enter submits the form.\n\nThe default width is 40 spacing units (160px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-input-event": {
+          "name": "pl-input",
+          "description": "The value changed through editing or the clear button. `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The value was committed (blur or Enter after an edit) or cleared. `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After each pl-input, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After each pl-change, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "checkValidity-method": {
+          "name": "checkValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "reportValidity-method": {
+          "name": "reportValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "setCustomValidity-method": {
+          "name": "setCustomValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(message: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "field-part": {
+          "name": "field",
+          "description": "The shell around the input.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "control-part": {
+          "name": "control",
+          "description": "The native input.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "glyph-part": {
+          "name": "glyph",
+          "description": "The magnifier of a search field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "clear-part": {
+          "name": "clear",
+          "description": "The clear button of a search field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "message-part": {
+          "name": "message",
+          "description": "The icon and validation message below the field while it is invalid.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "clearLabel": {
+          "name": "clearLabel",
+          "description": "The clear button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Clear\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "_labelled": {
+          "name": "_labelled",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "form": {
+          "name": "form",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validity": {
+          "name": "validity",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validationMessage": {
+          "name": "validationMessage",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "willValidate": {
+          "name": "willValidate",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "`text` (default), `search`, `password`, `email`, `url`, `tel` or `number`. A search field gets a magnifier and a clear button, and Escape clears it.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"text\""
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The starting value. The `value` property holds the current one.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name when there is no slotted label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default), `sm` for dense rows (the height of a small button), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Hint shown while empty.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while the field is empty.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "The value can be selected but not edited, and a search field cannot be cleared.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "minlength": {
+          "name": "minlength",
+          "description": "Shortest valid value.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "maxlength": {
+          "name": "maxlength",
+          "description": "Longest allowed value.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Smallest valid value of a `number` field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Largest valid value of a `number` field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "Step of a `number` field; `any` allows decimals.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "pattern": {
+          "name": "pattern",
+          "description": "A regular expression the value must match.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "autocomplete": {
+          "name": "autocomplete",
+          "description": "The autofill hint.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "inputmode": {
+          "name": "inputmode",
+          "description": "The virtual keyboard hint.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "clear-label": {
+          "name": "clear-label",
+          "description": "The clear button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Clear\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlInputAttributes = {\n  /** `text` (default), `search`, `password`, `email`, `url`, `tel` or `number`. A search field gets a magnifier and a clear button, and Escape clears it. */\n  type?: string = \"text\";\n  /** The starting value. The `value` property holds the current one. */\n  value?: string = \"\";\n  /** The accessible name when there is no slotted label. */\n  label?: string | undefined;\n  /** `md` (default), `sm` for dense rows (the height of a small button), `lg` or `xl`. */\n  size?: \"sm\" | \"md\" | \"lg\" | \"xl\" = \"md\";\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** Hint shown while empty. */\n  placeholder?: string | undefined;\n  /** The form is invalid while the field is empty. */\n  required?: boolean = false;\n  /** The value can be selected but not edited, and a search field cannot be cleared. */\n  readonly?: boolean = false;\n  /** No focus, nothing submitted. */\n  disabled?: boolean = false;\n  /** Shortest valid value. */\n  minlength?: string | undefined;\n  /** Longest allowed value. */\n  maxlength?: string | undefined;\n  /** Smallest valid value of a `number` field. */\n  min?: string | undefined;\n  /** Largest valid value of a `number` field. */\n  max?: string | undefined;\n  /** Step of a `number` field; `any` allows decimals. */\n  step?: string | undefined;\n  /** A regular expression the value must match. */\n  pattern?: string | undefined;\n  /** The autofill hint. */\n  autocomplete?: string | undefined;\n  /** The virtual keyboard hint. */\n  inputmode?: string | undefined;\n  /** The clear button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Clear\". */\n  'clear-label'?: string = \"\"; // property: clearLabel\n}\n```\n\n## Properties\n\n```\nexport type PlInputProperties = {\n  _labelled?: boolean = false;\n  readonly form: unknown;\n  readonly labels: unknown;\n  readonly validity: unknown;\n  readonly validationMessage: unknown;\n  readonly willValidate: unknown;\n}\n```\n\n## Events\n\n```\nexport type PlInputEvents = {\n  name: CustomEvent;\n  /** The value changed through editing or the clear button. `detail.value` holds it. */\n  'pl-input': CustomEvent<{ value: string }>;\n  /** The value was committed (blur or Enter after an edit) or cleared. `detail.value` holds it. */\n  'pl-change': CustomEvent<{ value: string }>;\n  /** After each pl-input, as a native input fires it. */\n  input: Event;\n  /** After each pl-change, as a native input fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlInputMethods = {\n  checkValidity(): void;\n  reportValidity(): void;\n  setCustomValidity(message: string): void;\n  formResetCallback(): void;\n  formDisabledCallback(): void;\n  formStateRestoreCallback(state: string): void;\n}\n```\n\n## Slots\n\n- default: The visible label.\n\n## CSS Parts\n\n- label: The visible label.\n- field: The shell around the input.\n- control: The native input.\n- glyph: The magnifier of a search field.\n- clear: The clear button of a search field.\n- message: The icon and validation message below the field while it is invalid.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A single-line text field. A native input inside does the editing, so typing,\nselection, IME, autofill and mobile keyboards behave as usual. The slotted\ntext is a visible label; without it, `label` becomes the input's accessible\nname, and without both a native `<label for>` names it. It takes part in forms like a native input: it submits `name` with its\nvalue, a reset returns it to its `value` attribute, a disabled fieldset\ndisables it, and the native validity (`required`, `pattern`, `type=email`...)\nis the element's validity. Enter submits the form.\n\nThe default width is 40 spacing units (160px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+          "name": "PlInput",
+          "cssParts": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The shell around the input.",
+              "name": "field"
+            },
+            {
+              "description": "The native input.",
+              "name": "control"
+            },
+            {
+              "description": "The magnifier of a search field.",
+              "name": "glyph"
+            },
+            {
+              "description": "The clear button of a search field.",
+              "name": "clear"
+            },
+            {
+              "description": "The icon and validation message below the field while it is invalid.",
+              "name": "message"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The visible label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"text\"",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minlength",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "minlength"
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "maxlength"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "pattern",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "pattern"
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "autocomplete"
+            },
+            {
+              "kind": "field",
+              "name": "inputmode",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "inputmode"
+            },
+            {
+              "kind": "field",
+              "name": "clearLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "clear-label"
+            },
+            {
+              "kind": "field",
+              "name": "_labelled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#touched",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#labelWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#syncLabelled())"
+            },
+            {
+              "kind": "field",
+              "name": "#ariaWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AriaWatch(this, () => this.#sync())"
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Kept here so a message set before the first render is not lost."
+            },
+            {
+              "kind": "field",
+              "name": "#input",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity"
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity"
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#setState",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#clearable",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "\"pl-input\" | \"pl-change\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBlur",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#clear",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncLabelled",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The value changed through editing or the clear button. `detail.value` holds it.",
+              "name": "pl-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The value was committed (blur or Enter after an edit) or cleared. `detail.value` holds it.",
+              "name": "pl-change"
+            },
+            {
+              "description": "After each pl-input, as a native input fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After each pl-change, as a native input fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "`text` (default), `search`, `password`, `email`, `url`, `tel` or `number`. A search field gets a magnifier and a clear button, and Escape clears it.",
+              "name": "type",
+              "default": "\"text\"",
+              "fieldName": "type"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The starting value. The `value` property holds the current one.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The accessible name when there is no slotted label.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`md` (default), `sm` for dense rows (the height of a small button), `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Hint shown while empty.",
+              "name": "placeholder",
+              "fieldName": "placeholder"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The form is invalid while the field is empty.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value can be selected but not edited, and a search field cannot be cleared.",
+              "name": "readonly",
+              "default": "false",
+              "fieldName": "readonly"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No focus, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Shortest valid value.",
+              "name": "minlength",
+              "fieldName": "minlength"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Longest allowed value.",
+              "name": "maxlength",
+              "fieldName": "maxlength"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Smallest valid value of a `number` field.",
+              "name": "min",
+              "fieldName": "min"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Largest valid value of a `number` field.",
+              "name": "max",
+              "fieldName": "max"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Step of a `number` field; `any` allows decimals.",
+              "name": "step",
+              "fieldName": "step"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A regular expression the value must match.",
+              "name": "pattern",
+              "fieldName": "pattern"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The autofill hint.",
+              "name": "autocomplete",
+              "fieldName": "autocomplete"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The virtual keyboard hint.",
+              "name": "inputmode",
+              "fieldName": "inputmode"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The clear button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Clear\".",
+              "name": "clear-label",
+              "default": "\"\"",
+              "fieldName": "clearLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-input",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

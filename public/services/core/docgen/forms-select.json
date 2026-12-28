@@ -1,0 +1,724 @@
+{
+  "components": {
+    "forms-select": {
+      "id": "forms-select",
+      "name": "pl-select",
+      "path": "./src/components/select/select.stories.ts",
+      "description": "A pop-up button: shows the chosen option and opens a list to choose another.\nIt follows the select-only combobox pattern: the trigger is a combobox and\nthe options are real light-DOM children, so focus moves to the options\nwhile the list is open and returns to the trigger on close. It takes part\nin forms: it submits `name` with the chosen value, a form reset returns it\nto the option marked `selected`, and a disabled fieldset disables it. A\n`slot=\"label\"` element is a visible label that names the trigger; without\nit, `label` becomes the accessible name, and without both a native\n`<label for>` names it.\n\nThe default width is 40 spacing units (160px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The user chose another option. `detail.value` holds its value.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After pl-change, as a native select fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After input, as a native select fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The `pl-option` children.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-slot": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "trigger-part": {
+          "name": "trigger",
+          "description": "The combobox that shows the choice.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "value-part": {
+          "name": "value",
+          "description": "The chosen label or the placeholder.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "glyph-part": {
+          "name": "glyph",
+          "description": "The up-down arrows.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "listbox-part": {
+          "name": "listbox",
+          "description": "The popup.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "_labelled": {
+          "name": "_labelled",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The chosen option's value. Empty when nothing is chosen.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name when there is no slotted label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Shown while nothing is chosen.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while nothing is chosen.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, no list, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default), `sm` for dense rows (the height of a small button), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "The list is showing.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlSelectAttributes = {\n  /** The chosen option's value. Empty when nothing is chosen. */\n  value?: string = \"\";\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** The accessible name when there is no slotted label. */\n  label?: string = \"\";\n  /** Shown while nothing is chosen. */\n  placeholder?: string = \"\";\n  /** The form is invalid while nothing is chosen. */\n  required?: boolean = false;\n  /** No focus, no list, nothing submitted. */\n  disabled?: boolean = false;\n  /** `md` (default), `sm` for dense rows (the height of a small button), `lg` or `xl`. */\n  size?: \"sm\" | \"md\" | \"lg\" | \"xl\" = \"md\";\n  /** The list is showing. */\n  open?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type PlSelectProperties = {\n  _labelled?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlSelectEvents = {\n  /** The user chose another option. `detail.value` holds its value. */\n  'pl-change': CustomEvent<{ value: string }>;\n  /** After pl-change, as a native select fires it. */\n  input: Event;\n  /** After input, as a native select fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlSelectMethods = {\n  formResetCallback(): void;\n  formStateRestoreCallback(state: string): void;\n  formDisabledCallback(): void;\n}\n```\n\n## Slots\n\n- default: The `pl-option` children.\n- label: The visible label.\n\n## CSS Parts\n\n- label: The visible label.\n- trigger: The combobox that shows the choice.\n- value: The chosen label or the placeholder.\n- glyph: The up-down arrows.\n- listbox: The popup.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A pop-up button: shows the chosen option and opens a list to choose another.\nIt follows the select-only combobox pattern: the trigger is a combobox and\nthe options are real light-DOM children, so focus moves to the options\nwhile the list is open and returns to the trigger on close. It takes part\nin forms: it submits `name` with the chosen value, a form reset returns it\nto the option marked `selected`, and a disabled fieldset disables it. A\n`slot=\"label\"` element is a visible label that names the trigger; without\nit, `label` becomes the accessible name, and without both a native\n`<label for>` names it.\n\nThe default width is 40 spacing units (160px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+          "name": "PlSelect",
+          "cssParts": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The combobox that shows the choice.",
+              "name": "trigger"
+            },
+            {
+              "description": "The chosen label or the placeholder.",
+              "name": "value"
+            },
+            {
+              "description": "The up-down arrows.",
+              "name": "glyph"
+            },
+            {
+              "description": "The popup.",
+              "name": "listbox"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `pl-option` children.",
+              "name": ""
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "placeholder",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_labelled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#query",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#focusOnOpen",
+              "privacy": "private",
+              "type": {
+                "text": "PlOption | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#start",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#watch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => { this.#syncLabelled(); this.requestUpdate(); })"
+            },
+            {
+              "kind": "field",
+              "name": "#popup",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PopupController( this, () => this.#trigger, () => this.#listbox, )"
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "PlOption[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#chosen",
+              "privacy": "private",
+              "type": {
+                "text": "PlOption | undefined"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#listbox",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "#close",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "refocus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "PlOption"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncLabelled",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The user chose another option. `detail.value` holds its value."
+            },
+            {
+              "description": "After pl-change, as a native select fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After input, as a native select fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The chosen option's value. Empty when nothing is chosen.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name when there is no slotted label.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Shown while nothing is chosen.",
+              "name": "placeholder",
+              "default": "\"\"",
+              "fieldName": "placeholder"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The form is invalid while nothing is chosen.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No focus, no list, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`md` (default), `sm` for dense rows (the height of a small button), `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The list is showing.",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-select",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

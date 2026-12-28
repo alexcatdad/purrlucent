@@ -1,0 +1,492 @@
+{
+  "components": {
+    "navigation-tabs": {
+      "id": "navigation-tabs",
+      "name": "pl-tabs",
+      "path": "./src/components/tabs/tabs.stories.ts",
+      "description": "Tabs switch between panels of content in one place, as the APG tabs pattern\nwith automatic activation: moving focus to a tab shows its panel. Tab enters\non the selected tab, and the arrow keys, Home and End move between tabs and\nwrap. Horizontal tabs use Left and Right (mirrored under `dir=\"rtl\"`);\nvertical tabs use Up and Down. Always set `label` (or `aria-label`): without\neither the tab list has no accessible name. Use tabs to switch between panels\nof one view; to pick a value, use a toggle group, and for the sections of an\napp use a sidebar.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The user selected a tab. `detail.value` is the new value. A change to `value` from code does not fire it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After pl-change, as a native control fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After input, as a native control fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "`pl-tab-panel` elements. `pl-tab` elements go in the tab list on their own.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "list-part": {
+          "name": "list",
+          "description": "The tab list.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "panels-part": {
+          "name": "panels",
+          "description": "The wrapper around the panels.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "hideScrollbar": {
+          "name": "hideScrollbar",
+          "description": "Hides the scrollbar of a tab list that overflows. The list stays scrollable by touch, wheel and keyboard.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "stableHeight": {
+          "name": "stableHeight",
+          "description": "The panel area keeps the height of the tallest panel, so switching tabs does not move what follows. Every panel stays laid out: the ones not shown are invisible and `inert`, so they take no focus and are not read. Content that grows still resizes the area.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the selected tab. Defaults to the first enabled tab; a value no tab has selects the first.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "`horizontal` (default) or `vertical`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the tab list.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "hide-scrollbar": {
+          "name": "hide-scrollbar",
+          "description": "Hides the scrollbar of a tab list that overflows. The list stays scrollable by touch, wheel and keyboard.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`underline` (default): a full-width list with a line under the selected tab. `segmented`: a capsule as wide as its tabs, with the selected tab a raised pill, as in Apple's segmented tab views; it takes glass on a glass page. A segmented list wider than its room scrolls sideways and fades the edges that have more tabs past them.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "underline",
+              "segmented"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"underline\" | \"segmented\""
+            },
+            "defaultValue": {
+              "summary": "\"underline\""
+            },
+            "category": "attributes"
+          }
+        },
+        "stable-height": {
+          "name": "stable-height",
+          "description": "The panel area keeps the height of the tallest panel, so switching tabs does not move what follows. Every panel stays laid out: the ones not shown are invisible and `inert`, so they take no focus and are not read. Content that grows still resizes the area.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlTabsAttributes = {\n  /** The value of the selected tab. Defaults to the first enabled tab; a value no tab has selects the first. */\n  value?: string = \"\";\n  /** `horizontal` (default) or `vertical`. */\n  orientation?: \"horizontal\" | \"vertical\" = \"horizontal\";\n  /** The accessible name of the tab list. */\n  label?: string = \"\";\n  /** Hides the scrollbar of a tab list that overflows. The list stays scrollable by touch, wheel and keyboard. */\n  'hide-scrollbar'?: boolean = false; // property: hideScrollbar\n  /** `underline` (default): a full-width list with a line under the selected tab. `segmented`: a capsule as wide as its tabs, with the selected tab a raised pill, as in Apple's segmented tab views; it takes glass on a glass page. A segmented list wider than its room scrolls sideways and fades the edges that have more tabs past them. */\n  variant?: \"underline\" | \"segmented\" = \"underline\";\n  /** The panel area keeps the height of the tallest panel, so switching tabs does not move what follows. Every panel stays laid out: the ones not shown are invisible and `inert`, so they take no focus and are not read. Content that grows still resizes the area. */\n  'stable-height'?: boolean = false; // property: stableHeight\n}\n```\n\n## Events\n\n```\nexport type PlTabsEvents = {\n  /** The user selected a tab. `detail.value` is the new value. A change to `value` from code does not fire it. */\n  'pl-change': CustomEvent<{ value: string }>;\n  /** After pl-change, as a native control fires it. */\n  input: Event;\n  /** After input, as a native control fires it. */\n  change: Event;\n}\n```\n\n## Slots\n\n- default: `pl-tab-panel` elements. `pl-tab` elements go in the tab list on their own.\n\n## CSS Parts\n\n- list: The tab list.\n- panels: The wrapper around the panels.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Tabs switch between panels of content in one place, as the APG tabs pattern\nwith automatic activation: moving focus to a tab shows its panel. Tab enters\non the selected tab, and the arrow keys, Home and End move between tabs and\nwrap. Horizontal tabs use Left and Right (mirrored under `dir=\"rtl\"`);\nvertical tabs use Up and Down. Always set `label` (or `aria-label`): without\neither the tab list has no accessible name. Use tabs to switch between panels\nof one view; to pick a value, use a toggle group, and for the sections of an\napp use a sidebar.",
+          "name": "PlTabs",
+          "cssParts": [
+            {
+              "description": "The tab list.",
+              "name": "list"
+            },
+            {
+              "description": "The wrapper around the panels.",
+              "name": "panels"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`pl-tab-panel` elements. `pl-tab` elements go in the tab list on their own.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "\"underline\" | \"segmented\""
+              },
+              "default": "\"underline\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hideScrollbar",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hide-scrollbar",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "stableHeight",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "stable-height",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "default": "\"horizontal\"",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "type": {
+                "text": "RovingFocusController"
+              },
+              "readonly": true,
+              "default": "new RovingFocusController(this, { items: () => this.#enabled, // Read on every key, so a change of orientation applies at once. get orientation() { return vertical() ? \"vertical\" : \"horizontal\"; }, wrap: true, })"
+            },
+            {
+              "kind": "field",
+              "name": "#tabs",
+              "privacy": "private",
+              "type": {
+                "text": "PlTab[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#panels",
+              "privacy": "private",
+              "type": {
+                "text": "PlTabPanel[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#inerted",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakSet<PlTabPanel>()",
+              "description": "The panels this element made inert, so a page's own inert stays."
+            },
+            {
+              "kind": "field",
+              "name": "#enabled",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The user's choice; the native events follow pl-change."
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => { this.#syncPill(); this.#edges(); })"
+            },
+            {
+              "kind": "method",
+              "name": "#observeSize",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncPill",
+              "privacy": "private",
+              "description": "Position the pill in the track's own coordinates, which scroll with it."
+            },
+            {
+              "kind": "field",
+              "name": "#edges",
+              "privacy": "private",
+              "description": "A segmented list fades the edges it can scroll toward."
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "description": "Automatic activation: a key that moved focus selects the tab that now has it."
+            },
+            {
+              "kind": "field",
+              "name": "#onTabsChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPanelsChange",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The user selected a tab. `detail.value` is the new value. A change to `value` from code does not fire it."
+            },
+            {
+              "description": "After pl-change, as a native control fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After input, as a native control fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The value of the selected tab. Defaults to the first enabled tab; a value no tab has selects the first.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "`horizontal` (default) or `vertical`.",
+              "name": "orientation",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the tab list.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the scrollbar of a tab list that overflows. The list stays scrollable by touch, wheel and keyboard.",
+              "name": "hide-scrollbar",
+              "default": "false",
+              "fieldName": "hideScrollbar"
+            },
+            {
+              "type": {
+                "text": "\"underline\" | \"segmented\""
+              },
+              "description": "`underline` (default): a full-width list with a line under the selected tab. `segmented`: a capsule as wide as its tabs, with the selected tab a raised pill, as in Apple's segmented tab views; it takes glass on a glass page. A segmented list wider than its room scrolls sideways and fades the edges that have more tabs past them.",
+              "name": "variant",
+              "default": "\"underline\"",
+              "fieldName": "variant"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The panel area keeps the height of the tallest panel, so switching tabs does not move what follows. Every panel stays laid out: the ones not shown are invisible and `inert`, so they take no focus and are not read. Content that grows still resizes the area.",
+              "name": "stable-height",
+              "default": "false",
+              "fieldName": "stableHeight"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-tabs",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

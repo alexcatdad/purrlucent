@@ -1,0 +1,106 @@
+{
+  "components": {
+    "ai-chat-message-scroller": {
+      "id": "ai-chat-message-scroller",
+      "name": "pl-message-scroller",
+      "path": "./src/components/message-scroller/message-scroller.stories.ts",
+      "stories": {
+        "ai-chat-message-scroller--playground": {
+          "id": "ai-chat-message-scroller--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-message-scroller style=${frame}\n  >${rows(undefined)}</pl-message-scroller\n>`",
+          "template": [
+            "html`<pl-message-scroller style=${frame}\n  >${rows(",
+            {
+              "kind": "code",
+              "arg": "messageCount",
+              "text": "undefined"
+            },
+            ")}</pl-message-scroller\n>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ messageCount: [30, 10, 3] }, [\"pl-scroll\"])` could not be resolved statically."
+        },
+        "ai-chat-message-scroller--default": {
+          "id": "ai-chat-message-scroller--default",
+          "name": "Default",
+          "snippet": "html`<pl-message-scroller id=\"scroller\" style=${frame}\n  >${rows(30)}</pl-message-scroller\n>`",
+          "template": [
+            "html`<pl-message-scroller id=\"scroller\" style=${frame}\n  >${rows(30)}</pl-message-scroller\n>`"
+          ],
+          "description": "Scrolls from the start; the bottom edge fades and the button is drawn while there is more below."
+        },
+        "ai-chat-message-scroller--start-at-end": {
+          "id": "ai-chat-message-scroller--start-at-end",
+          "name": "Start At End",
+          "snippet": "html`<pl-message-scroller\n  id=\"scroller\"\n  default-scroll-position=\"end\"\n  style=${frame}\n  >${rows(30)}</pl-message-scroller\n>`",
+          "template": [
+            "html`<pl-message-scroller\n  id=\"scroller\"\n  default-scroll-position=\"end\"\n  style=${frame}\n  >${rows(30)}</pl-message-scroller\n>`"
+          ],
+          "description": "The first render opens at the latest message."
+        },
+        "ai-chat-message-scroller--last-anchor": {
+          "id": "ai-chat-message-scroller--last-anchor",
+          "name": "Last Anchor",
+          "snippet": "html`<pl-message-scroller\n  id=\"scroller\"\n  default-scroll-position=\"last-anchor\"\n  style=${frame}\n  >${rows(30)}\n  <pl-message-scroller-item message-id=\"last\" scroll-anchor>\n    <p style=\"margin:0\">You, the last question.</p>\n  </pl-message-scroller-item>\n  <pl-message-scroller-item message-id=\"long-reply\">\n    ${Array.from(\n      { length: 20 },\n      (_, i) => html`<p style=\"margin:0\">Reply line ${i + 1}.</p>`,\n    )}\n  </pl-message-scroller-item></pl-message-scroller\n>`",
+          "template": [
+            "html`<pl-message-scroller\n  id=\"scroller\"\n  default-scroll-position=\"last-anchor\"\n  style=${frame}\n  >${rows(30)}\n  <pl-message-scroller-item message-id=\"last\" scroll-anchor>\n    <p style=\"margin:0\">You, the last question.</p>\n  </pl-message-scroller-item>\n  <pl-message-scroller-item message-id=\"long-reply\">\n    ${Array.from(\n      { length: 20 },\n      (_, i) => html`<p style=\"margin:0\">Reply line ${i + 1}.</p>`,\n    )}\n  </pl-message-scroller-item></pl-message-scroller\n>`"
+          ],
+          "description": "The first render opens at the last row with `scroll-anchor`, a peek of the row before it showing above."
+        },
+        "ai-chat-message-scroller--short": {
+          "id": "ai-chat-message-scroller--short",
+          "name": "Short",
+          "snippet": "html`<pl-message-scroller id=\"scroller\" style=${frame}\n  >${rows(2)}</pl-message-scroller\n>`",
+          "template": [
+            "html`<pl-message-scroller id=\"scroller\" style=${frame}\n  >${rows(2)}</pl-message-scroller\n>`"
+          ],
+          "description": "Nothing to scroll to: no fades, and the button is inert."
+        },
+        "ai-chat-message-scroller--streaming": {
+          "id": "ai-chat-message-scroller--streaming",
+          "name": "Streaming",
+          "snippet": "html`<pl-message-scroller\n  id=\"scroller\"\n  auto-scroll\n  busy\n  default-scroll-position=\"end\"\n  style=${frame}\n  >${rows(20)}</pl-message-scroller\n>`",
+          "template": [
+            "html`<pl-message-scroller\n  id=\"scroller\"\n  auto-scroll\n  busy\n  default-scroll-position=\"end\"\n  style=${frame}\n  >${rows(20)}</pl-message-scroller\n>`"
+          ],
+          "description": "A reply is streaming: the log is `aria-busy` and `auto-scroll` follows it while the reader is at the end."
+        },
+        "ai-chat-message-scroller--peek": {
+          "id": "ai-chat-message-scroller--peek",
+          "name": "Peek",
+          "snippet": "html`<pl-message-scroller id=\"scroller\" peek=\"16\" style=${frame}\n  >${rows(30)}</pl-message-scroller\n>`",
+          "template": [
+            "html`<pl-message-scroller id=\"scroller\" peek=\"16\" style=${frame}\n  >${rows(30)}</pl-message-scroller\n>`"
+          ],
+          "description": "A numeric `peek` replaces the default peek of the previous row."
+        },
+        "ai-chat-message-scroller--custom-button": {
+          "id": "ai-chat-message-scroller--custom-button",
+          "name": "Custom Button",
+          "snippet": "html`<pl-message-scroller id=\"scroller\" style=${frame}\n  >${rows(30)}<pl-message-scroller-button\n    slot=\"button\"\n    label=\"Jump to the newest message\"\n  ></pl-message-scroller-button\n></pl-message-scroller>`",
+          "template": [
+            "html`<pl-message-scroller id=\"scroller\" style=${frame}\n  >${rows(30)}<pl-message-scroller-button\n    slot=\"button\"\n    label=\"Jump to the newest message\"\n  ></pl-message-scroller-button\n></pl-message-scroller>`"
+          ],
+          "description": "A button in the `button` slot takes the built-in button's place."
+        },
+        "ai-chat-message-scroller--rtl": {
+          "id": "ai-chat-message-scroller--rtl",
+          "name": "Rtl",
+          "snippet": "html`<pl-message-scroller id=\"scroller\" style=${frame}\n  >${rows(30)}</pl-message-scroller\n>`",
+          "template": [
+            "html`<pl-message-scroller id=\"scroller\" style=${frame}\n  >${rows(30)}</pl-message-scroller\n>`"
+          ]
+        },
+        "ai-chat-message-scroller--glass": {
+          "id": "ai-chat-message-scroller--glass",
+          "name": "Glass",
+          "snippet": "html`<pl-message-scroller id=\"scroller\" style=${frame}\n  >${rows(30)}</pl-message-scroller\n>`",
+          "template": [
+            "html`<pl-message-scroller id=\"scroller\" style=${frame}\n  >${rows(30)}</pl-message-scroller\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

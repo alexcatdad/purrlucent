@@ -1,0 +1,152 @@
+{
+  "components": {
+    "cards-lists-card": {
+      "id": "cards-lists-card",
+      "name": "pl-card",
+      "path": "./src/components/card/card.stories.ts",
+      "description": "A card: a grouped content surface with an optional header, content and\nfooter. It is solid, never glass, and not interactive itself. Put controls\nin the `actions` or `footer` slots. A section with nothing in it is hidden.",
+      "jsDocTags": {},
+      "argTypes": {
+        "title-slot": {
+          "name": "title",
+          "description": "The heading of the header.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "description-slot": {
+          "name": "description",
+          "description": "Secondary text under the title.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "actions-slot": {
+          "name": "actions",
+          "description": "Controls at the trailing edge of the header.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "footer-slot": {
+          "name": "footer",
+          "description": "Controls or notes below the content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "header-part": {
+          "name": "header",
+          "description": "The header section.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "content-part": {
+          "name": "content",
+          "description": "The content section.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "footer-part": {
+          "name": "footer",
+          "description": "The footer section.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        }
+      },
+      "apiDescription": "## Slots\n\n- title: The heading of the header.\n- description: Secondary text under the title.\n- actions: Controls at the trailing edge of the header.\n- default: The content.\n- footer: Controls or notes below the content.\n\n## CSS Parts\n\n- header: The header section.\n- content: The content section.\n- footer: The footer section.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A card: a grouped content surface with an optional header, content and\nfooter. It is solid, never glass, and not interactive itself. Put controls\nin the `actions` or `footer` slots. A section with nothing in it is hidden.",
+          "name": "PlCard",
+          "cssParts": [
+            {
+              "description": "The header section.",
+              "name": "header"
+            },
+            {
+              "description": "The content section.",
+              "name": "content"
+            },
+            {
+              "description": "The footer section.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The heading of the header.",
+              "name": "title"
+            },
+            {
+              "description": "Secondary text under the title.",
+              "name": "description"
+            },
+            {
+              "description": "Controls at the trailing edge of the header.",
+              "name": "actions"
+            },
+            {
+              "description": "The content.",
+              "name": ""
+            },
+            {
+              "description": "Controls or notes below the content.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "#sync",
+              "privacy": "private"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-card",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{d as t,i as n,n as r,s as i,t as a,u as o}from"./lit-DkQ7ggbD.js";import{n as s,t as c}from"./lens-CK59bb23.js";import{n as l,t as u}from"./playground-Dyv60RE3.js";var d;function f(){return(f=e((()=>{a(),d=t`:host{min-inline-size:0;display:block}:host([hidden]){display:none}[part=navigation]{grid-auto-flow:column;grid-auto-columns:minmax(var(--pl-touch-min), 1fr);gap:var(--pl-space-1);box-sizing:border-box;min-block-size:var(--pl-size-bar);padding:var(--pl-space-2);border-block-start:1px solid var(--pl-color-border);background-color:var(--pl-material-bar);color:var(--pl-color-foreground);backdrop-filter:var(--pl-lens,) var(--pl-material-bar-filter);padding-block-end:max(var(--pl-space-2), env(safe-area-inset-bottom));display:grid;overflow-x:auto}::slotted(a[href]){justify-content:center;align-items:center;gap:var(--pl-space-1);box-sizing:border-box;min-block-size:var(--pl-touch-min);padding:var(--pl-space-1);border-radius:var(--pl-radius-control);color:inherit;font:var(--pl-weight-regular) var(--pl-text-xs) / var(--pl-leading-normal) var(--pl-font-sans);text-align:center;overflow-wrap:anywhere;cursor:var(--pl-cursor-interactive);flex-direction:column;text-decoration:none;display:flex}@media (hover:hover){::slotted(a[href]:hover){background-color:var(--pl-color-muted-3);text-decoration:underline}}::slotted(a[href]:active){background-color:var(--pl-color-muted-pressed)}::slotted(a[href][aria-current=page]){background-color:var(--pl-color-selected);color:var(--pl-color-selected-foreground);font-weight:var(--pl-weight-semibold)}::slotted(a[href]:focus-visible){outline:var(--pl-ring-width) solid var(--pl-color-ring);outline-offset:calc(-1 * var(--pl-ring-width))}::slotted(a[href][aria-current=page]:focus-visible){outline-color:var(--pl-color-selected-foreground)}@media (prefers-contrast:more){[part=navigation]{border-block-start-color:currentColor}}@media (forced-colors:active){[part=navigation]{border-block-start-color:canvastext}::slotted(a[href][aria-current=page]){forced-color-adjust:none;color:highlighttext;background-color:highlight}::slotted(a[href]:focus-visible){outline-color:highlight}::slotted(a[href][aria-current=page]:focus-visible){outline-color:highlighttext}}`})))()}var p;function m(){return(m=e((()=>{a(),s(),f(),p=class extends r{static styles=d;static properties={label:{}};constructor(){super(),this.label=``,new c(this,()=>this.renderRoot.querySelector(`[part="navigation"]`))}#e(e){let t=e.currentTarget,n=e.target;if(!(n instanceof HTMLAnchorElement)||t.scrollWidth<=t.clientWidth)return;let r=t.getBoundingClientRect(),i=n.getBoundingClientRect();i.left<r.left?t.scrollBy(i.left-r.left,0):i.right>r.right&&t.scrollBy(i.right-r.right,0)}render(){return i`<nav
+      @focusin=${this.#e}
+      part="navigation"
+      aria-label=${this.label||n}
+    >
+      <slot></slot>
+    </nav>`}},customElements.define(`pl-bottom-navigation`,p)})))()}var h,g,_,v,y,b,x,S,C,w;function T(){return(T=e((()=>{a(),u(),m(),h={title:`Navigation/Bottom Navigation`,component:`pl-bottom-navigation`,tags:[`autodocs`],parameters:{controls:{disable:!0}}},g=e=>o`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+  style="inline-size:var(--pl-icon-lg);block-size:var(--pl-icon-lg)">
+  <path d=${e} />
+</svg>`,_=g(`m3 11 9-7 9 7M5 10v10h14V10M10 20v-6h4v6`),v=g(`M4 5h16v14H4zM4 13h5l1 2h4l1-2h5`),y=g(`M5 20v-2a7 7 0 0 1 14 0v2M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8`),b=(e=`Workspace`)=>i`
+  <pl-bottom-navigation label=${e}>
+    <a href="#home" aria-current="page">${_} Home</a>
+    <a href="#inbox">${v} Inbox</a>
+    <a href="#profile">${y} Profile</a>
+  </pl-bottom-navigation>
+`,x={...l({label:`Workspace`}),render:({label:e})=>b(e)},S={render:()=>b()},C={globals:{material:`glass`,theme:`dark`},render:()=>b()},w=[`Playground`,`Default`,`Glass`],x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+  ...playground({ label: "Workspace" }),
+  render: ({ label }) => example(label),
+}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{ render: () => example() }`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+  globals: { material: "glass", theme: "dark" },
+  render: () => example(),
+}`,...C.parameters?.docs?.source}}}})))()}T();export{S as Default,C as Glass,x as Playground,w as __namedExportsOrder,h as default};

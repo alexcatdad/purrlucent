@@ -1,0 +1,605 @@
+{
+  "components": {
+    "containers-carousel": {
+      "id": "containers-carousel",
+      "name": "pl-carousel",
+      "path": "./src/components/carousel/carousel.stories.ts",
+      "description": "A row of slides that scrolls with the browser's own scrolling and CSS\nscroll-snap: swipe, trackpad and keyboard scrolling all work. Previous and\nNext buttons and a dot for each page sit centered below. It does not\nautoplay and does not wrap: Previous is disabled on the first page and Next\non the last. The current page's dot is marked `aria-current=\"true\"`.\n\nIt follows the WAI-ARIA carousel pattern without rotation. The host is a\n`region` described as a \"carousel\" and named by `label`; each `pl-carousel-item`\nis a `group` described as a \"slide\" and named \"n of m\". Under reduced motion\nthe buttons and dots jump instead of gliding. With the focus on the\nscrolling area, the arrow keys, Home and End change the page.\n\nEach item is one page wide. Use it for peer content browsed in order, such as\nimages or cards; for a few labelled views use `pl-tabs`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The current page changed after a scroll settled. `detail.index` is the zero-based page.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ index: number }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ index: number }>"
+            },
+            "category": "events"
+          }
+        },
+        "goTo-method": {
+          "name": "goTo",
+          "description": "Scrolls to a page, instantly under reduced motion. Out of range is clamped.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number)"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The `pl-carousel-item` slides.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "viewport-part": {
+          "name": "viewport",
+          "description": "The scrolling area.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "controls-part": {
+          "name": "controls",
+          "description": "The row of Previous, dots and Next.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "previous-part": {
+          "name": "previous",
+          "description": "The Previous button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "next-part": {
+          "name": "next",
+          "description": "The Next button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "pages-part": {
+          "name": "pages",
+          "description": "The list of dots.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "page-part": {
+          "name": "page",
+          "description": "A page's dot.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "current-part": {
+          "name": "current",
+          "description": "The current page's dot, besides `page`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "previousLabel": {
+          "name": "previousLabel",
+          "description": "The accessible name of the Previous button. Defaults to the page language's text (see `setMessages`), in English \"Previous slide\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "nextLabel": {
+          "name": "nextLabel",
+          "description": "The accessible name of the Next button. Defaults to the page language's text (see `setMessages`), in English \"Next slide\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "pageLabel": {
+          "name": "pageLabel",
+          "description": "The accessible name of a page's dot; `{page}` is its number. Defaults to the page language's text (see `setMessages`), in English \"Go to slide {page}\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "slideLabel": {
+          "name": "slideLabel",
+          "description": "The name of each slide; `{page}` is its number and `{total}` the count. Defaults to the page language's text (see `setMessages`), in English \"{page} of {total}\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "index": {
+          "name": "index",
+          "description": "The current page, from 0. Change it with `goTo`.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "properties"
+          }
+        },
+        "count": {
+          "name": "count",
+          "description": "The number of carousel items.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the carousel. Always set one.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "previous-label": {
+          "name": "previous-label",
+          "description": "The accessible name of the Previous button. Defaults to the page language's text (see `setMessages`), in English \"Previous slide\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "next-label": {
+          "name": "next-label",
+          "description": "The accessible name of the Next button. Defaults to the page language's text (see `setMessages`), in English \"Next slide\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "page-label": {
+          "name": "page-label",
+          "description": "The accessible name of a page's dot; `{page}` is its number. Defaults to the page language's text (see `setMessages`), in English \"Go to slide {page}\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "slide-label": {
+          "name": "slide-label",
+          "description": "The name of each slide; `{page}` is its number and `{total}` the count. Defaults to the page language's text (see `setMessages`), in English \"{page} of {total}\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlCarouselAttributes = {\n  /** The accessible name of the carousel. Always set one. */\n  label?: string = \"\";\n  /** The accessible name of the Previous button. Defaults to the page language's text (see `setMessages`), in English \"Previous slide\". */\n  'previous-label'?: string = \"\"; // property: previousLabel\n  /** The accessible name of the Next button. Defaults to the page language's text (see `setMessages`), in English \"Next slide\". */\n  'next-label'?: string = \"\"; // property: nextLabel\n  /** The accessible name of a page's dot; `{page}` is its number. Defaults to the page language's text (see `setMessages`), in English \"Go to slide {page}\". */\n  'page-label'?: string = \"\"; // property: pageLabel\n  /** The name of each slide; `{page}` is its number and `{total}` the count. Defaults to the page language's text (see `setMessages`), in English \"{page} of {total}\". */\n  'slide-label'?: string = \"\"; // property: slideLabel\n}\n```\n\n## Properties\n\n```\nexport type PlCarouselProperties = {\n  /** The current page, from 0. Change it with `goTo`. */\n  index?: number = 0;\n  /** The number of carousel items. */\n  count?: number = 0;\n}\n```\n\n## Events\n\n```\nexport type PlCarouselEvents = {\n  /** The current page changed after a scroll settled. `detail.index` is the zero-based page. */\n  'pl-change': CustomEvent<{ index: number }>;\n}\n```\n\n## Methods\n\n```\nexport type PlCarouselMethods = {\n  /** Scrolls to a page, instantly under reduced motion. Out of range is clamped. */\n  goTo(index: number): void;\n}\n```\n\n## Slots\n\n- default: The `pl-carousel-item` slides.\n\n## CSS Parts\n\n- viewport: The scrolling area.\n- controls: The row of Previous, dots and Next.\n- previous: The Previous button.\n- next: The Next button.\n- pages: The list of dots.\n- page: A page's dot.\n- current: The current page's dot, besides `page`.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A row of slides that scrolls with the browser's own scrolling and CSS\nscroll-snap: swipe, trackpad and keyboard scrolling all work. Previous and\nNext buttons and a dot for each page sit centered below. It does not\nautoplay and does not wrap: Previous is disabled on the first page and Next\non the last. The current page's dot is marked `aria-current=\"true\"`.\n\nIt follows the WAI-ARIA carousel pattern without rotation. The host is a\n`region` described as a \"carousel\" and named by `label`; each `pl-carousel-item`\nis a `group` described as a \"slide\" and named \"n of m\". Under reduced motion\nthe buttons and dots jump instead of gliding. With the focus on the\nscrolling area, the arrow keys, Home and End change the page.\n\nEach item is one page wide. Use it for peer content browsed in order, such as\nimages or cards; for a few labelled views use `pl-tabs`.",
+          "name": "PlCarousel",
+          "cssParts": [
+            {
+              "description": "The scrolling area.",
+              "name": "viewport"
+            },
+            {
+              "description": "The row of Previous, dots and Next.",
+              "name": "controls"
+            },
+            {
+              "description": "The Previous button.",
+              "name": "previous"
+            },
+            {
+              "description": "The Next button.",
+              "name": "next"
+            },
+            {
+              "description": "The list of dots.",
+              "name": "pages"
+            },
+            {
+              "description": "A page's dot.",
+              "name": "page"
+            },
+            {
+              "description": "The current page's dot, besides `page`.",
+              "name": "current"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `pl-carousel-item` slides.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "previousLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "previous-label"
+            },
+            {
+              "kind": "field",
+              "name": "nextLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "next-label"
+            },
+            {
+              "kind": "field",
+              "name": "pageLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "page-label"
+            },
+            {
+              "kind": "field",
+              "name": "slideLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "slide-label"
+            },
+            {
+              "kind": "field",
+              "name": "index",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page, from 0. Change it with `goTo`.",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number of carousel items.",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#frame",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#reported",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#focusedStep",
+              "privacy": "private",
+              "type": {
+                "text": "\"previous\" | \"next\" | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#viewport",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#items",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#nameSlides",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#nearest",
+              "privacy": "private",
+              "description": "The item whose center is nearest the viewport's center."
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#onScroll",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#settle",
+              "privacy": "private",
+              "description": "The scroll came to rest: report the page, once, if it changed."
+            },
+            {
+              "kind": "method",
+              "name": "goTo",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Scrolls to a page, instantly under reduced motion. Out of range is clamped."
+            },
+            {
+              "kind": "method",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onFocusIn",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onFocusOut",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ],
+              "description": "Focus left the step buttons for elsewhere; a button disabling itself does not count."
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-change",
+              "type": {
+                "text": "CustomEvent<{ index: number }>"
+              },
+              "description": "The current page changed after a scroll settled. `detail.index` is the zero-based page."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the carousel. Always set one.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the Previous button. Defaults to the page language's text (see `setMessages`), in English \"Previous slide\".",
+              "name": "previous-label",
+              "default": "\"\"",
+              "fieldName": "previousLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the Next button. Defaults to the page language's text (see `setMessages`), in English \"Next slide\".",
+              "name": "next-label",
+              "default": "\"\"",
+              "fieldName": "nextLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of a page's dot; `{page}` is its number. Defaults to the page language's text (see `setMessages`), in English \"Go to slide {page}\".",
+              "name": "page-label",
+              "default": "\"\"",
+              "fieldName": "pageLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of each slide; `{page}` is its number and `{total}` the count. Defaults to the page language's text (see `setMessages`), in English \"{page} of {total}\".",
+              "name": "slide-label",
+              "default": "\"\"",
+              "fieldName": "slideLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-carousel",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

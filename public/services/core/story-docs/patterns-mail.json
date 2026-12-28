@@ -1,0 +1,39 @@
+{
+  "components": {
+    "patterns-mail": {
+      "id": "patterns-mail",
+      "name": "Mail",
+      "path": "./src/patterns/mail.stories.ts",
+      "stories": {
+        "patterns-mail--default": {
+          "id": "patterns-mail--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Folders, the message list and the reading pane. Unread rows carry an Unread badge; each row has a context menu."
+        },
+        "patterns-mail--narrow": {
+          "id": "patterns-mail--narrow",
+          "name": "Narrow",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "On a narrow screen the list and the opened message share a Compose action."
+        },
+        "patterns-mail--narrow-compose": {
+          "id": "patterns-mail--narrow-compose",
+          "name": "Narrow Compose",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "patterns-mail--rtl": {
+          "id": "patterns-mail--rtl",
+          "name": "Rtl",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "patterns-mail--glass": {
+          "id": "patterns-mail--glass",
+          "name": "Glass",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

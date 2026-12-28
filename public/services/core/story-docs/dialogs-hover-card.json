@@ -1,0 +1,96 @@
+{
+  "components": {
+    "dialogs-hover-card": {
+      "id": "dialogs-hover-card",
+      "name": "pl-hover-card",
+      "path": "./src/components/hover-card/hover-card.stories.ts",
+      "stories": {
+        "dialogs-hover-card--playground": {
+          "id": "dialogs-hover-card--playground",
+          "name": "Playground",
+          "snippet": "stage(card({ placement: undefined }))",
+          "template": [
+            "stage(card({ placement: ",
+            {
+              "kind": "code",
+              "arg": "placement",
+              "text": "undefined"
+            },
+            " }))"
+          ],
+          "warning": "Incomplete snippet: `...playground({ placement: [\"bottom\", \"top\", \"start\", \"end\"] }, [ \"pl-toggle\", ])` could not be resolved statically."
+        },
+        "dialogs-hover-card--default": {
+          "id": "dialogs-hover-card--default",
+          "name": "Default",
+          "snippet": "stage(card({}))",
+          "template": [
+            "stage(card({}))"
+          ]
+        },
+        "dialogs-hover-card--open": {
+          "id": "dialogs-hover-card--open",
+          "name": "Open",
+          "snippet": "stage(card({ open: true }))",
+          "template": [
+            "stage(card({ open: true }))"
+          ],
+          "description": "Opens below the trigger."
+        },
+        "dialogs-hover-card--open-top": {
+          "id": "dialogs-hover-card--open-top",
+          "name": "Open Top",
+          "snippet": "stage(card({ open: true, placement: \"top\" }))",
+          "template": [
+            "stage(card({ open: true, placement: \"top\" }))"
+          ],
+          "description": "Opens above the trigger."
+        },
+        "dialogs-hover-card--open-start": {
+          "id": "dialogs-hover-card--open-start",
+          "name": "Open Start",
+          "snippet": "stage(card({ open: true, placement: \"start\" }))",
+          "template": [
+            "stage(card({ open: true, placement: \"start\" }))"
+          ],
+          "description": "Opens at the start side of the trigger."
+        },
+        "dialogs-hover-card--open-end": {
+          "id": "dialogs-hover-card--open-end",
+          "name": "Open End",
+          "snippet": "stage(card({ open: true, placement: \"end\" }))",
+          "template": [
+            "stage(card({ open: true, placement: \"end\" }))"
+          ],
+          "description": "Opens at the end side of the trigger."
+        },
+        "dialogs-hover-card--placements": {
+          "id": "dialogs-hover-card--placements",
+          "name": "Placements",
+          "snippet": "stage(\n  html`<div\n    style=\"display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--pl-spacing) * 60) calc(var(--pl-spacing) * 70);justify-content:center\"\n  >\n    ${([\"top\", \"bottom\", \"start\", \"end\"] as const).map((placement) =>\n      card({ id: placement, placement, label: `Repository, ${placement}` }),\n    )}\n  </div>`,\n)",
+          "template": [
+            "stage(\n  html`<div\n    style=\"display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--pl-spacing) * 60) calc(var(--pl-spacing) * 70);justify-content:center\"\n  >\n    ${([\"top\", \"bottom\", \"start\", \"end\"] as const).map((placement) =>\n      card({ id: placement, placement, label: `Repository, ${placement}` }),\n    )}\n  </div>`,\n)"
+          ],
+          "description": "One card per side, all closed. Opening one closes the others."
+        },
+        "dialogs-hover-card--rtl": {
+          "id": "dialogs-hover-card--rtl",
+          "name": "Rtl",
+          "snippet": "stage(card({ placement: \"start\", open: true, rtl: true }))",
+          "template": [
+            "stage(card({ placement: \"start\", open: true, rtl: true }))"
+          ]
+        },
+        "dialogs-hover-card--glass": {
+          "id": "dialogs-hover-card--glass",
+          "name": "Glass",
+          "snippet": "stage(card({ open: true }))",
+          "template": [
+            "stage(card({ open: true }))"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

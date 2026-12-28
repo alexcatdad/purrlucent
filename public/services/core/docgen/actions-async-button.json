@@ -1,0 +1,227 @@
+{
+  "components": {
+    "actions-async-button": {
+      "id": "actions-async-button",
+      "name": "pl-async-button",
+      "path": "./src/components/async-button/async-button.stories.ts",
+      "description": "Runs an application-provided action once per activation. The button keeps focus while busy and can retry after failure. Assign a promise-returning function to the action property.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-success-event": {
+          "name": "pl-success",
+          "description": "The action resolved. Detail is the result.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<unknown>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<unknown>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-error-event": {
+          "name": "pl-error",
+          "description": "The action failed. Detail is the thrown error.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<unknown>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<unknown>"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Idle button label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "pending-slot": {
+          "name": "pending",
+          "description": "Progress label, replacing the idle label when supplied.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "success-slot": {
+          "name": "success",
+          "description": "Success label, replacing the idle label when supplied.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "error-slot": {
+          "name": "error",
+          "description": "Failure or retry label, replacing the idle label when supplied.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Called on activation with a signal aborted when the button disconnects.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(signal: AbortSignal) => Promise<unknown>"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Prevents activation.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlAsyncButtonAttributes = {\n  /** Prevents activation. */\n  disabled?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type PlAsyncButtonProperties = {\n  /** Called on activation with a signal aborted when the button disconnects. */\n  action?: (signal: AbortSignal) => Promise<unknown>;\n}\n```\n\n## Events\n\n```\nexport type PlAsyncButtonEvents = {\n  /** The action resolved. Detail is the result. */\n  'pl-success': CustomEvent<unknown>;\n  /** The action failed. Detail is the thrown error. */\n  'pl-error': CustomEvent<unknown>;\n}\n```\n\n## Slots\n\n- default: Idle button label.\n- pending: Progress label, replacing the idle label when supplied.\n- success: Success label, replacing the idle label when supplied.\n- error: Failure or retry label, replacing the idle label when supplied.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Runs an application-provided action once per activation. The button keeps focus while busy and can retry after failure. Assign a promise-returning function to the action property.",
+          "name": "PlAsyncButton",
+          "slots": [
+            {
+              "description": "Idle button label.",
+              "name": ""
+            },
+            {
+              "description": "Progress label, replacing the idle label when supplied.",
+              "name": "pending"
+            },
+            {
+              "description": "Success label, replacing the idle label when supplied.",
+              "name": "success"
+            },
+            {
+              "description": "Failure or retry label, replacing the idle label when supplied.",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "action",
+              "privacy": "public",
+              "type": {
+                "text": "(signal: AbortSignal) => Promise<unknown>"
+              },
+              "description": "Called on activation with a signal aborted when the button disconnects."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_state",
+              "privacy": "private",
+              "type": {
+                "text": "\"idle\" | \"pending\" | \"success\" | \"error\""
+              },
+              "default": "\"idle\""
+            },
+            {
+              "kind": "field",
+              "name": "#request",
+              "privacy": "private",
+              "type": {
+                "text": "AbortController | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#run",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-success",
+              "type": {
+                "text": "CustomEvent<unknown>"
+              },
+              "description": "The action resolved. Detail is the result."
+            },
+            {
+              "name": "pl-error",
+              "type": {
+                "text": "CustomEvent<unknown>"
+              },
+              "description": "The action failed. Detail is the thrown error."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents activation.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-async-button",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

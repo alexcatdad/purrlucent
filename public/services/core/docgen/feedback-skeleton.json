@@ -1,0 +1,109 @@
+{
+  "components": {
+    "feedback-skeleton": {
+      "id": "feedback-skeleton",
+      "name": "pl-skeleton",
+      "path": "./src/components/skeleton/skeleton.stories.ts",
+      "description": "A placeholder shown in the place of content that is still loading. It is\nhidden from assistive technology by default, so mark the loading region\nitself with `aria-busy=\"true\"` and clear it when the content arrives. Size it\nwith `inline-size` and `block-size`. Replace it with the real content as soon\nas that is ready.",
+      "jsDocTags": {},
+      "argTypes": {
+        "shape": {
+          "name": "shape",
+          "description": "`rect` (default) or `circle`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "rect",
+              "circle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"rect\" | \"circle\""
+            },
+            "defaultValue": {
+              "summary": "\"rect\""
+            },
+            "category": "attributes"
+          }
+        },
+        "shimmer": {
+          "name": "shimmer",
+          "description": "A light band sweeps across it. It stops when the user asks for less motion.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlSkeletonAttributes = {\n  /** `rect` (default) or `circle`. */\n  shape?: \"rect\" | \"circle\" = \"rect\";\n  /** A light band sweeps across it. It stops when the user asks for less motion. */\n  shimmer?: boolean = false;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A placeholder shown in the place of content that is still loading. It is\nhidden from assistive technology by default, so mark the loading region\nitself with `aria-busy=\"true\"` and clear it when the content arrives. Size it\nwith `inline-size` and `block-size`. Replace it with the real content as soon\nas that is ready.",
+          "name": "PlSkeleton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "shape",
+              "privacy": "public",
+              "type": {
+                "text": "\"rect\" | \"circle\""
+              },
+              "default": "\"rect\"",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shimmer",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "shimmer",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "\"rect\" | \"circle\""
+              },
+              "description": "`rect` (default) or `circle`.",
+              "name": "shape",
+              "default": "\"rect\"",
+              "fieldName": "shape"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A light band sweeps across it. It stops when the user asks for less motion.",
+              "name": "shimmer",
+              "default": "false",
+              "fieldName": "shimmer"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-skeleton",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

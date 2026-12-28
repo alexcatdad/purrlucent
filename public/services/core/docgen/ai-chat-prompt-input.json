@@ -1,0 +1,837 @@
+{
+  "components": {
+    "ai-chat-prompt-input": {
+      "id": "ai-chat-prompt-input",
+      "name": "pl-prompt-input",
+      "path": "./src/components/prompt-input/prompt-input.stories.ts",
+      "description": "The chat composer: a text field that grows from one line to about eight,\nthen scrolls, with a send button at its end. Enter sends and Shift+Enter\ninserts a newline; Enter during IME composition never sends. Send is off\nwhile the text is empty or only whitespace. While `busy` (a reply is\nstreaming) the button becomes Stop, the field stays editable for the next\nmessage, and Enter sends nothing. `label` names the field for assistive\ntechnology and is not shown; without it a native `<label for>` names it, and\nwithout both the name is the page language's \"Message\". It takes part in forms like a native\ntextarea (`name`, `value`, `required`, `disabled`, reset) but never submits\nthe form itself: listen for `pl-submit`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-submit-event": {
+          "name": "pl-submit",
+          "description": "Enter or Send, with the text trimmed. Cancelable: the field clears unless it is prevented.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-input-event": {
+          "name": "pl-input",
+          "description": "The text changed through editing. `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The text was committed (blur after an edit). `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-stop-event": {
+          "name": "pl-stop",
+          "description": "Stop was pressed while `busy`.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<void>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<void>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After each pl-input, as a native textarea fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After each pl-change, as a native textarea fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions)"
+            },
+            "category": "methods"
+          }
+        },
+        "checkValidity-method": {
+          "name": "checkValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "reportValidity-method": {
+          "name": "reportValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "start-slot": {
+          "name": "start",
+          "description": "Tools before the field, such as an attach button. Give an icon `pl-button` an `aria-label`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "end-slot": {
+          "name": "end",
+          "description": "Tools before the send button, such as a model picker.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "sendLabel": {
+          "name": "sendLabel",
+          "description": "The send button's accessible name. Defaults to the page language's \"Send\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "stopLabel": {
+          "name": "stopLabel",
+          "description": "The stop button's accessible name. Defaults to the page language's \"Stop\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "form": {
+          "name": "form",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validity": {
+          "name": "validity",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validationMessage": {
+          "name": "validationMessage",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "willValidate": {
+          "name": "willValidate",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The starting text. The `value` property holds the current one.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Hint shown while empty.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while the field is empty.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, no send, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "busy": {
+          "name": "busy",
+          "description": "A reply is streaming: the send button becomes Stop.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "send-label": {
+          "name": "send-label",
+          "description": "The send button's accessible name. Defaults to the page language's \"Send\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "stop-label": {
+          "name": "stop-label",
+          "description": "The stop button's accessible name. Defaults to the page language's \"Stop\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlPromptInputAttributes = {\n  /** The starting text. The `value` property holds the current one. */\n  value?: string = \"\";\n  /** The accessible name of the field. */\n  label?: string | undefined;\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** Hint shown while empty. */\n  placeholder?: string | undefined;\n  /** The form is invalid while the field is empty. */\n  required?: boolean = false;\n  /** No focus, no send, nothing submitted. */\n  disabled?: boolean = false;\n  /** A reply is streaming: the send button becomes Stop. */\n  busy?: boolean = false;\n  /** The send button's accessible name. Defaults to the page language's \"Send\". */\n  'send-label'?: string | undefined; // property: sendLabel\n  /** The stop button's accessible name. Defaults to the page language's \"Stop\". */\n  'stop-label'?: string | undefined; // property: stopLabel\n}\n```\n\n## Properties\n\n```\nexport type PlPromptInputProperties = {\n  readonly form: unknown;\n  readonly labels: unknown;\n  readonly validity: unknown;\n  readonly validationMessage: unknown;\n  readonly willValidate: unknown;\n}\n```\n\n## Events\n\n```\nexport type PlPromptInputEvents = {\n  name: CustomEvent;\n  /** Enter or Send, with the text trimmed. Cancelable: the field clears unless it is prevented. */\n  'pl-submit': CustomEvent<{ value: string }>;\n  /** The text changed through editing. `detail.value` holds it. */\n  'pl-input': CustomEvent<{ value: string }>;\n  /** The text was committed (blur after an edit). `detail.value` holds it. */\n  'pl-change': CustomEvent<{ value: string }>;\n  /** Stop was pressed while `busy`. */\n  'pl-stop': CustomEvent<void>;\n  /** After each pl-input, as a native textarea fires it. */\n  input: Event;\n  /** After each pl-change, as a native textarea fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlPromptInputMethods = {\n  focus(options?: FocusOptions): void;\n  checkValidity(): void;\n  reportValidity(): void;\n  formResetCallback(): void;\n  formDisabledCallback(): void;\n  formStateRestoreCallback(state: string): void;\n}\n```\n\n## Slots\n\n- start: Tools before the field, such as an attach button. Give an icon `pl-button` an `aria-label`.\n- end: Tools before the send button, such as a model picker.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "The chat composer: a text field that grows from one line to about eight,\nthen scrolls, with a send button at its end. Enter sends and Shift+Enter\ninserts a newline; Enter during IME composition never sends. Send is off\nwhile the text is empty or only whitespace. While `busy` (a reply is\nstreaming) the button becomes Stop, the field stays editable for the next\nmessage, and Enter sends nothing. `label` names the field for assistive\ntechnology and is not shown; without it a native `<label for>` names it, and\nwithout both the name is the page language's \"Message\". It takes part in forms like a native\ntextarea (`name`, `value`, `required`, `disabled`, reset) but never submits\nthe form itself: listen for `pl-submit`.",
+          "name": "PlPromptInput",
+          "slots": [
+            {
+              "description": "Tools before the field, such as an attach button. Give an icon `pl-button` an `aria-label`.",
+              "name": "start"
+            },
+            {
+              "description": "Tools before the send button, such as a model picker.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "busy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sendLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "send-label"
+            },
+            {
+              "kind": "field",
+              "name": "stopLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "stop-label"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#width",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(([entry]) => { const width = entry?.contentRect.width ?? 0; if (width === this.#width) return; this.#width = width; this.#grow(); })"
+            },
+            {
+              "kind": "field",
+              "name": "#field",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#text",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity"
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity"
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#validate",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#grow",
+              "privacy": "private",
+              "description": "Fits the native textarea to its text; the stylesheet caps its height."
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "\"pl-input\" | \"pl-change\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#submit",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPress",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pl-submit",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "Enter or Send, with the text trimmed. Cancelable: the field clears unless it is prevented."
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The text changed through editing. `detail.value` holds it.",
+              "name": "pl-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The text was committed (blur after an edit). `detail.value` holds it.",
+              "name": "pl-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "Stop was pressed while `busy`.",
+              "name": "pl-stop"
+            },
+            {
+              "description": "After each pl-input, as a native textarea fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After each pl-change, as a native textarea fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The starting text. The `value` property holds the current one.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The accessible name of the field.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Hint shown while empty.",
+              "name": "placeholder",
+              "fieldName": "placeholder"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The form is invalid while the field is empty.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No focus, no send, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A reply is streaming: the send button becomes Stop.",
+              "name": "busy",
+              "default": "false",
+              "fieldName": "busy"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The send button's accessible name. Defaults to the page language's \"Send\".",
+              "name": "send-label",
+              "fieldName": "sendLabel"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The stop button's accessible name. Defaults to the page language's \"Stop\".",
+              "name": "stop-label",
+              "fieldName": "stopLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-prompt-input",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

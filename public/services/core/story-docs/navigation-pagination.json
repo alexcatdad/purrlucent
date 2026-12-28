@@ -1,0 +1,112 @@
+{
+  "components": {
+    "navigation-pagination": {
+      "id": "navigation-pagination",
+      "name": "pl-pagination",
+      "path": "./src/components/pagination/pagination.stories.ts",
+      "stories": {
+        "navigation-pagination--playground": {
+          "id": "navigation-pagination--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-pagination label=\"Results\" total=${undefined}></pl-pagination>`",
+          "template": [
+            "html`<pl-pagination label=\"Results\" total=${",
+            {
+              "kind": "code",
+              "arg": "total",
+              "text": "undefined"
+            },
+            "}></pl-pagination>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ total: [10, 3, 20] }, [\"pl-change\"])` could not be resolved statically."
+        },
+        "navigation-pagination--default": {
+          "id": "navigation-pagination--default",
+          "name": "Default",
+          "snippet": "html`\n  <pl-pagination id=\"control\" page=\"1\" total=\"5\"></pl-pagination>\n`",
+          "template": [
+            "html`\n  <pl-pagination id=\"control\" page=\"1\" total=\"5\"></pl-pagination>\n`"
+          ]
+        },
+        "navigation-pagination--many": {
+          "id": "navigation-pagination--many",
+          "name": "Many",
+          "snippet": "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`",
+          "template": [
+            "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`"
+          ],
+          "description": "More pages than fit: the first and last stay, and the middle gives way to ellipses."
+        },
+        "navigation-pagination--glass": {
+          "id": "navigation-pagination--glass",
+          "name": "Glass",
+          "snippet": "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`",
+          "template": [
+            "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`"
+          ]
+        },
+        "navigation-pagination--light": {
+          "id": "navigation-pagination--light",
+          "name": "Light",
+          "snippet": "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`",
+          "template": [
+            "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`"
+          ]
+        },
+        "navigation-pagination--dark": {
+          "id": "navigation-pagination--dark",
+          "name": "Dark",
+          "snippet": "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`",
+          "template": [
+            "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`"
+          ]
+        },
+        "navigation-pagination--more-contrast": {
+          "id": "navigation-pagination--more-contrast",
+          "name": "More Contrast",
+          "snippet": "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`",
+          "template": [
+            "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`"
+          ]
+        },
+        "navigation-pagination--last-page": {
+          "id": "navigation-pagination--last-page",
+          "name": "Last Page",
+          "snippet": "html`\n  <pl-pagination id=\"control\" page=\"20\" total=\"20\"></pl-pagination>\n`",
+          "template": [
+            "html`\n  <pl-pagination id=\"control\" page=\"20\" total=\"20\"></pl-pagination>\n`"
+          ],
+          "description": "At the last page Next is disabled."
+        },
+        "navigation-pagination--links": {
+          "id": "navigation-pagination--links",
+          "name": "Links",
+          "snippet": "html`\n  <pl-pagination\n    id=\"control\"\n    page=\"3\"\n    total=\"12\"\n    href-template=\"#/posts?page={page}\"\n  ></pl-pagination>\n`",
+          "template": [
+            "html`\n  <pl-pagination\n    id=\"control\"\n    page=\"3\"\n    total=\"12\"\n    href-template=\"#/posts?page={page}\"\n  ></pl-pagination>\n`"
+          ],
+          "description": "With `href-template` the pages are links, so each has an address."
+        },
+        "navigation-pagination--rtl": {
+          "id": "navigation-pagination--rtl",
+          "name": "Rtl",
+          "snippet": "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`",
+          "template": [
+            "html`\n  <pl-pagination id=\"control\" page=\"10\" total=\"20\"></pl-pagination>\n`"
+          ],
+          "description": "Under right-to-left the row mirrors and the arrows swap sides."
+        },
+        "navigation-pagination--keyboard": {
+          "id": "navigation-pagination--keyboard",
+          "name": "Keyboard",
+          "snippet": "html`\n  <pl-pagination id=\"control\" page=\"1\" total=\"5\"></pl-pagination>\n`",
+          "template": [
+            "html`\n  <pl-pagination id=\"control\" page=\"1\" total=\"5\"></pl-pagination>\n`"
+          ],
+          "description": "Focus a page and press Enter: the page changes."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

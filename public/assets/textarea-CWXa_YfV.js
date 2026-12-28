@@ -1,0 +1,21 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{d as t,i as n,n as r,s as i,t as a}from"./lit-DkQ7ggbD.js";import{n as o,t as s}from"./lens-CK59bb23.js";import{t as c}from"./native-events-D91l1t09.js";import{r as l,t as u}from"./if-defined-BqYPVYvs.js";import{n as d,r as f,t as p}from"./field-message-WtBwPqpU.js";import{n as m,t as h}from"./labels-pgW2b0nh.js";import{n as g,t as _}from"./input.css-3U-qBtWb.js";import{n as v,r as y,t as b}from"./aria-forward-SaqLvrxg.js";var x;function S(){return(S=e((()=>{a(),g(),x=[_,t`:host{--_rows-h:calc(var(--pl-spacing) * 18);inline-size:calc(var(--pl-spacing) * 60);max-inline-size:100%}[part=field]{block-size:auto;min-block-size:var(--_h);align-items:stretch;padding:0;display:grid}[part=control]{box-sizing:border-box;block-size:var(--_rows-h);min-block-size:var(--_h);padding:var(--pl-space-1) var(--_pad);resize:vertical;cursor:inherit}:host([resize=none]) [part=control]{resize:none}:host([rows]) [part=control]{block-size:auto}`]})))()}var C;function w(){return(w=e((()=>{o(),a(),u(),y(),d(),h(),S(),C=class extends r{static formAssociated=!0;static shadowRootOptions={...r.shadowRootOptions,delegatesFocus:!0};static styles=x;static properties={value:{},label:{},name:{reflect:!0},placeholder:{},rows:{reflect:!0},resize:{reflect:!0},size:{reflect:!0},required:{type:Boolean,reflect:!0},readonly:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},minlength:{},maxlength:{},_labelled:{state:!0}};#e=this.attachInternals();#t=!1;#n=``;#r=new MutationObserver(()=>this.#d());#i=new b(this,()=>this.#o());constructor(){super(),new s(this,`[part=field]`),this.addEventListener(`invalid`,()=>{this.#t=!0,this.#o()}),this.addEventListener(`focusin`,()=>this.requestUpdate()),this.value=``,this.name=``,this.resize=`vertical`,this.size=`md`,this.required=!1,this.readonly=!1,this.disabled=!1,this._labelled=!1}get#a(){return this.renderRoot?.querySelector(`textarea`)}connectedCallback(){super.connectedCallback(),this.#r.observe(this,{childList:!0,subtree:!0,characterData:!0}),this.#i.observe(),this.#d()}disconnectedCallback(){super.disconnectedCallback(),this.#r.disconnect(),this.#i.disconnect()}get form(){return this.#e.form}get labels(){return this.#e.labels}get validity(){return this.#e.validity}get validationMessage(){return this.#e.validationMessage}get willValidate(){return this.#e.willValidate}checkValidity(){return this.#e.checkValidity()}reportValidity(){return this.#e.reportValidity()}setCustomValidity(e){this.#n=e,this.#o()}formResetCallback(){this.#t=!1,this.value=this.getAttribute(`value`)??``,this.requestUpdate()}formDisabledCallback(){queueMicrotask(()=>this.requestUpdate())}formStateRestoreCallback(e){this.value=e}updated(){this._labelled?this.#e.states.add(`labelled`):this.#e.states.delete(`labelled`),this.#o()}#o(){let e=this.#a;if(!e)return;e.setCustomValidity(this.#n);let t=this.#t&&!e.validity.valid;this.#e.setFormValue(e.value),this.#e.setValidity(e.validity,e.validationMessage,e),t?this.#e.states.add(`user-invalid`):this.#e.states.delete(`user-invalid`),t?e.setAttribute(`aria-invalid`,`true`):e.removeAttribute(`aria-invalid`),v(this,e),f(this.renderRoot,e,t)}#s(e){this.dispatchEvent(new CustomEvent(e,{detail:{value:this.value},bubbles:!0,composed:!0}))}#c=e=>{this.value=e.target.value,this.#o(),this.#s(`pl-input`)};#l=()=>{this.#t=!0,this.#o(),this.#s(`pl-change`),c(this,`change`)};#u=()=>{this.#t=!0,this.#o()};#d(){this._labelled=!!this.textContent?.trim()}render(){return i`<label part="label" for="control"><slot></slot></label>
+      <div part="field">
+        <textarea
+          id="control"
+          part="control"
+          .value=${this.value}
+          name=${l(this.name||void 0)}
+          aria-label=${this._labelled?n:l(this.label||m(this.labels))}
+          placeholder=${l(this.placeholder)}
+          rows=${l(this.rows)}
+          ?required=${this.required}
+          ?readonly=${this.readonly}
+          ?disabled=${this.matches(`:disabled`)}
+          minlength=${l(this.minlength)}
+          maxlength=${l(this.maxlength)}
+          @input=${this.#c}
+          @change=${this.#l}
+          @blur=${this.#u}
+        ></textarea>
+      </div>
+      ${p}`}},customElements.define(`pl-textarea`,C)})))()}export{w as t};

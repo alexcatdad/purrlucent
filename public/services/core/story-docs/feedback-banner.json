@@ -1,0 +1,123 @@
+{
+  "components": {
+    "feedback-banner": {
+      "id": "feedback-banner",
+      "name": "pl-banner",
+      "path": "./src/components/banner/banner.stories.ts",
+      "stories": {
+        "feedback-banner--playground": {
+          "id": "feedback-banner--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-banner open tone=${undefined} ?no-icon=${!(undefined)}\n    ><strong slot=\"title\">${undefined}</strong>Your document is available\n    offline.</pl-banner\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-banner open tone=${",
+            {
+              "kind": "code",
+              "arg": "tone",
+              "text": "undefined"
+            },
+            "} ?no-icon=${!(",
+            {
+              "kind": "code",
+              "arg": "showIcon",
+              "text": "undefined"
+            },
+            ")}\n    ><strong slot=\"title\">${",
+            {
+              "kind": "code",
+              "arg": "heading",
+              "text": "undefined"
+            },
+            "}</strong>Your document is available\n    offline.</pl-banner\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground( { heading: \"Changes saved\", tone: [\"info\", \"success\", \"warning\", \"destructive\"], showIcon: true, }, [\"pl-close\"], )` could not be resolved statically."
+        },
+        "feedback-banner--default": {
+          "id": "feedback-banner--default",
+          "name": "Default",
+          "snippet": "column(review())",
+          "template": [
+            "column(review())"
+          ]
+        },
+        "feedback-banner--tones": {
+          "id": "feedback-banner--tones",
+          "name": "Tones",
+          "snippet": "column([\n  review(),\n  html`<pl-banner open tone=\"destructive\">\n    ${bell}\n    <strong slot=\"title\">The message could not be sent</strong>\n    Check the network connection and try again.\n  </pl-banner>`,\n])",
+          "template": [
+            "column([\n  review(),\n  html`<pl-banner open tone=\"destructive\">\n    ${bell}\n    <strong slot=\"title\">The message could not be sent</strong>\n    Check the network connection and try again.\n  </pl-banner>`,\n])"
+          ]
+        },
+        "feedback-banner--with-actions": {
+          "id": "feedback-banner--with-actions",
+          "name": "With Actions",
+          "snippet": "column(\n  html`<pl-banner open>\n    ${bell}\n    <strong slot=\"title\">Update available</strong>\n    A new version is ready to install.\n    <pl-button slot=\"actions\" size=\"lg\">Later</pl-button>\n    <pl-button slot=\"actions\" size=\"lg\" variant=\"primary\"\n      >Install</pl-button\n    >\n  </pl-banner>`,\n)",
+          "template": [
+            "column(\n  html`<pl-banner open>\n    ${bell}\n    <strong slot=\"title\">Update available</strong>\n    A new version is ready to install.\n    <pl-button slot=\"actions\" size=\"lg\">Later</pl-button>\n    <pl-button slot=\"actions\" size=\"lg\" variant=\"primary\"\n      >Install</pl-button\n    >\n  </pl-banner>`,\n)"
+          ]
+        },
+        "feedback-banner--tone-icons": {
+          "id": "feedback-banner--tone-icons",
+          "name": "Tone Icons",
+          "snippet": "column([\n  html`<pl-banner open>\n    <strong slot=\"title\">Saved</strong>\n    Your changes are saved.\n  </pl-banner>`,\n  html`<pl-banner open tone=\"success\">\n    <strong slot=\"title\">Queued again</strong>\n    12 episodes are queued again.\n  </pl-banner>`,\n  html`<pl-banner open tone=\"warning\">\n    <strong slot=\"title\">Falling behind</strong>\n    3 series are more than a day behind.\n  </pl-banner>`,\n  html`<pl-banner open tone=\"destructive\">\n    <strong slot=\"title\">Not saved</strong>\n    Your changes could not be saved.\n  </pl-banner>`,\n])",
+          "template": [
+            "column([\n  html`<pl-banner open>\n    <strong slot=\"title\">Saved</strong>\n    Your changes are saved.\n  </pl-banner>`,\n  html`<pl-banner open tone=\"success\">\n    <strong slot=\"title\">Queued again</strong>\n    12 episodes are queued again.\n  </pl-banner>`,\n  html`<pl-banner open tone=\"warning\">\n    <strong slot=\"title\">Falling behind</strong>\n    3 series are more than a day behind.\n  </pl-banner>`,\n  html`<pl-banner open tone=\"destructive\">\n    <strong slot=\"title\">Not saved</strong>\n    Your changes could not be saved.\n  </pl-banner>`,\n])"
+          ],
+          "description": "No slotted icon: each tone draws its own."
+        },
+        "feedback-banner--persistent": {
+          "id": "feedback-banner--persistent",
+          "name": "Persistent",
+          "snippet": "column(\n  html`<pl-banner id=\"persistent\" open tone=\"destructive\" no-close>\n    <strong slot=\"title\">Server unreachable</strong>\n    Retrying every 10 seconds.\n  </pl-banner>`,\n)",
+          "template": [
+            "column(\n  html`<pl-banner id=\"persistent\" open tone=\"destructive\" no-close>\n    <strong slot=\"title\">Server unreachable</strong>\n    Retrying every 10 seconds.\n  </pl-banner>`,\n)"
+          ],
+          "description": "`no-close` keeps a banner up until its cause is gone."
+        },
+        "feedback-banner--without-icon": {
+          "id": "feedback-banner--without-icon",
+          "name": "Without Icon",
+          "snippet": "column([\n  html`<pl-banner open no-icon>\n    <strong slot=\"title\">Saved</strong>\n    Your changes are saved.\n  </pl-banner>`,\n  html`<pl-banner open no-icon tone=\"destructive\">\n    <strong slot=\"title\">Not saved</strong>\n    Your changes could not be saved.\n  </pl-banner>`,\n])",
+          "template": [
+            "column([\n  html`<pl-banner open no-icon>\n    <strong slot=\"title\">Saved</strong>\n    Your changes are saved.\n  </pl-banner>`,\n  html`<pl-banner open no-icon tone=\"destructive\">\n    <strong slot=\"title\">Not saved</strong>\n    Your changes could not be saved.\n  </pl-banner>`,\n])"
+          ],
+          "description": "`no-icon` hides the icon, the tone's own included."
+        },
+        "feedback-banner--closed": {
+          "id": "feedback-banner--closed",
+          "name": "Closed",
+          "snippet": "column(\n  html`<pl-banner id=\"banner\">\n    ${bell} Not shown until opened.\n  </pl-banner>`,\n)",
+          "template": [
+            "column(\n  html`<pl-banner id=\"banner\">\n    ${bell} Not shown until opened.\n  </pl-banner>`,\n)"
+          ]
+        },
+        "feedback-banner--dismissed": {
+          "id": "feedback-banner--dismissed",
+          "name": "Dismissed",
+          "snippet": "column(review())",
+          "template": [
+            "column(review())"
+          ],
+          "description": "The close button hides the banner."
+        },
+        "feedback-banner--rtl": {
+          "id": "feedback-banner--rtl",
+          "name": "Rtl",
+          "snippet": "column(review(true), true)",
+          "template": [
+            "column(review(true), true)"
+          ]
+        },
+        "feedback-banner--glass": {
+          "id": "feedback-banner--glass",
+          "name": "Glass",
+          "snippet": "column(review())",
+          "template": [
+            "column(review())"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1321 @@
+{
+  "components": {
+    "forms-month-range-picker": {
+      "id": "forms-month-range-picker",
+      "name": "pl-month-range-picker",
+      "path": "./src/components/month-range-picker/month-range-picker.stories.ts",
+      "description": "Chooses a range of whole months, one year at a time. The months of the year\non show are a `grid` of three columns with one tab stop. The first month\nchosen starts the range and the second ends it, in either order; the value is\nalways ordered. Leaving the picker after one month, or closing its popover,\nchooses that month alone. The arrow keys move by a month (Up and Down by a\nrow), Page Up and Page Down by a year, Home and End go to January and\nDecember, and Enter or Space chooses. Month names and the direction follow\nthe locale.\n\nBy default it is a field, laid out like `pl-select` (a calendar icon, the\nrange or the placeholder, a chevron), that opens the months in a popover;\nwith `inline` the months show in place. A `slot=\"label\"` element is a visible\nlabel above the field. The range shows as one band: the months between the\nends are tinted, the ends are filled, and after the first month is chosen\nthe months up to the one under the pointer or focus preview the end. The\n`presets` property adds buttons that each choose a ready-made range. It\ntakes part in forms like a native input: it submits `name` with its value\nand a reset returns it to its `value` attribute.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "A range was chosen or cleared. `detail.start` and `detail.end` are `yyyy-mm`, or empty when cleared. Choosing the range that is already chosen fires nothing.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string; start: string; end: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string; start: string; end: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After each pl-change, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After each pl-change, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "focusMonth-method": {
+          "name": "focusMonth",
+          "description": "Moves focus to the month that holds the tab stop.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "label-slot": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "trigger-part": {
+          "name": "trigger",
+          "description": "The button that opens the popover, shaped as a field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "icon-part": {
+          "name": "icon",
+          "description": "The calendar icon in the trigger.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "value-part": {
+          "name": "value",
+          "description": "The range, or the placeholder in the muted colour.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "glyph-part": {
+          "name": "glyph",
+          "description": "The chevron in the trigger.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "panel-part": {
+          "name": "panel",
+          "description": "The months, and the presets beside them.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "months-part": {
+          "name": "months",
+          "description": "The header, the table of months and the Clear button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "presets-part": {
+          "name": "presets",
+          "description": "The list of preset buttons.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "preset-part": {
+          "name": "preset",
+          "description": "A preset button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "header-part": {
+          "name": "header",
+          "description": "The row with the year buttons and the year.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "title-part": {
+          "name": "title",
+          "description": "The year.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "nav-part": {
+          "name": "nav",
+          "description": "A year button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "grid-part": {
+          "name": "grid",
+          "description": "The table of months.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "month-part": {
+          "name": "month",
+          "description": "A month cell. It also has `start` or `end` (a cap of the range, or of the preview of it), or `between` (inside the band), and `start end` when the range is one month.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "clear-part": {
+          "name": "clear",
+          "description": "The Clear button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "prevLabel": {
+          "name": "prevLabel",
+          "description": "The previous year button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Previous year\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "nextLabel": {
+          "name": "nextLabel",
+          "description": "The next year button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Next year\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "clearLabel": {
+          "name": "clearLabel",
+          "description": "The Clear button's text. Defaults to the page language's text (see `setMessages`), in English \"Clear\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "presets": {
+          "name": "presets",
+          "description": "Ready-made ranges shown as buttons beside the months (under them when narrow). `start` and `end` are `yyyy-mm`. Choosing one sets the range, fires the same events as choosing it by hand and closes the popover. A preset outside `min` and `max` is disabled. Empty by default, which shows no list. Property only.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "object",
+              "value": {}
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Array<{ label: string; start: string; end: string }>"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "_focus": {
+          "name": "_focus",
+          "description": "The month index that holds the tab stop, and with it the year on show; -1 until one is chosen or focused.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "-1"
+            },
+            "category": "properties"
+          }
+        },
+        "_anchor": {
+          "name": "_anchor",
+          "description": "The first month of a range still being chosen, or -1.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "-1"
+            },
+            "category": "properties"
+          }
+        },
+        "_preview": {
+          "name": "_preview",
+          "description": "The month the pointer or focus is on while a range is being chosen, which would end it; -1 for none.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "-1"
+            },
+            "category": "properties"
+          }
+        },
+        "_labelled": {
+          "name": "_labelled",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "form": {
+          "name": "form",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The range, `yyyy-mm/yyyy-mm` with the start first, or empty. A single month is the same month twice. The `value` property holds the current one.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The earliest month that can be chosen, `yyyy-mm`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The latest month that can be chosen, `yyyy-mm`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "inline": {
+          "name": "inline",
+          "description": "Shows the months in place instead of a button and a popover.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "clearable": {
+          "name": "clearable",
+          "description": "Shows a Clear button that empties the value.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Nothing can be chosen and the value is not submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the field and the months when there is no slotted label. Defaults to the page language's text (see `setMessages`), in English \"Choose months\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "The field's text while the value is empty. Defaults to the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "A BCP 47 tag for month names and direction. Defaults to the closest `lang`, else the document's, else the browser's.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "prev-label": {
+          "name": "prev-label",
+          "description": "The previous year button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Previous year\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "next-label": {
+          "name": "next-label",
+          "description": "The next year button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Next year\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "clear-label": {
+          "name": "clear-label",
+          "description": "The Clear button's text. Defaults to the page language's text (see `setMessages`), in English \"Clear\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlMonthRangePickerAttributes = {\n  /** The range, `yyyy-mm/yyyy-mm` with the start first, or empty. A single month is the same month twice. The `value` property holds the current one. */\n  value?: string = \"\";\n  /** The earliest month that can be chosen, `yyyy-mm`. */\n  min?: string | undefined;\n  /** The latest month that can be chosen, `yyyy-mm`. */\n  max?: string | undefined;\n  /** Shows the months in place instead of a button and a popover. */\n  inline?: boolean = false;\n  /** Shows a Clear button that empties the value. */\n  clearable?: boolean = false;\n  /** Nothing can be chosen and the value is not submitted. */\n  disabled?: boolean = false;\n  /** The accessible name of the field and the months when there is no slotted label. Defaults to the page language's text (see `setMessages`), in English \"Choose months\". */\n  label?: string = \"\";\n  /** The field's text while the value is empty. Defaults to the label. */\n  placeholder?: string = \"\";\n  /** A BCP 47 tag for month names and direction. Defaults to the closest `lang`, else the document's, else the browser's. */\n  locale?: string | undefined;\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** The previous year button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Previous year\". */\n  'prev-label'?: string = \"\"; // property: prevLabel\n  /** The next year button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Next year\". */\n  'next-label'?: string = \"\"; // property: nextLabel\n  /** The Clear button's text. Defaults to the page language's text (see `setMessages`), in English \"Clear\". */\n  'clear-label'?: string = \"\"; // property: clearLabel\n}\n```\n\n## Properties\n\n```\nexport type PlMonthRangePickerProperties = {\n  /** Ready-made ranges shown as buttons beside the months (under them when narrow). `start` and `end` are `yyyy-mm`. Choosing one sets the range, fires the same events as choosing it by hand and closes the popover. A preset outside `min` and `max` is disabled. Empty by default, which shows no list. Property only. */\n  presets?: Array<{ label: string; start: string; end: string }> = [];\n  /** The month index that holds the tab stop, and with it the year on show; -1 until one is chosen or focused. */\n  _focus?: number = -1;\n  /** The first month of a range still being chosen, or -1. */\n  _anchor?: number = -1;\n  /** The month the pointer or focus is on while a range is being chosen, which would end it; -1 for none. */\n  _preview?: number = -1;\n  _labelled?: boolean = false;\n  readonly form: unknown;\n}\n```\n\n## Events\n\n```\nexport type PlMonthRangePickerEvents = {\n  /** A range was chosen or cleared. `detail.start` and `detail.end` are `yyyy-mm`, or empty when cleared. Choosing the range that is already chosen fires nothing. */\n  'pl-change': CustomEvent<{ value: string; start: string; end: string }>;\n  /** After each pl-change, as a native input fires it. */\n  input: Event;\n  /** After each pl-change, as a native input fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlMonthRangePickerMethods = {\n  formResetCallback(): void;\n  formStateRestoreCallback(state: string): void;\n  formDisabledCallback(): void;\n  /** Moves focus to the month that holds the tab stop. */\n  focusMonth(): void;\n}\n```\n\n## Slots\n\n- label: The visible label.\n\n## CSS Parts\n\n- label: The visible label.\n- trigger: The button that opens the popover, shaped as a field.\n- icon: The calendar icon in the trigger.\n- value: The range, or the placeholder in the muted colour.\n- glyph: The chevron in the trigger.\n- panel: The months, and the presets beside them.\n- months: The header, the table of months and the Clear button.\n- presets: The list of preset buttons.\n- preset: A preset button.\n- header: The row with the year buttons and the year.\n- title: The year.\n- nav: A year button.\n- grid: The table of months.\n- month: A month cell. It also has `start` or `end` (a cap of the range, or of the preview of it), or `between` (inside the band), and `start end` when the range is one month.\n- clear: The Clear button.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Chooses a range of whole months, one year at a time. The months of the year\non show are a `grid` of three columns with one tab stop. The first month\nchosen starts the range and the second ends it, in either order; the value is\nalways ordered. Leaving the picker after one month, or closing its popover,\nchooses that month alone. The arrow keys move by a month (Up and Down by a\nrow), Page Up and Page Down by a year, Home and End go to January and\nDecember, and Enter or Space chooses. Month names and the direction follow\nthe locale.\n\nBy default it is a field, laid out like `pl-select` (a calendar icon, the\nrange or the placeholder, a chevron), that opens the months in a popover;\nwith `inline` the months show in place. A `slot=\"label\"` element is a visible\nlabel above the field. The range shows as one band: the months between the\nends are tinted, the ends are filled, and after the first month is chosen\nthe months up to the one under the pointer or focus preview the end. The\n`presets` property adds buttons that each choose a ready-made range. It\ntakes part in forms like a native input: it submits `name` with its value\nand a reset returns it to its `value` attribute.",
+          "name": "PlMonthRangePicker",
+          "cssParts": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The button that opens the popover, shaped as a field.",
+              "name": "trigger"
+            },
+            {
+              "description": "The calendar icon in the trigger.",
+              "name": "icon"
+            },
+            {
+              "description": "The range, or the placeholder in the muted colour.",
+              "name": "value"
+            },
+            {
+              "description": "The chevron in the trigger.",
+              "name": "glyph"
+            },
+            {
+              "description": "The months, and the presets beside them.",
+              "name": "panel"
+            },
+            {
+              "description": "The header, the table of months and the Clear button.",
+              "name": "months"
+            },
+            {
+              "description": "The list of preset buttons.",
+              "name": "presets"
+            },
+            {
+              "description": "A preset button.",
+              "name": "preset"
+            },
+            {
+              "description": "The row with the year buttons and the year.",
+              "name": "header"
+            },
+            {
+              "description": "The year.",
+              "name": "title"
+            },
+            {
+              "description": "A year button.",
+              "name": "nav"
+            },
+            {
+              "description": "The table of months.",
+              "name": "grid"
+            },
+            {
+              "description": "A month cell. It also has `start` or `end` (a cap of the range, or of the preview of it), or `between` (inside the band), and `start end` when the range is one month.",
+              "name": "month"
+            },
+            {
+              "description": "The Clear button.",
+              "name": "clear"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "inline",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "inline",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "clearable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "clearable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "locale",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "prevLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "prev-label"
+            },
+            {
+              "kind": "field",
+              "name": "nextLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "next-label"
+            },
+            {
+              "kind": "field",
+              "name": "clearLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "clear-label"
+            },
+            {
+              "kind": "field",
+              "name": "presets",
+              "privacy": "public",
+              "type": {
+                "text": "Array<{ label: string; start: string; end: string }>"
+              },
+              "default": "[]",
+              "description": "Ready-made ranges shown as buttons beside the months (under them when narrow). `start` and `end` are `yyyy-mm`. Choosing one sets the range, fires the same events as choosing it by hand and closes the popover. A preset outside `min` and `max` is disabled. Empty by default, which shows no list. Property only."
+            },
+            {
+              "kind": "field",
+              "name": "_focus",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The month index that holds the tab stop, and with it the year on show; -1 until one is chosen or focused.",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "_anchor",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The first month of a range still being chosen, or -1.",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "_preview",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The month the pointer or focus is on while a range is being chosen, which would end it; -1 for none.",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "_labelled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#watch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => { this.#syncLabelled(); this.requestUpdate(); })"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#syncLabelled",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "focusMonth",
+              "description": "Moves focus to the month that holds the tab stop."
+            },
+            {
+              "kind": "field",
+              "name": "#off",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#min",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#max",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#focusMonth",
+              "privacy": "private",
+              "description": "The month with the tab stop: the last chosen or moved to, else the start, else this month, inside min and max.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#unavailable",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#popover",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#settle",
+              "privacy": "private",
+              "description": "Chooses the pending first month alone, when one is pending."
+            },
+            {
+              "kind": "method",
+              "name": "#pick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#presetRange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "preset",
+                  "type": {
+                    "text": "PlMonthRangePreset"
+                  }
+                }
+              ],
+              "description": "A preset's months as ordered indexes, or undefined when it is not a range."
+            },
+            {
+              "kind": "method",
+              "name": "#choosePreset",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "preset",
+                  "type": {
+                    "text": "PlMonthRangePreset"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#clear",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#moveTo",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#navOff",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "years",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "A year button is off when no month of the year it leads to can be chosen."
+            },
+            {
+              "kind": "method",
+              "name": "#shift",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "years",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#monthAt",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerover",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerleave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusin",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onGridFocusout",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#pressing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A pointer is down inside the panel. Safari does not focus a pressed button, so focus leaves with no target."
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerdown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusout",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#text",
+              "privacy": "private",
+              "description": "The value as the locale writes a range of months, or empty."
+            },
+            {
+              "kind": "method",
+              "name": "#panel",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#name",
+              "privacy": "private",
+              "description": "The label's text, else the `label` attribute, else the built-in name.",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-change",
+              "type": {
+                "text": "CustomEvent<{ value: string; start: string; end: string }>"
+              },
+              "description": "A range was chosen or cleared. `detail.start` and `detail.end` are `yyyy-mm`, or empty when cleared. Choosing the range that is already chosen fires nothing."
+            },
+            {
+              "description": "After each pl-change, as a native input fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After each pl-change, as a native input fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The range, `yyyy-mm/yyyy-mm` with the start first, or empty. A single month is the same month twice. The `value` property holds the current one.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The earliest month that can be chosen, `yyyy-mm`.",
+              "name": "min",
+              "fieldName": "min"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The latest month that can be chosen, `yyyy-mm`.",
+              "name": "max",
+              "fieldName": "max"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the months in place instead of a button and a popover.",
+              "name": "inline",
+              "default": "false",
+              "fieldName": "inline"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a Clear button that empties the value.",
+              "name": "clearable",
+              "default": "false",
+              "fieldName": "clearable"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Nothing can be chosen and the value is not submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the field and the months when there is no slotted label. Defaults to the page language's text (see `setMessages`), in English \"Choose months\".",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The field's text while the value is empty. Defaults to the label.",
+              "name": "placeholder",
+              "default": "\"\"",
+              "fieldName": "placeholder"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A BCP 47 tag for month names and direction. Defaults to the closest `lang`, else the document's, else the browser's.",
+              "name": "locale",
+              "fieldName": "locale"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The previous year button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Previous year\".",
+              "name": "prev-label",
+              "default": "\"\"",
+              "fieldName": "prevLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The next year button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Next year\".",
+              "name": "next-label",
+              "default": "\"\"",
+              "fieldName": "nextLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The Clear button's text. Defaults to the page language's text (see `setMessages`), in English \"Clear\".",
+              "name": "clear-label",
+              "default": "\"\"",
+              "fieldName": "clearLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-month-range-picker",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

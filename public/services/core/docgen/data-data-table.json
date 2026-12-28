@@ -1,0 +1,2368 @@
+{
+  "components": {
+    "data-data-table": {
+      "id": "data-data-table",
+      "name": "pl-data-table",
+      "path": "./src/components/data-table/data-table.stories.ts",
+      "description": "A native table drawn from `columns` and `rows`, with sortable headings and\noptional row selection. A sortable heading is a button inside its `<th>`,\nand the sorted column carries `aria-sort`. A click sorts ascending; a click\non the sorted column reverses it. The rows are sorted here unless\n`manual-sort` is set, which leaves the order to the app (which then answers\n`pl-sort`). With `selectable`, each row has a checkbox and the header has a\nselect-all checkbox that shows mixed when some rows are selected. Every row\nis rendered on its page; there is no virtualization. With no rows, the\n`empty` slot (or `empty-label`) shows in place of the body.\n\nWith `filterable`, a search field above the table keeps the rows whose text\ncontains the query, ignoring case and accents. The filter runs before the\nsort, and select-all applies to the filtered rows. With `page-size`, the\nrows are paged and a `pl-pagination` below the table moves through them; a\npage past the end falls back to the last one. `manual-filter` and\n`manual-pagination` show the state but leave the rows to the app, which\nanswers `pl-filter` and `pl-page`.\n\nWith `model`, the table draws exactly that model: its header rows, spanning\ncells, group rows (value and count), indented rows with a disclosure\nbutton, aggregate footer, pinned rows and columns, and column widths. It\nthen ignores `columns`, `rows`, the sort, the filter and the paging logic,\nand only reports `pl-sort`, `pl-filter`, `pl-page` and `pl-expand`; the app\nanswers with a new model. A pinned column needs a `width` so the ones after\nit can sit beside it.\n\nIn model mode each heading of a column also has a menu (sort, hide, move,\npin, group), a \"Columns\" menu above the table shows or hides columns, a\nheading with a `filter` gets a combobox of its `facets`, and a `resizable`\nheading gets a resize handle (a separator that a pointer drags and the arrow\nkeys move). With `row-menu` each row has a menu to pin it to the top or\nbottom, and with `cell-select` the cells take a roving focus and shift-click\nor shift-arrow selects a rectangle of them. The table never changes the\nmodel itself: each of these reports an event and the app answers with a new\nmodel.\n\nWith `renderCell`, a function that returns a string, a `Node` or a Lit\ntemplate, a cell shows that in place of its text, so cells can hold links,\nmarkers, checkboxes and buttons. It receives the row and the column: in model\nmode a `PlModelRow` and a `PlModelColumn` (group rows and the footer keep\ntheir text), otherwise a row object and a `PlDataTableColumn`. Returning\n`null` or `undefined` keeps the text. Return a Lit template for interactive\ncontent: a returned `Node` is replaced on every render. With `cell-select`,\nthe arrow keys move between cells only while a cell itself has focus;\ninteractive content in a cell stays in the tab order and keeps its own keys.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-sort-event": {
+          "name": "pl-sort",
+          "description": "A heading was activated. `detail.column` is the column key and `detail.direction` the new direction.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ column: string, direction: \"ascending\" | \"descending\" }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ column: string, direction: \"ascending\" | \"descending\" }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-column-visibility-event": {
+          "name": "pl-column-visibility",
+          "description": "A column was hidden or shown from a menu, in model mode.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ column: string, visible: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ column: string, visible: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-column-order-event": {
+          "name": "pl-column-order",
+          "description": "A column was moved; `detail.index` is its new place among the model's columns.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ column: string, index: number }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ column: string, index: number }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-column-pin-event": {
+          "name": "pl-column-pin",
+          "description": "A column was pinned to a side, or unpinned (`null`).",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ column: string, side: \"start\" | \"end\" | null }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ column: string, side: \"start\" | \"end\" | null }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-column-resize-event": {
+          "name": "pl-column-resize",
+          "description": "A column's resize handle moved; `detail.width` is the requested width in pixels.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ column: string, width: number }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ column: string, width: number }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-column-group-event": {
+          "name": "pl-column-group",
+          "description": "A column was grouped or ungrouped from its menu.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ column: string, grouped: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ column: string, grouped: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-row-pin-event": {
+          "name": "pl-row-pin",
+          "description": "A row was pinned to the top or bottom, or unpinned (`null`).",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ row: string, side: \"top\" | \"bottom\" | null }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ row: string, side: \"top\" | \"bottom\" | null }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-cell-select-event": {
+          "name": "pl-cell-select",
+          "description": "The selected cell range changed. `detail.cells` holds the cell ids.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ cells: string[] }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ cells: string[] }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-selection-change-event": {
+          "name": "pl-selection-change",
+          "description": "The selection changed through a checkbox. `detail.keys` holds the selected row keys, in row order.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ keys: string[] }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ keys: string[] }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-filter-event": {
+          "name": "pl-filter",
+          "description": "A filter field changed. `detail.value` is the query; `detail.column` names the column of a heading filter, and is absent for the global one.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string, column?: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string, column?: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-page-event": {
+          "name": "pl-page",
+          "description": "Another page was chosen. `detail.page` is the page.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ page: number }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ page: number }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-expand-event": {
+          "name": "pl-expand",
+          "description": "A disclosure button was activated in model mode. `detail.expanded` is the new state.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ row: string, expanded: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ row: string, expanded: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "empty-slot": {
+          "name": "empty",
+          "description": "Content shown instead of the rows when there are none.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "Column definitions when no model is supplied.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PlDataTableColumn"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "PlDataTableColumn[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "Data rows when no model is supplied.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PlDataTableRow"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "PlDataTableRow[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "The keys of the selected rows.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "stickyHeader": {
+          "name": "stickyHeader",
+          "description": "The headings stay at the top while the rows scroll; give the element a `max-block-size`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "rowKey": {
+          "name": "rowKey",
+          "description": "The row property that identifies a row in `selected` and `pl-selection-change`. Defaults to `id`; a row without it is identified by its index.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"id\""
+            },
+            "category": "properties"
+          }
+        },
+        "sortColumn": {
+          "name": "sortColumn",
+          "description": "The `key` of the sorted column.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "sortDirection": {
+          "name": "sortDirection",
+          "description": "`ascending` (default) or `descending`.",
+          "type": {
+            "name": "other",
+            "value": "PlSortDirection"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlSortDirection"
+            },
+            "defaultValue": {
+              "summary": "\"ascending\""
+            },
+            "category": "properties"
+          }
+        },
+        "manualSort": {
+          "name": "manualSort",
+          "description": "Do not reorder the rows; the app does it on `pl-sort`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "filterLabel": {
+          "name": "filterLabel",
+          "description": "The search field's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Filter\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "manualFilter": {
+          "name": "manualFilter",
+          "description": "Do not filter the rows; the app does it on `pl-filter`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "pageSize": {
+          "name": "pageSize",
+          "description": "Rows per page; 0 (default) shows every row and no pagination.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "properties"
+          }
+        },
+        "manualPagination": {
+          "name": "manualPagination",
+          "description": "Do not slice the rows; the app does it on `pl-page`. `row-count` then gives the total.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "rowCount": {
+          "name": "rowCount",
+          "description": "With `manual-pagination`, the number of rows over all pages. Defaults to the number of rows given.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "emptyLabel": {
+          "name": "emptyLabel",
+          "description": "The text shown when there are no rows and the `empty` slot is unused. Defaults to the page language's text (see `setMessages`), in English \"No results\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "selectAllLabel": {
+          "name": "selectAllLabel",
+          "description": "The select-all checkbox's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Select all\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "selectRowLabel": {
+          "name": "selectRowLabel",
+          "description": "Prefix of each row checkbox's accessible name, followed by the row's first cell. Defaults to the page language's text (see `setMessages`), in English \"Select\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "expandLabel": {
+          "name": "expandLabel",
+          "description": "Prefix of each disclosure button's accessible name, followed by the row's first cell, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Expand\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "columnsLabel": {
+          "name": "columnsLabel",
+          "description": "The text of the menu that shows and hides columns, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Columns\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "columnMenuLabel": {
+          "name": "columnMenuLabel",
+          "description": "Prefix of each heading menu's accessible name, followed by the heading, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Column options\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "resizeLabel": {
+          "name": "resizeLabel",
+          "description": "Prefix of each resize handle's accessible name, followed by the heading, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Resize\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "rowMenu": {
+          "name": "rowMenu",
+          "description": "Gives each row a menu to pin it, in model mode.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "rowMenuLabel": {
+          "name": "rowMenuLabel",
+          "description": "Prefix of each row menu's accessible name, followed by the row's first cell. Defaults to the page language's text (see `setMessages`), in English \"Row options\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "cellSelect": {
+          "name": "cellSelect",
+          "description": "The cells take a roving focus and shift-click or shift-arrow selects a rectangle, in model mode.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "model": {
+          "name": "model",
+          "description": "A table to draw as it is; see the class description.",
+          "type": {
+            "name": "other",
+            "value": "PlDataTableModel"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlDataTableModel | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "renderCell": {
+          "name": "renderCell",
+          "description": "Draws a cell's content in place of its text; see the class description.",
+          "type": {
+            "name": "other",
+            "value": "PlCellRenderer"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlCellRenderer | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "focusCell": {
+          "name": "focusCell",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "caption": {
+          "name": "caption",
+          "description": "A visible caption that also names the table.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "sticky-header": {
+          "name": "sticky-header",
+          "description": "The headings stay at the top while the rows scroll; give the element a `max-block-size`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "selectable": {
+          "name": "selectable",
+          "description": "Adds a checkbox column.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "row-key": {
+          "name": "row-key",
+          "description": "The row property that identifies a row in `selected` and `pl-selection-change`. Defaults to `id`; a row without it is identified by its index.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"id\""
+            },
+            "category": "attributes"
+          }
+        },
+        "sort-column": {
+          "name": "sort-column",
+          "description": "The `key` of the sorted column.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "sort-direction": {
+          "name": "sort-direction",
+          "description": "`ascending` (default) or `descending`.",
+          "type": {
+            "name": "other",
+            "value": "PlSortDirection"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlSortDirection"
+            },
+            "defaultValue": {
+              "summary": "\"ascending\""
+            },
+            "category": "attributes"
+          }
+        },
+        "manual-sort": {
+          "name": "manual-sort",
+          "description": "Do not reorder the rows; the app does it on `pl-sort`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "filterable": {
+          "name": "filterable",
+          "description": "Shows a search field above the table.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "filter-label": {
+          "name": "filter-label",
+          "description": "The search field's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Filter\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "filter": {
+          "name": "filter",
+          "description": "The global filter query.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "manual-filter": {
+          "name": "manual-filter",
+          "description": "Do not filter the rows; the app does it on `pl-filter`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "page-size": {
+          "name": "page-size",
+          "description": "Rows per page; 0 (default) shows every row and no pagination.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "page": {
+          "name": "page",
+          "description": "The current page, from 1. Defaults to 1; a page past the end is clamped.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "attributes"
+          }
+        },
+        "manual-pagination": {
+          "name": "manual-pagination",
+          "description": "Do not slice the rows; the app does it on `pl-page`. `row-count` then gives the total.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "row-count": {
+          "name": "row-count",
+          "description": "With `manual-pagination`, the number of rows over all pages. Defaults to the number of rows given.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "empty-label": {
+          "name": "empty-label",
+          "description": "The text shown when there are no rows and the `empty` slot is unused. Defaults to the page language's text (see `setMessages`), in English \"No results\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "select-all-label": {
+          "name": "select-all-label",
+          "description": "The select-all checkbox's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Select all\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "select-row-label": {
+          "name": "select-row-label",
+          "description": "Prefix of each row checkbox's accessible name, followed by the row's first cell. Defaults to the page language's text (see `setMessages`), in English \"Select\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "expand-label": {
+          "name": "expand-label",
+          "description": "Prefix of each disclosure button's accessible name, followed by the row's first cell, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Expand\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "columns-label": {
+          "name": "columns-label",
+          "description": "The text of the menu that shows and hides columns, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Columns\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "column-menu-label": {
+          "name": "column-menu-label",
+          "description": "Prefix of each heading menu's accessible name, followed by the heading, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Column options\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "resize-label": {
+          "name": "resize-label",
+          "description": "Prefix of each resize handle's accessible name, followed by the heading, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Resize\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "row-menu": {
+          "name": "row-menu",
+          "description": "Gives each row a menu to pin it, in model mode.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "row-menu-label": {
+          "name": "row-menu-label",
+          "description": "Prefix of each row menu's accessible name, followed by the row's first cell. Defaults to the page language's text (see `setMessages`), in English \"Row options\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "cell-select": {
+          "name": "cell-select",
+          "description": "The cells take a roving focus and shift-click or shift-arrow selects a rectangle, in model mode.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlDataTableAttributes = {\n  /** A visible caption that also names the table. */\n  caption?: string | undefined;\n  /** The headings stay at the top while the rows scroll; give the element a `max-block-size`. */\n  'sticky-header'?: boolean = false; // property: stickyHeader\n  /** Adds a checkbox column. */\n  selectable?: boolean = false;\n  /** The row property that identifies a row in `selected` and `pl-selection-change`. Defaults to `id`; a row without it is identified by its index. */\n  'row-key'?: string = \"id\"; // property: rowKey\n  /** The `key` of the sorted column. */\n  'sort-column'?: string | undefined; // property: sortColumn\n  /** `ascending` (default) or `descending`. */\n  'sort-direction'?: PlSortDirection = \"ascending\"; // property: sortDirection\n  /** Do not reorder the rows; the app does it on `pl-sort`. */\n  'manual-sort'?: boolean = false; // property: manualSort\n  /** Shows a search field above the table. */\n  filterable?: boolean = false;\n  /** The search field's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Filter\". */\n  'filter-label'?: string = \"\"; // property: filterLabel\n  /** The global filter query. */\n  filter?: string = \"\";\n  /** Do not filter the rows; the app does it on `pl-filter`. */\n  'manual-filter'?: boolean = false; // property: manualFilter\n  /** Rows per page; 0 (default) shows every row and no pagination. */\n  'page-size'?: number = 0; // property: pageSize\n  /** The current page, from 1. Defaults to 1; a page past the end is clamped. */\n  page?: number = 1;\n  /** Do not slice the rows; the app does it on `pl-page`. `row-count` then gives the total. */\n  'manual-pagination'?: boolean = false; // property: manualPagination\n  /** With `manual-pagination`, the number of rows over all pages. Defaults to the number of rows given. */\n  'row-count'?: number | undefined; // property: rowCount\n  /** The text shown when there are no rows and the `empty` slot is unused. Defaults to the page language's text (see `setMessages`), in English \"No results\". */\n  'empty-label'?: string = \"\"; // property: emptyLabel\n  /** The select-all checkbox's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Select all\". */\n  'select-all-label'?: string = \"\"; // property: selectAllLabel\n  /** Prefix of each row checkbox's accessible name, followed by the row's first cell. Defaults to the page language's text (see `setMessages`), in English \"Select\". */\n  'select-row-label'?: string = \"\"; // property: selectRowLabel\n  /** Prefix of each disclosure button's accessible name, followed by the row's first cell, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Expand\". */\n  'expand-label'?: string = \"\"; // property: expandLabel\n  /** The text of the menu that shows and hides columns, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Columns\". */\n  'columns-label'?: string = \"\"; // property: columnsLabel\n  /** Prefix of each heading menu's accessible name, followed by the heading, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Column options\". */\n  'column-menu-label'?: string = \"\"; // property: columnMenuLabel\n  /** Prefix of each resize handle's accessible name, followed by the heading, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Resize\". */\n  'resize-label'?: string = \"\"; // property: resizeLabel\n  /** Gives each row a menu to pin it, in model mode. */\n  'row-menu'?: boolean = false; // property: rowMenu\n  /** Prefix of each row menu's accessible name, followed by the row's first cell. Defaults to the page language's text (see `setMessages`), in English \"Row options\". */\n  'row-menu-label'?: string = \"\"; // property: rowMenuLabel\n  /** The cells take a roving focus and shift-click or shift-arrow selects a rectangle, in model mode. */\n  'cell-select'?: boolean = false; // property: cellSelect\n}\n```\n\n## Properties\n\n```\nexport type PlDataTableProperties = {\n  /** Column definitions when no model is supplied. */\n  columns?: PlDataTableColumn[] = [];\n  /** Data rows when no model is supplied. */\n  rows?: PlDataTableRow[] = [];\n  /** The keys of the selected rows. */\n  selected?: string[] = [];\n  /** A table to draw as it is; see the class description. */\n  model?: PlDataTableModel | undefined;\n  /** Draws a cell's content in place of its text; see the class description. */\n  renderCell?: PlCellRenderer | undefined;\n  focusCell?: string | undefined;\n}\n```\n\n## Events\n\n```\nexport type PlDataTableEvents = {\n  name: CustomEvent;\n  /** A heading was activated. `detail.column` is the column key and `detail.direction` the new direction. */\n  'pl-sort': CustomEvent<{ column: string, direction: \"ascending\" | \"descending\" }>;\n  /** A column was hidden or shown from a menu, in model mode. */\n  'pl-column-visibility': CustomEvent<{ column: string, visible: boolean }>;\n  /** A column was moved; `detail.index` is its new place among the model's columns. */\n  'pl-column-order': CustomEvent<{ column: string, index: number }>;\n  /** A column was pinned to a side, or unpinned (`null`). */\n  'pl-column-pin': CustomEvent<{ column: string, side: \"start\" | \"end\" | null }>;\n  /** A column's resize handle moved; `detail.width` is the requested width in pixels. */\n  'pl-column-resize': CustomEvent<{ column: string, width: number }>;\n  /** A column was grouped or ungrouped from its menu. */\n  'pl-column-group': CustomEvent<{ column: string, grouped: boolean }>;\n  /** A row was pinned to the top or bottom, or unpinned (`null`). */\n  'pl-row-pin': CustomEvent<{ row: string, side: \"top\" | \"bottom\" | null }>;\n  /** The selected cell range changed. `detail.cells` holds the cell ids. */\n  'pl-cell-select': CustomEvent<{ cells: string[] }>;\n  /** The selection changed through a checkbox. `detail.keys` holds the selected row keys, in row order. */\n  'pl-selection-change': CustomEvent<{ keys: string[] }>;\n  /** A filter field changed. `detail.value` is the query; `detail.column` names the column of a heading filter, and is absent for the global one. */\n  'pl-filter': CustomEvent<{ value: string, column?: string }>;\n  /** Another page was chosen. `detail.page` is the page. */\n  'pl-page': CustomEvent<{ page: number }>;\n  /** A disclosure button was activated in model mode. `detail.expanded` is the new state. */\n  'pl-expand': CustomEvent<{ row: string, expanded: boolean }>;\n}\n```\n\n## Slots\n\n- empty: Content shown instead of the rows when there are none.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A native table drawn from `columns` and `rows`, with sortable headings and\noptional row selection. A sortable heading is a button inside its `<th>`,\nand the sorted column carries `aria-sort`. A click sorts ascending; a click\non the sorted column reverses it. The rows are sorted here unless\n`manual-sort` is set, which leaves the order to the app (which then answers\n`pl-sort`). With `selectable`, each row has a checkbox and the header has a\nselect-all checkbox that shows mixed when some rows are selected. Every row\nis rendered on its page; there is no virtualization. With no rows, the\n`empty` slot (or `empty-label`) shows in place of the body.\n\nWith `filterable`, a search field above the table keeps the rows whose text\ncontains the query, ignoring case and accents. The filter runs before the\nsort, and select-all applies to the filtered rows. With `page-size`, the\nrows are paged and a `pl-pagination` below the table moves through them; a\npage past the end falls back to the last one. `manual-filter` and\n`manual-pagination` show the state but leave the rows to the app, which\nanswers `pl-filter` and `pl-page`.\n\nWith `model`, the table draws exactly that model: its header rows, spanning\ncells, group rows (value and count), indented rows with a disclosure\nbutton, aggregate footer, pinned rows and columns, and column widths. It\nthen ignores `columns`, `rows`, the sort, the filter and the paging logic,\nand only reports `pl-sort`, `pl-filter`, `pl-page` and `pl-expand`; the app\nanswers with a new model. A pinned column needs a `width` so the ones after\nit can sit beside it.\n\nIn model mode each heading of a column also has a menu (sort, hide, move,\npin, group), a \"Columns\" menu above the table shows or hides columns, a\nheading with a `filter` gets a combobox of its `facets`, and a `resizable`\nheading gets a resize handle (a separator that a pointer drags and the arrow\nkeys move). With `row-menu` each row has a menu to pin it to the top or\nbottom, and with `cell-select` the cells take a roving focus and shift-click\nor shift-arrow selects a rectangle of them. The table never changes the\nmodel itself: each of these reports an event and the app answers with a new\nmodel.\n\nWith `renderCell`, a function that returns a string, a `Node` or a Lit\ntemplate, a cell shows that in place of its text, so cells can hold links,\nmarkers, checkboxes and buttons. It receives the row and the column: in model\nmode a `PlModelRow` and a `PlModelColumn` (group rows and the footer keep\ntheir text), otherwise a row object and a `PlDataTableColumn`. Returning\n`null` or `undefined` keeps the text. Return a Lit template for interactive\ncontent: a returned `Node` is replaced on every render. With `cell-select`,\nthe arrow keys move between cells only while a cell itself has focus;\ninteractive content in a cell stays in the tab order and keeps its own keys.",
+          "name": "PlDataTable",
+          "slots": [
+            {
+              "description": "Content shown instead of the rows when there are none.",
+              "name": "empty"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "PlDataTableColumn[]"
+              },
+              "description": "Column definitions when no model is supplied.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "PlDataTableRow[]"
+              },
+              "description": "Data rows when no model is supplied.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The keys of the selected rows.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "caption",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "caption"
+            },
+            {
+              "kind": "field",
+              "name": "stickyHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "sticky-header",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selectable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "selectable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rowKey",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"id\"",
+              "attribute": "row-key"
+            },
+            {
+              "kind": "field",
+              "name": "sortColumn",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "sort-column",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sortDirection",
+              "privacy": "public",
+              "type": {
+                "text": "PlSortDirection"
+              },
+              "default": "\"ascending\"",
+              "attribute": "sort-direction",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "manualSort",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "manual-sort"
+            },
+            {
+              "kind": "field",
+              "name": "filterable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "filterable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "filterLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "filter-label"
+            },
+            {
+              "kind": "field",
+              "name": "filter",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "filter",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "manualFilter",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "manual-filter"
+            },
+            {
+              "kind": "field",
+              "name": "pageSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "page-size"
+            },
+            {
+              "kind": "field",
+              "name": "page",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "page",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "manualPagination",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "manual-pagination"
+            },
+            {
+              "kind": "field",
+              "name": "rowCount",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "attribute": "row-count"
+            },
+            {
+              "kind": "field",
+              "name": "emptyLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "empty-label"
+            },
+            {
+              "kind": "field",
+              "name": "selectAllLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "select-all-label"
+            },
+            {
+              "kind": "field",
+              "name": "selectRowLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "select-row-label"
+            },
+            {
+              "kind": "field",
+              "name": "expandLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "expand-label"
+            },
+            {
+              "kind": "field",
+              "name": "columnsLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "columns-label"
+            },
+            {
+              "kind": "field",
+              "name": "columnMenuLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "column-menu-label"
+            },
+            {
+              "kind": "field",
+              "name": "resizeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "resize-label"
+            },
+            {
+              "kind": "field",
+              "name": "rowMenu",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "row-menu"
+            },
+            {
+              "kind": "field",
+              "name": "rowMenuLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "row-menu-label"
+            },
+            {
+              "kind": "field",
+              "name": "cellSelect",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "cell-select"
+            },
+            {
+              "kind": "field",
+              "name": "model",
+              "privacy": "public",
+              "type": {
+                "text": "PlDataTableModel | undefined"
+              },
+              "description": "A table to draw as it is; see the class description."
+            },
+            {
+              "kind": "field",
+              "name": "renderCell",
+              "privacy": "public",
+              "type": {
+                "text": "PlCellRenderer | undefined"
+              },
+              "description": "Draws a cell's content in place of its text; see the class description."
+            },
+            {
+              "kind": "field",
+              "name": "focusCell",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#anchor",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The cell a shift-click or shift-arrow range grows from."
+            },
+            {
+              "kind": "field",
+              "name": "#drag",
+              "privacy": "private",
+              "type": {
+                "text": "{ column: string; x: number; width: number } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#stop",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The cell that holds the tab stop while `cell-select` is on."
+            },
+            {
+              "kind": "method",
+              "name": "#key",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "PlDataTableRow"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#ordered",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "matches",
+                  "optional": true,
+                  "type": {
+                    "text": "Set<PlDataTableRow>"
+                  }
+                }
+              ],
+              "description": "Rows in display order, keyed by their original positions when needed."
+            },
+            {
+              "kind": "field",
+              "name": "#view",
+              "privacy": "private",
+              "description": "The rows that match the filter, over all pages, in display order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#pages",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "matching",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#text",
+              "privacy": "private",
+              "description": "The built-in text in the table's language, with the label attributes set on it on top. Resolved once per update."
+            },
+            {
+              "kind": "method",
+              "name": "#stickRows",
+              "privacy": "private",
+              "description": "Heading rows stack as they stick; pinned rows sit below them and stack in order."
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "T"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#sort",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "PlDataTableColumn"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "keys",
+                  "type": {
+                    "text": "Set<string>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onFilter",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPage",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#goto",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#contain",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onAll",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#onRow",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "CustomEvent<{ checked: boolean }>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#heading",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "PlDataTableColumn"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#filterField",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#pager",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "total",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#offsets",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "columns",
+                  "type": {
+                    "text": "PlModelColumn[]"
+                  }
+                }
+              ],
+              "description": "The inline offset of each pinned column: the widths of the pinned columns before it."
+            },
+            {
+              "kind": "method",
+              "name": "#px",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "Element"
+                  }
+                },
+                {
+                  "name": "length",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The pixel length of a CSS length, measured where it applies."
+            },
+            {
+              "kind": "method",
+              "name": "#onColumnMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "PlModelColumn"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "CustomEvent<{ value: string }>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onColumns",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#onRowMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "CustomEvent<{ value: string }>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onColumnFilter",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "CustomEvent<{ value: string }>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#resize",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "width",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onResizeKey",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                },
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "width",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onResizeDown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                },
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "width",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onResizeMove",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onResizeEnd",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#dataRows",
+              "privacy": "private",
+              "description": "The rows that hold data cells; a group row has none to select.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#range",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Every cell id in the rectangle between two cells, in row order."
+            },
+            {
+              "kind": "method",
+              "name": "#onCellClick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                },
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onCellKey",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                },
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onBodyFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#columnMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "h",
+                  "type": {
+                    "text": "PlModelHeader"
+                  }
+                },
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "PlModelColumn"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "count",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#columnsMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "model",
+                  "type": {
+                    "text": "PlDataTableModel"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#columnFilter",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "h",
+                  "type": {
+                    "text": "PlModelHeader"
+                  }
+                },
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#resizeHandle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "width",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#rowMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "PlModelRow"
+                  }
+                },
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#modelHeading",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ReturnType<typeof html>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "h",
+                  "type": {
+                    "text": "PlModelHeader"
+                  }
+                },
+                {
+                  "name": "offsets",
+                  "type": {
+                    "text": "Map<string, number>"
+                  }
+                },
+                {
+                  "name": "columns",
+                  "type": {
+                    "text": "PlModelColumn[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#modelCell",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "cell",
+                  "type": {
+                    "text": "PlModelCell"
+                  }
+                },
+                {
+                  "name": "offsets",
+                  "type": {
+                    "text": "Map<string, number>"
+                  }
+                },
+                {
+                  "name": "place",
+                  "optional": true,
+                  "type": {
+                    "text": "{ row: PlModelRow; first: boolean; indent: boolean }"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderModel",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "model",
+                  "type": {
+                    "text": "PlDataTableModel"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ column: string, direction: \"ascending\" | \"descending\" }>"
+              },
+              "description": "A heading was activated. `detail.column` is the column key and `detail.direction` the new direction.",
+              "name": "pl-sort"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ column: string, visible: boolean }>"
+              },
+              "description": "A column was hidden or shown from a menu, in model mode.",
+              "name": "pl-column-visibility"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ column: string, index: number }>"
+              },
+              "description": "A column was moved; `detail.index` is its new place among the model's columns.",
+              "name": "pl-column-order"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ column: string, side: \"start\" | \"end\" | null }>"
+              },
+              "description": "A column was pinned to a side, or unpinned (`null`).",
+              "name": "pl-column-pin"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ column: string, width: number }>"
+              },
+              "description": "A column's resize handle moved; `detail.width` is the requested width in pixels.",
+              "name": "pl-column-resize"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ column: string, grouped: boolean }>"
+              },
+              "description": "A column was grouped or ungrouped from its menu.",
+              "name": "pl-column-group"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ row: string, side: \"top\" | \"bottom\" | null }>"
+              },
+              "description": "A row was pinned to the top or bottom, or unpinned (`null`).",
+              "name": "pl-row-pin"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ cells: string[] }>"
+              },
+              "description": "The selected cell range changed. `detail.cells` holds the cell ids.",
+              "name": "pl-cell-select"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ keys: string[] }>"
+              },
+              "description": "The selection changed through a checkbox. `detail.keys` holds the selected row keys, in row order.",
+              "name": "pl-selection-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string, column?: string }>"
+              },
+              "description": "A filter field changed. `detail.value` is the query; `detail.column` names the column of a heading filter, and is absent for the global one.",
+              "name": "pl-filter"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ page: number }>"
+              },
+              "description": "Another page was chosen. `detail.page` is the page.",
+              "name": "pl-page"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ row: string, expanded: boolean }>"
+              },
+              "description": "A disclosure button was activated in model mode. `detail.expanded` is the new state.",
+              "name": "pl-expand"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A visible caption that also names the table.",
+              "name": "caption",
+              "fieldName": "caption"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The headings stay at the top while the rows scroll; give the element a `max-block-size`.",
+              "name": "sticky-header",
+              "default": "false",
+              "fieldName": "stickyHeader"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a checkbox column.",
+              "name": "selectable",
+              "default": "false",
+              "fieldName": "selectable"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The row property that identifies a row in `selected` and `pl-selection-change`. Defaults to `id`; a row without it is identified by its index.",
+              "name": "row-key",
+              "default": "\"id\"",
+              "fieldName": "rowKey"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The `key` of the sorted column.",
+              "name": "sort-column",
+              "fieldName": "sortColumn"
+            },
+            {
+              "type": {
+                "text": "PlSortDirection"
+              },
+              "description": "`ascending` (default) or `descending`.",
+              "name": "sort-direction",
+              "default": "\"ascending\"",
+              "fieldName": "sortDirection"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Do not reorder the rows; the app does it on `pl-sort`.",
+              "name": "manual-sort",
+              "default": "false",
+              "fieldName": "manualSort"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a search field above the table.",
+              "name": "filterable",
+              "default": "false",
+              "fieldName": "filterable"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The search field's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Filter\".",
+              "name": "filter-label",
+              "default": "\"\"",
+              "fieldName": "filterLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The global filter query.",
+              "name": "filter",
+              "default": "\"\"",
+              "fieldName": "filter"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Do not filter the rows; the app does it on `pl-filter`.",
+              "name": "manual-filter",
+              "default": "false",
+              "fieldName": "manualFilter"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "Rows per page; 0 (default) shows every row and no pagination.",
+              "name": "page-size",
+              "default": "0",
+              "fieldName": "pageSize"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page, from 1. Defaults to 1; a page past the end is clamped.",
+              "name": "page",
+              "default": "1",
+              "fieldName": "page"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Do not slice the rows; the app does it on `pl-page`. `row-count` then gives the total.",
+              "name": "manual-pagination",
+              "default": "false",
+              "fieldName": "manualPagination"
+            },
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "With `manual-pagination`, the number of rows over all pages. Defaults to the number of rows given.",
+              "name": "row-count",
+              "fieldName": "rowCount"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The text shown when there are no rows and the `empty` slot is unused. Defaults to the page language's text (see `setMessages`), in English \"No results\".",
+              "name": "empty-label",
+              "default": "\"\"",
+              "fieldName": "emptyLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The select-all checkbox's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Select all\".",
+              "name": "select-all-label",
+              "default": "\"\"",
+              "fieldName": "selectAllLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Prefix of each row checkbox's accessible name, followed by the row's first cell. Defaults to the page language's text (see `setMessages`), in English \"Select\".",
+              "name": "select-row-label",
+              "default": "\"\"",
+              "fieldName": "selectRowLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Prefix of each disclosure button's accessible name, followed by the row's first cell, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Expand\".",
+              "name": "expand-label",
+              "default": "\"\"",
+              "fieldName": "expandLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The text of the menu that shows and hides columns, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Columns\".",
+              "name": "columns-label",
+              "default": "\"\"",
+              "fieldName": "columnsLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Prefix of each heading menu's accessible name, followed by the heading, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Column options\".",
+              "name": "column-menu-label",
+              "default": "\"\"",
+              "fieldName": "columnMenuLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Prefix of each resize handle's accessible name, followed by the heading, in model mode. Defaults to the page language's text (see `setMessages`), in English \"Resize\".",
+              "name": "resize-label",
+              "default": "\"\"",
+              "fieldName": "resizeLabel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Gives each row a menu to pin it, in model mode.",
+              "name": "row-menu",
+              "default": "false",
+              "fieldName": "rowMenu"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Prefix of each row menu's accessible name, followed by the row's first cell. Defaults to the page language's text (see `setMessages`), in English \"Row options\".",
+              "name": "row-menu-label",
+              "default": "\"\"",
+              "fieldName": "rowMenuLabel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The cells take a roving focus and shift-click or shift-arrow selects a rectangle, in model mode.",
+              "name": "cell-select",
+              "default": "false",
+              "fieldName": "cellSelect"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-data-table",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

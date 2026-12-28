@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";function t(e){let t=e.target;t.parentElement?.toggleAttribute(`hidden`,t.assignedElements({flatten:!0}).length===0)}function n(){return(n=e((()=>{})))()}export{n,t};

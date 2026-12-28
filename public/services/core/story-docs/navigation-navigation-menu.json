@@ -1,0 +1,109 @@
+{
+  "components": {
+    "navigation-navigation-menu": {
+      "id": "navigation-navigation-menu",
+      "name": "pl-navigation-menu",
+      "path": "./src/components/navigation-menu/navigation-menu.stories.ts",
+      "stories": {
+        "navigation-navigation-menu--playground": {
+          "id": "navigation-navigation-menu--playground",
+          "name": "Playground",
+          "snippet": "render({ current: undefined })",
+          "template": [
+            "render({ current: ",
+            {
+              "kind": "code",
+              "arg": "current",
+              "text": "undefined"
+            },
+            " })"
+          ],
+          "warning": "Incomplete snippet: `...playground({ current: [\"home\", \"products\"] }, [\"pl-toggle\"])` could not be resolved statically."
+        },
+        "navigation-navigation-menu--default": {
+          "id": "navigation-navigation-menu--default",
+          "name": "Default",
+          "snippet": "render()",
+          "template": [
+            "render()"
+          ]
+        },
+        "navigation-navigation-menu--open": {
+          "id": "navigation-navigation-menu--open",
+          "name": "Open",
+          "snippet": "render({ open: true })",
+          "template": [
+            "render({ open: true })"
+          ],
+          "description": "A panel that starts open: it shows with the page and takes no focus."
+        },
+        "navigation-navigation-menu--current": {
+          "id": "navigation-navigation-menu--current",
+          "name": "Current",
+          "snippet": "render({ current: \"products\", open: true })",
+          "template": [
+            "render({ current: \"products\", open: true })"
+          ],
+          "description": "The current page is marked on a link, and on the button and link of the section that holds it."
+        },
+        "navigation-navigation-menu--no-label": {
+          "id": "navigation-navigation-menu--no-label",
+          "name": "No Label",
+          "snippet": "render({ label: \"\" })",
+          "template": [
+            "render({ label: \"\" })"
+          ]
+        },
+        "navigation-navigation-menu--rtl": {
+          "id": "navigation-navigation-menu--rtl",
+          "name": "Rtl",
+          "snippet": "render({ open: true })",
+          "template": [
+            "render({ open: true })"
+          ]
+        },
+        "navigation-navigation-menu--solid-dark": {
+          "id": "navigation-navigation-menu--solid-dark",
+          "name": "Solid Dark",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/navigation-menu/navigation-menu.stories.ts: (83:25)\n> 83 | export const SolidDark = matrix({ theme: \"dark\" });\n     |                          ^"
+          }
+        },
+        "navigation-navigation-menu--solid-dark-rtl": {
+          "id": "navigation-navigation-menu--solid-dark-rtl",
+          "name": "Solid Dark Rtl",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/navigation-menu/navigation-menu.stories.ts: (84:28)\n> 84 | export const SolidDarkRtl = matrix({ theme: \"dark\", dir: \"rtl\" });\n     |                             ^"
+          }
+        },
+        "navigation-navigation-menu--glass-light": {
+          "id": "navigation-navigation-menu--glass-light",
+          "name": "Glass Light",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/navigation-menu/navigation-menu.stories.ts: (85:26)\n> 85 | export const GlassLight = matrix({ material: \"glass\", theme: \"light\" });\n     |                           ^"
+          }
+        },
+        "navigation-navigation-menu--glass-dark-rtl": {
+          "id": "navigation-navigation-menu--glass-dark-rtl",
+          "name": "Glass Dark Rtl",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/navigation-menu/navigation-menu.stories.ts: (86:28)\n> 86 | export const GlassDarkRtl = matrix({\n     |                             ^"
+          }
+        },
+        "navigation-navigation-menu--glass-contrast": {
+          "id": "navigation-navigation-menu--glass-contrast",
+          "name": "Glass Contrast",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/navigation-menu/navigation-menu.stories.ts: (91:29)\n> 91 | export const GlassContrast = matrix({\n     |                              ^"
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,107 @@
+{
+  "components": {
+    "cards-lists-list": {
+      "id": "cards-lists-list",
+      "name": "pl-list",
+      "path": "./src/components/list/list.stories.ts",
+      "description": "A list of `pl-item` rows, optionally grouped with `pl-list-group`.\nRow links and controls keep their normal Tab order and behavior.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Direct `pl-item` rows or `pl-list-group` groups.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "list-part": {
+          "name": "list",
+          "description": "The outer list.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "An accessible name for the list.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlListAttributes = {\n  /** An accessible name for the list. */\n  label?: string = \"\";\n}\n```\n\n## Slots\n\n- default: Direct `pl-item` rows or `pl-list-group` groups.\n\n## CSS Parts\n\n- list: The outer list.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A list of `pl-item` rows, optionally grouped with `pl-list-group`.\nRow links and controls keep their normal Tab order and behavior.",
+          "name": "PlList",
+          "cssParts": [
+            {
+              "description": "The outer list.",
+              "name": "list"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Direct `pl-item` rows or `pl-list-group` groups.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#rows",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RowRoles()"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "An accessible name for the list.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-list",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

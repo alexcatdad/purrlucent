@@ -1,0 +1,67 @@
+{
+  "components": {
+    "menus-menubar": {
+      "id": "menus-menubar",
+      "name": "pl-menubar",
+      "path": "./src/components/menubar/menubar.stories.ts",
+      "stories": {
+        "menus-menubar--playground": {
+          "id": "menus-menubar--playground",
+          "name": "Playground",
+          "snippet": "bar(undefined)",
+          "template": [
+            "bar(",
+            {
+              "kind": "code",
+              "arg": "disableEditMenu",
+              "text": "undefined"
+            },
+            ")"
+          ],
+          "warning": "Incomplete snippet: `...playground({ disableEditMenu: false }, [\"pl-select\"])` could not be resolved statically."
+        },
+        "menus-menubar--default": {
+          "id": "menus-menubar--default",
+          "name": "Default",
+          "snippet": "bar()",
+          "template": [
+            "bar()"
+          ]
+        },
+        "menus-menubar--open": {
+          "id": "menus-menubar--open",
+          "name": "Open",
+          "snippet": "bar()",
+          "template": [
+            "bar()"
+          ]
+        },
+        "menus-menubar--disabled-menu": {
+          "id": "menus-menubar--disabled-menu",
+          "name": "Disabled Menu",
+          "snippet": "bar(true)",
+          "template": [
+            "bar(true)"
+          ]
+        },
+        "menus-menubar--rtl": {
+          "id": "menus-menubar--rtl",
+          "name": "Rtl",
+          "snippet": "bar()",
+          "template": [
+            "bar()"
+          ]
+        },
+        "menus-menubar--glass": {
+          "id": "menus-menubar--glass",
+          "name": "Glass",
+          "snippet": "bar()",
+          "template": [
+            "bar()"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

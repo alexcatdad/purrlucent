@@ -1,0 +1,210 @@
+{
+  "components": {
+    "actions-fab": {
+      "id": "actions-fab",
+      "name": "pl-fab",
+      "path": "./src/components/fab/fab.stories.ts",
+      "description": "A floating button for the main action in a view. Place it where it can be\nreached without covering content. The button exposes its label in either\nsize, and app code handles the action.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-press-event": {
+          "name": "pl-press",
+          "description": "The button was activated.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "icon-slot": {
+          "name": "icon",
+          "description": "A decorative svg for the action. Defaults to a plus.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "button-part": {
+          "name": "button",
+          "description": "The native button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The name of the action. Required for every button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "extended": {
+          "name": "extended",
+          "description": "Shows the label beside the icon.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables the action.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlFabAttributes = {\n  /** The name of the action. Required for every button. */\n  label?: string = \"\";\n  /** Shows the label beside the icon. */\n  extended?: boolean = false;\n  /** Disables the action. */\n  disabled?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlFabEvents = {\n  /** The button was activated. */\n  'pl-press': CustomEvent;\n}\n```\n\n## Slots\n\n- icon: A decorative svg for the action. Defaults to a plus.\n\n## CSS Parts\n\n- button: The native button.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A floating button for the main action in a view. Place it where it can be\nreached without covering content. The button exposes its label in either\nsize, and app code handles the action.",
+          "name": "PlFab",
+          "cssParts": [
+            {
+              "description": "The native button.",
+              "name": "button"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A decorative svg for the action. Defaults to a plus.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "extended",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "extended",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "#press",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-press",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The button was activated."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the action. Required for every button.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the label beside the icon.",
+              "name": "extended",
+              "default": "false",
+              "fieldName": "extended"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the action.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-fab",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "components": {
+    "ai-chat-prompt-input": {
+      "id": "ai-chat-prompt-input",
+      "name": "pl-prompt-input",
+      "path": "./src/components/prompt-input/prompt-input.stories.ts",
+      "stories": {
+        "ai-chat-prompt-input--playground": {
+          "id": "ai-chat-prompt-input--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-prompt-input\n    placeholder=${undefined}\n    ?busy=${undefined}\n    ?disabled=${undefined}\n  ></pl-prompt-input>`,\n)",
+          "template": [
+            "column(\n  html`<pl-prompt-input\n    placeholder=${",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "undefined"
+            },
+            "}\n    ?busy=${",
+            {
+              "kind": "code",
+              "arg": "busy",
+              "text": "undefined"
+            },
+            "}\n    ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n  ></pl-prompt-input>`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ placeholder: \"Ask anything\", busy: false, disabled: false }, [ \"pl-input\", \"pl-change\", \"pl-submit\", \"pl-stop\", ])` could not be resolved statically."
+        },
+        "ai-chat-prompt-input--default": {
+          "id": "ai-chat-prompt-input--default",
+          "name": "Default",
+          "snippet": "column(\n  html`<pl-prompt-input\n    id=\"prompt\"\n    placeholder=\"Ask anything\"\n  ></pl-prompt-input>`,\n)",
+          "template": [
+            "column(\n  html`<pl-prompt-input\n    id=\"prompt\"\n    placeholder=\"Ask anything\"\n  ></pl-prompt-input>`,\n)"
+          ]
+        },
+        "ai-chat-prompt-input--tools": {
+          "id": "ai-chat-prompt-input--tools",
+          "name": "Tools",
+          "snippet": "column(\n  html`<pl-prompt-input id=\"prompt\" placeholder=\"Ask anything\">\n    <pl-button slot=\"start\" icon variant=\"ghost\" aria-label=\"Attach\"\n      >${plus}</pl-button\n    >\n    <pl-button slot=\"end\" variant=\"ghost\">Model</pl-button>\n  </pl-prompt-input>`,\n)",
+          "template": [
+            "column(\n  html`<pl-prompt-input id=\"prompt\" placeholder=\"Ask anything\">\n    <pl-button slot=\"start\" icon variant=\"ghost\" aria-label=\"Attach\"\n      >${plus}</pl-button\n    >\n    <pl-button slot=\"end\" variant=\"ghost\">Model</pl-button>\n  </pl-prompt-input>`,\n)"
+          ],
+          "description": "Tools sit before the field and before the send button, beside its last line."
+        },
+        "ai-chat-prompt-input--multiline": {
+          "id": "ai-chat-prompt-input--multiline",
+          "name": "Multiline",
+          "snippet": "column(\n  html`<pl-prompt-input\n    id=\"prompt\"\n    value=${\"Summarize the release notes:\\n- Fixes\\n- Features\\n- Breaking changes\"}\n  ></pl-prompt-input>`,\n)",
+          "template": [
+            "column(\n  html`<pl-prompt-input\n    id=\"prompt\"\n    value=${\"Summarize the release notes:\\n- Fixes\\n- Features\\n- Breaking changes\"}\n  ></pl-prompt-input>`,\n)"
+          ],
+          "description": "The field grows with its text, up to about eight lines. Shift+Enter adds a line."
+        },
+        "ai-chat-prompt-input--busy": {
+          "id": "ai-chat-prompt-input--busy",
+          "name": "Busy",
+          "snippet": "column(\n  html`<pl-prompt-input\n    id=\"prompt\"\n    busy\n    value=\"And the next one?\"\n  ></pl-prompt-input>`,\n)",
+          "template": [
+            "column(\n  html`<pl-prompt-input\n    id=\"prompt\"\n    busy\n    value=\"And the next one?\"\n  ></pl-prompt-input>`,\n)"
+          ],
+          "description": "While a reply streams, Send becomes Stop and Enter sends nothing."
+        },
+        "ai-chat-prompt-input--disabled": {
+          "id": "ai-chat-prompt-input--disabled",
+          "name": "Disabled",
+          "snippet": "column(\n  html`<pl-prompt-input\n    id=\"prompt\"\n    disabled\n    value=\"Not now\"\n  ></pl-prompt-input>`,\n)",
+          "template": [
+            "column(\n  html`<pl-prompt-input\n    id=\"prompt\"\n    disabled\n    value=\"Not now\"\n  ></pl-prompt-input>`,\n)"
+          ]
+        },
+        "ai-chat-prompt-input--form": {
+          "id": "ai-chat-prompt-input--form",
+          "name": "Form",
+          "snippet": "column(\n  html`<form id=\"form\">\n    <pl-prompt-input\n      id=\"prompt\"\n      name=\"message\"\n      required\n      value=\"Draft\"\n    ></pl-prompt-input>\n  </form>`,\n)",
+          "template": [
+            "column(\n  html`<form id=\"form\">\n    <pl-prompt-input\n      id=\"prompt\"\n      name=\"message\"\n      required\n      value=\"Draft\"\n    ></pl-prompt-input>\n  </form>`,\n)"
+          ]
+        },
+        "ai-chat-prompt-input--rtl": {
+          "id": "ai-chat-prompt-input--rtl",
+          "name": "Rtl",
+          "snippet": "column(\n  html`<pl-prompt-input id=\"prompt\" placeholder=\"Ask anything\">\n    <pl-button slot=\"start\" icon variant=\"ghost\" aria-label=\"Attach\"\n      >${plus}</pl-button\n    >\n    <pl-button slot=\"end\" variant=\"ghost\">Model</pl-button>\n  </pl-prompt-input>`,\n)",
+          "template": [
+            "column(\n  html`<pl-prompt-input id=\"prompt\" placeholder=\"Ask anything\">\n    <pl-button slot=\"start\" icon variant=\"ghost\" aria-label=\"Attach\"\n      >${plus}</pl-button\n    >\n    <pl-button slot=\"end\" variant=\"ghost\">Model</pl-button>\n  </pl-prompt-input>`,\n)"
+          ]
+        },
+        "ai-chat-prompt-input--glass": {
+          "id": "ai-chat-prompt-input--glass",
+          "name": "Glass",
+          "snippet": "column(\n  html`<pl-prompt-input\n    id=\"prompt\"\n    placeholder=\"Ask anything\"\n  ></pl-prompt-input>`,\n)",
+          "template": [
+            "column(\n  html`<pl-prompt-input\n    id=\"prompt\"\n    placeholder=\"Ask anything\"\n  ></pl-prompt-input>`,\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

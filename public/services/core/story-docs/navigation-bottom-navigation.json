@@ -1,0 +1,43 @@
+{
+  "components": {
+    "navigation-bottom-navigation": {
+      "id": "navigation-bottom-navigation",
+      "name": "pl-bottom-navigation",
+      "path": "./src/components/bottom-navigation/bottom-navigation.stories.ts",
+      "stories": {
+        "navigation-bottom-navigation--playground": {
+          "id": "navigation-bottom-navigation--playground",
+          "name": "Playground",
+          "snippet": "example(undefined)",
+          "template": [
+            "example(",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            ")"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Workspace\" })` could not be resolved statically."
+        },
+        "navigation-bottom-navigation--default": {
+          "id": "navigation-bottom-navigation--default",
+          "name": "Default",
+          "snippet": "example()",
+          "template": [
+            "example()"
+          ]
+        },
+        "navigation-bottom-navigation--glass": {
+          "id": "navigation-bottom-navigation--glass",
+          "name": "Glass",
+          "snippet": "example()",
+          "template": [
+            "example()"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

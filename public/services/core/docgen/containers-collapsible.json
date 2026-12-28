@@ -1,0 +1,391 @@
+{
+  "components": {
+    "containers-collapsible": {
+      "id": "containers-collapsible",
+      "name": "pl-collapsible",
+      "path": "./src/components/collapsible/collapsible.stories.ts",
+      "description": "A single disclosure: a trigger that shows and hides a block of content. The\ntrigger is a button named by the text in the `trigger` slot; it carries\n`aria-expanded` and `aria-controls`. Space and Enter toggle it, as on any\nbutton. To use your own trigger, such as a sidebar row, slot a `button`, an\n`a[href]` or an element with `role=\"button\"` as `slot=\"trigger\"`: it replaces\nthe built-in button and the collapsible sets `aria-expanded` and `aria-controls` on it, and `aria-current` and `aria-disabled` when it has none, and toggles on click, Enter and Space. A link trigger toggles and also follows its `href`; to only toggle, use a `button`. The content grows and shrinks in height with `--pl-duration`; under\nreduced motion it shows and hides at once. Closed content is hidden from\nfocus and assistive technology. For several disclosures that open one at a\ntime, handle `pl-toggle` in the app.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-toggle-event": {
+          "name": "pl-toggle",
+          "description": "The content opened or closed, by the user or by setting `open`. `detail.open` says which. It does not fire for the starting state.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ open: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ open: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The content the trigger shows and hides.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "trigger-slot": {
+          "name": "trigger",
+          "description": "The trigger's label: short text, optionally with an svg. Required: without it the button has no name. A slotted `button`, `a[href]` or `[role=\"button\"]` element is the trigger itself instead, and then brings its own chevron and styling.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "trigger-part": {
+          "name": "trigger",
+          "description": "The button, or the wrapper around a slotted trigger.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "chevron-part": {
+          "name": "chevron",
+          "description": "The disclosure arrow.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "content-part": {
+          "name": "content",
+          "description": "The wrapper around the content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "The content is showing. It reflects, so it also follows the user's presses.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "The trigger takes no focus and the content cannot be toggled.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "current": {
+          "name": "current",
+          "description": "The row is the current one, as a selected row in a sidebar. It fills the trigger like other current rows and sets `aria-current=\"true\"` on the trigger.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlCollapsibleAttributes = {\n  /** The content is showing. It reflects, so it also follows the user's presses. */\n  open?: boolean = false;\n  /** The trigger takes no focus and the content cannot be toggled. */\n  disabled?: boolean = false;\n  /** The row is the current one, as a selected row in a sidebar. It fills the trigger like other current rows and sets `aria-current=\"true\"` on the trigger. */\n  current?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlCollapsibleEvents = {\n  /** The content opened or closed, by the user or by setting `open`. `detail.open` says which. It does not fire for the starting state. */\n  'pl-toggle': CustomEvent<{ open: boolean }>;\n}\n```\n\n## Slots\n\n- default: The content the trigger shows and hides.\n- trigger: The trigger's label: short text, optionally with an svg. Required: without it the button has no name. A slotted `button`, `a[href]` or `[role=\"button\"]` element is the trigger itself instead, and then brings its own chevron and styling.\n\n## CSS Parts\n\n- trigger: The button, or the wrapper around a slotted trigger.\n- chevron: The disclosure arrow.\n- content: The wrapper around the content.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A single disclosure: a trigger that shows and hides a block of content. The\ntrigger is a button named by the text in the `trigger` slot; it carries\n`aria-expanded` and `aria-controls`. Space and Enter toggle it, as on any\nbutton. To use your own trigger, such as a sidebar row, slot a `button`, an\n`a[href]` or an element with `role=\"button\"` as `slot=\"trigger\"`: it replaces\nthe built-in button and the collapsible sets `aria-expanded` and `aria-controls` on it, and `aria-current` and `aria-disabled` when it has none, and toggles on click, Enter and Space. A link trigger toggles and also follows its `href`; to only toggle, use a `button`. The content grows and shrinks in height with `--pl-duration`; under\nreduced motion it shows and hides at once. Closed content is hidden from\nfocus and assistive technology. For several disclosures that open one at a\ntime, handle `pl-toggle` in the app.",
+          "name": "PlCollapsible",
+          "cssParts": [
+            {
+              "description": "The button, or the wrapper around a slotted trigger.",
+              "name": "trigger"
+            },
+            {
+              "description": "The disclosure arrow.",
+              "name": "chevron"
+            },
+            {
+              "description": "The wrapper around the content.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content the trigger shows and hides.",
+              "name": ""
+            },
+            {
+              "description": "The trigger's label: short text, optionally with an svg. Required: without it the button has no name. A slotted `button`, `a[href]` or `[role=\"button\"]` element is the trigger itself instead, and then brings its own chevron and styling.",
+              "name": "trigger"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "current",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#slotted",
+              "privacy": "private",
+              "description": "The slotted trigger element that replaces the built-in button, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "description": "A slotted trigger that is not a native button answers Enter and Space itself; a link answers Enter by navigating (and toggling, as a click) and Space here."
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#wired",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#added",
+              "privacy": "private",
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "field",
+              "name": "#idOn",
+              "privacy": "private",
+              "type": {
+                "text": "Element | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#tabindex",
+              "privacy": "private",
+              "type": {
+                "text": "string | null | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#mark",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "trigger",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Sets an ARIA state on the consumer's trigger only when it has none, and removes only what was added here."
+            },
+            {
+              "kind": "method",
+              "name": "#control",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "trigger",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "content",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ],
+              "description": "Points the trigger at the content: by element where supported, else by id (given to the first content child when it has none)."
+            },
+            {
+              "kind": "method",
+              "name": "#focusable",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "trigger",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "A disabled slotted trigger takes no focus: tabindex -1 now, the consumer's value back after."
+            },
+            {
+              "kind": "method",
+              "name": "#unwire",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "trigger",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Takes back everything this component put on a trigger that is being replaced."
+            },
+            {
+              "kind": "method",
+              "name": "#wire",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "trigger",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The trigger and the content are both in the light DOM: wire them by element."
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "The content opened or closed, by the user or by setting `open`. `detail.open` says which. It does not fire for the starting state."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The content is showing. It reflects, so it also follows the user's presses.",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The trigger takes no focus and the content cannot be toggled.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The row is the current one, as a selected row in a sidebar. It fills the trigger like other current rows and sets `aria-current=\"true\"` on the trigger.",
+              "name": "current",
+              "default": "false",
+              "fieldName": "current"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-collapsible",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

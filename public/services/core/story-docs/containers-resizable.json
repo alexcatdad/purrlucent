@@ -1,0 +1,102 @@
+{
+  "components": {
+    "containers-resizable": {
+      "id": "containers-resizable",
+      "name": "pl-resizable",
+      "path": "./src/components/resizable/resizable.stories.ts",
+      "stories": {
+        "containers-resizable--playground": {
+          "id": "containers-resizable--playground",
+          "name": "Playground",
+          "snippet": "frame(\n  html`<pl-resizable orientation=${undefined} style=${groupStyle}\n    ><pl-resizable-panel size=\"30\" min=\"15\"\n      >${pane(\"Library\")}</pl-resizable-panel\n    ><pl-resizable-handle label=\"Resize library\"></pl-resizable-handle\n    ><pl-resizable-panel min=\"15\"\n      >${pane(\"Document\")}</pl-resizable-panel\n    ></pl-resizable\n  >`,\n)",
+          "template": [
+            "frame(\n  html`<pl-resizable orientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            "} style=${groupStyle}\n    ><pl-resizable-panel size=\"30\" min=\"15\"\n      >${pane(\"Library\")}</pl-resizable-panel\n    ><pl-resizable-handle label=\"Resize library\"></pl-resizable-handle\n    ><pl-resizable-panel min=\"15\"\n      >${pane(\"Document\")}</pl-resizable-panel\n    ></pl-resizable\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ orientation: [\"horizontal\", \"vertical\"] }, [\"pl-resize\"])` could not be resolved statically."
+        },
+        "containers-resizable--default": {
+          "id": "containers-resizable--default",
+          "name": "Default",
+          "snippet": "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"30\" min=\"15\"\n      >${pane(\"Library\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize library\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"15\">${pane(\"Document\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"30\" min=\"15\"\n      >${pane(\"Library\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize library\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"15\">${pane(\"Document\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)"
+          ]
+        },
+        "containers-resizable--vertical": {
+          "id": "containers-resizable--vertical",
+          "name": "Vertical",
+          "snippet": "frame(\n  html`<pl-resizable id=\"group\" orientation=\"vertical\" style=${groupStyle}>\n    <pl-resizable-panel size=\"40\" min=\"15\"\n      >${pane(\"Editor\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize editor\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"15\">${pane(\"Console\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-resizable id=\"group\" orientation=\"vertical\" style=${groupStyle}>\n    <pl-resizable-panel size=\"40\" min=\"15\"\n      >${pane(\"Editor\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize editor\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"15\">${pane(\"Console\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)"
+          ]
+        },
+        "containers-resizable--three-panels": {
+          "id": "containers-resizable--three-panels",
+          "name": "Three Panels",
+          "snippet": "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"25\" min=\"15\"\n      >${pane(\"Folders\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize folders\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"20\">${pane(\"Messages\")}</pl-resizable-panel>\n    <pl-resizable-handle label=\"Resize messages\"></pl-resizable-handle>\n    <pl-resizable-panel size=\"30\" min=\"15\"\n      >${pane(\"Message\")}</pl-resizable-panel\n    >\n  </pl-resizable>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"25\" min=\"15\"\n      >${pane(\"Folders\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize folders\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"20\">${pane(\"Messages\")}</pl-resizable-panel>\n    <pl-resizable-handle label=\"Resize messages\"></pl-resizable-handle>\n    <pl-resizable-panel size=\"30\" min=\"15\"\n      >${pane(\"Message\")}</pl-resizable-panel\n    >\n  </pl-resizable>`,\n)"
+          ]
+        },
+        "containers-resizable--limits": {
+          "id": "containers-resizable--limits",
+          "name": "Limits",
+          "snippet": "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"30\" min=\"20\" max=\"60\"\n      >${pane(\"20 to 60\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize panel\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"20\">${pane(\"At least 20\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"30\" min=\"20\" max=\"60\"\n      >${pane(\"20 to 60\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize panel\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"20\">${pane(\"At least 20\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)"
+          ],
+          "description": "Each panel keeps to its own minimum and maximum."
+        },
+        "containers-resizable--collapsible": {
+          "id": "containers-resizable--collapsible",
+          "name": "Collapsible",
+          "snippet": "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel id=\"library\" size=\"25\" min=\"15\" collapsible\n      >${pane(\"Library\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize library\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"15\">${pane(\"Document\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel id=\"library\" size=\"25\" min=\"15\" collapsible\n      >${pane(\"Library\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize library\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"15\">${pane(\"Document\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)"
+          ],
+          "description": "Enter on the divider collapses the library; Enter again restores it."
+        },
+        "containers-resizable--disabled": {
+          "id": "containers-resizable--disabled",
+          "name": "Disabled",
+          "snippet": "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"30\">${pane(\"Fixed\")}</pl-resizable-panel>\n    <pl-resizable-handle\n      label=\"Resize fixed\"\n      disabled\n    ></pl-resizable-handle>\n    <pl-resizable-panel>${pane(\"Rest\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"30\">${pane(\"Fixed\")}</pl-resizable-panel>\n    <pl-resizable-handle\n      label=\"Resize fixed\"\n      disabled\n    ></pl-resizable-handle>\n    <pl-resizable-panel>${pane(\"Rest\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)"
+          ]
+        },
+        "containers-resizable--keyboard": {
+          "id": "containers-resizable--keyboard",
+          "name": "Keyboard",
+          "snippet": "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"30\" min=\"15\"\n      >${pane(\"Library\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle\n      id=\"handle\"\n      label=\"Resize library\"\n    ></pl-resizable-handle>\n    <pl-resizable-panel min=\"15\">${pane(\"Document\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"30\" min=\"15\"\n      >${pane(\"Library\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle\n      id=\"handle\"\n      label=\"Resize library\"\n    ></pl-resizable-handle>\n    <pl-resizable-panel min=\"15\">${pane(\"Document\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)"
+          ],
+          "description": "Arrow keys move the divider by one percent; Home and End go to its limits."
+        },
+        "containers-resizable--rtl": {
+          "id": "containers-resizable--rtl",
+          "name": "Rtl",
+          "snippet": "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"30\" min=\"15\"\n      >${pane(\"Library\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize library\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"15\">${pane(\"Document\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-resizable id=\"group\" style=${groupStyle}>\n    <pl-resizable-panel size=\"30\" min=\"15\"\n      >${pane(\"Library\")}</pl-resizable-panel\n    >\n    <pl-resizable-handle label=\"Resize library\"></pl-resizable-handle>\n    <pl-resizable-panel min=\"15\">${pane(\"Document\")}</pl-resizable-panel>\n  </pl-resizable>`,\n)"
+          ]
+        },
+        "containers-resizable--glass": {
+          "id": "containers-resizable--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  frame(\n    html`<pl-resizable id=\"group\" style=${groupStyle}>\n      <pl-resizable-panel size=\"30\" min=\"15\"\n        >${pane(\"Library\")}</pl-resizable-panel\n      >\n      <pl-resizable-handle label=\"Resize library\"></pl-resizable-handle>\n      <pl-resizable-panel min=\"15\">${pane(\"Document\")}</pl-resizable-panel>\n    </pl-resizable>`,\n  ),\n)",
+          "template": [
+            "underGlass(\n  frame(\n    html`<pl-resizable id=\"group\" style=${groupStyle}>\n      <pl-resizable-panel size=\"30\" min=\"15\"\n        >${pane(\"Library\")}</pl-resizable-panel\n      >\n      <pl-resizable-handle label=\"Resize library\"></pl-resizable-handle>\n      <pl-resizable-panel min=\"15\">${pane(\"Document\")}</pl-resizable-panel>\n    </pl-resizable>`,\n  ),\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

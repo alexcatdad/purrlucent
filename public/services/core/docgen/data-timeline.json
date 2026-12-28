@@ -1,0 +1,112 @@
+{
+  "components": {
+    "data-timeline": {
+      "id": "data-timeline",
+      "name": "pl-timeline",
+      "path": "./src/components/timeline/timeline.stories.ts",
+      "description": "A chronological list of `pl-timeline-event` children. Events are shown in\nthe supplied order, and the marker rail follows the logical start edge.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Direct `pl-timeline-event` children in the order to read them.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "list-part": {
+          "name": "list",
+          "description": "The ordered list of events.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "An accessible name for the timeline.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlTimelineAttributes = {\n  /** An accessible name for the timeline. */\n  label?: string = \"\";\n}\n```\n\n## Slots\n\n- default: Direct `pl-timeline-event` children in the order to read them.\n\n## CSS Parts\n\n- list: The ordered list of events.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A chronological list of `pl-timeline-event` children. Events are shown in\nthe supplied order, and the marker rail follows the logical start edge.",
+          "name": "PlTimeline",
+          "cssParts": [
+            {
+              "description": "The ordered list of events.",
+              "name": "list"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Direct `pl-timeline-event` children in the order to read them.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#visibility",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver((records) => { if (records.some(({ target }) => target.parentNode === this)) this.#syncRail(); })"
+            },
+            {
+              "kind": "field",
+              "name": "#syncRail",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "An accessible name for the timeline.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-timeline",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

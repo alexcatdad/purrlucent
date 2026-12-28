@@ -1,0 +1,52 @@
+{
+  "components": {
+    "forms-slide-to-confirm": {
+      "id": "forms-slide-to-confirm",
+      "name": "pl-slide-to-confirm",
+      "path": "./src/components/slide-to-confirm/slide-to-confirm.stories.ts",
+      "stories": {
+        "forms-slide-to-confirm--default": {
+          "id": "forms-slide-to-confirm--default",
+          "name": "Default",
+          "snippet": "html`\n  <pl-slide-to-confirm\n    label=\"Slide to publish\"\n    @pl-confirm=${record}\n  ></pl-slide-to-confirm>\n  <output>Waiting for confirmation</output>\n`",
+          "template": [
+            "html`\n  <pl-slide-to-confirm\n    label=\"Slide to publish\"\n    @pl-confirm=${record}\n  ></pl-slide-to-confirm>\n  <output>Waiting for confirmation</output>\n`"
+          ]
+        },
+        "forms-slide-to-confirm--destructive": {
+          "id": "forms-slide-to-confirm--destructive",
+          "name": "Destructive",
+          "snippet": "html`\n  <pl-slide-to-confirm\n    destructive\n    label=\"Slide to delete workspace\"\n    confirm-label=\"Delete workspace\"\n    @pl-confirm=${record}\n  ></pl-slide-to-confirm>\n  <output>Waiting for confirmation</output>\n`",
+          "template": [
+            "html`\n  <pl-slide-to-confirm\n    destructive\n    label=\"Slide to delete workspace\"\n    confirm-label=\"Delete workspace\"\n    @pl-confirm=${record}\n  ></pl-slide-to-confirm>\n  <output>Waiting for confirmation</output>\n`"
+          ]
+        },
+        "forms-slide-to-confirm--without-dragging": {
+          "id": "forms-slide-to-confirm--without-dragging",
+          "name": "Without Dragging",
+          "snippet": "html`\n  <pl-slide-to-confirm\n    destructive\n    label=\"Slide to delete workspace\"\n    confirm-label=\"Delete workspace\"\n    @pl-confirm=${record}\n  ></pl-slide-to-confirm>\n  <output>Waiting for confirmation</output>\n`",
+          "template": [
+            "html`\n  <pl-slide-to-confirm\n    destructive\n    label=\"Slide to delete workspace\"\n    confirm-label=\"Delete workspace\"\n    @pl-confirm=${record}\n  ></pl-slide-to-confirm>\n  <output>Waiting for confirmation</output>\n`"
+          ]
+        },
+        "forms-slide-to-confirm--disabled": {
+          "id": "forms-slide-to-confirm--disabled",
+          "name": "Disabled",
+          "snippet": "html`\n  <pl-slide-to-confirm disabled @pl-confirm=${record}></pl-slide-to-confirm>\n  <output>Waiting for confirmation</output>\n`",
+          "template": [
+            "html`\n  <pl-slide-to-confirm disabled @pl-confirm=${record}></pl-slide-to-confirm>\n  <output>Waiting for confirmation</output>\n`"
+          ]
+        },
+        "forms-slide-to-confirm--rtl": {
+          "id": "forms-slide-to-confirm--rtl",
+          "name": "Rtl",
+          "snippet": "html`\n  <pl-slide-to-confirm\n    label=\"اسحب للتأكيد\"\n    alternative-label=\"تأكيد دون سحب\"\n    confirm-label=\"تأكيد\"\n    cancel-label=\"إلغاء\"\n    @pl-confirm=${record}\n  ></pl-slide-to-confirm>\n  <output></output>\n`",
+          "template": [
+            "html`\n  <pl-slide-to-confirm\n    label=\"اسحب للتأكيد\"\n    alternative-label=\"تأكيد دون سحب\"\n    confirm-label=\"تأكيد\"\n    cancel-label=\"إلغاء\"\n    @pl-confirm=${record}\n  ></pl-slide-to-confirm>\n  <output></output>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

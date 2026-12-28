@@ -1,0 +1,227 @@
+{
+  "components": {
+    "cards-lists-item": {
+      "id": "cards-lists-item",
+      "name": "pl-item",
+      "path": "./src/components/item/item.stories.ts",
+      "description": "A list row: leading media, a title with a description, and trailing actions.\nWith an `href` the whole row is one link and the title is its name. The row\nis a single tab stop; buttons in the `actions` slot stay reachable and\nseparate.",
+      "jsDocTags": {},
+      "argTypes": {
+        "media-slot": {
+          "name": "media",
+          "description": "A leading icon or image. Give an image `alt=\"\"` when the title says the same.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "title-slot": {
+          "name": "title",
+          "description": "The row's name. It names the link when there is an `href`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "description-slot": {
+          "name": "description",
+          "description": "Secondary text under the title.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "actions-slot": {
+          "name": "actions",
+          "description": "Trailing controls. They stay separate from the link.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "link-part": {
+          "name": "link",
+          "description": "The link, when there is an `href`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "text-part": {
+          "name": "text",
+          "description": "The title and description.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Makes the row a link to this address.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Where the link opens, as on `a`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "The link's relationship, as on `a`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlItemAttributes = {\n  /** Makes the row a link to this address. */\n  href?: string | null = null;\n  /** Where the link opens, as on `a`. */\n  target?: string | null = null;\n  /** The link's relationship, as on `a`. */\n  rel?: string | null = null;\n}\n```\n\n## Slots\n\n- media: A leading icon or image. Give an image `alt=\"\"` when the title says the same.\n- title: The row's name. It names the link when there is an `href`.\n- description: Secondary text under the title.\n- actions: Trailing controls. They stay separate from the link.\n\n## CSS Parts\n\n- link: The link, when there is an `href`.\n- text: The title and description.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A list row: leading media, a title with a description, and trailing actions.\nWith an `href` the whole row is one link and the title is its name. The row\nis a single tab stop; buttons in the `actions` slot stay reachable and\nseparate.",
+          "name": "PlItem",
+          "cssParts": [
+            {
+              "description": "The link, when there is an `href`.",
+              "name": "link"
+            },
+            {
+              "description": "The title and description.",
+              "name": "text"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A leading icon or image. Give an image `alt=\"\"` when the title says the same.",
+              "name": "media"
+            },
+            {
+              "description": "The row's name. It names the link when there is an `href`.",
+              "name": "title"
+            },
+            {
+              "description": "Secondary text under the title.",
+              "name": "description"
+            },
+            {
+              "description": "Trailing controls. They stay separate from the link.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "rel"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Makes the row a link to this address.",
+              "name": "href",
+              "default": "null",
+              "fieldName": "href"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Where the link opens, as on `a`.",
+              "name": "target",
+              "default": "null",
+              "fieldName": "target"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The link's relationship, as on `a`.",
+              "name": "rel",
+              "default": "null",
+              "fieldName": "rel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-item",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

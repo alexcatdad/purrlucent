@@ -1,0 +1,138 @@
+{
+  "components": {
+    "actions-button": {
+      "id": "actions-button",
+      "name": "pl-button",
+      "path": "./src/components/button/button.stories.ts",
+      "stories": {
+        "actions-button--playground": {
+          "id": "actions-button--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-button variant=${undefined} size=${undefined} ?disabled=${undefined}\n  >${undefined}</pl-button\n>`",
+          "template": [
+            "html`<pl-button variant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "undefined"
+            },
+            "} size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "undefined"
+            },
+            "} ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n  >${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}</pl-button\n>`"
+          ],
+          "warning": "Incomplete snippet: `...playground( { label: \"Save\", variant: [\"secondary\", \"primary\", \"tinted\", \"ghost\"], size: [\"md\", \"sm\", \"lg\", \"xl\"], disabled: false, }, [\"pl-press\"], )` could not be resolved statically."
+        },
+        "actions-button--default": {
+          "id": "actions-button--default",
+          "name": "Default",
+          "snippet": "html`<pl-button id=\"button\">Save</pl-button>`",
+          "template": [
+            "html`<pl-button id=\"button\">Save</pl-button>`"
+          ]
+        },
+        "actions-button--variants": {
+          "id": "actions-button--variants",
+          "name": "Variants",
+          "snippet": "row(\n  variants.map(\n    (variant) =>\n      html`<pl-button variant=${variant}>${label(variant)}</pl-button>`,\n  ),\n)",
+          "template": [
+            "row(\n  variants.map(\n    (variant) =>\n      html`<pl-button variant=${variant}>${label(variant)}</pl-button>`,\n  ),\n)"
+          ]
+        },
+        "actions-button--sizes": {
+          "id": "actions-button--sizes",
+          "name": "Sizes",
+          "snippet": "row([\n  ...sizes.map(\n    (size) => html`<pl-button size=${size}>${plus}Add item</pl-button>`,\n  ),\n  ...sizes.map(\n    (size) =>\n      html`<pl-button size=${size} icon aria-label=\"Add\"\n        >${plus}</pl-button\n      >`,\n  ),\n])",
+          "template": [
+            "row([\n  ...sizes.map(\n    (size) => html`<pl-button size=${size}>${plus}Add item</pl-button>`,\n  ),\n  ...sizes.map(\n    (size) =>\n      html`<pl-button size=${size} icon aria-label=\"Add\"\n        >${plus}</pl-button\n      >`,\n  ),\n])"
+          ]
+        },
+        "actions-button--destructive": {
+          "id": "actions-button--destructive",
+          "name": "Destructive",
+          "snippet": "row(\n  variants.map(\n    (variant) =>\n      html`<pl-button\n        id=${`destructive-${variant}`}\n        variant=${variant}\n        destructive\n        >Delete</pl-button\n      >`,\n  ),\n)",
+          "template": [
+            "row(\n  variants.map(\n    (variant) =>\n      html`<pl-button\n        id=${`destructive-${variant}`}\n        variant=${variant}\n        destructive\n        >Delete</pl-button\n      >`,\n  ),\n)"
+          ]
+        },
+        "actions-button--disabled": {
+          "id": "actions-button--disabled",
+          "name": "Disabled",
+          "snippet": "row(\n  variants.map(\n    (variant) =>\n      html`<pl-button\n        id=${`disabled-${variant}`}\n        variant=${variant}\n        disabled\n        >${label(variant)}</pl-button\n      >`,\n  ),\n)",
+          "template": [
+            "row(\n  variants.map(\n    (variant) =>\n      html`<pl-button\n        id=${`disabled-${variant}`}\n        variant=${variant}\n        disabled\n        >${label(variant)}</pl-button\n      >`,\n  ),\n)"
+          ]
+        },
+        "actions-button--busy": {
+          "id": "actions-button--busy",
+          "name": "Busy",
+          "snippet": "row([\n  html`<pl-button id=\"busy\" variant=\"primary\" busy>Saving</pl-button>`,\n  html`<pl-button id=\"busy-icon\" icon busy aria-label=\"Add\"\n    >${plus}</pl-button\n  >`,\n])",
+          "template": [
+            "row([\n  html`<pl-button id=\"busy\" variant=\"primary\" busy>Saving</pl-button>`,\n  html`<pl-button id=\"busy-icon\" icon busy aria-label=\"Add\"\n    >${plus}</pl-button\n  >`,\n])"
+          ],
+          "description": "A busy button shows a spinner, ignores presses and stays focusable."
+        },
+        "actions-button--links": {
+          "id": "actions-button--links",
+          "name": "Links",
+          "snippet": "row([\n  html`<pl-button id=\"link\" href=\"#contracts\" variant=\"primary\"\n    >Open in Contracts</pl-button\n  >`,\n  html`<pl-button id=\"link-ghost\" href=\"#list\" variant=\"ghost\"\n    >Back to list</pl-button\n  >`,\n  html`<pl-button id=\"link-icon\" href=\"#new\" icon aria-label=\"New contract\"\n    >${plus}</pl-button\n  >`,\n  html`<pl-button\n    id=\"link-new-tab\"\n    href=\"#report\"\n    target=\"_blank\"\n    rel=\"noopener\"\n    >Open report</pl-button\n  >`,\n  html`<pl-button id=\"link-disabled\" href=\"#archive\" disabled\n    >Archive</pl-button\n  >`,\n])",
+          "template": [
+            "row([\n  html`<pl-button id=\"link\" href=\"#contracts\" variant=\"primary\"\n    >Open in Contracts</pl-button\n  >`,\n  html`<pl-button id=\"link-ghost\" href=\"#list\" variant=\"ghost\"\n    >Back to list</pl-button\n  >`,\n  html`<pl-button id=\"link-icon\" href=\"#new\" icon aria-label=\"New contract\"\n    >${plus}</pl-button\n  >`,\n  html`<pl-button\n    id=\"link-new-tab\"\n    href=\"#report\"\n    target=\"_blank\"\n    rel=\"noopener\"\n    >Open report</pl-button\n  >`,\n  html`<pl-button id=\"link-disabled\" href=\"#archive\" disabled\n    >Archive</pl-button\n  >`,\n])"
+          ],
+          "description": "With an `href` the button is a link that keeps the button's look: opening in\na new tab and copying the address work, and a `click` listener can call\n`preventDefault()` to route in the app instead."
+        },
+        "actions-button--in-form": {
+          "id": "actions-button--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form\n    id=\"form\"\n    style=\"display:flex;gap:var(--pl-space-2);padding:var(--pl-space-4)\"\n  >\n    <input name=\"title\" aria-label=\"Title\" value=\"Draft\" />\n    <pl-button type=\"reset\">Reset</pl-button>\n    <pl-button type=\"submit\" variant=\"primary\">Save</pl-button>\n  </form>\n`",
+          "template": [
+            "html`\n  <form\n    id=\"form\"\n    style=\"display:flex;gap:var(--pl-space-2);padding:var(--pl-space-4)\"\n  >\n    <input name=\"title\" aria-label=\"Title\" value=\"Draft\" />\n    <pl-button type=\"reset\">Reset</pl-button>\n    <pl-button type=\"submit\" variant=\"primary\">Save</pl-button>\n  </form>\n`"
+          ],
+          "description": "Submit and reset buttons act on the form they are in."
+        },
+        "actions-button--small": {
+          "id": "actions-button--small",
+          "name": "Small",
+          "snippet": "row([\n  html`<pl-button id=\"small\" size=\"sm\">Previous</pl-button>`,\n  html`<pl-button id=\"small-primary\" size=\"sm\" variant=\"primary\"\n    >${plus}Add</pl-button\n  >`,\n  html`<pl-button id=\"small-ghost\" size=\"sm\" variant=\"ghost\"\n    >Clear</pl-button\n  >`,\n  html`<pl-button id=\"small-icon\" size=\"sm\" icon aria-label=\"Add row\"\n    >${plus}</pl-button\n  >`,\n  html`<pl-button id=\"small-link\" size=\"sm\" href=\"#next\">Next</pl-button>`,\n])",
+          "template": [
+            "row([\n  html`<pl-button id=\"small\" size=\"sm\">Previous</pl-button>`,\n  html`<pl-button id=\"small-primary\" size=\"sm\" variant=\"primary\"\n    >${plus}Add</pl-button\n  >`,\n  html`<pl-button id=\"small-ghost\" size=\"sm\" variant=\"ghost\"\n    >Clear</pl-button\n  >`,\n  html`<pl-button id=\"small-icon\" size=\"sm\" icon aria-label=\"Add row\"\n    >${plus}</pl-button\n  >`,\n  html`<pl-button id=\"small-link\" size=\"sm\" href=\"#next\">Next</pl-button>`,\n])"
+          ],
+          "description": "A small button for dense tables, toolbars and pagination."
+        },
+        "actions-button--submit-form": {
+          "id": "actions-button--submit-form",
+          "name": "Submit Form",
+          "snippet": "html`\n  <form\n    id=\"signup\"\n    style=\"display:flex;flex-wrap:wrap;gap:var(--pl-space-2);padding:var(--pl-space-4)\"\n  >\n    <input name=\"first\" aria-label=\"First name\" />\n    <input name=\"last\" aria-label=\"Last name\" />\n    <pl-input name=\"email\" label=\"Email\"></pl-input>\n    <pl-button type=\"submit\" name=\"intent\" value=\"save\" variant=\"primary\"\n      >Save</pl-button\n    >\n  </form>\n  <div style=\"padding:var(--pl-space-4)\">\n    <pl-button type=\"submit\" form=\"signup\" name=\"intent\" value=\"draft\"\n      >Save as draft</pl-button\n    >\n  </div>\n`",
+          "template": [
+            "html`\n  <form\n    id=\"signup\"\n    style=\"display:flex;flex-wrap:wrap;gap:var(--pl-space-2);padding:var(--pl-space-4)\"\n  >\n    <input name=\"first\" aria-label=\"First name\" />\n    <input name=\"last\" aria-label=\"Last name\" />\n    <pl-input name=\"email\" label=\"Email\"></pl-input>\n    <pl-button type=\"submit\" name=\"intent\" value=\"save\" variant=\"primary\"\n      >Save</pl-button\n    >\n  </form>\n  <div style=\"padding:var(--pl-space-4)\">\n    <pl-button type=\"submit\" form=\"signup\" name=\"intent\" value=\"draft\"\n      >Save as draft</pl-button\n    >\n  </div>\n`"
+          ],
+          "description": "Enter in a native text field submits through the submit button, also with\nseveral fields; a submit button outside the form names it with `form`, and\nthe submitting button's `name` and `value` are sent."
+        },
+        "actions-button--glass": {
+          "id": "actions-button--glass",
+          "name": "Glass",
+          "snippet": "row(\n  variants.map(\n    (variant) =>\n      html`<pl-button variant=${variant}>${label(variant)}</pl-button>`,\n  ),\n)",
+          "template": [
+            "row(\n  variants.map(\n    (variant) =>\n      html`<pl-button variant=${variant}>${label(variant)}</pl-button>`,\n  ),\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

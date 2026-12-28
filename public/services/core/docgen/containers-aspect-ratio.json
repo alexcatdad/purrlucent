@@ -1,0 +1,84 @@
+{
+  "components": {
+    "containers-aspect-ratio": {
+      "id": "containers-aspect-ratio",
+      "name": "pl-aspect-ratio",
+      "path": "./src/components/aspect-ratio/aspect-ratio.stories.ts",
+      "description": "A box that keeps its content at a fixed width-to-height ratio. Slotted media\nfills the box and is cropped to fit, never stretched.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The media, such as an image, a video or a map.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "ratio": {
+          "name": "ratio",
+          "description": "Width to height, such as `16/9` or `1.5`. Defaults to `1`. An invalid value falls back to `1`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"1\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlAspectRatioAttributes = {\n  /** Width to height, such as `16/9` or `1.5`. Defaults to `1`. An invalid value falls back to `1`. */\n  ratio?: string = \"1\";\n}\n```\n\n## Slots\n\n- default: The media, such as an image, a video or a map.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A box that keeps its content at a fixed width-to-height ratio. Slotted media\nfills the box and is cropped to fit, never stretched.",
+          "name": "PlAspectRatio",
+          "slots": [
+            {
+              "description": "The media, such as an image, a video or a map.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "ratio",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"1\"",
+              "attribute": "ratio"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Width to height, such as `16/9` or `1.5`. Defaults to `1`. An invalid value falls back to `1`.",
+              "name": "ratio",
+              "default": "\"1\"",
+              "fieldName": "ratio"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-aspect-ratio",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

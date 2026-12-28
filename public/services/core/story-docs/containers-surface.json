@@ -1,0 +1,28 @@
+{
+  "components": {
+    "containers-surface": {
+      "id": "containers-surface",
+      "name": "pl-surface",
+      "path": "./src/components/surface/surface.stories.ts",
+      "stories": {
+        "containers-surface--default": {
+          "id": "containers-surface--default",
+          "name": "Default",
+          "snippet": "html`<pl-surface style=\"padding:var(--pl-space-4)\"\n  >Review the draft before sending.</pl-surface\n>`",
+          "template": [
+            "html`<pl-surface style=\"padding:var(--pl-space-4)\"\n  >Review the draft before sending.</pl-surface\n>`"
+          ]
+        },
+        "containers-surface--glass": {
+          "id": "containers-surface--glass",
+          "name": "Glass",
+          "snippet": "html`<pl-surface raised style=\"padding:var(--pl-space-4)\"\n  >Saved to drafts</pl-surface\n>`",
+          "template": [
+            "html`<pl-surface raised style=\"padding:var(--pl-space-4)\"\n  >Saved to drafts</pl-surface\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

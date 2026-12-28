@@ -1,0 +1,76 @@
+{
+  "components": {
+    "patterns-sign-in": {
+      "id": "patterns-sign-in",
+      "name": "Sign-in",
+      "path": "./src/patterns/sign-in.stories.ts",
+      "stories": {
+        "patterns-sign-in--default": {
+          "id": "patterns-sign-in--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Step 1: email and password. Enter submits; an empty or invalid email and a short password show a field error."
+        },
+        "patterns-sign-in--code": {
+          "id": "patterns-sign-in--code",
+          "name": "Code",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Step 2: the one-time code. Type 123456 to sign in; any other code is rejected. A new code can be sent once the countdown ends."
+        },
+        "patterns-sign-in--error-states": {
+          "id": "patterns-sign-in--error-states",
+          "name": "Error States",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Both steps with their errors showing: a bad email and a short password, then a wrong code."
+        },
+        "patterns-sign-in--with-logo": {
+          "id": "patterns-sign-in--with-logo",
+          "name": "With Logo",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "The sign-in with a logo above the card."
+        },
+        "patterns-sign-in--providers": {
+          "id": "patterns-sign-in--providers",
+          "name": "Providers",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Provider buttons above the email and password, split by an \"or\" divider."
+        },
+        "patterns-sign-in--sso": {
+          "id": "patterns-sign-in--sso",
+          "name": "Sso",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Single sign-on: a work email and Continue hand off to the company's sign-in."
+        },
+        "patterns-sign-in--passkey": {
+          "id": "patterns-sign-in--passkey",
+          "name": "Passkey",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "A passkey replaces the password: one button signs in."
+        },
+        "patterns-sign-in--magic-link": {
+          "id": "patterns-sign-in--magic-link",
+          "name": "Magic Link",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "A magic link: an email and Send link lead to the \"Check your email\" state."
+        },
+        "patterns-sign-in--complete": {
+          "id": "patterns-sign-in--complete",
+          "name": "Complete",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Everything together: logo, providers, email and password, remember me, forgot password, create account and terms."
+        },
+        "patterns-sign-in--rtl": {
+          "id": "patterns-sign-in--rtl",
+          "name": "Rtl",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "patterns-sign-in--glass": {
+          "id": "patterns-sign-in--glass",
+          "name": "Glass",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

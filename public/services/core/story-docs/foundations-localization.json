@@ -1,0 +1,17 @@
+{
+  "components": {
+    "foundations-localization": {
+      "id": "foundations-localization",
+      "name": "Localization",
+      "path": "./src/behaviors/locale.stories.ts",
+      "stories": {
+        "foundations-localization--swedish": {
+          "id": "foundations-localization--swedish",
+          "name": "Swedish",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,111 @@
+{
+  "components": {
+    "data-chart": {
+      "id": "data-chart",
+      "name": "pl-chart",
+      "path": "./src/components/chart/chart.stories.ts",
+      "stories": {
+        "data-chart--playground": {
+          "id": "data-chart--playground",
+          "name": "Playground",
+          "snippet": "plans(undefined)",
+          "template": [
+            "plans(",
+            {
+              "kind": "code",
+              "arg": "showTable",
+              "text": "undefined"
+            },
+            ")"
+          ],
+          "warning": "Incomplete snippet: `...playground({ showTable: false }, [\"pl-select\"])` could not be resolved statically."
+        },
+        "data-chart--default": {
+          "id": "data-chart--default",
+          "name": "Default",
+          "snippet": "plans()",
+          "template": [
+            "plans()"
+          ]
+        },
+        "data-chart--bar": {
+          "id": "data-chart--bar",
+          "name": "Bar",
+          "snippet": "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Monthly active users by plan, January to June, in users\"\n    type=\"bar\"\n    x=\"month\"\n    y=\"users\"\n    series=\"plan\"\n    y-label=\"Users\"\n    legend\n    .data=${long}\n  ></pl-chart>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Monthly active users by plan, January to June, in users\"\n    type=\"bar\"\n    x=\"month\"\n    y=\"users\"\n    series=\"plan\"\n    y-label=\"Users\"\n    legend\n    .data=${long}\n  ></pl-chart>`,\n)"
+          ]
+        },
+        "data-chart--area": {
+          "id": "data-chart--area",
+          "name": "Area",
+          "snippet": "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Monthly active users by plan, January to June, in users\"\n    type=\"area\"\n    x=\"month\"\n    y=\"users\"\n    series=\"plan\"\n    y-label=\"Users\"\n    legend\n    .data=${long}\n  ></pl-chart>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Monthly active users by plan, January to June, in users\"\n    type=\"area\"\n    x=\"month\"\n    y=\"users\"\n    series=\"plan\"\n    y-label=\"Users\"\n    legend\n    .data=${long}\n  ></pl-chart>`,\n)"
+          ]
+        },
+        "data-chart--donut": {
+          "id": "data-chart--donut",
+          "name": "Donut",
+          "snippet": "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Visits by channel in June, in visits\"\n    type=\"donut\"\n    x=\"channel\"\n    y=\"visits\"\n    y-label=\"Visits\"\n    legend\n    .data=${slices}\n  ></pl-chart>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Visits by channel in June, in visits\"\n    type=\"donut\"\n    x=\"channel\"\n    y=\"visits\"\n    y-label=\"Visits\"\n    legend\n    .data=${slices}\n  ></pl-chart>`,\n)"
+          ]
+        },
+        "data-chart--wide-rows": {
+          "id": "data-chart--wide-rows",
+          "name": "Wide Rows",
+          "snippet": "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Desktop and mobile visits by month, January to June, in visits\"\n    type=\"bar\"\n    x=\"month\"\n    y=\"desktop,mobile\"\n    x-label=\"Month\"\n    y-label=\"Visits\"\n    legend\n    .data=${wide}\n  ></pl-chart>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Desktop and mobile visits by month, January to June, in visits\"\n    type=\"bar\"\n    x=\"month\"\n    y=\"desktop,mobile\"\n    x-label=\"Month\"\n    y-label=\"Visits\"\n    legend\n    .data=${wide}\n  ></pl-chart>`,\n)"
+          ],
+          "description": "Rows that hold several values: one series per key in `y`."
+        },
+        "data-chart--show-table": {
+          "id": "data-chart--show-table",
+          "name": "Show Table",
+          "snippet": "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Visits by channel in June, in visits\"\n    type=\"donut\"\n    x=\"channel\"\n    y=\"visits\"\n    x-label=\"Channel\"\n    y-label=\"Visits\"\n    legend\n    show-table\n    .data=${slices}\n  ></pl-chart>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Visits by channel in June, in visits\"\n    type=\"donut\"\n    x=\"channel\"\n    y=\"visits\"\n    x-label=\"Channel\"\n    y-label=\"Visits\"\n    legend\n    show-table\n    .data=${slices}\n  ></pl-chart>`,\n)"
+          ],
+          "description": "The table of the same values, shown."
+        },
+        "data-chart--custom-definition": {
+          "id": "data-chart--custom-definition",
+          "name": "Custom Definition",
+          "snippet": "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Visits by channel in June, ranked, in visits\"\n    description=\"Channels are sorted from most to fewest visits.\"\n    x=\"channel\"\n    y=\"visits\"\n    x-label=\"Channel\"\n    y-label=\"Visits\"\n    .data=${slices}\n    .definition=${defineChart({\n      marks: [barX(slices, { x: \"visits\", y: \"channel\" })],\n      scales: {\n        x: { scale: scaleLinear, nice: true, grid: true },\n        y: { scale: () => scaleBand<string>().padding(0.2) },\n      },\n    })}\n  ></pl-chart>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-chart\n    id=\"chart\"\n    label=\"Visits by channel in June, ranked, in visits\"\n    description=\"Channels are sorted from most to fewest visits.\"\n    x=\"channel\"\n    y=\"visits\"\n    x-label=\"Channel\"\n    y-label=\"Visits\"\n    .data=${slices}\n    .definition=${defineChart({\n      marks: [barX(slices, { x: \"visits\", y: \"channel\" })],\n      scales: {\n        x: { scale: scaleLinear, nice: true, grid: true },\n        y: { scale: () => scaleBand<string>().padding(0.2) },\n      },\n    })}\n  ></pl-chart>`,\n)"
+          ],
+          "description": "A definition written with TanStack Charts, drawn with this library's theme, tooltip and table."
+        },
+        "data-chart--tooltip": {
+          "id": "data-chart--tooltip",
+          "name": "Tooltip",
+          "snippet": "plans()",
+          "template": [
+            "plans()"
+          ],
+          "description": "Moving to a point with the keyboard shows its tooltip."
+        },
+        "data-chart--rtl": {
+          "id": "data-chart--rtl",
+          "name": "Rtl",
+          "snippet": "plans(true)",
+          "template": [
+            "plans(true)"
+          ]
+        },
+        "data-chart--glass": {
+          "id": "data-chart--glass",
+          "name": "Glass",
+          "snippet": "underGlass(plans())",
+          "template": [
+            "underGlass(plans())"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

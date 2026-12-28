@@ -1,0 +1,62 @@
+{
+  "components": {
+    "foundations-tokens": {
+      "id": "foundations-tokens",
+      "name": "Tokens",
+      "path": "./src/tokens/tokens.stories.ts",
+      "stories": {
+        "foundations-tokens--colors": {
+          "id": "foundations-tokens--colors",
+          "name": "Colors",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-tokens--spacing": {
+          "id": "foundations-tokens--spacing",
+          "name": "Spacing",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-tokens--radii": {
+          "id": "foundations-tokens--radii",
+          "name": "Radii",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-tokens--sizes": {
+          "id": "foundations-tokens--sizes",
+          "name": "Sizes",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-tokens--text": {
+          "id": "foundations-tokens--text",
+          "name": "Text",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-tokens--icons": {
+          "id": "foundations-tokens--icons",
+          "name": "Icons",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-tokens--materials": {
+          "id": "foundations-tokens--materials",
+          "name": "Materials",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-tokens--blur": {
+          "id": "foundations-tokens--blur",
+          "name": "Blur",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-tokens--elevation": {
+          "id": "foundations-tokens--elevation",
+          "name": "Elevation",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-tokens--motion": {
+          "id": "foundations-tokens--motion",
+          "name": "Motion",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

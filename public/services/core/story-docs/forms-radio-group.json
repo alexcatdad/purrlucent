@@ -1,0 +1,118 @@
+{
+  "components": {
+    "forms-radio-group": {
+      "id": "forms-radio-group",
+      "name": "pl-radio-group",
+      "path": "./src/components/radio-group/radio-group.stories.ts",
+      "stories": {
+        "forms-radio-group--playground": {
+          "id": "forms-radio-group--playground",
+          "name": "Playground",
+          "snippet": "radioGroup(undefined, undefined)",
+          "template": [
+            "radioGroup(",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            ", ",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            ")"
+          ],
+          "warning": "Incomplete snippet: `...playground({ orientation: [\"vertical\", \"horizontal\"], disabled: false }, [ \"pl-change\", ])` could not be resolved statically."
+        },
+        "forms-radio-group--default": {
+          "id": "forms-radio-group--default",
+          "name": "Default",
+          "snippet": "radioGroup(\"vertical\", false)",
+          "template": [
+            "radioGroup(\"vertical\", false)"
+          ]
+        },
+        "forms-radio-group--preselected": {
+          "id": "forms-radio-group--preselected",
+          "name": "Preselected",
+          "snippet": "html`\n  <pl-radio-group id=\"control\" label=\"Open folders in\" style=${pad}>\n    <pl-radio value=\"tabs\" checked>Tabs</pl-radio>\n    <pl-radio value=\"windows\">New windows</pl-radio>\n    <pl-radio value=\"split\" disabled>Split view</pl-radio>\n  </pl-radio-group>\n`",
+          "template": [
+            "html`\n  <pl-radio-group id=\"control\" label=\"Open folders in\" style=${pad}>\n    <pl-radio value=\"tabs\" checked>Tabs</pl-radio>\n    <pl-radio value=\"windows\">New windows</pl-radio>\n    <pl-radio value=\"split\" disabled>Split view</pl-radio>\n  </pl-radio-group>\n`"
+          ],
+          "description": "A radio marked `checked` is the starting choice."
+        },
+        "forms-radio-group--horizontal": {
+          "id": "forms-radio-group--horizontal",
+          "name": "Horizontal",
+          "snippet": "html`\n  <pl-radio-group\n    id=\"control\"\n    label=\"Open folders in\"\n    orientation=\"horizontal\"\n    style=${pad}\n  >\n    <pl-radio value=\"tabs\" checked>Tabs</pl-radio>\n    <pl-radio value=\"windows\">New windows</pl-radio>\n    <pl-radio value=\"split\">Split view</pl-radio>\n  </pl-radio-group>\n`",
+          "template": [
+            "html`\n  <pl-radio-group\n    id=\"control\"\n    label=\"Open folders in\"\n    orientation=\"horizontal\"\n    style=${pad}\n  >\n    <pl-radio value=\"tabs\" checked>Tabs</pl-radio>\n    <pl-radio value=\"windows\">New windows</pl-radio>\n    <pl-radio value=\"split\">Split view</pl-radio>\n  </pl-radio-group>\n`"
+          ]
+        },
+        "forms-radio-group--sizes": {
+          "id": "forms-radio-group--sizes",
+          "name": "Sizes",
+          "snippet": "html`\n  <div style=\"display:flex;gap:var(--pl-space-8);${pad}\">\n    ${([\"md\", \"lg\", \"xl\"] as const).map(\n      (size) => html`\n        <pl-radio-group label=\"Size ${size}\">\n          <pl-radio size=${size} value=\"a\">${size} off</pl-radio>\n          <pl-radio size=${size} value=\"b\" checked>${size} on</pl-radio>\n          <pl-radio size=${size} value=\"c\" disabled\n            >${size} disabled</pl-radio\n          >\n        </pl-radio-group>\n      `,\n    )}\n  </div>\n`",
+          "template": [
+            "html`\n  <div style=\"display:flex;gap:var(--pl-space-8);${pad}\">\n    ${([\"md\", \"lg\", \"xl\"] as const).map(\n      (size) => html`\n        <pl-radio-group label=\"Size ${size}\">\n          <pl-radio size=${size} value=\"a\">${size} off</pl-radio>\n          <pl-radio size=${size} value=\"b\" checked>${size} on</pl-radio>\n          <pl-radio size=${size} value=\"c\" disabled\n            >${size} disabled</pl-radio\n          >\n        </pl-radio-group>\n      `,\n    )}\n  </div>\n`"
+          ]
+        },
+        "forms-radio-group--disabled": {
+          "id": "forms-radio-group--disabled",
+          "name": "Disabled",
+          "snippet": "html`\n  <pl-radio-group id=\"control\" label=\"Open folders in\" disabled style=${pad}>\n    <pl-radio value=\"tabs\" checked>Tabs</pl-radio>\n    <pl-radio value=\"windows\">New windows</pl-radio>\n  </pl-radio-group>\n`",
+          "template": [
+            "html`\n  <pl-radio-group id=\"control\" label=\"Open folders in\" disabled style=${pad}>\n    <pl-radio value=\"tabs\" checked>Tabs</pl-radio>\n    <pl-radio value=\"windows\">New windows</pl-radio>\n  </pl-radio-group>\n`"
+          ],
+          "description": "A disabled group keeps its choice visible and gives no feedback."
+        },
+        "forms-radio-group--in-form": {
+          "id": "forms-radio-group--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form id=\"form\" style=${pad}>\n    <fieldset id=\"fieldset\" style=\"border:0;padding:0;margin:0\">\n      <pl-radio-group\n        id=\"control\"\n        name=\"open\"\n        label=\"Open folders in\"\n        required\n      >\n        <pl-radio value=\"tabs\">Tabs</pl-radio>\n        <pl-radio value=\"windows\" checked>New windows</pl-radio>\n      </pl-radio-group>\n      <pl-radio-group id=\"other\" name=\"size\" label=\"Size\" required>\n        <pl-radio value=\"s\">Small</pl-radio>\n        <pl-radio value=\"l\">Large</pl-radio>\n      </pl-radio-group>\n    </fieldset>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\" style=${pad}>\n    <fieldset id=\"fieldset\" style=\"border:0;padding:0;margin:0\">\n      <pl-radio-group\n        id=\"control\"\n        name=\"open\"\n        label=\"Open folders in\"\n        required\n      >\n        <pl-radio value=\"tabs\">Tabs</pl-radio>\n        <pl-radio value=\"windows\" checked>New windows</pl-radio>\n      </pl-radio-group>\n      <pl-radio-group id=\"other\" name=\"size\" label=\"Size\" required>\n        <pl-radio value=\"s\">Small</pl-radio>\n        <pl-radio value=\"l\">Large</pl-radio>\n      </pl-radio-group>\n    </fieldset>\n  </form>\n`"
+          ],
+          "description": "The group submits name=value, resets to the checked radio and follows a fieldset."
+        },
+        "forms-radio-group--rtl": {
+          "id": "forms-radio-group--rtl",
+          "name": "Rtl",
+          "snippet": "radioGroup(\"vertical\", false)",
+          "template": [
+            "radioGroup(\"vertical\", false)"
+          ]
+        },
+        "forms-radio-group--glass": {
+          "id": "forms-radio-group--glass",
+          "name": "Glass",
+          "snippet": "html`\n  <pl-radio-group label=\"Open folders in\" style=${pad}>\n    <pl-radio value=\"tabs\" checked>Tabs</pl-radio>\n    <pl-radio value=\"windows\">New windows</pl-radio>\n    <pl-radio value=\"split\" disabled>Split view</pl-radio>\n  </pl-radio-group>\n`",
+          "template": [
+            "html`\n  <pl-radio-group label=\"Open folders in\" style=${pad}>\n    <pl-radio value=\"tabs\" checked>Tabs</pl-radio>\n    <pl-radio value=\"windows\">New windows</pl-radio>\n    <pl-radio value=\"split\" disabled>Split view</pl-radio>\n  </pl-radio-group>\n`"
+          ]
+        },
+        "forms-radio-group--keyboard": {
+          "id": "forms-radio-group--keyboard",
+          "name": "Keyboard",
+          "snippet": "radioGroup(\"vertical\", false)",
+          "template": [
+            "radioGroup(\"vertical\", false)"
+          ],
+          "description": "Tab enters on the first radio; the arrows move and choose, and wrap."
+        },
+        "forms-radio-group--keyboard-rtl": {
+          "id": "forms-radio-group--keyboard-rtl",
+          "name": "Keyboard Rtl",
+          "snippet": "radioGroup(\"vertical\", false)",
+          "template": [
+            "radioGroup(\"vertical\", false)"
+          ],
+          "description": "Under right-to-left, the arrow keys follow the visual direction."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

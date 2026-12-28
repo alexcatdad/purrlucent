@@ -1,0 +1,134 @@
+{
+  "components": {
+    "ai-chat-bubble": {
+      "id": "ai-chat-bubble",
+      "name": "pl-bubble",
+      "path": "./src/components/bubble/bubble.stories.ts",
+      "stories": {
+        "ai-chat-bubble--playground": {
+          "id": "ai-chat-bubble--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-bubble align=${undefined} variant=${undefined}>${undefined}</pl-bubble>`,\n)",
+          "template": [
+            "column(\n  html`<pl-bubble align=${",
+            {
+              "kind": "code",
+              "arg": "align",
+              "text": "undefined"
+            },
+            "} variant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "undefined"
+            },
+            "}>${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "undefined"
+            },
+            "}</pl-bubble>`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ text: \"Can you summarize the meeting notes?\", align: [\"end\", \"start\"], variant: [\"default\", \"secondary\", \"muted\", \"tinted\", \"outline\", \"ghost\"], })` could not be resolved statically."
+        },
+        "ai-chat-bubble--default": {
+          "id": "ai-chat-bubble--default",
+          "name": "Default",
+          "snippet": "column(\n  html`<pl-bubble align=\"end\"\n      >Can you summarize the meeting notes?</pl-bubble\n    >\n    <pl-bubble variant=\"ghost\"\n      >Here is a summary: the team agreed on the release date and the open\n      risks are tracked in the planning document.</pl-bubble\n    >`,\n)",
+          "template": [
+            "column(\n  html`<pl-bubble align=\"end\"\n      >Can you summarize the meeting notes?</pl-bubble\n    >\n    <pl-bubble variant=\"ghost\"\n      >Here is a summary: the team agreed on the release date and the open\n      risks are tracked in the planning document.</pl-bubble\n    >`,\n)"
+          ]
+        },
+        "ai-chat-bubble--variants": {
+          "id": "ai-chat-bubble--variants",
+          "name": "Variants",
+          "snippet": "column([\n  ...variants.map(\n    (variant) =>\n      html`<pl-bubble variant=${variant} align=\"end\"\n        >A ${variant} bubble</pl-bubble\n      >`,\n  ),\n  html`<pl-bubble variant=\"destructive\"\n    >The message could not be sent. Check the connection and try\n    again.</pl-bubble\n  >`,\n])",
+          "template": [
+            "column([\n  ...variants.map(\n    (variant) =>\n      html`<pl-bubble variant=${variant} align=\"end\"\n        >A ${variant} bubble</pl-bubble\n      >`,\n  ),\n  html`<pl-bubble variant=\"destructive\"\n    >The message could not be sent. Check the connection and try\n    again.</pl-bubble\n  >`,\n])"
+          ],
+          "description": "Each variant, with the fill and label color made for it."
+        },
+        "ai-chat-bubble--alignment": {
+          "id": "ai-chat-bubble--alignment",
+          "name": "Alignment",
+          "snippet": "column(\n  html`<pl-bubble variant=\"secondary\">Aligned to the start</pl-bubble>\n    <pl-bubble align=\"end\">Aligned to the end</pl-bubble>`,\n)",
+          "template": [
+            "column(\n  html`<pl-bubble variant=\"secondary\">Aligned to the start</pl-bubble>\n    <pl-bubble align=\"end\">Aligned to the end</pl-bubble>`,\n)"
+          ]
+        },
+        "ai-chat-bubble--long-text": {
+          "id": "ai-chat-bubble--long-text",
+          "name": "Long Text",
+          "snippet": "column(\n  html`<pl-bubble variant=\"secondary\"\n      >A long message wraps at four fifths of the container instead of\n      running the full width, so lines stay short enough to read\n      comfortably.\n      Supercalifragilisticexpialidocious_and_a_very_long_identifier_that_has_no_break_points</pl-bubble\n    >\n    <pl-bubble variant=\"ghost\"\n      >A ghost bubble has no maximum width, so its text runs the full width\n      of the container.</pl-bubble\n    >`,\n)",
+          "template": [
+            "column(\n  html`<pl-bubble variant=\"secondary\"\n      >A long message wraps at four fifths of the container instead of\n      running the full width, so lines stay short enough to read\n      comfortably.\n      Supercalifragilisticexpialidocious_and_a_very_long_identifier_that_has_no_break_points</pl-bubble\n    >\n    <pl-bubble variant=\"ghost\"\n      >A ghost bubble has no maximum width, so its text runs the full width\n      of the container.</pl-bubble\n    >`,\n)"
+          ],
+          "description": "Long text wraps at the maximum width; a long word breaks instead of overflowing."
+        },
+        "ai-chat-bubble--reactions": {
+          "id": "ai-chat-bubble--reactions",
+          "name": "Reactions",
+          "snippet": "column(\n  html`<pl-bubble variant=\"secondary\">\n      Shipped the fix this morning.\n      <pl-bubble-reactions slot=\"reactions\" label=\"2 likes, 1 laugh\"\n        >👍 2 😂 1</pl-bubble-reactions\n      >\n    </pl-bubble>\n    <pl-bubble variant=\"secondary\" align=\"end\">\n      Shipped the fix this morning.\n      <pl-bubble-reactions\n        slot=\"reactions\"\n        side=\"top\"\n        align=\"start\"\n        label=\"1 heart\"\n        >❤️ 1</pl-bubble-reactions\n      >\n    </pl-bubble>\n    <pl-bubble variant=\"secondary\">\n      Shipped the fix this morning.\n      <pl-bubble-reactions\n        slot=\"reactions\"\n        side=\"top\"\n        align=\"end\"\n        label=\"1 heart\"\n        >❤️ 1</pl-bubble-reactions\n      >\n    </pl-bubble>\n    <pl-bubble variant=\"secondary\" align=\"end\">\n      Shipped the fix this morning.\n      <pl-bubble-reactions slot=\"reactions\" align=\"start\" label=\"1 heart\"\n        >❤️ 1</pl-bubble-reactions\n      >\n    </pl-bubble>`,\n)",
+          "template": [
+            "column(\n  html`<pl-bubble variant=\"secondary\">\n      Shipped the fix this morning.\n      <pl-bubble-reactions slot=\"reactions\" label=\"2 likes, 1 laugh\"\n        >👍 2 😂 1</pl-bubble-reactions\n      >\n    </pl-bubble>\n    <pl-bubble variant=\"secondary\" align=\"end\">\n      Shipped the fix this morning.\n      <pl-bubble-reactions\n        slot=\"reactions\"\n        side=\"top\"\n        align=\"start\"\n        label=\"1 heart\"\n        >❤️ 1</pl-bubble-reactions\n      >\n    </pl-bubble>\n    <pl-bubble variant=\"secondary\">\n      Shipped the fix this morning.\n      <pl-bubble-reactions\n        slot=\"reactions\"\n        side=\"top\"\n        align=\"end\"\n        label=\"1 heart\"\n        >❤️ 1</pl-bubble-reactions\n      >\n    </pl-bubble>\n    <pl-bubble variant=\"secondary\" align=\"end\">\n      Shipped the fix this morning.\n      <pl-bubble-reactions slot=\"reactions\" align=\"start\" label=\"1 heart\"\n        >❤️ 1</pl-bubble-reactions\n      >\n    </pl-bubble>`,\n)"
+          ],
+          "description": "Reactions overlap the bubble's top or bottom edge, at its start or end."
+        },
+        "ai-chat-bubble--interactive-reactions": {
+          "id": "ai-chat-bubble--interactive-reactions",
+          "name": "Interactive Reactions",
+          "snippet": "column(\n  html`<pl-bubble variant=\"secondary\">\n    Shipped the fix this morning.\n    <pl-bubble-reactions slot=\"reactions\" interactive label=\"Reactions\">\n      <button type=\"button\" aria-label=\"Like, 2 reactions\">👍 2</button>\n      <button type=\"button\" aria-label=\"Laugh, 1 reaction\">😂 1</button>\n    </pl-bubble-reactions>\n  </pl-bubble>`,\n)",
+          "template": [
+            "column(\n  html`<pl-bubble variant=\"secondary\">\n    Shipped the fix this morning.\n    <pl-bubble-reactions slot=\"reactions\" interactive label=\"Reactions\">\n      <button type=\"button\" aria-label=\"Like, 2 reactions\">👍 2</button>\n      <button type=\"button\" aria-label=\"Laugh, 1 reaction\">😂 1</button>\n    </pl-bubble-reactions>\n  </pl-bubble>`,\n)"
+          ],
+          "description": "Interactive reactions are real buttons, each with its own name."
+        },
+        "ai-chat-bubble--controls": {
+          "id": "ai-chat-bubble--controls",
+          "name": "Controls",
+          "snippet": "column(\n  html`<pl-bubble variant=\"tinted\" href=\"https://example.com/report\"\n      >Open the report</pl-bubble\n    >\n    <pl-bubble variant=\"secondary\" interactive\n      >Regenerate response</pl-bubble\n    >`,\n)",
+          "template": [
+            "column(\n  html`<pl-bubble variant=\"tinted\" href=\"https://example.com/report\"\n      >Open the report</pl-bubble\n    >\n    <pl-bubble variant=\"secondary\" interactive\n      >Regenerate response</pl-bubble\n    >`,\n)"
+          ],
+          "description": "With an href the body is a link; with interactive it is a button."
+        },
+        "ai-chat-bubble--assistant": {
+          "id": "ai-chat-bubble--assistant",
+          "name": "Assistant",
+          "snippet": "column(\n  html`<pl-bubble variant=\"ghost\">\n    <p>Two steps remain:</p>\n    <ul>\n      <li>Run the build.</li>\n      <li>Publish the package.</li>\n    </ul>\n    <pre><code>bun run build</code></pre>\n  </pl-bubble>`,\n)",
+          "template": [
+            "column(\n  html`<pl-bubble variant=\"ghost\">\n    <p>Two steps remain:</p>\n    <ul>\n      <li>Run the build.</li>\n      <li>Publish the package.</li>\n    </ul>\n    <pre><code>bun run build</code></pre>\n  </pl-bubble>`,\n)"
+          ],
+          "description": "Assistant text and code: unframed, full width, the content slotted as rendered markdown."
+        },
+        "ai-chat-bubble--group": {
+          "id": "ai-chat-bubble--group",
+          "name": "Group",
+          "snippet": "column(\n  html`<pl-bubble-group label=\"You\">\n    <pl-bubble align=\"end\">First message</pl-bubble>\n    <pl-bubble align=\"end\">Second message</pl-bubble>\n    <pl-bubble align=\"end\">Third message</pl-bubble>\n  </pl-bubble-group>`,\n)",
+          "template": [
+            "column(\n  html`<pl-bubble-group label=\"You\">\n    <pl-bubble align=\"end\">First message</pl-bubble>\n    <pl-bubble align=\"end\">Second message</pl-bubble>\n    <pl-bubble align=\"end\">Third message</pl-bubble>\n  </pl-bubble-group>`,\n)"
+          ],
+          "description": "A run of messages from one sender: touching corners are tight."
+        },
+        "ai-chat-bubble--rtl": {
+          "id": "ai-chat-bubble--rtl",
+          "name": "Rtl",
+          "snippet": "column(\n  html`<pl-bubble variant=\"secondary\"\n    >Starts at the right edge\n    <pl-bubble-reactions slot=\"reactions\" align=\"start\" label=\"1 heart\"\n      >❤️ 1</pl-bubble-reactions\n    ></pl-bubble\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-bubble variant=\"secondary\"\n    >Starts at the right edge\n    <pl-bubble-reactions slot=\"reactions\" align=\"start\" label=\"1 heart\"\n      >❤️ 1</pl-bubble-reactions\n    ></pl-bubble\n  >`,\n)"
+          ]
+        },
+        "ai-chat-bubble--glass": {
+          "id": "ai-chat-bubble--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  column(\n    html`<pl-bubble variant=\"secondary\" align=\"end\"\n        >A secondary bubble</pl-bubble\n      >\n      <pl-bubble variant=\"outline\">An outline bubble</pl-bubble>\n      <pl-bubble variant=\"muted\">A muted bubble</pl-bubble>`,\n  ),\n)",
+          "template": [
+            "underGlass(\n  column(\n    html`<pl-bubble variant=\"secondary\" align=\"end\"\n        >A secondary bubble</pl-bubble\n      >\n      <pl-bubble variant=\"outline\">An outline bubble</pl-bubble>\n      <pl-bubble variant=\"muted\">A muted bubble</pl-bubble>`,\n  ),\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

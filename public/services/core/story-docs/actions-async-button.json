@@ -1,0 +1,20 @@
+{
+  "components": {
+    "actions-async-button": {
+      "id": "actions-async-button",
+      "name": "pl-async-button",
+      "path": "./src/components/async-button/async-button.stories.ts",
+      "stories": {
+        "actions-async-button--default": {
+          "id": "actions-async-button--default",
+          "name": "Default",
+          "snippet": "html`<pl-async-button .action=${async () => \"saved\"}\n  >Save draft<span slot=\"pending\">Saving</span\n  ><span slot=\"success\">Saved</span\n  ><span slot=\"error\">Retry</span></pl-async-button\n>`",
+          "template": [
+            "html`<pl-async-button .action=${async () => \"saved\"}\n  >Save draft<span slot=\"pending\">Saving</span\n  ><span slot=\"success\">Saved</span\n  ><span slot=\"error\">Retry</span></pl-async-button\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

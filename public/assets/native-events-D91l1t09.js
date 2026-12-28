@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";function t(e,...t){for(let n of t)e.dispatchEvent(new Event(n,{bubbles:!0,composed:n===`input`}))}function n(){return(n=e((()=>{})))()}export{n,t};

@@ -1,0 +1,155 @@
+{
+  "components": {
+    "dialogs-dialog": {
+      "id": "dialogs-dialog",
+      "name": "pl-dialog",
+      "path": "./src/components/dialog/dialog.stories.ts",
+      "stories": {
+        "dialogs-dialog--playground": {
+          "id": "dialogs-dialog--playground",
+          "name": "Playground",
+          "snippet": "scene(\"Show alert\", draft(undefined))",
+          "template": [
+            "scene(\"Show alert\", draft(",
+            {
+              "kind": "code",
+              "arg": "stackedActions",
+              "text": "undefined"
+            },
+            "))"
+          ],
+          "warning": "Incomplete snippet: `...playground({ stackedActions: false }, [\"pl-cancel\", \"pl-close\"])` could not be resolved statically."
+        },
+        "dialogs-dialog--default": {
+          "id": "dialogs-dialog--default",
+          "name": "Default",
+          "snippet": "scene(\"Show alert\", draft())",
+          "template": [
+            "scene(\"Show alert\", draft())"
+          ]
+        },
+        "dialogs-dialog--open-alert": {
+          "id": "dialogs-dialog--open-alert",
+          "name": "Open Alert",
+          "snippet": "scene(\"Show alert\", draft())",
+          "template": [
+            "scene(\"Show alert\", draft())"
+          ]
+        },
+        "dialogs-dialog--open-alert-with-icon": {
+          "id": "dialogs-dialog--open-alert-with-icon",
+          "name": "Open Alert With Icon",
+          "snippet": "scene(\n  \"Show alert\",\n  html`<pl-dialog id=\"dialog\" variant=\"alert\">\n    ${mail}\n    <h2 slot=\"title\">Delete this draft?</h2>\n    The draft will be removed from all devices.\n    <pl-button slot=\"actions\" size=\"lg\" destructive data-close=\"delete\"\n      >Delete</pl-button\n    >\n    <pl-button slot=\"actions\" size=\"lg\" cancel data-close=\"cancel\"\n      >Cancel</pl-button\n    >\n  </pl-dialog>`,\n)",
+          "template": [
+            "scene(\n  \"Show alert\",\n  html`<pl-dialog id=\"dialog\" variant=\"alert\">\n    ${mail}\n    <h2 slot=\"title\">Delete this draft?</h2>\n    The draft will be removed from all devices.\n    <pl-button slot=\"actions\" size=\"lg\" destructive data-close=\"delete\"\n      >Delete</pl-button\n    >\n    <pl-button slot=\"actions\" size=\"lg\" cancel data-close=\"cancel\"\n      >Cancel</pl-button\n    >\n  </pl-dialog>`,\n)"
+          ]
+        },
+        "dialogs-dialog--open-stacked-alert": {
+          "id": "dialogs-dialog--open-stacked-alert",
+          "name": "Open Stacked Alert",
+          "snippet": "scene(\"Show alert\", draft(true))",
+          "template": [
+            "scene(\"Show alert\", draft(true))"
+          ]
+        },
+        "dialogs-dialog--open-sheet": {
+          "id": "dialogs-dialog--open-sheet",
+          "name": "Open Sheet",
+          "snippet": "scene(\"Show sheet\", save())",
+          "template": [
+            "scene(\"Show sheet\", save())"
+          ],
+          "description": "A sheet with form rows. `autofocus` on the first field gives it initial focus."
+        },
+        "dialogs-dialog--open-long-content": {
+          "id": "dialogs-dialog--open-long-content",
+          "name": "Open Long Content",
+          "snippet": "scene(\"Show terms\", long)",
+          "template": [
+            "scene(\"Show terms\", long)"
+          ],
+          "description": "The body scrolls; the title and the actions stay in view."
+        },
+        "dialogs-dialog--rtl": {
+          "id": "dialogs-dialog--rtl",
+          "name": "Rtl",
+          "snippet": "scene(\"Show sheet\", save(\"ltr\"))",
+          "template": [
+            "scene(\"Show sheet\", save(\"ltr\"))"
+          ]
+        },
+        "dialogs-dialog--glass": {
+          "id": "dialogs-dialog--glass",
+          "name": "Glass",
+          "snippet": "scene(\"Show alert\", draft())",
+          "template": [
+            "scene(\"Show alert\", draft())"
+          ]
+        },
+        "dialogs-dialog--open-closable-with-cancel": {
+          "id": "dialogs-dialog--open-closable-with-cancel",
+          "name": "Open Closable With Cancel",
+          "snippet": "scene(\n  \"Show sheet\",\n  html`<pl-dialog id=\"dialog\" variant=\"sheet\" closable>\n    <h2 slot=\"title\">Rename file</h2>\n    ${note(\"The new name applies everywhere.\")}\n    <pl-button slot=\"actions\" cancel data-close=\"cancel\">Cancel</pl-button>\n    <pl-button slot=\"actions\" default data-close=\"save\">Save</pl-button>\n  </pl-dialog>`,\n)",
+          "template": [
+            "scene(\n  \"Show sheet\",\n  html`<pl-dialog id=\"dialog\" variant=\"sheet\" closable>\n    <h2 slot=\"title\">Rename file</h2>\n    ${note(\"The new name applies everywhere.\")}\n    <pl-button slot=\"actions\" cancel data-close=\"cancel\">Cancel</pl-button>\n    <pl-button slot=\"actions\" default data-close=\"save\">Save</pl-button>\n  </pl-dialog>`,\n)"
+          ],
+          "description": "With a cancel action, the close button clicks it, as Escape does."
+        },
+        "dialogs-dialog--open-closable": {
+          "id": "dialogs-dialog--open-closable",
+          "name": "Open Closable",
+          "snippet": "scene(\n  \"Show sheet\",\n  html`<pl-dialog id=\"dialog\" variant=\"sheet\" closable>\n    <h2 slot=\"title\">Keyboard shortcuts</h2>\n    <p slot=\"description\" style=\"margin:0\">\n      Shortcuts work anywhere in the app.\n    </p>\n    ${note(\"Press Command-K to search.\")}\n    <pl-button slot=\"actions\" data-close=\"done\">Done</pl-button>\n  </pl-dialog>`,\n)",
+          "template": [
+            "scene(\n  \"Show sheet\",\n  html`<pl-dialog id=\"dialog\" variant=\"sheet\" closable>\n    <h2 slot=\"title\">Keyboard shortcuts</h2>\n    <p slot=\"description\" style=\"margin:0\">\n      Shortcuts work anywhere in the app.\n    </p>\n    ${note(\"Press Command-K to search.\")}\n    <pl-button slot=\"actions\" data-close=\"done\">Done</pl-button>\n  </pl-dialog>`,\n)"
+          ],
+          "description": "`closable` adds a close button to the header; it cancels like Escape."
+        },
+        "dialogs-dialog--open-actions-start": {
+          "id": "dialogs-dialog--open-actions-start",
+          "name": "Open Actions Start",
+          "snippet": "scene(\n  \"Show sheet\",\n  html`<pl-dialog id=\"dialog\" variant=\"sheet\">\n    <h2 slot=\"title\">Translate</h2>\n    ${note(\"Review the suggested translation before you save it.\")}\n    <span slot=\"actions-start\">3 of 12 reviewed</span>\n    <pl-button slot=\"actions\" cancel data-close=\"cancel\">Cancel</pl-button>\n    <pl-button slot=\"actions\" default data-close=\"save\">Save</pl-button>\n  </pl-dialog>`,\n)",
+          "template": [
+            "scene(\n  \"Show sheet\",\n  html`<pl-dialog id=\"dialog\" variant=\"sheet\">\n    <h2 slot=\"title\">Translate</h2>\n    ${note(\"Review the suggested translation before you save it.\")}\n    <span slot=\"actions-start\">3 of 12 reviewed</span>\n    <pl-button slot=\"actions\" cancel data-close=\"cancel\">Cancel</pl-button>\n    <pl-button slot=\"actions\" default data-close=\"save\">Save</pl-button>\n  </pl-dialog>`,\n)"
+          ],
+          "description": "`actions-start` holds status text at the start of the actions row."
+        },
+        "dialogs-dialog--open-actions-start-button": {
+          "id": "dialogs-dialog--open-actions-start-button",
+          "name": "Open Actions Start Button",
+          "snippet": "scene(\n  \"Show sheet\",\n  html`<pl-dialog id=\"dialog\" variant=\"sheet\">\n    <h2 slot=\"title\">Filters</h2>\n    ${note(\"Choose which items the list shows.\")}\n    <pl-button slot=\"actions-start\" variant=\"secondary\" data-reset\n      >Reset</pl-button\n    >\n    <pl-button slot=\"actions\" cancel data-close=\"cancel\">Cancel</pl-button>\n    <pl-button slot=\"actions\" default data-close=\"save\">Save</pl-button>\n  </pl-dialog>`,\n)",
+          "template": [
+            "scene(\n  \"Show sheet\",\n  html`<pl-dialog id=\"dialog\" variant=\"sheet\">\n    <h2 slot=\"title\">Filters</h2>\n    ${note(\"Choose which items the list shows.\")}\n    <pl-button slot=\"actions-start\" variant=\"secondary\" data-reset\n      >Reset</pl-button\n    >\n    <pl-button slot=\"actions\" cancel data-close=\"cancel\">Cancel</pl-button>\n    <pl-button slot=\"actions\" default data-close=\"save\">Save</pl-button>\n  </pl-dialog>`,\n)"
+          ],
+          "description": "A secondary `pl-button` in `actions-start` sits on the left; it is neither the default nor the cancel action."
+        },
+        "dialogs-dialog--open-described-by-attribute": {
+          "id": "dialogs-dialog--open-described-by-attribute",
+          "name": "Open Described By Attribute",
+          "snippet": "scene(\n  \"Show sheet\",\n  html`<pl-dialog\n    id=\"dialog\"\n    variant=\"sheet\"\n    description=\"Changes apply to every project you own.\"\n  >\n    <h2 slot=\"title\">Default settings</h2>\n    ${note(\"Choose the defaults for new projects.\")}\n    <pl-button slot=\"actions\" data-close=\"done\">Done</pl-button>\n  </pl-dialog>`,\n)",
+          "template": [
+            "scene(\n  \"Show sheet\",\n  html`<pl-dialog\n    id=\"dialog\"\n    variant=\"sheet\"\n    description=\"Changes apply to every project you own.\"\n  >\n    <h2 slot=\"title\">Default settings</h2>\n    ${note(\"Choose the defaults for new projects.\")}\n    <pl-button slot=\"actions\" data-close=\"done\">Done</pl-button>\n  </pl-dialog>`,\n)"
+          ],
+          "description": "The `description` attribute describes a dialog that has no description slot."
+        },
+        "dialogs-dialog--open-nonmodal": {
+          "id": "dialogs-dialog--open-nonmodal",
+          "name": "Open Nonmodal",
+          "snippet": "html`<div style=\"padding:var(--pl-space-4)\">\n  <pl-button\n    id=\"trigger\"\n    @click=${(event: Event) =>\n      (\n        (event.currentTarget as HTMLElement).nextElementSibling as PlDialog\n      ).show()}\n    >Show tool</pl-button\n  >\n  <pl-dialog id=\"dialog\" variant=\"sheet\" nonmodal closable>\n    <h2 slot=\"title\">Translation tool</h2>\n    ${note(\"The page behind stays interactive.\")}\n    <pl-button slot=\"actions\" data-close=\"done\">Done</pl-button>\n  </pl-dialog>\n  <pl-button id=\"page-button\">Page action</pl-button>\n  <div\n    id=\"page-layer\"\n    style=\"position:fixed;inset:0;z-index:10;pointer-events:none\"\n  ></div>\n</div>`",
+          "template": [
+            "html`<div style=\"padding:var(--pl-space-4)\">\n  <pl-button\n    id=\"trigger\"\n    @click=${(event: Event) =>\n      (\n        (event.currentTarget as HTMLElement).nextElementSibling as PlDialog\n      ).show()}\n    >Show tool</pl-button\n  >\n  <pl-dialog id=\"dialog\" variant=\"sheet\" nonmodal closable>\n    <h2 slot=\"title\">Translation tool</h2>\n    ${note(\"The page behind stays interactive.\")}\n    <pl-button slot=\"actions\" data-close=\"done\">Done</pl-button>\n  </pl-dialog>\n  <pl-button id=\"page-button\">Page action</pl-button>\n  <div\n    id=\"page-layer\"\n    style=\"position:fixed;inset:0;z-index:10;pointer-events:none\"\n  ></div>\n</div>`"
+          ],
+          "description": "`nonmodal` keeps the page behind interactive: no scrim, no focus trap."
+        },
+        "dialogs-dialog--glass-sheet": {
+          "id": "dialogs-dialog--glass-sheet",
+          "name": "Glass Sheet",
+          "snippet": "scene(\"Show sheet\", save())",
+          "template": [
+            "scene(\"Show sheet\", save())"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

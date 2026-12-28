@@ -1,0 +1,17 @@
+{
+  "components": {
+    "foundations-interaction": {
+      "id": "foundations-interaction",
+      "name": "Interaction",
+      "path": "./src/behaviors/interaction.stories.ts",
+      "stories": {
+        "foundations-interaction--default": {
+          "id": "foundations-interaction--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

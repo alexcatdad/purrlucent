@@ -1,0 +1,75 @@
+{
+  "components": {
+    "forms-checkbox": {
+      "id": "forms-checkbox",
+      "name": "pl-checkbox",
+      "path": "./src/components/checkbox/checkbox.stories.ts",
+      "stories": {
+        "forms-checkbox--playground": {
+          "id": "forms-checkbox--playground",
+          "name": "Playground",
+          "warning": "Incomplete snippet: `...playground( { label: \"Recents\", checked: false, size: [\"md\", \"lg\", \"xl\"], disabled: false, }, [\"pl-change\"], )` could not be resolved statically.\nIncomplete snippet: `({ label, checked, size, disabled }) => { const [, updateArgs] = useArgs(); return html`<pl-checkbox .checked=${checked} @pl-change=${(event: CustomEvent<{ checked: boolean }>) => updateArgs({ checked: event.detail.checked })} size=${size} ?disabled=${disabled} >${label}</pl-checkbox >`; }` could not be resolved statically.\nNo static snippet: `...playground( { label: \"Recents\", checked: false, size: [\"md\", \"lg\", \"xl\"], disabled: false, }, [\"pl-change\"], )` could not be resolved statically."
+        },
+        "forms-checkbox--default": {
+          "id": "forms-checkbox--default",
+          "name": "Default",
+          "snippet": "html`<pl-checkbox id=\"box\">Recents</pl-checkbox>`",
+          "template": [
+            "html`<pl-checkbox id=\"box\">Recents</pl-checkbox>`"
+          ]
+        },
+        "forms-checkbox--states": {
+          "id": "forms-checkbox--states",
+          "name": "States",
+          "snippet": "column([\n  html`<pl-checkbox>Shared</pl-checkbox>`,\n  html`<pl-checkbox checked>Recents</pl-checkbox>`,\n  html`<pl-checkbox indeterminate>Tags</pl-checkbox>`,\n  html`<pl-checkbox disabled>Network</pl-checkbox>`,\n  html`<pl-checkbox checked disabled>Favorites</pl-checkbox>`,\n  html`<pl-checkbox indeterminate disabled>Locations</pl-checkbox>`,\n  html`<pl-checkbox aria-label=\"Select all\"></pl-checkbox>`,\n  html`<pl-checkbox readonly checked>Read only</pl-checkbox>`,\n  html`<pl-field orientation=\"horizontal\" invalid>\n    <label slot=\"label\">Accept the terms</label>\n    <pl-checkbox required></pl-checkbox>\n    <span slot=\"error\">Accept the terms to continue.</span>\n  </pl-field>`,\n])",
+          "template": [
+            "column([\n  html`<pl-checkbox>Shared</pl-checkbox>`,\n  html`<pl-checkbox checked>Recents</pl-checkbox>`,\n  html`<pl-checkbox indeterminate>Tags</pl-checkbox>`,\n  html`<pl-checkbox disabled>Network</pl-checkbox>`,\n  html`<pl-checkbox checked disabled>Favorites</pl-checkbox>`,\n  html`<pl-checkbox indeterminate disabled>Locations</pl-checkbox>`,\n  html`<pl-checkbox aria-label=\"Select all\"></pl-checkbox>`,\n  html`<pl-checkbox readonly checked>Read only</pl-checkbox>`,\n  html`<pl-field orientation=\"horizontal\" invalid>\n    <label slot=\"label\">Accept the terms</label>\n    <pl-checkbox required></pl-checkbox>\n    <span slot=\"error\">Accept the terms to continue.</span>\n  </pl-field>`,\n])"
+          ]
+        },
+        "forms-checkbox--sizes": {
+          "id": "forms-checkbox--sizes",
+          "name": "Sizes",
+          "snippet": "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<div style=\"display:flex;gap:var(--pl-space-6)\">\n        <pl-checkbox size=${size}>${size} off</pl-checkbox>\n        <pl-checkbox size=${size} checked>${size} on</pl-checkbox>\n        <pl-checkbox size=${size} indeterminate>${size} mixed</pl-checkbox>\n      </div>`,\n  ),\n)",
+          "template": [
+            "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<div style=\"display:flex;gap:var(--pl-space-6)\">\n        <pl-checkbox size=${size}>${size} off</pl-checkbox>\n        <pl-checkbox size=${size} checked>${size} on</pl-checkbox>\n        <pl-checkbox size=${size} indeterminate>${size} mixed</pl-checkbox>\n      </div>`,\n  ),\n)"
+          ]
+        },
+        "forms-checkbox--in-form": {
+          "id": "forms-checkbox--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-checkbox id=\"news\" name=\"news\" checked>Newsletter</pl-checkbox>\n      <pl-checkbox id=\"terms\" name=\"terms\" value=\"yes\" required\n        >Accept the terms</pl-checkbox\n      >\n    </fieldset>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-checkbox id=\"news\" name=\"news\" checked>Newsletter</pl-checkbox>\n      <pl-checkbox id=\"terms\" name=\"terms\" value=\"yes\" required\n        >Accept the terms</pl-checkbox\n      >\n    </fieldset>\n  </form>\n`"
+          ],
+          "description": "In a form the checkbox submits like a native one and follows reset and fieldset."
+        },
+        "forms-checkbox--toggles": {
+          "id": "forms-checkbox--toggles",
+          "name": "Toggles",
+          "snippet": "html`<pl-checkbox id=\"box\" indeterminate>Recents</pl-checkbox>`",
+          "template": [
+            "html`<pl-checkbox id=\"box\" indeterminate>Recents</pl-checkbox>`"
+          ],
+          "description": "Click and Space each toggle once and fire pl-change; Enter does nothing; a click clears mixed."
+        },
+        "forms-checkbox--rtl": {
+          "id": "forms-checkbox--rtl",
+          "name": "Rtl",
+          "snippet": "column([\n  html`<pl-checkbox checked>Recents</pl-checkbox>`,\n  html`<pl-checkbox indeterminate>Tags</pl-checkbox>`,\n])",
+          "template": [
+            "column([\n  html`<pl-checkbox checked>Recents</pl-checkbox>`,\n  html`<pl-checkbox indeterminate>Tags</pl-checkbox>`,\n])"
+          ]
+        },
+        "forms-checkbox--glass": {
+          "id": "forms-checkbox--glass",
+          "name": "Glass",
+          "snippet": "column([\n  html`<pl-checkbox>Shared</pl-checkbox>`,\n  html`<pl-checkbox checked>Recents</pl-checkbox>`,\n  html`<pl-checkbox indeterminate>Tags</pl-checkbox>`,\n  html`<pl-checkbox disabled checked>Network</pl-checkbox>`,\n])",
+          "template": [
+            "column([\n  html`<pl-checkbox>Shared</pl-checkbox>`,\n  html`<pl-checkbox checked>Recents</pl-checkbox>`,\n  html`<pl-checkbox indeterminate>Tags</pl-checkbox>`,\n  html`<pl-checkbox disabled checked>Network</pl-checkbox>`,\n])"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

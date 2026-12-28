@@ -1,0 +1,127 @@
+{
+  "components": {
+    "containers-collapsible": {
+      "id": "containers-collapsible",
+      "name": "pl-collapsible",
+      "path": "./src/components/collapsible/collapsible.stories.ts",
+      "stories": {
+        "containers-collapsible--playground": {
+          "id": "containers-collapsible--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-collapsible ?disabled=${undefined}\n  ><span slot=\"trigger\">${undefined}</span>\n  <p>Orders leave the warehouse within two working days.</p></pl-collapsible\n>`",
+          "template": [
+            "html`<pl-collapsible ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n  ><span slot=\"trigger\">${",
+            {
+              "kind": "code",
+              "arg": "heading",
+              "text": "undefined"
+            },
+            "}</span>\n  <p>Orders leave the warehouse within two working days.</p></pl-collapsible\n>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ heading: \"Shipping details\", disabled: false }, [ \"pl-toggle\", ])` could not be resolved statically."
+        },
+        "containers-collapsible--default": {
+          "id": "containers-collapsible--default",
+          "name": "Default",
+          "snippet": "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`",
+          "template": [
+            "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`"
+          ]
+        },
+        "containers-collapsible--open": {
+          "id": "containers-collapsible--open",
+          "name": "Open",
+          "snippet": "html`\n  <pl-collapsible id=\"control\" open>\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`",
+          "template": [
+            "html`\n  <pl-collapsible id=\"control\" open>\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`"
+          ],
+          "description": "`open` shows the content from the first paint, with no event."
+        },
+        "containers-collapsible--disabled": {
+          "id": "containers-collapsible--disabled",
+          "name": "Disabled",
+          "snippet": "html`\n  <pl-collapsible id=\"control\" disabled>\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`",
+          "template": [
+            "html`\n  <pl-collapsible id=\"control\" disabled>\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`"
+          ],
+          "description": "`disabled` dims the trigger and keeps the content as it is."
+        },
+        "containers-collapsible--slotted-trigger": {
+          "id": "containers-collapsible--slotted-trigger",
+          "name": "Slotted Trigger",
+          "snippet": "html`\n  <pl-collapsible id=\"control\">\n    <button\n      id=\"trigger\"\n      slot=\"trigger\"\n      type=\"button\"\n      style=\"font:inherit;color:inherit;background:none;border:0;padding:var(--pl-space-1) var(--pl-pad-item);inline-size:100%;text-align:start\"\n    >\n      Shipping details\n    </button>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`",
+          "template": [
+            "html`\n  <pl-collapsible id=\"control\">\n    <button\n      id=\"trigger\"\n      slot=\"trigger\"\n      type=\"button\"\n      style=\"font:inherit;color:inherit;background:none;border:0;padding:var(--pl-space-1) var(--pl-pad-item);inline-size:100%;text-align:start\"\n    >\n      Shipping details\n    </button>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`"
+          ],
+          "description": "A slotted `button` replaces the built-in one: the collapsible wires `aria-expanded` and `aria-controls` on it."
+        },
+        "containers-collapsible--current": {
+          "id": "containers-collapsible--current",
+          "name": "Current",
+          "snippet": "html`\n  <pl-collapsible id=\"control\" current>\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`",
+          "template": [
+            "html`\n  <pl-collapsible id=\"control\" current>\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`"
+          ],
+          "description": "`current` fills the row like the selected row of a sidebar."
+        },
+        "containers-collapsible--glass": {
+          "id": "containers-collapsible--glass",
+          "name": "Glass",
+          "snippet": "underGlass(render())",
+          "template": [
+            "underGlass(render())"
+          ]
+        },
+        "containers-collapsible--light": {
+          "id": "containers-collapsible--light",
+          "name": "Light",
+          "snippet": "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`",
+          "template": [
+            "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`"
+          ]
+        },
+        "containers-collapsible--dark": {
+          "id": "containers-collapsible--dark",
+          "name": "Dark",
+          "snippet": "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`",
+          "template": [
+            "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`"
+          ]
+        },
+        "containers-collapsible--more-contrast": {
+          "id": "containers-collapsible--more-contrast",
+          "name": "More Contrast",
+          "snippet": "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`",
+          "template": [
+            "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`"
+          ]
+        },
+        "containers-collapsible--rtl": {
+          "id": "containers-collapsible--rtl",
+          "name": "Rtl",
+          "snippet": "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`",
+          "template": [
+            "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`"
+          ],
+          "description": "Under right-to-left the chevron mirrors and the content keeps the label's edge."
+        },
+        "containers-collapsible--keyboard": {
+          "id": "containers-collapsible--keyboard",
+          "name": "Keyboard",
+          "snippet": "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`",
+          "template": [
+            "html`\n  <pl-collapsible id=\"control\">\n    <span slot=\"trigger\">Shipping details</span>\n    <p id=\"body\" style=\"margin:0\">\n      Orders leave the warehouse within two working days.\n    </p>\n  </pl-collapsible>\n`"
+          ],
+          "description": "Tab reaches the trigger, and Enter opens the content."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

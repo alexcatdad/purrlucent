@@ -1,0 +1,470 @@
+{
+  "components": {
+    "forms-field": {
+      "id": "forms-field",
+      "name": "pl-field",
+      "path": "./src/components/field/field.stories.ts",
+      "description": "Lays out and wires a label, a control, a description and an error message\nfor a control that does not carry its own label: a native input, a third\nparty element, or a `pl-` control in a custom layout. The slotted elements\nlive in the light DOM, so the field gives the label, description and error an\n`id` when they have none and points the control at them.\n\n- A control with its own role (a native input, `pl-checkbox`, `pl-switch`,\n  `pl-slider`, `pl-radio-group`) gets the label's text as `aria-label`, the\n  description (and the error while `invalid`) as `aria-description`, and,\n  while `invalid`, `aria-invalid` and `aria-errormessage`; an error without\n  its own `role` or `aria-live` becomes a polite live region. Text, not id\n  references into the slots, which crash Firefox.\n- A `pl-input`, `pl-textarea`, `pl-number-field`, `pl-select`, `pl-combobox`,\n  `pl-date-picker` or `pl-file-input` keeps its edit control in a shadow root that an id\n  reference cannot reach. A slotted `<label>` gets `for` pointing at the host,\n  which names the control; the description, and the error while `invalid`, go\n  to the control's `aria-description`, and `aria-invalid` is set on it.\n  A label that is not a `<label>` is copied to the control's `label`.\n- A click on the label turns a checkbox, switch or radio on or off and\n  focuses any other control.\n\nUse the field or the control's own validation message, not both: the field\nshows the `error` slot while `invalid`, and a `pl-input` shows its own\nmessage after interaction.",
+      "jsDocTags": {},
+      "argTypes": {
+        "label-slot": {
+          "name": "label",
+          "description": "The visible label, ideally a `<label>`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The control. A wrapper such as `pl-input-group` is fine; the field finds the control inside it.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "description-slot": {
+          "name": "description",
+          "description": "Help text under the control.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "error-slot": {
+          "name": "error",
+          "description": "The error message, shown while `invalid`. Say what is wrong and how to fix it.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "base-part": {
+          "name": "base",
+          "description": "The grid that places the parts.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The wrapper around the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "control-part": {
+          "name": "control",
+          "description": "The wrapper around the control.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "description-part": {
+          "name": "description",
+          "description": "The wrapper around the description.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "error-part": {
+          "name": "error",
+          "description": "The icon and error message while `invalid`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "_hasError": {
+          "name": "_hasError",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "`vertical` (default), `horizontal` or `responsive`. Horizontal puts the label beside the control, and before it for a checkbox or switch, which the field puts first. Responsive is horizontal when the field is at least 32rem wide.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal",
+              "responsive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\" | \"responsive\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            },
+            "category": "attributes"
+          }
+        },
+        "invalid": {
+          "name": "invalid",
+          "description": "Shows the `error` slot and marks the control invalid.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlFieldAttributes = {\n  /** `vertical` (default), `horizontal` or `responsive`. Horizontal puts the label beside the control, and before it for a checkbox or switch, which the field puts first. Responsive is horizontal when the field is at least 32rem wide. */\n  orientation?: \"vertical\" | \"horizontal\" | \"responsive\" = \"vertical\";\n  /** Shows the `error` slot and marks the control invalid. */\n  invalid?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type PlFieldProperties = {\n  _hasError?: boolean = false;\n}\n```\n\n## Slots\n\n- label: The visible label, ideally a `<label>`.\n- default: The control. A wrapper such as `pl-input-group` is fine; the field finds the control inside it.\n- description: Help text under the control.\n- error: The error message, shown while `invalid`. Say what is wrong and how to fix it.\n\n## CSS Parts\n\n- base: The grid that places the parts.\n- label: The wrapper around the label.\n- control: The wrapper around the control.\n- description: The wrapper around the description.\n- error: The icon and error message while `invalid`.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Lays out and wires a label, a control, a description and an error message\nfor a control that does not carry its own label: a native input, a third\nparty element, or a `pl-` control in a custom layout. The slotted elements\nlive in the light DOM, so the field gives the label, description and error an\n`id` when they have none and points the control at them.\n\n- A control with its own role (a native input, `pl-checkbox`, `pl-switch`,\n  `pl-slider`, `pl-radio-group`) gets the label's text as `aria-label`, the\n  description (and the error while `invalid`) as `aria-description`, and,\n  while `invalid`, `aria-invalid` and `aria-errormessage`; an error without\n  its own `role` or `aria-live` becomes a polite live region. Text, not id\n  references into the slots, which crash Firefox.\n- A `pl-input`, `pl-textarea`, `pl-number-field`, `pl-select`, `pl-combobox`,\n  `pl-date-picker` or `pl-file-input` keeps its edit control in a shadow root that an id\n  reference cannot reach. A slotted `<label>` gets `for` pointing at the host,\n  which names the control; the description, and the error while `invalid`, go\n  to the control's `aria-description`, and `aria-invalid` is set on it.\n  A label that is not a `<label>` is copied to the control's `label`.\n- A click on the label turns a checkbox, switch or radio on or off and\n  focuses any other control.\n\nUse the field or the control's own validation message, not both: the field\nshows the `error` slot while `invalid`, and a `pl-input` shows its own\nmessage after interaction.",
+          "name": "PlField",
+          "cssParts": [
+            {
+              "description": "The grid that places the parts.",
+              "name": "base"
+            },
+            {
+              "description": "The wrapper around the label.",
+              "name": "label"
+            },
+            {
+              "description": "The wrapper around the control.",
+              "name": "control"
+            },
+            {
+              "description": "The wrapper around the description.",
+              "name": "description"
+            },
+            {
+              "description": "The icon and error message while `invalid`.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The visible label, ideally a `<label>`.",
+              "name": "label"
+            },
+            {
+              "description": "The control. A wrapper such as `pl-input-group` is fine; the field finds the control inside it.",
+              "name": ""
+            },
+            {
+              "description": "Help text under the control.",
+              "name": "description"
+            },
+            {
+              "description": "The error message, shown while `invalid`. Say what is wrong and how to fix it.",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "\"vertical\" | \"horizontal\" | \"responsive\""
+              },
+              "default": "\"vertical\"",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_hasError",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#watch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#wire())"
+            },
+            {
+              "kind": "field",
+              "name": "#wrote",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, string[]>()",
+              "description": "What this field wrote, so it can merge with the author's values and take its own back."
+            },
+            {
+              "kind": "field",
+              "name": "#text",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, string>()",
+              "description": "The `aria-label` and `aria-description` text this field wrote."
+            },
+            {
+              "kind": "field",
+              "name": "#control",
+              "privacy": "private",
+              "type": {
+                "text": "Control | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#inner",
+              "privacy": "private",
+              "type": {
+                "text": "Element | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#innerWatch",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#labelFor",
+              "privacy": "private",
+              "default": "new WeakMap<Element, string>()",
+              "description": "The `for` this field wrote on each label, so an author's own `for` is left alone."
+            },
+            {
+              "kind": "field",
+              "name": "#waiting",
+              "privacy": "private",
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "method",
+              "name": "#find",
+              "privacy": "private",
+              "description": "The control: the slotted element, or the first control inside a wrapper."
+            },
+            {
+              "kind": "method",
+              "name": "#tokens",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "el",
+                  "type": {
+                    "text": "Element"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "ids",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ],
+              "description": "Sets a token list attribute, keeping tokens the author wrote."
+            },
+            {
+              "kind": "method",
+              "name": "#set",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "el",
+                  "type": {
+                    "text": "Element"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | undefined"
+                  }
+                }
+              ],
+              "description": "Sets an attribute to text, unless the author wrote its own; empty takes this field's back."
+            },
+            {
+              "kind": "method",
+              "name": "#wire",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#invalidSet",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "#decorate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "Control"
+                  }
+                },
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "invalid",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "`aria-description` and `aria-invalid` on the edit control inside a text control's shadow root."
+            },
+            {
+              "kind": "field",
+              "name": "#wroteInner",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "description": "A click on the label, whatever element it is, acts on the control once."
+            },
+            {
+              "kind": "field",
+              "name": "#onSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onError",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "\"vertical\" | \"horizontal\" | \"responsive\""
+              },
+              "description": "`vertical` (default), `horizontal` or `responsive`. Horizontal puts the label beside the control, and before it for a checkbox or switch, which the field puts first. Responsive is horizontal when the field is at least 32rem wide.",
+              "name": "orientation",
+              "default": "\"vertical\"",
+              "fieldName": "orientation"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the `error` slot and marks the control invalid.",
+              "name": "invalid",
+              "default": "false",
+              "fieldName": "invalid"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-field",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,608 @@
+{
+  "components": {
+    "forms-transfer-list": {
+      "id": "forms-transfer-list",
+      "name": "pl-transfer-list",
+      "path": "./src/components/transfer-list/transfer-list.stories.ts",
+      "description": "Moves options between two lists. Use standard multi-select keys to select\nrows, then activate the button for the destination. After a move the\ndestination list gets focus and highlights the moved rows. Both lists\nfollow the original order of `options`. Disabled options stay where the\napplication placed them.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "A user moved rows. Detail includes the new value and the IDs and origin of the rows moved.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string[], moved: string[], from: \"available\" | \"selected\" }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string[], moved: string[], from: \"available\" | \"selected\" }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After pl-change.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After input.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "group-part": {
+          "name": "group",
+          "description": "The native fieldset.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "legend-part": {
+          "name": "legend",
+          "description": "The group label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "available-part": {
+          "name": "available",
+          "description": "The Available listbox.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "selected-part": {
+          "name": "selected",
+          "description": "The Selected listbox.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "actions-part": {
+          "name": "actions",
+          "description": "The wrapper of the move buttons.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "add-part": {
+          "name": "add",
+          "description": "The button that moves rows to Selected.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "remove-part": {
+          "name": "remove",
+          "description": "The button that moves rows to Available.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "availableLabel": {
+          "name": "availableLabel",
+          "description": "The name of the source list. Defaults to \"Available\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Available\""
+            },
+            "category": "properties"
+          }
+        },
+        "selectedLabel": {
+          "name": "selectedLabel",
+          "description": "The name of the destination list. Defaults to \"Selected\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Selected\""
+            },
+            "category": "properties"
+          }
+        },
+        "addLabel": {
+          "name": "addLabel",
+          "description": "The label of the button that moves rows to Selected.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Move to selected\""
+            },
+            "category": "properties"
+          }
+        },
+        "removeLabel": {
+          "name": "removeLabel",
+          "description": "The label of the button that moves rows to Available.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Move to available\""
+            },
+            "category": "properties"
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "An array of unique values, their labels, and optional disabled states. In HTML, pass a JSON array.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "readonly TransferOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly TransferOption[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The values in the Selected column. In HTML, pass a JSON array.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "readonly string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The visible name of the group. Defaults to \"Transfer items\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Transfer items\""
+            },
+            "category": "attributes"
+          }
+        },
+        "available-label": {
+          "name": "available-label",
+          "description": "The name of the source list. Defaults to \"Available\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Available\""
+            },
+            "category": "attributes"
+          }
+        },
+        "selected-label": {
+          "name": "selected-label",
+          "description": "The name of the destination list. Defaults to \"Selected\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Selected\""
+            },
+            "category": "attributes"
+          }
+        },
+        "add-label": {
+          "name": "add-label",
+          "description": "The label of the button that moves rows to Selected.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Move to selected\""
+            },
+            "category": "attributes"
+          }
+        },
+        "remove-label": {
+          "name": "remove-label",
+          "description": "The label of the button that moves rows to Available.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Move to available\""
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables both lists and both move buttons.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlTransferListAttributes = {\n  /** An array of unique values, their labels, and optional disabled states. In HTML, pass a JSON array. */\n  options?: readonly TransferOption[] = [];\n  /** The values in the Selected column. In HTML, pass a JSON array. */\n  value?: readonly string[] = [];\n  /** The visible name of the group. Defaults to \"Transfer items\". */\n  label?: string = \"Transfer items\";\n  /** The name of the source list. Defaults to \"Available\". */\n  'available-label'?: string = \"Available\"; // property: availableLabel\n  /** The name of the destination list. Defaults to \"Selected\". */\n  'selected-label'?: string = \"Selected\"; // property: selectedLabel\n  /** The label of the button that moves rows to Selected. */\n  'add-label'?: string = \"Move to selected\"; // property: addLabel\n  /** The label of the button that moves rows to Available. */\n  'remove-label'?: string = \"Move to available\"; // property: removeLabel\n  /** Disables both lists and both move buttons. */\n  disabled?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlTransferListEvents = {\n  /** A user moved rows. Detail includes the new value and the IDs and origin of the rows moved. */\n  'pl-change': CustomEvent<{ value: string[], moved: string[], from: \"available\" | \"selected\" }>;\n  /** After pl-change. */\n  input: Event;\n  /** After input. */\n  change: Event;\n}\n```\n\n## CSS Parts\n\n- group: The native fieldset.\n- legend: The group label.\n- available: The Available listbox.\n- selected: The Selected listbox.\n- actions: The wrapper of the move buttons.\n- add: The button that moves rows to Selected.\n- remove: The button that moves rows to Available.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Moves options between two lists. Use standard multi-select keys to select\nrows, then activate the button for the destination. After a move the\ndestination list gets focus and highlights the moved rows. Both lists\nfollow the original order of `options`. Disabled options stay where the\napplication placed them.",
+          "name": "PlTransferList",
+          "cssParts": [
+            {
+              "description": "The native fieldset.",
+              "name": "group"
+            },
+            {
+              "description": "The group label.",
+              "name": "legend"
+            },
+            {
+              "description": "The Available listbox.",
+              "name": "available"
+            },
+            {
+              "description": "The Selected listbox.",
+              "name": "selected"
+            },
+            {
+              "description": "The wrapper of the move buttons.",
+              "name": "actions"
+            },
+            {
+              "description": "The button that moves rows to Selected.",
+              "name": "add"
+            },
+            {
+              "description": "The button that moves rows to Available.",
+              "name": "remove"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "options",
+              "privacy": "public",
+              "type": {
+                "text": "readonly TransferOption[]"
+              },
+              "default": "[]",
+              "attribute": "options"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "readonly string[]"
+              },
+              "default": "[]",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Transfer items\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "availableLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Available\"",
+              "attribute": "available-label"
+            },
+            {
+              "kind": "field",
+              "name": "selectedLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Selected\"",
+              "attribute": "selected-label"
+            },
+            {
+              "kind": "field",
+              "name": "addLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Move to selected\"",
+              "attribute": "add-label"
+            },
+            {
+              "kind": "field",
+              "name": "removeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Move to available\"",
+              "attribute": "remove-label"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#lists",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#marked",
+              "privacy": "private",
+              "type": {
+                "text": "Record<TransferSide, Set<string>>"
+              },
+              "default": "{ available: new Set(), selected: new Set(), }"
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#value",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onSelection",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#stopInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#move",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderList",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "TransferSide"
+                  }
+                },
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string[], moved: string[], from: \"available\" | \"selected\" }>"
+              },
+              "description": "A user moved rows. Detail includes the new value and the IDs and origin of the rows moved.",
+              "name": "pl-change"
+            },
+            {
+              "description": "After pl-change.",
+              "name": "input"
+            },
+            {
+              "description": "After input.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "readonly TransferOption[]"
+              },
+              "description": "An array of unique values, their labels, and optional disabled states. In HTML, pass a JSON array.",
+              "name": "options",
+              "default": "[]",
+              "fieldName": "options"
+            },
+            {
+              "type": {
+                "text": "readonly string[]"
+              },
+              "description": "The values in the Selected column. In HTML, pass a JSON array.",
+              "name": "value",
+              "default": "[]",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The visible name of the group. Defaults to \"Transfer items\".",
+              "name": "label",
+              "default": "\"Transfer items\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the source list. Defaults to \"Available\".",
+              "name": "available-label",
+              "default": "\"Available\"",
+              "fieldName": "availableLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the destination list. Defaults to \"Selected\".",
+              "name": "selected-label",
+              "default": "\"Selected\"",
+              "fieldName": "selectedLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The label of the button that moves rows to Selected.",
+              "name": "add-label",
+              "default": "\"Move to selected\"",
+              "fieldName": "addLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The label of the button that moves rows to Available.",
+              "name": "remove-label",
+              "default": "\"Move to available\"",
+              "fieldName": "removeLabel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables both lists and both move buttons.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-transfer-list",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

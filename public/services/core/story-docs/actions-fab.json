@@ -1,0 +1,63 @@
+{
+  "components": {
+    "actions-fab": {
+      "id": "actions-fab",
+      "name": "pl-fab",
+      "path": "./src/components/fab/fab.stories.ts",
+      "stories": {
+        "actions-fab--playground": {
+          "id": "actions-fab--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-fab\n  label=${undefined}\n  ?extended=${undefined}\n  ?disabled=${undefined}\n></pl-fab>`",
+          "template": [
+            "html`<pl-fab\n  label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}\n  ?extended=${",
+            {
+              "kind": "code",
+              "arg": "extended",
+              "text": "undefined"
+            },
+            "}\n  ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n></pl-fab>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Create note\", extended: false, disabled: false }, [ \"pl-press\", ])` could not be resolved statically."
+        },
+        "actions-fab--default": {
+          "id": "actions-fab--default",
+          "name": "Default",
+          "snippet": "html`<pl-fab label=\"Create note\"></pl-fab>`",
+          "template": [
+            "html`<pl-fab label=\"Create note\"></pl-fab>`"
+          ]
+        },
+        "actions-fab--extended": {
+          "id": "actions-fab--extended",
+          "name": "Extended",
+          "snippet": "html`<pl-fab label=\"Create note\" extended>\n  <svg\n    slot=\"icon\"\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    stroke-width=\"2\"\n    stroke-linecap=\"round\"\n    stroke-linejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d=\"M5 4h14v16H5zM8 9h8M8 13h8\" />\n  </svg>\n</pl-fab>`",
+          "template": [
+            "html`<pl-fab label=\"Create note\" extended>\n  <svg\n    slot=\"icon\"\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    stroke-width=\"2\"\n    stroke-linecap=\"round\"\n    stroke-linejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d=\"M5 4h14v16H5zM8 9h8M8 13h8\" />\n  </svg>\n</pl-fab>`"
+          ]
+        },
+        "actions-fab--disabled": {
+          "id": "actions-fab--disabled",
+          "name": "Disabled",
+          "snippet": "html`<pl-fab label=\"Create note\" disabled></pl-fab>`",
+          "template": [
+            "html`<pl-fab label=\"Create note\" disabled></pl-fab>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

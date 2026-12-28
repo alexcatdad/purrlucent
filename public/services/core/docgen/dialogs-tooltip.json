@@ -1,0 +1,448 @@
+{
+  "components": {
+    "dialogs-tooltip": {
+      "id": "dialogs-tooltip",
+      "name": "pl-tooltip",
+      "path": "./src/components/tooltip/tooltip.stories.ts",
+      "description": "Shows `text` in a small bubble beside its content (the target): after a\ndelay on hover, at once on keyboard focus. It hides on pointer leave, blur,\nEscape and a press, and the pointer can move onto the bubble without\nhiding it. It never shows for touch, so a tap always reaches the target.\n\nThe bubble is a `role=\"tooltip\"` element that the tooltip adds to its own\nchildren, so the target can name it in `aria-describedby`: an id reference\ncannot reach into a shadow root. For more than a line of text, put one\nnon-interactive element (a `<div>` holding a `<dl>` or several lines) in the\n`content` slot: it becomes the `role=\"tooltip\"` element and `text` is not\nused. Not the `<dl>` itself: `role=\"tooltip\"` on it breaks its list semantics. The bubble\nwraps at `--pl-tooltip-max-inline-size`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The target: a control, or anything the pointer or focus can reach.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "content-slot": {
+          "name": "content",
+          "description": "Rich, non-interactive content for the bubble, in place of `text`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "bubble-part": {
+          "name": "bubble",
+          "description": "The floating box. Invisible: its padding is the gap to the target.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "face-part": {
+          "name": "face",
+          "description": "The visible bubble.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "--pl-tooltip-open-delay": {
+          "name": "--pl-tooltip-open-delay",
+          "description": "How long the pointer must rest on the target before the bubble shows. Default `560ms`. Keyboard focus shows it at once.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "--pl-tooltip-max-inline-size": {
+          "name": "--pl-tooltip-max-inline-size",
+          "description": "The widest the bubble grows before its content wraps. Default `calc(var(--pl-spacing) * 60)`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "shown": {
+          "name": "shown",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "slot": {
+          "name": "slot",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"tip\""
+            },
+            "category": "properties"
+          }
+        },
+        "role": {
+          "name": "role",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"tooltip\""
+            },
+            "category": "properties"
+          }
+        },
+        "id": {
+          "name": "id",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "`pl-tooltip-${++count}`"
+            },
+            "category": "properties"
+          }
+        },
+        "text": {
+          "name": "text",
+          "description": "What the bubble says. Required unless the `content` slot is used.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "`bottom` (default), `top`, `start` or `end`. It flips when the side has no room.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "top",
+              "bottom",
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"bottom\" | \"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom\""
+            },
+            "category": "attributes"
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "How the bubble lines up with the target on a `top` or `bottom` placement: `center` (default), `start` or `end` edge. `start` and `end` follow the text direction. It has no effect beside the target.",
+          "type": {
+            "name": "other",
+            "value": "Align"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Align"
+            },
+            "defaultValue": {
+              "summary": "\"center\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlTooltipAttributes = {\n  /** What the bubble says. Required unless the `content` slot is used. */\n  text?: string = \"\";\n  /** `bottom` (default), `top`, `start` or `end`. It flips when the side has no room. */\n  placement?: \"top\" | \"bottom\" | \"start\" | \"end\" = \"bottom\";\n  /** How the bubble lines up with the target on a `top` or `bottom` placement: `center` (default), `start` or `end` edge. `start` and `end` follow the text direction. It has no effect beside the target. */\n  align?: Align = \"center\";\n}\n```\n\n## Properties\n\n```\nexport type PlTooltipProperties = {\n  shown?: boolean = false;\n  slot?: string = \"tip\";\n  role?: string = \"tooltip\";\n  id?: unknown = `pl-tooltip-${++count}`;\n}\n```\n\n## Slots\n\n- default: The target: a control, or anything the pointer or focus can reach.\n- content: Rich, non-interactive content for the bubble, in place of `text`.\n\n## CSS Custom Properties\n\n- --pl-tooltip-open-delay: How long the pointer must rest on the target before the bubble shows. Default `560ms`. Keyboard focus shows it at once.\n- --pl-tooltip-max-inline-size: The widest the bubble grows before its content wraps. Default `calc(var(--pl-spacing) * 60)`.\n\n## CSS Parts\n\n- bubble: The floating box. Invisible: its padding is the gap to the target.\n- face: The visible bubble.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Shows `text` in a small bubble beside its content (the target): after a\ndelay on hover, at once on keyboard focus. It hides on pointer leave, blur,\nEscape and a press, and the pointer can move onto the bubble without\nhiding it. It never shows for touch, so a tap always reaches the target.\n\nThe bubble is a `role=\"tooltip\"` element that the tooltip adds to its own\nchildren, so the target can name it in `aria-describedby`: an id reference\ncannot reach into a shadow root. For more than a line of text, put one\nnon-interactive element (a `<div>` holding a `<dl>` or several lines) in the\n`content` slot: it becomes the `role=\"tooltip\"` element and `text` is not\nused. Not the `<dl>` itself: `role=\"tooltip\"` on it breaks its list semantics. The bubble\nwraps at `--pl-tooltip-max-inline-size`.",
+          "name": "PlTooltip",
+          "cssProperties": [
+            {
+              "description": "How long the pointer must rest on the target before the bubble shows. Default `560ms`. Keyboard focus shows it at once.",
+              "name": "--pl-tooltip-open-delay"
+            },
+            {
+              "description": "The widest the bubble grows before its content wraps. Default `calc(var(--pl-spacing) * 60)`.",
+              "name": "--pl-tooltip-max-inline-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The floating box. Invisible: its padding is the gap to the target.",
+              "name": "bubble"
+            },
+            {
+              "description": "The visible bubble.",
+              "name": "face"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The target: a control, or anything the pointer or focus can reach.",
+              "name": ""
+            },
+            {
+              "description": "Rich, non-interactive content for the bubble, in place of `text`.",
+              "name": "content"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "text",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "text",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"start\" | \"end\""
+              },
+              "default": "\"bottom\"",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "Align"
+              },
+              "default": "\"center\"",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shown",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#tip",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#target",
+              "privacy": "private",
+              "type": {
+                "text": "Element | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#rich",
+              "privacy": "private",
+              "type": {
+                "text": "Element | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#described",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#anchored",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AnchoredController(this, { anchor: () => this.#target ?? this, panel: () => this.shadowRoot!.querySelector(\"[part=bubble]\")!, placement: () => withAlign(this.placement, this.align), })"
+            },
+            {
+              "kind": "method",
+              "name": "#delay",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#show",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "delay",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#hide",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onEnter",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusin",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPress",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#describe",
+              "privacy": "private",
+              "description": "Names the bubble as the target's description, keeping any description the target already has."
+            },
+            {
+              "kind": "field",
+              "name": "#onContent",
+              "privacy": "private",
+              "description": "Makes the `content` element the bubble's text element, or hands that role back to the built-in one."
+            },
+            {
+              "kind": "method",
+              "name": "#reference",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "Element | undefined"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "slot",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"tip\""
+            },
+            {
+              "kind": "field",
+              "name": "role",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"tooltip\""
+            },
+            {
+              "kind": "field",
+              "name": "id",
+              "default": "`pl-tooltip-${++count}`"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "What the bubble says. Required unless the `content` slot is used.",
+              "name": "text",
+              "default": "\"\"",
+              "fieldName": "text"
+            },
+            {
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"start\" | \"end\""
+              },
+              "description": "`bottom` (default), `top`, `start` or `end`. It flips when the side has no room.",
+              "name": "placement",
+              "default": "\"bottom\"",
+              "fieldName": "placement"
+            },
+            {
+              "type": {
+                "text": "Align"
+              },
+              "description": "How the bubble lines up with the target on a `top` or `bottom` placement: `center` (default), `start` or `end` edge. `start` and `end` follow the text direction. It has no effect beside the target.",
+              "name": "align",
+              "default": "\"center\"",
+              "fieldName": "align"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-tooltip",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

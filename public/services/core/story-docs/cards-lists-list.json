@@ -1,0 +1,36 @@
+{
+  "components": {
+    "cards-lists-list": {
+      "id": "cards-lists-list",
+      "name": "pl-list",
+      "path": "./src/components/list/list.stories.ts",
+      "stories": {
+        "cards-lists-list--default": {
+          "id": "cards-lists-list--default",
+          "name": "Default",
+          "snippet": "html`\n  <pl-list label=\"Documents\">\n    <pl-item href=\"#budget\">\n      <span slot=\"title\">Budget</span>\n      <span slot=\"description\">Updated today</span>\n      <pl-button slot=\"actions\">Share budget</pl-button>\n    </pl-item>\n    <pl-item href=\"#roadmap\">\n      <span slot=\"title\">Roadmap</span>\n      <span slot=\"description\">Updated yesterday</span>\n    </pl-item>\n  </pl-list>\n`",
+          "template": [
+            "html`\n  <pl-list label=\"Documents\">\n    <pl-item href=\"#budget\">\n      <span slot=\"title\">Budget</span>\n      <span slot=\"description\">Updated today</span>\n      <pl-button slot=\"actions\">Share budget</pl-button>\n    </pl-item>\n    <pl-item href=\"#roadmap\">\n      <span slot=\"title\">Roadmap</span>\n      <span slot=\"description\">Updated yesterday</span>\n    </pl-item>\n  </pl-list>\n`"
+          ]
+        },
+        "cards-lists-list--grouped": {
+          "id": "cards-lists-list--grouped",
+          "name": "Grouped",
+          "snippet": "html`\n  <pl-list label=\"Files\">\n    <pl-list-group heading=\"Recent\" level=\"2\">\n      <pl-item href=\"#budget\"><span slot=\"title\">Budget</span></pl-item>\n      <pl-item href=\"#roadmap\"><span slot=\"title\">Roadmap</span></pl-item>\n    </pl-list-group>\n    <pl-list-group heading=\"Shared\" level=\"2\">\n      <pl-item href=\"#notes\"><span slot=\"title\">Meeting notes</span></pl-item>\n    </pl-list-group>\n  </pl-list>\n`",
+          "template": [
+            "html`\n  <pl-list label=\"Files\">\n    <pl-list-group heading=\"Recent\" level=\"2\">\n      <pl-item href=\"#budget\"><span slot=\"title\">Budget</span></pl-item>\n      <pl-item href=\"#roadmap\"><span slot=\"title\">Roadmap</span></pl-item>\n    </pl-list-group>\n    <pl-list-group heading=\"Shared\" level=\"2\">\n      <pl-item href=\"#notes\"><span slot=\"title\">Meeting notes</span></pl-item>\n    </pl-list-group>\n  </pl-list>\n`"
+          ]
+        },
+        "cards-lists-list--rtl": {
+          "id": "cards-lists-list--rtl",
+          "name": "Rtl",
+          "snippet": "html`\n  <pl-list label=\"المستندات\">\n    <pl-list-group heading=\"الأخيرة\" level=\"2\">\n      <pl-item href=\"#budget\">\n        <span slot=\"title\">الميزانية</span>\n        <span slot=\"description\">تم التحديث اليوم</span>\n        <pl-button slot=\"actions\">مشاركة</pl-button>\n      </pl-item>\n    </pl-list-group>\n  </pl-list>\n`",
+          "template": [
+            "html`\n  <pl-list label=\"المستندات\">\n    <pl-list-group heading=\"الأخيرة\" level=\"2\">\n      <pl-item href=\"#budget\">\n        <span slot=\"title\">الميزانية</span>\n        <span slot=\"description\">تم التحديث اليوم</span>\n        <pl-button slot=\"actions\">مشاركة</pl-button>\n      </pl-item>\n    </pl-list-group>\n  </pl-list>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

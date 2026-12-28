@@ -1,0 +1,995 @@
+{
+  "v": 1,
+  "components": {
+    "starter-kits": {
+      "id": "starter-kits",
+      "name": "starter-kits",
+      "stories": {
+        "$ref": "../services/core/story-docs/starter-kits.json#/components/starter-kits"
+      }
+    },
+    "foundations-interaction": {
+      "id": "foundations-interaction",
+      "name": "foundations-interaction",
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-interaction.json#/components/foundations-interaction"
+      }
+    },
+    "foundations-localization": {
+      "id": "foundations-localization",
+      "name": "foundations-localization",
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-localization.json#/components/foundations-localization"
+      }
+    },
+    "foundations-surfaces": {
+      "id": "foundations-surfaces",
+      "name": "foundations-surfaces",
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-surfaces.json#/components/foundations-surfaces"
+      }
+    },
+    "foundations-density": {
+      "id": "foundations-density",
+      "name": "foundations-density",
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-density.json#/components/foundations-density"
+      }
+    },
+    "foundations-tokens": {
+      "id": "foundations-tokens",
+      "name": "foundations-tokens",
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-tokens.json#/components/foundations-tokens"
+      }
+    },
+    "foundations-typography": {
+      "id": "foundations-typography",
+      "name": "foundations-typography",
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-typography.json#/components/foundations-typography"
+      }
+    },
+    "actions-async-button": {
+      "id": "actions-async-button",
+      "name": "pl-async-button",
+      "description": "Runs an application-provided action once per activation. The button keeps focus while busy and can retry after failure. Assign a promise-returning function to the action property.",
+      "docgen": {
+        "$ref": "../services/core/docgen/actions-async-button.json#/components/actions-async-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/actions-async-button.json#/components/actions-async-button"
+      }
+    },
+    "actions-button-group": {
+      "id": "actions-button-group",
+      "name": "pl-button-group",
+      "description": "A set of related `pl-button` elements joined into one shape: the borders\nmeet and only the outer corners are round. It is layout and a label only. It\nholds no selection and fires no events; each button keeps its own press, tab\nstop and form behavior. For one choice from a set use `pl-toggle-group`.\nAlways set `label` (or `aria-label`): without either the group has no\naccessible name. Give the buttons in a group equal weight: one size, one\nvariant.",
+      "docgen": {
+        "$ref": "../services/core/docgen/actions-button-group.json#/components/actions-button-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/actions-button-group.json#/components/actions-button-group"
+      }
+    },
+    "actions-button": {
+      "id": "actions-button",
+      "name": "pl-button",
+      "description": "A button. The label is the slotted text and is required for an accessible\nname; an `icon` button takes an `aria-label` instead. A destructive button\nnever takes the filled primary look. With `type=\"submit\"` or `type=\"reset\"`\nit submits or resets the form it is in; the default `button` does neither.\n\nWith an `href` it is a link that looks like a button: a real `a` in its\nshadow root takes the focus, so opening in a new tab, the context menu and\ncopying the address work as on any link. The `click` reaches the host and\ncan be cancelled with `preventDefault()` for client-side routing; otherwise\nthe browser follows the link. A disabled link has no address and cannot be\nfocused. An icon link's `aria-label` moves to the inner link; set it again\nto rename the link. `focus()` focuses the inner link, and a `tabindex` set\non the host, as a toolbar's arrow-key focus does, moves to it too.\n\nIn a dialog, `default` marks the button Return activates (not from a\nmulti-line text field) and `cancel` the one Escape or Command-Period\nactivates. The default button draws as primary unless it has another\nvariant. A destructive button cannot be the default; the dialog warns.\n\nA submit button also takes Enter in a native single-line `input` of its\nform, as a native submit button does, and submits the form it names with\n`form` from outside it. Its `name` and `value` are submitted only when it\nis the button that submitted, as a native submit button's are.\nIn a `submit` listener, `event.submitter` is a temporary native button.\nIts `name`, `value` and `form` are available during submission, and\n`event.submitter.closest(\"pl-button\")` returns this component until\nsubmission finishes.",
+      "docgen": {
+        "$ref": "../services/core/docgen/actions-button.json#/components/actions-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/actions-button.json#/components/actions-button"
+      }
+    },
+    "actions-chip": {
+      "id": "actions-chip",
+      "name": "pl-chip",
+      "description": "A compact label for a tag or filter. A selectable chip is a toggle button\nwith a stable name and aria-pressed state. A removable chip has a separate\nbutton so removing the chip does not toggle it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/actions-chip.json#/components/actions-chip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/actions-chip.json#/components/actions-chip"
+      }
+    },
+    "actions-fab": {
+      "id": "actions-fab",
+      "name": "pl-fab",
+      "description": "A floating button for the main action in a view. Place it where it can be\nreached without covering content. The button exposes its label in either\nsize, and app code handles the action.",
+      "docgen": {
+        "$ref": "../services/core/docgen/actions-fab.json#/components/actions-fab"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/actions-fab.json#/components/actions-fab"
+      }
+    },
+    "actions-speed-dial": {
+      "id": "actions-speed-dial",
+      "name": "pl-speed-dial",
+      "description": "A floating button that reveals a small group of related actions. Place it\nbeside the content the actions affect. The trigger retains focus on open,\nand Tab reaches the actions in order. Escape closes and returns focus.",
+      "docgen": {
+        "$ref": "../services/core/docgen/actions-speed-dial.json#/components/actions-speed-dial"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/actions-speed-dial.json#/components/actions-speed-dial"
+      }
+    },
+    "actions-toggle-group": {
+      "id": "actions-toggle-group",
+      "name": "pl-toggle-group",
+      "description": "A row of equal-width items that offers one required choice, as a radio\ngroup: choosing the selected item again never deselects it, so one item is\nalways selected. Arrow keys, Home and End move focus and select; they follow the visual\ndirection under `dir=\"rtl\"`. Space, Tab and the arrows follow the APG radio\ngroup pattern; Home and End are extras. Enter does not select, as with a\nnative radio. Always set `label` (or `aria-label`): without either the group\nhas no accessible name. It takes part in forms like a radio group: it\nsubmits `name` with the selected value, a form reset returns it to its\nstarting selection, and a disabled fieldset disables it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/actions-toggle-group.json#/components/actions-toggle-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/actions-toggle-group.json#/components/actions-toggle-group"
+      }
+    },
+    "actions-toggle": {
+      "id": "actions-toggle",
+      "name": "pl-toggle",
+      "description": "A button that holds an on or off state, announced as `aria-pressed`. It is a\n`pl-button`, so size, `icon`, `disabled`, the slotted label and the leading\nsvg icon work the same; an `icon` toggle needs an `aria-label`. The button's\n`variant`, `type` and `destructive` have no use here.",
+      "docgen": {
+        "$ref": "../services/core/docgen/actions-toggle.json#/components/actions-toggle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/actions-toggle.json#/components/actions-toggle"
+      }
+    },
+    "forms-calendar": {
+      "id": "forms-calendar",
+      "name": "pl-calendar",
+      "description": "A month calendar for choosing one day, as the WAI-ARIA date grid: the days\nare a `grid` with one tab stop, and the arrow keys, Home, End, Page Up and\nPage Down move through them (Shift with Page Up or Down moves a year), Enter\nor Space selects. Buttons above the grid show the previous and next month.\nThe value is an ISO day, `yyyy-mm-dd`. Month and weekday names, the first day\nof the week and the writing direction follow the locale. It takes part in\nforms like a native input: it submits `name` with its value and a reset\nreturns it to its `value` attribute.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-calendar.json#/components/forms-calendar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-calendar.json#/components/forms-calendar"
+      }
+    },
+    "forms-checkbox": {
+      "id": "forms-checkbox",
+      "name": "pl-checkbox",
+      "description": "A checkbox: a choice that is on, off or mixed. The slotted text is its label\nand accessible name; without it, set `aria-label`. It takes part in forms\nlike a native checkbox: when checked it submits `name` with `value`, a form\nreset returns it to its `checked` and `indeterminate` attributes, and a\ndisabled fieldset disables it. A click turns it on or off and clears mixed.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-checkbox.json#/components/forms-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-checkbox.json#/components/forms-checkbox"
+      }
+    },
+    "forms-combobox": {
+      "id": "forms-combobox",
+      "name": "pl-combobox",
+      "description": "A text field with a list of suggestions. It follows the editable combobox\npattern with list autocomplete: a native input inside does the editing and\nkeeps focus, the `pl-option` children are the choices, and the list shows\nthe ones whose label matches the typed text (starting with it first, then\ncontaining it). It takes part in forms like `pl-input`: it submits `name`\nwith `value`, a form reset returns it to the option marked `selected`, and a\ndisabled fieldset disables it. A `slot=\"label\"` element is a visible label\nthat names the field; without it, `label` becomes the accessible name, and\nwithout both a native `<label for>` names it.\n\nLeaving the field with text that matches no option restores the last chosen\noption's label, or keeps the text as the value when `allow-custom` is set.\nEmpty text means no value. Return with the list closed presses the form's\ndefault button, as in a text field. Once the field has been left, a required\nfield with no value shows the validation message below it. The list is as\nwide as the field: a long option wraps, and a long value ends in an ellipsis.\n\nWith `manual-filter` the list is never narrowed or reordered here: the app\nlistens to `pl-input` and replaces the options itself, as when it searches\non a server. A `pl-option` with the `action` attribute is a row that fires\n`pl-action` instead of choosing a value; it is always listed, and the\n`action-label` attribute adds such a row (\"Add\" and the typed text) while\ntext has been typed. While the app's lookup is running, `busy` keeps the \"no\nresults\" row from showing.\n\nWith `multiple`, the input searches independently of the choices. Choosing\nan option toggles it, and each choice has a remove button. Backspace in an\nempty input removes the last choice. The form submits one entry per choice\nunder the same name, and reset restores the starting choices.\n\nThe default width is 40 spacing units (160px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-combobox.json#/components/forms-combobox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-combobox.json#/components/forms-combobox"
+      }
+    },
+    "forms-date-picker": {
+      "id": "forms-date-picker",
+      "name": "pl-date-picker",
+      "description": "A field for one day. The text entry takes the day as the locale writes it\n(`11/22/2026`, `22.11.2026`) or as an ISO day (`2026-11-22`); the button\nbeside it opens a `pl-calendar` in a popover, and choosing a day there fills\nthe field, closes the popover and returns focus to the button. The slotted\ntext is a visible label; without it, `label` becomes the entry's accessible\nname, and without both a native `<label for>` names it. The `value` is the\nISO day, `yyyy-mm-dd`, or empty while the text is not a day that can be\nchosen. It takes part in forms like a native input: it submits `name` with\nits value, a reset returns it to its `value` attribute, a disabled fieldset\ndisables it, and a day that is not real, or is outside `min` and `max` or one\nof the disabled days, makes the form invalid. Alt and Down Arrow in the entry\nopen the calendar.\n\nThe default width is 44 spacing units (176px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-date-picker.json#/components/forms-date-picker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-date-picker.json#/components/forms-date-picker"
+      }
+    },
+    "forms-date-time-picker": {
+      "id": "forms-date-time-picker",
+      "name": "pl-date-time-picker",
+      "description": "A field for a date and time together. The browser provides locale-aware\nediting, keyboard navigation and a native picker where supported. The value\nrepresents wall-clock time, with no time zone or UTC offset.\nIt participates in forms and a reset restores the starting value.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-date-time-picker.json#/components/forms-date-time-picker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-date-time-picker.json#/components/forms-date-time-picker"
+      }
+    },
+    "forms-field": {
+      "id": "forms-field",
+      "name": "pl-field",
+      "description": "Lays out and wires a label, a control, a description and an error message\nfor a control that does not carry its own label: a native input, a third\nparty element, or a `pl-` control in a custom layout. The slotted elements\nlive in the light DOM, so the field gives the label, description and error an\n`id` when they have none and points the control at them.\n\n- A control with its own role (a native input, `pl-checkbox`, `pl-switch`,\n  `pl-slider`, `pl-radio-group`) gets the label's text as `aria-label`, the\n  description (and the error while `invalid`) as `aria-description`, and,\n  while `invalid`, `aria-invalid` and `aria-errormessage`; an error without\n  its own `role` or `aria-live` becomes a polite live region. Text, not id\n  references into the slots, which crash Firefox.\n- A `pl-input`, `pl-textarea`, `pl-number-field`, `pl-select`, `pl-combobox`,\n  `pl-date-picker` or `pl-file-input` keeps its edit control in a shadow root that an id\n  reference cannot reach. A slotted `<label>` gets `for` pointing at the host,\n  which names the control; the description, and the error while `invalid`, go\n  to the control's `aria-description`, and `aria-invalid` is set on it.\n  A label that is not a `<label>` is copied to the control's `label`.\n- A click on the label turns a checkbox, switch or radio on or off and\n  focuses any other control.\n\nUse the field or the control's own validation message, not both: the field\nshows the `error` slot while `invalid`, and a `pl-input` shows its own\nmessage after interaction.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-field.json#/components/forms-field"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-field.json#/components/forms-field"
+      }
+    },
+    "forms-file-input": {
+      "id": "forms-file-input",
+      "name": "pl-file-input",
+      "description": "A file picker. A button opens the system file dialog and the chosen names\nare listed beside it; files can also be dropped on the field. The slotted\ntext is a visible label; without it, `label` becomes the group's accessible\nname. The `files` property holds the chosen files as an array and takes a\n`FileList` or an array. It takes part in forms like a native file input: it\nsubmits the files under `name`, a reset clears it, a disabled fieldset\ndisables it, and `required` makes the form invalid while nothing is chosen.\nIt carries its own label, description and message, and also works inside a\n`pl-field`: the host's `aria-invalid`, `aria-describedby` and\n`aria-errormessage` are forwarded to the button, and a `<label for>`\npointing at it names the group. `aria-required` is not, since a button\ncannot be required in ARIA.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-file-input.json#/components/forms-file-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-file-input.json#/components/forms-file-input"
+      }
+    },
+    "forms-input-group": {
+      "id": "forms-input-group",
+      "name": "pl-input-group",
+      "description": "One field border and focus ring around a `pl-input` or `pl-textarea` and the\naddons beside it: text, an svg icon or a `pl-button`. The field keeps its own\nlabel, accessible name, value, validation and events; the group only draws\nthe shared edge. Slot an addon as `slot=\"start\"` or `slot=\"end\"`; they\nfollow the text direction. Text and icons are not focusable; a button is a\ntab stop before or after the field. Mark an svg icon `aria-hidden=\"true\"`.\nTo describe the field with addon text, give the addon an `id` and list it in\nthe field's `aria-describedby`; the group passes that text on to the control.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-input-group.json#/components/forms-input-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-input-group.json#/components/forms-input-group"
+      }
+    },
+    "forms-input-otp": {
+      "id": "forms-input-otp",
+      "name": "pl-input-otp",
+      "description": "A one-time code field. One native input does the editing, so typing, paste,\nthe arrow keys, Backspace, IME and the system's one-time-code autofill (an\nSMS code offered above the keyboard) work as in any text field; the code is\ndrawn as one box per character. It takes part in forms like `pl-input`: it\nsubmits `name` with its value, a reset returns it to its `value` attribute,\na disabled fieldset disables it, and `required` and `pattern` set its\nvalidity. A code that is started but shorter than `length` is invalid, with\na message once the field is left. Spaces and dashes are dropped, so a pasted\n\"123 456\" fills all boxes.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-input-otp.json#/components/forms-input-otp"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-input-otp.json#/components/forms-input-otp"
+      }
+    },
+    "forms-input": {
+      "id": "forms-input",
+      "name": "pl-input",
+      "description": "A single-line text field. A native input inside does the editing, so typing,\nselection, IME, autofill and mobile keyboards behave as usual. The slotted\ntext is a visible label; without it, `label` becomes the input's accessible\nname, and without both a native `<label for>` names it. It takes part in forms like a native input: it submits `name` with its\nvalue, a reset returns it to its `value` attribute, a disabled fieldset\ndisables it, and the native validity (`required`, `pattern`, `type=email`...)\nis the element's validity. Enter submits the form.\n\nThe default width is 40 spacing units (160px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-input.json#/components/forms-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-input.json#/components/forms-input"
+      }
+    },
+    "forms-month-range-picker": {
+      "id": "forms-month-range-picker",
+      "name": "pl-month-range-picker",
+      "description": "Chooses a range of whole months, one year at a time. The months of the year\non show are a `grid` of three columns with one tab stop. The first month\nchosen starts the range and the second ends it, in either order; the value is\nalways ordered. Leaving the picker after one month, or closing its popover,\nchooses that month alone. The arrow keys move by a month (Up and Down by a\nrow), Page Up and Page Down by a year, Home and End go to January and\nDecember, and Enter or Space chooses. Month names and the direction follow\nthe locale.\n\nBy default it is a field, laid out like `pl-select` (a calendar icon, the\nrange or the placeholder, a chevron), that opens the months in a popover;\nwith `inline` the months show in place. A `slot=\"label\"` element is a visible\nlabel above the field. The range shows as one band: the months between the\nends are tinted, the ends are filled, and after the first month is chosen\nthe months up to the one under the pointer or focus preview the end. The\n`presets` property adds buttons that each choose a ready-made range. It\ntakes part in forms like a native input: it submits `name` with its value\nand a reset returns it to its `value` attribute.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-month-range-picker.json#/components/forms-month-range-picker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-month-range-picker.json#/components/forms-month-range-picker"
+      }
+    },
+    "forms-number-field": {
+      "id": "forms-number-field",
+      "name": "pl-number-field",
+      "description": "A numeric field with up and down stepper buttons, following the WAI-ARIA\nspinbutton pattern. ArrowUp and ArrowDown step, PageUp and PageDown step ten\ntimes, Home and End go to `min` and `max` when they are set. Shift-click on\na stepper button also steps ten times, held or not. A typed number\nis clamped to the range and snapped to the step grid when it is committed\n(blur or Enter). The stepper buttons are not tab stops, repeat while held\nand disable at the limits. The slotted text is a visible label; without it,\n`label` becomes the accessible name, and without both a native\n`<label for>` names it. It takes part in forms like a native\ninput: it submits `name` with its value, a reset returns it to its `value`\nattribute and a disabled fieldset disables it.\n\nThe field reads the locale from the closest `lang` attribute (else the\ndocument's, else the browser's). Its decimal separator is accepted when a\nnumber is typed or pasted and is shown in the committed value, so \"1,5\" under\n`lang=\"de\"` is 1.5. Characters that cannot be part of a number there are\nnot inserted: only digits, one separator and a leading minus. The form value\nand the `value` property stay plain numbers.\n\nThe default width is 16 spacing units plus the stepper width, as a number needs few digits, not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-number-field.json#/components/forms-number-field"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-number-field.json#/components/forms-number-field"
+      }
+    },
+    "forms-radio-group": {
+      "id": "forms-radio-group",
+      "name": "pl-radio-group",
+      "description": "A set of radios that offers one choice, as a native radio group does. Tab\nenters on the chosen radio, else on the first enabled one. Arrow keys move\nfocus and choose, wrap, and follow the visual direction under `dir=\"rtl\"`;\nSpace chooses the focused radio. The group is the form control: it submits\n`name` with the chosen `value`, a form reset returns to the radio marked\n`checked`, and a disabled fieldset disables it. Always set `label`: without\nit the group has no accessible name.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-radio-group.json#/components/forms-radio-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-radio-group.json#/components/forms-radio-group"
+      }
+    },
+    "forms-rating": {
+      "id": "forms-rating",
+      "name": "pl-rating",
+      "description": "A whole-star rating with one native radio button per choice. Choose a value with the arrow keys or a pointer. Give the group a visible label.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-rating.json#/components/forms-rating"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-rating.json#/components/forms-rating"
+      }
+    },
+    "forms-select": {
+      "id": "forms-select",
+      "name": "pl-select",
+      "description": "A pop-up button: shows the chosen option and opens a list to choose another.\nIt follows the select-only combobox pattern: the trigger is a combobox and\nthe options are real light-DOM children, so focus moves to the options\nwhile the list is open and returns to the trigger on close. It takes part\nin forms: it submits `name` with the chosen value, a form reset returns it\nto the option marked `selected`, and a disabled fieldset disables it. A\n`slot=\"label\"` element is a visible label that names the trigger; without\nit, `label` becomes the accessible name, and without both a native\n`<label for>` names it.\n\nThe default width is 40 spacing units (160px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-select.json#/components/forms-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-select.json#/components/forms-select"
+      }
+    },
+    "forms-slide-to-confirm": {
+      "id": "forms-slide-to-confirm",
+      "name": "pl-slide-to-confirm",
+      "description": "Confirms an action when the thumb is dragged at least 90% toward the\ninline end and released. A separate button opens a keyboard- and\npointer-operable Confirm/Cancel step without a drag. Destructive mode\nrequires that explicit final confirmation after a completed drag as well.\nReleasing early or interrupting the drag resets it. Escape dismisses the\nconfirmation step and returns focus to the non-drag button.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-slide-to-confirm.json#/components/forms-slide-to-confirm"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-slide-to-confirm.json#/components/forms-slide-to-confirm"
+      }
+    },
+    "forms-slider": {
+      "id": "forms-slider",
+      "name": "pl-slider",
+      "description": "A slider: one value chosen on a track, following the WAI-ARIA slider\npattern. The host is the slider and its hit region. Name it with `label`.\nIt takes part in forms: it submits `name` with its value, a form reset\nreturns it to its `value` attribute (0 without one), and a disabled\nfieldset disables it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-slider.json#/components/forms-slider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-slider.json#/components/forms-slider"
+      }
+    },
+    "forms-switch": {
+      "id": "forms-switch",
+      "name": "pl-switch",
+      "description": "A switch: an on/off setting that takes effect at once. The slotted text is\nits label and accessible name; without it, set `aria-label`. It takes part\nin forms like a checkbox: when on it submits `name` with `value`, a form\nreset returns it to its `checked` attribute, and a disabled fieldset\ndisables it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-switch.json#/components/forms-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-switch.json#/components/forms-switch"
+      }
+    },
+    "forms-text-area": {
+      "id": "forms-text-area",
+      "name": "pl-textarea",
+      "description": "A multi-line text field. A native textarea inside does the editing, so\ntyping, selection, IME and mobile keyboards behave as usual. The slotted\ntext is a visible label; without it, `label` becomes the textarea's\naccessible name, and without both a native `<label for>` names it. It takes part in forms like a native textarea: it submits\n`name` with its value, a reset returns it to its `value` attribute, a\ndisabled fieldset disables it, and the native validity (`required`,\n`minlength`, `maxlength`) is the element's validity.\n\nThe default width is 60 spacing units (240px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-text-area.json#/components/forms-text-area"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-text-area.json#/components/forms-text-area"
+      }
+    },
+    "forms-time-picker": {
+      "id": "forms-time-picker",
+      "name": "pl-time-picker",
+      "description": "A field for a local time of day. The browser provides the editing and picker\ninterface, including its locale and keyboard conventions. The field value\nuses 24-hour time even when the browser displays a 12-hour clock.\nIt participates in forms and a reset restores the starting value.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-time-picker.json#/components/forms-time-picker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-time-picker.json#/components/forms-time-picker"
+      }
+    },
+    "forms-transfer-list": {
+      "id": "forms-transfer-list",
+      "name": "pl-transfer-list",
+      "description": "Moves options between two lists. Use standard multi-select keys to select\nrows, then activate the button for the destination. After a move the\ndestination list gets focus and highlights the moved rows. Both lists\nfollow the original order of `options`. Disabled options stay where the\napplication placed them.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-transfer-list.json#/components/forms-transfer-list"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-transfer-list.json#/components/forms-transfer-list"
+      }
+    },
+    "text-badge": {
+      "id": "text-badge",
+      "name": "pl-badge",
+      "description": "A small label for a count or a status. It is presentational and takes no\nfocus. The text always carries the meaning, so a status badge says its status\nin words; the variant only adds color. Put a count in context in the\nsurrounding text, for example \"Inbox\" before a badge reading \"3\".",
+      "docgen": {
+        "$ref": "../services/core/docgen/text-badge.json#/components/text-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/text-badge.json#/components/text-badge"
+      }
+    },
+    "text-icon": {
+      "id": "text-icon",
+      "name": "pl-icon",
+      "description": "Sizes an inline SVG to match nearby controls. Decorative by default.\nGive a standalone icon a label. With adjacent text, keep the icon decorative.",
+      "docgen": {
+        "$ref": "../services/core/docgen/text-icon.json#/components/text-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/text-icon.json#/components/text-icon"
+      }
+    },
+    "text-kbd": {
+      "id": "text-kbd",
+      "name": "pl-kbd",
+      "description": "A key or a shortcut, shown in a keycap style. It is presentational: it takes\nno focus and does nothing when pressed. Write a shortcut as symbols with the\nmodifiers in the order Control, Option, Shift, Command and the key last, for\nexample `⌃⌥⇧⌘K`, or use one element for each key.",
+      "docgen": {
+        "$ref": "../services/core/docgen/text-kbd.json#/components/text-kbd"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/text-kbd.json#/components/text-kbd"
+      }
+    },
+    "text-link": {
+      "id": "text-link",
+      "name": "pl-link",
+      "description": "An inline text link with a native anchor. Give it text that describes its\ndestination. With no href the content is plain text.",
+      "docgen": {
+        "$ref": "../services/core/docgen/text-link.json#/components/text-link"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/text-link.json#/components/text-link"
+      }
+    },
+    "text-marker": {
+      "id": "text-marker",
+      "name": "pl-marker",
+      "description": "A row in a conversation that is not a message: a status such as \"Thinking…\"\nor \"Explored 4 files\", a system note, or a labelled separator such as\n\"Today\". It has no role of its own. Set `role=\"status\"` on a row that\nreports live progress so assistive technology announces it. Do not set\n`role=\"separator\"` on the separator variant: that role would hide the label\nfrom screen readers. The icon is decorative and hidden from them.\n\nWith an `href` the row is a link; with `interactive` it is a button. Listen\nfor `click` on the element. The icon and the label are then one control.",
+      "docgen": {
+        "$ref": "../services/core/docgen/text-marker.json#/components/text-marker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/text-marker.json#/components/text-marker"
+      }
+    },
+    "navigation-bottom-navigation": {
+      "id": "navigation-bottom-navigation",
+      "name": "pl-bottom-navigation",
+      "description": "A bar of links to the main destinations in a view. Give every link a visible\nlabel and mark the current destination with aria-current=\"page\". Keep the\nbar in the page layout so it does not cover the main content.",
+      "docgen": {
+        "$ref": "../services/core/docgen/navigation-bottom-navigation.json#/components/navigation-bottom-navigation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/navigation-bottom-navigation.json#/components/navigation-bottom-navigation"
+      }
+    },
+    "navigation-breadcrumb": {
+      "id": "navigation-breadcrumb",
+      "name": "pl-breadcrumb",
+      "description": "The path to the current page: a navigation landmark holding an ordered list\nof `pl-breadcrumb-item`s. The last item is the current page and carries\n`aria-current=\"page\"`. The chevrons between items are decorative and hidden\nfrom assistive technology. Long trails shrink their items to ellipses, each\noffering its full text.\n\nPut it in the window body, not in a toolbar or status bar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/navigation-breadcrumb.json#/components/navigation-breadcrumb"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/navigation-breadcrumb.json#/components/navigation-breadcrumb"
+      }
+    },
+    "navigation-navigation-menu": {
+      "id": "navigation-navigation-menu",
+      "name": "pl-navigation-menu",
+      "description": "Site navigation: the host is the `navigation` landmark, holding `pl-navigation-item` children in a\nrow. Each item is a link or a disclosure button that opens a panel of links\n(the APG disclosure navigation pattern, not a menu). Every link and button is\na tab stop. One panel is open at a time: opening one closes the others.",
+      "docgen": {
+        "$ref": "../services/core/docgen/navigation-navigation-menu.json#/components/navigation-navigation-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/navigation-navigation-menu.json#/components/navigation-navigation-menu"
+      }
+    },
+    "navigation-pagination": {
+      "id": "navigation-pagination",
+      "name": "pl-pagination",
+      "description": "Previous and next buttons and numbered pages for moving through an ordered\nlist of pages. The first and last page always show; pages in between give\nway to an ellipsis, so a long range stays seven items wide. The current page\nis marked `aria-current=\"page\"` and filled.\n\nThe host is a `navigation` landmark named by `label`; give each pagination\non a page its own `label`. Without `href-template` the items are buttons\nand the app reacts to `pl-change`. With it they are links, so each page has\nan address; `pl-change` still fires on a plain click, and a click with a\nmodifier key (open in a new tab) changes nothing. At the first page Previous\nis disabled, and at the last page Next is.\n\nUse it only for pages in a sequence. For a few peer views use\n`pl-toggle-group`; for a large hierarchy use `pl-sidebar`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/navigation-pagination.json#/components/navigation-pagination"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/navigation-pagination.json#/components/navigation-pagination"
+      }
+    },
+    "navigation-sidebar": {
+      "id": "navigation-sidebar",
+      "name": "pl-sidebar",
+      "description": "A navigation sidebar: a `nav` landmark holding `pl-sidebar-item` children,\nloose or grouped under `pl-sidebar-section` headings (at most two levels,\nand a group never reaches into the next section). A level 1 item followed by level 2 items becomes a\ndisclosure button that shows and hides them; with an `href` it stays a link\nthat selects, and the disclosure button sits before it. Every button and visible link is\na tab stop. As an extra, Up and Down arrows, Home and End move among all\nvisible items (Left and Right are not used). Space or Enter on a link selects\nit; Escape on a group button or inside its group closes it and focuses the\nbutton. On a narrow screen (`collapse-below`, 600px or less by default) the\nsidebar collapses on its own; shown again, it is a modal panel on the start\nedge over a scrim: the page behind is inert, Escape or a press on the scrim\ncloses it, focus moves into it and returns to the toggle. A collapse it made\nitself is undone when the screen widens; `pl-collapse` also fires for the\nfirst one, once the sidebar has rendered. Whether the screen is narrow is\ndecided when the sidebar connects and again at each width change, before the\nnext frame is drawn, so a narrow screen never shows the inline sidebar. While\nthe panel is open the sidebar itself takes no space in the page.\n\nHiding and showing slides the width, with the motion tokens, and does not\nanimate under `prefers-reduced-motion: reduce`; a collapse caused by the\nscreen width is immediate.\n\n`collapsed` is the state, and an app can control it: set the property or\nattribute, or call `toggle()`, `show()` and `hide()`. Setting `collapsed`\ndoes not fire `pl-collapse`; the toggle button, the methods, the `shortcut`\nand the automatic collapse do. With `no-toggle` the built-in button is\nhidden, for an app that has its own.",
+      "docgen": {
+        "$ref": "../services/core/docgen/navigation-sidebar.json#/components/navigation-sidebar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/navigation-sidebar.json#/components/navigation-sidebar"
+      }
+    },
+    "navigation-step-indicator": {
+      "id": "navigation-step-indicator",
+      "name": "pl-step-indicator",
+      "description": "Shows where a person is in an ordered process. Place it near the current\nstep's heading. The steps are text and the current one carries\n`aria-current=\"step\"`. Put Back and Continue controls in the form.",
+      "docgen": {
+        "$ref": "../services/core/docgen/navigation-step-indicator.json#/components/navigation-step-indicator"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/navigation-step-indicator.json#/components/navigation-step-indicator"
+      }
+    },
+    "navigation-tabs": {
+      "id": "navigation-tabs",
+      "name": "pl-tabs",
+      "description": "Tabs switch between panels of content in one place, as the APG tabs pattern\nwith automatic activation: moving focus to a tab shows its panel. Tab enters\non the selected tab, and the arrow keys, Home and End move between tabs and\nwrap. Horizontal tabs use Left and Right (mirrored under `dir=\"rtl\"`);\nvertical tabs use Up and Down. Always set `label` (or `aria-label`): without\neither the tab list has no accessible name. Use tabs to switch between panels\nof one view; to pick a value, use a toggle group, and for the sections of an\napp use a sidebar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/navigation-tabs.json#/components/navigation-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/navigation-tabs.json#/components/navigation-tabs"
+      }
+    },
+    "navigation-toolbar": {
+      "id": "navigation-toolbar",
+      "name": "pl-toolbar",
+      "description": "A bar of controls with one tab stop and arrow-key navigation.\n\nA `<pl-input type=\"search\">` takes the toolbar's material; give it the\n`size` of the toolbar. Inside it the caret keys edit the text, and an arrow\nat the edge of the text moves on to the next item.\n\nFor a Back or Close item, import `backGlyph` or `closeGlyph` from\n`purrlucent` and slot it into an icon `pl-button` with an `aria-label`.\nThe Back chevron automatically mirrors in right-to-left layouts.",
+      "docgen": {
+        "$ref": "../services/core/docgen/navigation-toolbar.json#/components/navigation-toolbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/navigation-toolbar.json#/components/navigation-toolbar"
+      }
+    },
+    "navigation-tree": {
+      "id": "navigation-tree",
+      "name": "pl-tree",
+      "description": "A single-selection tree view for hierarchical data. Each item has a unique\n`value`, a text `label`, and optional `children`. Up and Down move through\nvisible rows. Home and End go to the ends, the forward arrow opens a branch\nor enters it, and the back arrow closes a branch or moves to its parent.\nLeft and Right swap under RTL. Typing moves to a matching label. Enter and\nSpace select the focused item. The disclosure arrow changes expansion\nwithout changing selection.",
+      "docgen": {
+        "$ref": "../services/core/docgen/navigation-tree.json#/components/navigation-tree"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/navigation-tree.json#/components/navigation-tree"
+      }
+    },
+    "menus-command": {
+      "id": "menus-command",
+      "name": "pl-command",
+      "description": "A command palette: a search field above a list of commands that is always\nshowing. It follows the editable combobox pattern with list autocomplete: a\nnative input does the editing and keeps focus, the `pl-command-item`\nchildren (loose or inside `pl-command-group`) are the options, and the\nactive one is the input's active descendant. Typing hides the items whose\nlabel does not contain the text, case-insensitively, and groups left empty;\nthe first item that remains becomes active, and a \"No results\" row shows when\nnone does. Down and Up move the active item with wrap and skip disabled\nones, Home and End jump to the first and last, Enter activates it, and\nEscape clears the text. Escape with no text is left to the page, so inside a\n`pl-dialog` it closes the dialog. Activating an item, with Enter or a click,\nfires `pl-select`. It does not close or reset anything itself.\n\nPut `autofocus` on it to focus the search field when a dialog opens.",
+      "docgen": {
+        "$ref": "../services/core/docgen/menus-command.json#/components/menus-command"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/menus-command.json#/components/menus-command"
+      }
+    },
+    "menus-context-menu": {
+      "id": "menus-context-menu",
+      "name": "pl-context-menu",
+      "description": "A region with a context menu. The default slot is the region. A `pl-menu`\nin the `menu` slot is the menu: it opens with its corner at the pointer on\na right-click or Control-click, at the finger after a long press, and from\nthe keyboard with Shift+F10 or the Context Menu key while the region or\nsomething in it has focus, at the start edge below the focused element. It\nflips to stay in the viewport. Escape and a press outside close it and\nfocus returns to where it came from. The items, separators, labels,\nsubmenus, keys and `pl-select` are `pl-menu`'s.\n\nThe browser's own menu is suppressed only while this one handles the event:\nnot when `disabled`, when there is no menu, or inside an inner element that\nalready handled it (a nested `pl-context-menu` wins). A long press sends a\n`contextmenu` event to the pressed element, so a listener sees every way in\nthrough one event.\n\nKeep the menu short and list only commands that also exist elsewhere in the\ninterface: a context menu is a shortcut, never the only way. Give the\n`pl-menu` a `label`; it names the menu for assistive technology.",
+      "docgen": {
+        "$ref": "../services/core/docgen/menus-context-menu.json#/components/menus-context-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/menus-context-menu.json#/components/menus-context-menu"
+      }
+    },
+    "menus-menu": {
+      "id": "menus-menu",
+      "name": "pl-menu",
+      "description": "A menu: a list of commands that opens from a trigger (the menu button\npattern), at a point (a context menu, see `showAt`) or from a parent item (a\nsubmenu, `slot=\"submenu\"`). The items are the light-DOM children, so focus\nmoves to them while the menu is open and returns to the trigger on close.\nArrow keys move with wrap, Home and End jump, typing jumps to a label,\nEnter and Space activate, Escape closes one level, Tab closes all of them.\nActivating an item dispatches `click` on the item, closes every level and\nfires `pl-select`. `show()` and `open` open it from code with the first item\nfocused, as a keyboard open does.",
+      "docgen": {
+        "$ref": "../services/core/docgen/menus-menu.json#/components/menus-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/menus-menu.json#/components/menus-menu"
+      }
+    },
+    "menus-menubar": {
+      "id": "menus-menubar",
+      "name": "pl-menubar",
+      "description": "A row of menus, as at the top of an app window: each `pl-menu` child keeps\nits own `trigger`, items and submenus. The bar has one tab stop. Left and\nRight move between the triggers with wrap, and Down, Up, Enter and Space open\na menu through `pl-menu`. While a menu is open, Left and Right close it and\nopen the neighboring menu, and Escape closes it and returns to its trigger.\nArrows follow the text direction. Items activate as in `pl-menu`.\n\nEach trigger is a focusable control with text, such as a `pl-button`. The bar\nsets `role=\"menuitem\"` on it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/menus-menubar.json#/components/menus-menubar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/menus-menubar.json#/components/menus-menubar"
+      }
+    },
+    "dialogs-dialog": {
+      "id": "dialogs-dialog",
+      "name": "pl-dialog",
+      "description": "A modal dialog. A native `<dialog>` inside opened with `showModal()` gives\nthe top layer, the inert page, the focus trap and Escape. The `alert`\nvariant is a compact, urgent question with an `alertdialog` role; the\n`sheet` variant is a larger panel with a title area, a scrolling body and a\nrow of actions. The accessible name is the slotted title, or `label` when\nthere is none. The description is the default slot of an alert and the\n`description` slot of a sheet, so a sheet's form is not read out as a\ndescription; the `description` attribute gives one when nothing is slotted.\n\nInitial focus goes to the element with `autofocus`, otherwise the default\naction (a `pl-button` with `default`, unless destructive), the cancel\naction (`cancel`) or the first action. Return clicks the default action,\nexcept in a multi-line text field or on a focused button; Escape and\nCommand-Period click the cancel action, and without one Escape closes the\ndialog. A destructive default is ignored and warned about. An alert with\nmore than three actions is warned about and still shows them all. A sheet\nopened while another sheet is open is warned about and still shows; an alert\nover a sheet is not. Focus returns\nto the element that had it before opening. An element\ninside with `data-close=\"value\"` closes the dialog with that return value.\nThe page cannot scroll while a dialog is open.\n\nOpening and closing animate: the dialog fades and scales, and the scrim\nfades. `pl-close` fires as the close starts, not after the animation.\nReduced motion makes both instant, and a browser without the CSS `overlay`\nproperty closes at once.\n\nWith `nonmodal` the dialog opens without blocking the page: the rest of the\npage stays interactive, and there is no scrim, focus trap or scroll lock.\nUse it for a panel that works beside the page, such as an in-context\ntranslation tool, and not for a question that must be answered first.\nEscape and the close button close it while focus is inside it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dialogs-dialog.json#/components/dialogs-dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dialogs-dialog.json#/components/dialogs-dialog"
+      }
+    },
+    "dialogs-drawer": {
+      "id": "dialogs-drawer",
+      "name": "pl-drawer",
+      "description": "A modal panel anchored to an edge of the screen. A native `<dialog>` inside\nopened with `showModal()` gives the top layer, the inert page, the focus\ntrap and Escape; focus returns to the element that had it before opening.\n\nThe default `side=\"bottom\"` is an iOS-style sheet with a grabber. It can be\ndragged down to dismiss, and with `detents` dragged between a medium height\n(half the screen) and a large one (nearly all of it). The grabber is a real\nbutton, so the same changes are available without a pointer: Enter or Space\ngrows the sheet to its next detent and, at the largest, closes it; the Up and\nDown arrow keys step between detents, and Down at the smallest closes it.\nIts label says which. `start` and `end` are logical edges (mirrored in a\nright-to-left page) for a side panel such as an inspector; they have no\ngrabber and are not dragged. There is no `top` side: Apple's guidelines show\nsheets rising from the bottom and panels at the sides.\n\nThe accessible name is the slotted title, or `label` when there is none, and\nthe `description` slot describes it. An element inside with\n`data-close=\"value\"` closes the drawer with that return value. Entering and\nleaving slide from the edge; with reduced motion they do not move. The page\ncannot scroll while a drawer is open. Show one drawer at a time.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dialogs-drawer.json#/components/dialogs-drawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dialogs-drawer.json#/components/dialogs-drawer"
+      }
+    },
+    "dialogs-hover-card": {
+      "id": "dialogs-hover-card",
+      "name": "pl-hover-card",
+      "description": "Supplementary content that previews what its trigger points at: a floating\ncard anchored to the trigger. It opens after a short delay when the pointer\nrests on the trigger or keyboard focus reaches it, and at once on a press.\nOn a touch screen a first tap on the trigger opens it instead of activating\nthe trigger; a tap while it is open activates the trigger as usual. It stays\nopen while the pointer or focus is on the trigger or inside the card, and\ncloses after a short delay when both have left, on Escape (focus that was in\nthe card returns to the trigger) and on a press outside. Nothing is\nreachable only by hover, but the card is supplementary: what it says must\nalso be available without it, and it never holds the only way to do\nsomething.\n\nThe element sets `aria-expanded` on the trigger. The card is a group, named\nby `label` when you give one, in the reading order right after the trigger:\nan id reference cannot reach into a shadow root, so the trigger is not\ngiven `aria-describedby`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dialogs-hover-card.json#/components/dialogs-hover-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dialogs-hover-card.json#/components/dialogs-hover-card"
+      }
+    },
+    "dialogs-popover": {
+      "id": "dialogs-popover",
+      "name": "pl-popover",
+      "description": "A non-modal floating panel anchored to a trigger. The trigger is any\nfocusable control in the `trigger` slot; the element sets `aria-haspopup`\nand `aria-expanded` on it. The panel is a dialog named by `label`: it opens\non a press of the trigger, takes focus to its first focusable content (or to\nitself), and closes on Escape (focus returns to the trigger), on a press\noutside and when focus leaves it. An arrow points at the trigger. The panel\nis as wide as its content, from a minimum that keeps the arrow clear of the\ncorners up to a maximum of `--pl-popover-max-inline-size`, and never wider\nthan the viewport; longer content wraps.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dialogs-popover.json#/components/dialogs-popover"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dialogs-popover.json#/components/dialogs-popover"
+      }
+    },
+    "dialogs-tooltip": {
+      "id": "dialogs-tooltip",
+      "name": "pl-tooltip",
+      "description": "Shows `text` in a small bubble beside its content (the target): after a\ndelay on hover, at once on keyboard focus. It hides on pointer leave, blur,\nEscape and a press, and the pointer can move onto the bubble without\nhiding it. It never shows for touch, so a tap always reaches the target.\n\nThe bubble is a `role=\"tooltip\"` element that the tooltip adds to its own\nchildren, so the target can name it in `aria-describedby`: an id reference\ncannot reach into a shadow root. For more than a line of text, put one\nnon-interactive element (a `<div>` holding a `<dl>` or several lines) in the\n`content` slot: it becomes the `role=\"tooltip\"` element and `text` is not\nused. Not the `<dl>` itself: `role=\"tooltip\"` on it breaks its list semantics. The bubble\nwraps at `--pl-tooltip-max-inline-size`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dialogs-tooltip.json#/components/dialogs-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dialogs-tooltip.json#/components/dialogs-tooltip"
+      }
+    },
+    "feedback-banner": {
+      "id": "feedback-banner",
+      "name": "pl-banner",
+      "description": "A notification banner: an icon, a title, a message, optional actions and a\nclose button. It is a live region (`status`, or `alert` for the destructive\ntone) and never takes focus when it appears. The close button hides the\nbanner and fires `pl-close`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-banner.json#/components/feedback-banner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-banner.json#/components/feedback-banner"
+      }
+    },
+    "feedback-empty": {
+      "id": "feedback-empty",
+      "name": "pl-empty",
+      "description": "An empty state: an optional icon, a title, a description and an action.\nSay what is missing and offer one clear next step. It is plain content, not a\nlive region. For work in progress use `pl-spinner`, not this.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-empty.json#/components/feedback-empty"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-empty.json#/components/feedback-empty"
+      }
+    },
+    "feedback-error-summary": {
+      "id": "feedback-error-summary",
+      "name": "pl-error-summary",
+      "description": "A summary of form errors with links to the named controls. Place it near\nthe start of the form and provide the same feedback at each field. After\nan unsuccessful submit, assign `errors`, await `updateComplete`, and call\n`focus()`. Errors without a visible, enabled control appear as text. An\nempty list hides the summary.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-error-summary.json#/components/feedback-error-summary"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-error-summary.json#/components/feedback-error-summary"
+      }
+    },
+    "feedback-progress": {
+      "id": "feedback-progress",
+      "name": "pl-progress",
+      "description": "A progress bar. With a `value` it shows how far along the work is; without\none it shows that work is going on. Name it with `label`. It is a block as\nwide as its container; set `inline-size` on it for a shorter bar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-progress.json#/components/feedback-progress"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-progress.json#/components/feedback-progress"
+      }
+    },
+    "feedback-skeleton": {
+      "id": "feedback-skeleton",
+      "name": "pl-skeleton",
+      "description": "A placeholder shown in the place of content that is still loading. It is\nhidden from assistive technology by default, so mark the loading region\nitself with `aria-busy=\"true\"` and clear it when the content arrives. Size it\nwith `inline-size` and `block-size`. Replace it with the real content as soon\nas that is ready.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-skeleton.json#/components/feedback-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-skeleton.json#/components/feedback-skeleton"
+      }
+    },
+    "feedback-spinner": {
+      "id": "feedback-spinner",
+      "name": "pl-spinner",
+      "description": "A spinner. Without a `value` it shows that work is going on, with no way to\ntell how far along. With a `value` it draws a clockwise arc for how much is\ndone and stops turning. Always give it a `label` so it has an accessible name.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-spinner.json#/components/feedback-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-spinner.json#/components/feedback-spinner"
+      }
+    },
+    "feedback-toast": {
+      "id": "feedback-toast",
+      "name": "pl-toast",
+      "description": "A non-blocking status message: a title, an optional description, an\noptional action and a close button. It never takes focus when it appears.\nInside a `pl-toaster` the toaster's live region announces it, and a\ndestructive toast is a `role=\"alert\"` of its own, while success and warning\ntoasts are announced politely; outside one it is a\n`status` (or `alert`) itself.\n\nA toast without an action dismisses itself after `duration` milliseconds.\nThe countdown pauses while the pointer is over the toast or focus is inside\nit, and resumes with what is left. It does not depend on any animation, so\nreduced motion changes nothing about it. A toast with an action stays until\nit is closed, because the action may be the only way to act on it.\nEscape closes the toast that has focus and returns focus to where it was.\nA closed toast stays closed; show a new one.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-toast.json#/components/feedback-toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-toast.json#/components/feedback-toast"
+      }
+    },
+    "cards-lists-attachment": {
+      "id": "cards-lists-attachment",
+      "name": "pl-attachment",
+      "description": "A file or other item attached to a message or a draft: media, a title, a\ndescription and actions. With an `href` or `clickable` the whole card is one\ntarget, named by the title; buttons in the `actions` slot stay separate. While\n`uploading` or `processing` the title shimmers (still under reduced motion),\nand in `error` the card uses the destructive colors; keep the reason in the\ndescription text, since color alone does not say it. A hidden status word is\nadded to the title's name for the states that need one.",
+      "docgen": {
+        "$ref": "../services/core/docgen/cards-lists-attachment.json#/components/cards-lists-attachment"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/cards-lists-attachment.json#/components/cards-lists-attachment"
+      }
+    },
+    "cards-lists-avatar": {
+      "id": "cards-lists-avatar",
+      "name": "pl-avatar",
+      "description": "A round picture of a person. When there is no `src`, or the image fails to\nload, it shows the initials of `name`. With a `name` the host is an image\nnamed by it, and the picture and the initials are hidden from assistive\ntechnology so the name is read once. Without a `name` the avatar is\ndecorative and has no role.",
+      "docgen": {
+        "$ref": "../services/core/docgen/cards-lists-avatar.json#/components/cards-lists-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/cards-lists-avatar.json#/components/cards-lists-avatar"
+      }
+    },
+    "cards-lists-card": {
+      "id": "cards-lists-card",
+      "name": "pl-card",
+      "description": "A card: a grouped content surface with an optional header, content and\nfooter. It is solid, never glass, and not interactive itself. Put controls\nin the `actions` or `footer` slots. A section with nothing in it is hidden.",
+      "docgen": {
+        "$ref": "../services/core/docgen/cards-lists-card.json#/components/cards-lists-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/cards-lists-card.json#/components/cards-lists-card"
+      }
+    },
+    "cards-lists-item": {
+      "id": "cards-lists-item",
+      "name": "pl-item",
+      "description": "A list row: leading media, a title with a description, and trailing actions.\nWith an `href` the whole row is one link and the title is its name. The row\nis a single tab stop; buttons in the `actions` slot stay reachable and\nseparate.",
+      "docgen": {
+        "$ref": "../services/core/docgen/cards-lists-item.json#/components/cards-lists-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/cards-lists-item.json#/components/cards-lists-item"
+      }
+    },
+    "cards-lists-list": {
+      "id": "cards-lists-list",
+      "name": "pl-list",
+      "description": "A list of `pl-item` rows, optionally grouped with `pl-list-group`.\nRow links and controls keep their normal Tab order and behavior.",
+      "docgen": {
+        "$ref": "../services/core/docgen/cards-lists-list.json#/components/cards-lists-list"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/cards-lists-list.json#/components/cards-lists-list"
+      }
+    },
+    "containers-accordion": {
+      "id": "containers-accordion",
+      "name": "pl-accordion",
+      "description": "A stack of disclosure sections: each `pl-accordion-item` is a heading with a\nbutton that shows and hides its panel. By default opening one closes the\nothers; `multiple` lets several stay open. Enter and Space toggle the\nfocused button. Every button is a tab stop, and, as the APG's optional\nextras, Up and Down move among the buttons (wrapping), Home and End go to\nthe first and last. `level` sets the heading level of every item so the page\noutline stays correct.",
+      "docgen": {
+        "$ref": "../services/core/docgen/containers-accordion.json#/components/containers-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/containers-accordion.json#/components/containers-accordion"
+      }
+    },
+    "containers-aspect-ratio": {
+      "id": "containers-aspect-ratio",
+      "name": "pl-aspect-ratio",
+      "description": "A box that keeps its content at a fixed width-to-height ratio. Slotted media\nfills the box and is cropped to fit, never stretched.",
+      "docgen": {
+        "$ref": "../services/core/docgen/containers-aspect-ratio.json#/components/containers-aspect-ratio"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/containers-aspect-ratio.json#/components/containers-aspect-ratio"
+      }
+    },
+    "containers-carousel": {
+      "id": "containers-carousel",
+      "name": "pl-carousel",
+      "description": "A row of slides that scrolls with the browser's own scrolling and CSS\nscroll-snap: swipe, trackpad and keyboard scrolling all work. Previous and\nNext buttons and a dot for each page sit centered below. It does not\nautoplay and does not wrap: Previous is disabled on the first page and Next\non the last. The current page's dot is marked `aria-current=\"true\"`.\n\nIt follows the WAI-ARIA carousel pattern without rotation. The host is a\n`region` described as a \"carousel\" and named by `label`; each `pl-carousel-item`\nis a `group` described as a \"slide\" and named \"n of m\". Under reduced motion\nthe buttons and dots jump instead of gliding. With the focus on the\nscrolling area, the arrow keys, Home and End change the page.\n\nEach item is one page wide. Use it for peer content browsed in order, such as\nimages or cards; for a few labelled views use `pl-tabs`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/containers-carousel.json#/components/containers-carousel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/containers-carousel.json#/components/containers-carousel"
+      }
+    },
+    "containers-collapsible": {
+      "id": "containers-collapsible",
+      "name": "pl-collapsible",
+      "description": "A single disclosure: a trigger that shows and hides a block of content. The\ntrigger is a button named by the text in the `trigger` slot; it carries\n`aria-expanded` and `aria-controls`. Space and Enter toggle it, as on any\nbutton. To use your own trigger, such as a sidebar row, slot a `button`, an\n`a[href]` or an element with `role=\"button\"` as `slot=\"trigger\"`: it replaces\nthe built-in button and the collapsible sets `aria-expanded` and `aria-controls` on it, and `aria-current` and `aria-disabled` when it has none, and toggles on click, Enter and Space. A link trigger toggles and also follows its `href`; to only toggle, use a `button`. The content grows and shrinks in height with `--pl-duration`; under\nreduced motion it shows and hides at once. Closed content is hidden from\nfocus and assistive technology. For several disclosures that open one at a\ntime, handle `pl-toggle` in the app.",
+      "docgen": {
+        "$ref": "../services/core/docgen/containers-collapsible.json#/components/containers-collapsible"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/containers-collapsible.json#/components/containers-collapsible"
+      }
+    },
+    "containers-image-list": {
+      "id": "containers-image-list",
+      "name": "pl-image-list",
+      "description": "A responsive grid. Direct images crop to a common ratio. Wrap captioned content in a figure to manage its proportions independently.",
+      "docgen": {
+        "$ref": "../services/core/docgen/containers-image-list.json#/components/containers-image-list"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/containers-image-list.json#/components/containers-image-list"
+      }
+    },
+    "containers-masonry": {
+      "id": "containers-masonry",
+      "name": "pl-masonry",
+      "description": "Balances variable-height items in columns. Reading and keyboard order runs down each column before moving to the next. Use a grid when row order matters.",
+      "docgen": {
+        "$ref": "../services/core/docgen/containers-masonry.json#/components/containers-masonry"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/containers-masonry.json#/components/containers-masonry"
+      }
+    },
+    "containers-resizable": {
+      "id": "containers-resizable",
+      "name": "pl-resizable",
+      "description": "Panels that people resize by dragging the dividers between them: a split\nview. Put `pl-resizable-panel` children in the group with a\n`pl-resizable-handle` between each two. Sizes are percentages that add up to\n100, each held within its panel's `min` and `max`. Each divider is a window\nsplitter (WAI-ARIA): arrow keys along the group's axis move it by one\npercent, Home and End move it to the smallest and largest size the panel\nbefore it may take, and Enter collapses a `collapsible` panel next to it or\nrestores a collapsed one. A divider next to a collapsed panel moves nothing\nuntil that panel is restored. Give the group a definite size along its axis;\nit has none of its own.",
+      "docgen": {
+        "$ref": "../services/core/docgen/containers-resizable.json#/components/containers-resizable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/containers-resizable.json#/components/containers-resizable"
+      }
+    },
+    "containers-scroll-area": {
+      "id": "containers-scroll-area",
+      "name": "pl-scroll-area",
+      "description": "A region that scrolls its content with the browser's own scrolling: wheel,\ntouch, trackpad and keyboard all work. The scrollbar is thin and drawn from\ntokens. Give it a size, such as `block-size` or `max-block-size`, so the\ncontent has something to overflow. When the content overflows and holds\nnothing focusable, the region takes focus so the keyboard can scroll it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/containers-scroll-area.json#/components/containers-scroll-area"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/containers-scroll-area.json#/components/containers-scroll-area"
+      }
+    },
+    "containers-separator": {
+      "id": "containers-separator",
+      "name": "pl-separator",
+      "description": "A hairline rule between groups of content. By default it is decoration and\nassistive technology skips it (`role=\"none\"`). Set `semantic` when it divides\ncontent that a screen reader user should know is divided; it then has\n`role=\"separator\"` and `aria-orientation`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/containers-separator.json#/components/containers-separator"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/containers-separator.json#/components/containers-separator"
+      }
+    },
+    "containers-surface": {
+      "id": "containers-surface",
+      "name": "pl-surface",
+      "description": "A plain background for grouped content. The raised variant follows the surrounding material and elevation settings. Supply your own padding and semantics.",
+      "docgen": {
+        "$ref": "../services/core/docgen/containers-surface.json#/components/containers-surface"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/containers-surface.json#/components/containers-surface"
+      }
+    },
+    "data-chart": {
+      "id": "data-chart",
+      "name": "pl-chart",
+      "description": "A chart that is named, themed and keyboard-operable by default, drawn by\nTanStack Charts (an optional peer dependency: install `@tanstack/charts`).\nIt is not part of `import \"purrlucent\"`; import `purrlucent/chart`.\n\nFor the common cases give it a `type`, `data` and the keys to read:\n`<pl-chart label=\"Visits by month\" type=\"line\" x=\"month\" y=\"visits\">` with\n`chart.data = [...]`. For anything else pass a TanStack `definition`; it is\ndrawn with the same palette, fonts and tooltip. Either way a native table of\nthe same values is in the page for assistive technology; `show-table` shows\nit. The tooltip and the arrow keys (the chart is one tab stop) are on by\ndefault. Series colors come from `--pl-chart-1` to `--pl-chart-6`, which you\ncan set on the element.\n\n`label` is required: it is the chart's accessible name. Say what is measured,\nfor whom, over which period and in which unit.",
+      "docgen": {
+        "$ref": "../services/core/docgen/data-chart.json#/components/data-chart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/data-chart.json#/components/data-chart"
+      }
+    },
+    "data-data-table": {
+      "id": "data-data-table",
+      "name": "pl-data-table",
+      "description": "A native table drawn from `columns` and `rows`, with sortable headings and\noptional row selection. A sortable heading is a button inside its `<th>`,\nand the sorted column carries `aria-sort`. A click sorts ascending; a click\non the sorted column reverses it. The rows are sorted here unless\n`manual-sort` is set, which leaves the order to the app (which then answers\n`pl-sort`). With `selectable`, each row has a checkbox and the header has a\nselect-all checkbox that shows mixed when some rows are selected. Every row\nis rendered on its page; there is no virtualization. With no rows, the\n`empty` slot (or `empty-label`) shows in place of the body.\n\nWith `filterable`, a search field above the table keeps the rows whose text\ncontains the query, ignoring case and accents. The filter runs before the\nsort, and select-all applies to the filtered rows. With `page-size`, the\nrows are paged and a `pl-pagination` below the table moves through them; a\npage past the end falls back to the last one. `manual-filter` and\n`manual-pagination` show the state but leave the rows to the app, which\nanswers `pl-filter` and `pl-page`.\n\nWith `model`, the table draws exactly that model: its header rows, spanning\ncells, group rows (value and count), indented rows with a disclosure\nbutton, aggregate footer, pinned rows and columns, and column widths. It\nthen ignores `columns`, `rows`, the sort, the filter and the paging logic,\nand only reports `pl-sort`, `pl-filter`, `pl-page` and `pl-expand`; the app\nanswers with a new model. A pinned column needs a `width` so the ones after\nit can sit beside it.\n\nIn model mode each heading of a column also has a menu (sort, hide, move,\npin, group), a \"Columns\" menu above the table shows or hides columns, a\nheading with a `filter` gets a combobox of its `facets`, and a `resizable`\nheading gets a resize handle (a separator that a pointer drags and the arrow\nkeys move). With `row-menu` each row has a menu to pin it to the top or\nbottom, and with `cell-select` the cells take a roving focus and shift-click\nor shift-arrow selects a rectangle of them. The table never changes the\nmodel itself: each of these reports an event and the app answers with a new\nmodel.\n\nWith `renderCell`, a function that returns a string, a `Node` or a Lit\ntemplate, a cell shows that in place of its text, so cells can hold links,\nmarkers, checkboxes and buttons. It receives the row and the column: in model\nmode a `PlModelRow` and a `PlModelColumn` (group rows and the footer keep\ntheir text), otherwise a row object and a `PlDataTableColumn`. Returning\n`null` or `undefined` keeps the text. Return a Lit template for interactive\ncontent: a returned `Node` is replaced on every render. With `cell-select`,\nthe arrow keys move between cells only while a cell itself has focus;\ninteractive content in a cell stays in the tab order and keeps its own keys.",
+      "docgen": {
+        "$ref": "../services/core/docgen/data-data-table.json#/components/data-data-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/data-data-table.json#/components/data-data-table"
+      }
+    },
+    "data-table": {
+      "id": "data-table",
+      "name": "pl-table",
+      "description": "Styles a native table. Slot one `<table>` (with `<caption>`, `<thead>`,\n`<tbody>`, `<th scope>`) and it keeps its table semantics: a custom element\ncannot sit inside `<table>`, so this one wraps it instead of replacing it.\nThe rules are adopted as a stylesheet into the root the element is in. The\nwrapper scrolls when the table is wider or taller than the space it gets,\nand then takes a tab stop so the keyboard can scroll it. It is named by\n`label`, or else by the table's caption; without either, the scroll area\nhas no accessible name. Set a `max-block-size` on the element to make\n`sticky-header` useful. A static table is not a grid: do not add `role=grid`.\nA row with `data-interactive`, or one holding an `a[data-stretched]` link\nthat covers the row, gets a hover tint, a focus ring and a pointer. Prefer\nthe stretched link: other controls in that row need `position: relative` and\n`z-index: 1` to stay above its overlay. The page owns the role and the\nEnter/Space handling of a focusable `data-interactive` row. A\n`<th aria-sort>` holding a `<button>` is styled as a sort control, with a\nglyph that follows `aria-sort`; the page owns the sorting. A row with\n`aria-selected=\"true\"` or `data-selected` gets the selection tint. A `td` or\n`th` with `align=\"end\"` or `data-numeric` is right-aligned with tabular\nfigures. A plain link in a cell takes the accent colour and defaults to\nsemibold and underlined. Its underline thickens on hover. An\n`a[data-stretched]` link keeps the row behaviour.",
+      "docgen": {
+        "$ref": "../services/core/docgen/data-table.json#/components/data-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/data-table.json#/components/data-table"
+      }
+    },
+    "data-timeline": {
+      "id": "data-timeline",
+      "name": "pl-timeline",
+      "description": "A chronological list of `pl-timeline-event` children. Events are shown in\nthe supplied order, and the marker rail follows the logical start edge.",
+      "docgen": {
+        "$ref": "../services/core/docgen/data-timeline.json#/components/data-timeline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/data-timeline.json#/components/data-timeline"
+      }
+    },
+    "ai-chat-bubble": {
+      "id": "ai-chat-bubble",
+      "name": "pl-bubble",
+      "description": "A chat message bubble. It sizes to its content up to 80% of its container\n(`--pl-bubble-max-inline-size`); `ghost` is unframed and full width, for\nassistant text, markdown and code. The bubble never parses markdown: slot\nthe rendered content. An `href` makes the body a link, `interactive` a\nbutton; reactions stay outside both, so no control nests in another.\n\nThe `destructive` variant draws an error mark beside the text; the message\nitself must say what went wrong, as color is not the only cue.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ai-chat-bubble.json#/components/ai-chat-bubble"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ai-chat-bubble.json#/components/ai-chat-bubble"
+      }
+    },
+    "ai-chat-message-scroller": {
+      "id": "ai-chat-message-scroller",
+      "name": "pl-message-scroller",
+      "description": "A scrolling transcript for a chat. The element is the scroll viewport (a\nnamed, focusable region, so the keyboard scrolls it) and holds a `log` that\nannounces added messages. It never scrolls by itself unless asked: a row\nmarked `scroll-anchor` scrolls into place when it is added, `auto-scroll`\nfollows streamed content while the reader is at the end, and\n`default-scroll-position` picks where it opens. Scrolling away (wheel, touch,\nthe keys that scroll up, the scrollbar, or selecting text) stops the\nfollowing until the reader returns to the end or calls `scrollToEnd`. Older\nrows added before the first one keep the visible rows where they are. There\nis no virtualization; the rows use `content-visibility: auto`. The element\nnever parses message content.\n\n`data-scrollable` lists the edges the content can still scroll toward:\n`start`, `end`, both separated by a space, or absent. The edges of the\nviewport fade where there is more to see.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ai-chat-message-scroller.json#/components/ai-chat-message-scroller"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ai-chat-message-scroller.json#/components/ai-chat-message-scroller"
+      }
+    },
+    "ai-chat-message": {
+      "id": "ai-chat-message",
+      "name": "pl-message",
+      "description": "One row of a conversation: an optional avatar beside the content, with a\nheader above and a footer below. It is presentational and has no role of its\nown. Compose the content from bubbles, markers and attachments; the element\nnever parses or renders markdown.\n\n`align=\"end\"` is the person's own message: the row mirrors, so the avatar and\nthe content sit at the inline end. The avatar sits level with the bottom of\nthe content and moves up above the footer when there is one. The header\nstays start-aligned; the footer follows the message side.\n\nIcon-only controls in the `footer` (copy, retry, rate) need an accessible\nname each: give the `pl-button` an `aria-label`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ai-chat-message.json#/components/ai-chat-message"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ai-chat-message.json#/components/ai-chat-message"
+      }
+    },
+    "ai-chat-prompt-input": {
+      "id": "ai-chat-prompt-input",
+      "name": "pl-prompt-input",
+      "description": "The chat composer: a text field that grows from one line to about eight,\nthen scrolls, with a send button at its end. Enter sends and Shift+Enter\ninserts a newline; Enter during IME composition never sends. Send is off\nwhile the text is empty or only whitespace. While `busy` (a reply is\nstreaming) the button becomes Stop, the field stays editable for the next\nmessage, and Enter sends nothing. `label` names the field for assistive\ntechnology and is not shown; without it a native `<label for>` names it, and\nwithout both the name is the page language's \"Message\". It takes part in forms like a native\ntextarea (`name`, `value`, `required`, `disabled`, reset) but never submits\nthe form itself: listen for `pl-submit`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ai-chat-prompt-input.json#/components/ai-chat-prompt-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ai-chat-prompt-input.json#/components/ai-chat-prompt-input"
+      }
+    },
+    "patterns-chat": {
+      "id": "patterns-chat",
+      "name": "patterns-chat",
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-chat.json#/components/patterns-chat"
+      }
+    },
+    "patterns-dashboard": {
+      "id": "patterns-dashboard",
+      "name": "patterns-dashboard",
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-dashboard.json#/components/patterns-dashboard"
+      }
+    },
+    "patterns-mail": {
+      "id": "patterns-mail",
+      "name": "patterns-mail",
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-mail.json#/components/patterns-mail"
+      }
+    },
+    "patterns-settings": {
+      "id": "patterns-settings",
+      "name": "patterns-settings",
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-settings.json#/components/patterns-settings"
+      }
+    },
+    "patterns-sign-in": {
+      "id": "patterns-sign-in",
+      "name": "patterns-sign-in",
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-sign-in.json#/components/patterns-sign-in"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}

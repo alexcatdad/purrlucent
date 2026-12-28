@@ -1,0 +1,215 @@
+{
+  "components": {
+    "navigation-toolbar": {
+      "id": "navigation-toolbar",
+      "name": "pl-toolbar",
+      "path": "./src/components/toolbar/toolbar.stories.ts",
+      "stories": {
+        "navigation-toolbar--playground": {
+          "id": "navigation-toolbar--playground",
+          "name": "Playground",
+          "snippet": "render({ disabled: undefined ? [1] : [], scrolled: undefined })",
+          "template": [
+            "render({ disabled: ",
+            {
+              "kind": "code",
+              "arg": "disableAdd",
+              "text": "undefined"
+            },
+            " ? [1] : [], scrolled: ",
+            {
+              "kind": "code",
+              "arg": "scrolled",
+              "text": "undefined"
+            },
+            " })"
+          ],
+          "warning": "Incomplete snippet: `...playground({ disableAdd: false, scrolled: false }, [\"pl-press\"])` could not be resolved statically."
+        },
+        "navigation-toolbar--default": {
+          "id": "navigation-toolbar--default",
+          "name": "Default",
+          "snippet": "render()",
+          "template": [
+            "render()"
+          ]
+        },
+        "navigation-toolbar--disabled-item": {
+          "id": "navigation-toolbar--disabled-item",
+          "name": "Disabled Item",
+          "snippet": "render({ disabled: [1] })",
+          "template": [
+            "render({ disabled: [1] })"
+          ]
+        },
+        "navigation-toolbar--disabled-first-item": {
+          "id": "navigation-toolbar--disabled-first-item",
+          "name": "Disabled First Item",
+          "snippet": "render({ disabled: [0] })",
+          "template": [
+            "render({ disabled: [0] })"
+          ]
+        },
+        "navigation-toolbar--two-prominent": {
+          "id": "navigation-toolbar--two-prominent",
+          "name": "Two Prominent",
+          "snippet": "render({ prominent: [2, 3] })",
+          "template": [
+            "render({ prominent: [2, 3] })"
+          ]
+        },
+        "navigation-toolbar--prominent-first": {
+          "id": "navigation-toolbar--prominent-first",
+          "name": "Prominent First",
+          "snippet": "render({ prominent: [0] })",
+          "template": [
+            "render({ prominent: [0] })"
+          ]
+        },
+        "navigation-toolbar--scrolled": {
+          "id": "navigation-toolbar--scrolled",
+          "name": "Scrolled",
+          "snippet": "render({ scrolled: true })",
+          "template": [
+            "render({ scrolled: true })"
+          ]
+        },
+        "navigation-toolbar--no-label": {
+          "id": "navigation-toolbar--no-label",
+          "name": "No Label",
+          "snippet": "render({ label: \"\" })",
+          "template": [
+            "render({ label: \"\" })"
+          ]
+        },
+        "navigation-toolbar--rtl": {
+          "id": "navigation-toolbar--rtl",
+          "name": "Rtl",
+          "snippet": "render()",
+          "template": [
+            "render()"
+          ]
+        },
+        "navigation-toolbar--solid-dark": {
+          "id": "navigation-toolbar--solid-dark",
+          "name": "Solid Dark",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/toolbar/toolbar.stories.ts: (124:25)\n> 124 | export const SolidDark = matrix({ theme: \"dark\" });\n      |                          ^"
+          }
+        },
+        "navigation-toolbar--solid-dark-rtl": {
+          "id": "navigation-toolbar--solid-dark-rtl",
+          "name": "Solid Dark Rtl",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/toolbar/toolbar.stories.ts: (125:28)\n> 125 | export const SolidDarkRtl = matrix({ theme: \"dark\", dir: \"rtl\" });\n      |                             ^"
+          }
+        },
+        "navigation-toolbar--solid-rtl-disabled": {
+          "id": "navigation-toolbar--solid-rtl-disabled",
+          "name": "Solid Rtl Disabled",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/toolbar/toolbar.stories.ts: (126:32)\n> 126 | export const SolidRtlDisabled = matrix({ dir: \"rtl\" });\n      |                                 ^"
+          }
+        },
+        "navigation-toolbar--glass-light": {
+          "id": "navigation-toolbar--glass-light",
+          "name": "Glass Light",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/toolbar/toolbar.stories.ts: (127:26)\n> 127 | export const GlassLight = matrix({ material: \"glass\", theme: \"light\" });\n      |                           ^"
+          }
+        },
+        "navigation-toolbar--glass-light-rtl": {
+          "id": "navigation-toolbar--glass-light-rtl",
+          "name": "Glass Light Rtl",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/toolbar/toolbar.stories.ts: (128:29)\n> 128 | export const GlassLightRtl = matrix({\n      |                              ^"
+          }
+        },
+        "navigation-toolbar--glass-dark": {
+          "id": "navigation-toolbar--glass-dark",
+          "name": "Glass Dark",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/toolbar/toolbar.stories.ts: (133:25)\n> 133 | export const GlassDark = matrix({ material: \"glass\", theme: \"dark\" });\n      |                          ^"
+          }
+        },
+        "navigation-toolbar--links": {
+          "id": "navigation-toolbar--links",
+          "name": "Links",
+          "snippet": "html`<style>\n  pl-toolbar svg {\n    display: block;\n  }\n</style>\n<pl-toolbar id=\"toolbar\" label=\"Contract\">\n  <pl-button\n    id=\"back\"\n    href=\"#list\"\n    aria-label=\"Back to list\"\n    variant=\"ghost\"\n    icon\n    >${backGlyph}</pl-button\n  >\n  <pl-toolbar-title>Contract 42</pl-toolbar-title>\n  <pl-toolbar-spacer></pl-toolbar-spacer>\n  <pl-button id=\"add\" aria-label=\"Add\" variant=\"ghost\" icon\n    >${icon(plus)}</pl-button\n  >\n  <pl-button id=\"open\" href=\"#contracts\" variant=\"primary\" size=\"xl\"\n    >Open in Contracts</pl-button\n  >\n</pl-toolbar>`",
+          "template": [
+            "html`<style>\n  pl-toolbar svg {\n    display: block;\n  }\n</style>\n<pl-toolbar id=\"toolbar\" label=\"Contract\">\n  <pl-button\n    id=\"back\"\n    href=\"#list\"\n    aria-label=\"Back to list\"\n    variant=\"ghost\"\n    icon\n    >${backGlyph}</pl-button\n  >\n  <pl-toolbar-title>Contract 42</pl-toolbar-title>\n  <pl-toolbar-spacer></pl-toolbar-spacer>\n  <pl-button id=\"add\" aria-label=\"Add\" variant=\"ghost\" icon\n    >${icon(plus)}</pl-button\n  >\n  <pl-button id=\"open\" href=\"#contracts\" variant=\"primary\" size=\"xl\"\n    >Open in Contracts</pl-button\n  >\n</pl-toolbar>`"
+          ],
+          "description": "Link buttons (`href`) take part in the arrow keys like any other item."
+        },
+        "navigation-toolbar--chrome": {
+          "id": "navigation-toolbar--chrome",
+          "name": "Chrome",
+          "snippet": "chrome(\"xl\")",
+          "template": [
+            "chrome(\"xl\")"
+          ],
+          "description": "A title with a subtitle, groups, a separator, a search field and the prominent item."
+        },
+        "navigation-toolbar--compact": {
+          "id": "navigation-toolbar--compact",
+          "name": "Compact",
+          "snippet": "chrome(\"md\")",
+          "template": [
+            "chrome(\"md\")"
+          ],
+          "description": "The compact bar: md controls, the subtitle beside the title."
+        },
+        "navigation-toolbar--spacers": {
+          "id": "navigation-toolbar--spacers",
+          "name": "Spacers",
+          "snippet": "html`<style>\n  pl-toolbar svg {\n    display: block;\n  }\n</style>\n<pl-toolbar id=\"toolbar\" label=\"Window\">\n  <pl-button aria-label=\"Back\" variant=\"ghost\" icon\n    >${backGlyph}</pl-button\n  >\n  <pl-toolbar-spacer></pl-toolbar-spacer>\n  <pl-toolbar-title>Window Title</pl-toolbar-title>\n  <pl-toolbar-spacer></pl-toolbar-spacer>\n  <pl-button aria-label=\"Close\" variant=\"ghost\" icon\n    >${closeGlyph}</pl-button\n  >\n  <pl-button variant=\"primary\" size=\"xl\">Done</pl-button>\n</pl-toolbar>`",
+          "template": [
+            "html`<style>\n  pl-toolbar svg {\n    display: block;\n  }\n</style>\n<pl-toolbar id=\"toolbar\" label=\"Window\">\n  <pl-button aria-label=\"Back\" variant=\"ghost\" icon\n    >${backGlyph}</pl-button\n  >\n  <pl-toolbar-spacer></pl-toolbar-spacer>\n  <pl-toolbar-title>Window Title</pl-toolbar-title>\n  <pl-toolbar-spacer></pl-toolbar-spacer>\n  <pl-button aria-label=\"Close\" variant=\"ghost\" icon\n    >${closeGlyph}</pl-button\n  >\n  <pl-button variant=\"primary\" size=\"xl\">Done</pl-button>\n</pl-toolbar>`"
+          ],
+          "description": "A spacer gives a leading, a center and a trailing area; the Close item and the prominent item share the trailing one."
+        },
+        "navigation-toolbar--long-title": {
+          "id": "navigation-toolbar--long-title",
+          "name": "Long Title",
+          "snippet": "html`<div style=\"inline-size: 20rem\">\n  <pl-toolbar id=\"toolbar\" label=\"Window\">\n    <pl-toolbar-title\n      >A document title much too long to fit beside the other\n      items</pl-toolbar-title\n    >\n    <pl-button variant=\"primary\" size=\"xl\">Done</pl-button>\n  </pl-toolbar>\n</div>`",
+          "template": [
+            "html`<div style=\"inline-size: 20rem\">\n  <pl-toolbar id=\"toolbar\" label=\"Window\">\n    <pl-toolbar-title\n      >A document title much too long to fit beside the other\n      items</pl-toolbar-title\n    >\n    <pl-button variant=\"primary\" size=\"xl\">Done</pl-button>\n  </pl-toolbar>\n</div>`"
+          ],
+          "description": "A title too long for the bar ends in an ellipsis and keeps its full text as its name."
+        },
+        "navigation-toolbar--chrome-glass-dark-rtl": {
+          "id": "navigation-toolbar--chrome-glass-dark-rtl",
+          "name": "Chrome Glass Dark Rtl",
+          "snippet": "chrome(\"xl\")",
+          "template": [
+            "chrome(\"xl\")"
+          ]
+        },
+        "navigation-toolbar--search-field": {
+          "id": "navigation-toolbar--search-field",
+          "name": "Search Field",
+          "snippet": "html`<pl-toolbar id=\"toolbar\" label=\"Find\">\n  <pl-input\n    id=\"search\"\n    type=\"search\"\n    size=\"xl\"\n    label=\"Search\"\n    placeholder=\"Search\"\n    value=\"Search term\"\n  ></pl-input>\n  <pl-toolbar-separator></pl-toolbar-separator>\n  <pl-button size=\"xl\" variant=\"primary\">Done</pl-button>\n</pl-toolbar>`",
+          "template": [
+            "html`<pl-toolbar id=\"toolbar\" label=\"Find\">\n  <pl-input\n    id=\"search\"\n    type=\"search\"\n    size=\"xl\"\n    label=\"Search\"\n    placeholder=\"Search\"\n    value=\"Search term\"\n  ></pl-input>\n  <pl-toolbar-separator></pl-toolbar-separator>\n  <pl-button size=\"xl\" variant=\"primary\">Done</pl-button>\n</pl-toolbar>`"
+          ],
+          "description": "A search field takes the toolbar's capsule material and is one stop."
+        },
+        "navigation-toolbar--glass": {
+          "id": "navigation-toolbar--glass",
+          "name": "Glass",
+          "snippet": "render({ disabled: [1] })",
+          "template": [
+            "render({ disabled: [1] })"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

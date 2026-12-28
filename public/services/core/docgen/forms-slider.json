@@ -1,0 +1,683 @@
+{
+  "components": {
+    "forms-slider": {
+      "id": "forms-slider",
+      "name": "pl-slider",
+      "path": "./src/components/slider/slider.stories.ts",
+      "description": "A slider: one value chosen on a track, following the WAI-ARIA slider\npattern. The host is the slider and its hit region. Name it with `label`.\nIt takes part in forms: it submits `name` with its value, a form reset\nreturns it to its `value` attribute (0 without one), and a disabled\nfieldset disables it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-input-event": {
+          "name": "pl-input",
+          "description": "The value changed while dragging or on a key. `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: number }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: number }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The user committed a changed value, on release or on a key. `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: number }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: number }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After each pl-input, as a native range input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After each pl-change, as a native range input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "track-part": {
+          "name": "track",
+          "description": "The groove.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "fill-part": {
+          "name": "fill",
+          "description": "The part of the groove up to the thumb.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "ticks-part": {
+          "name": "ticks",
+          "description": "The tick marks.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "thumb-part": {
+          "name": "thumb",
+          "description": "The knob.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The starting value. The `value` property holds the current one.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The lowest value. Defaults to 0.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The highest value. Defaults to 100.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            },
+            "category": "attributes"
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "The distance between values. Defaults to 1. `any` allows every value in the range; arrow keys then move by one hundredth of the range and Page keys by one tenth.",
+          "type": {
+            "name": "other",
+            "value": "number | \"any\""
+          },
+          "table": {
+            "type": {
+              "summary": "number | \"any\""
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "attributes"
+          }
+        },
+        "ticks": {
+          "name": "ticks",
+          "description": "How many tick marks to draw, spread along the track.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, no input, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlSliderAttributes = {\n  /** The starting value. The `value` property holds the current one. */\n  value?: number = 0;\n  /** The lowest value. Defaults to 0. */\n  min?: number = 0;\n  /** The highest value. Defaults to 100. */\n  max?: number = 100;\n  /** The distance between values. Defaults to 1. `any` allows every value in the range; arrow keys then move by one hundredth of the range and Page keys by one tenth. */\n  step?: number | \"any\" = 1;\n  /** How many tick marks to draw, spread along the track. */\n  ticks?: number = 0;\n  /** The accessible name. */\n  label?: string = \"\";\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** `md` (default), `lg` or `xl`. */\n  size?: \"md\" | \"lg\" | \"xl\" = \"md\";\n  /** No focus, no input, nothing submitted. */\n  disabled?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlSliderEvents = {\n  name: CustomEvent;\n  /** The value changed while dragging or on a key. `detail.value` holds it. */\n  'pl-input': CustomEvent<{ value: number }>;\n  /** The user committed a changed value, on release or on a key. `detail.value` holds it. */\n  'pl-change': CustomEvent<{ value: number }>;\n  /** After each pl-input, as a native range input fires it. */\n  input: Event;\n  /** After each pl-change, as a native range input fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlSliderMethods = {\n  formResetCallback(): void;\n  formStateRestoreCallback(state: string): void;\n  formDisabledCallback(): void;\n}\n```\n\n## CSS Parts\n\n- track: The groove.\n- fill: The part of the groove up to the thumb.\n- ticks: The tick marks.\n- thumb: The knob.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A slider: one value chosen on a track, following the WAI-ARIA slider\npattern. The host is the slider and its hit region. Name it with `label`.\nIt takes part in forms: it submits `name` with its value, a form reset\nreturns it to its `value` attribute (0 without one), and a disabled\nfieldset disables it.",
+          "name": "PlSlider",
+          "cssParts": [
+            {
+              "description": "The groove.",
+              "name": "track"
+            },
+            {
+              "description": "The part of the groove up to the thumb.",
+              "name": "fill"
+            },
+            {
+              "description": "The tick marks.",
+              "name": "ticks"
+            },
+            {
+              "description": "The knob.",
+              "name": "thumb"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "number | \"any\""
+              },
+              "default": "1",
+              "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "ticks",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "ticks"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#startValue",
+              "privacy": "private",
+              "type": {
+                "text": "number | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "field",
+              "name": "#range",
+              "privacy": "private",
+              "type": {
+                "text": "Range"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#current",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#rtl",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "\"pl-input\" | \"pl-change\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#set",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#setFromPointer",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerUp",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerEnd",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: number }>"
+              },
+              "description": "The value changed while dragging or on a key. `detail.value` holds it.",
+              "name": "pl-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: number }>"
+              },
+              "description": "The user committed a changed value, on release or on a key. `detail.value` holds it.",
+              "name": "pl-change"
+            },
+            {
+              "description": "After each pl-input, as a native range input fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After each pl-change, as a native range input fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The starting value. The `value` property holds the current one.",
+              "name": "value",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest value. Defaults to 0.",
+              "name": "min",
+              "default": "0",
+              "fieldName": "min"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest value. Defaults to 100.",
+              "name": "max",
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "type": {
+                "text": "number | \"any\""
+              },
+              "description": "The distance between values. Defaults to 1. `any` allows every value in the range; arrow keys then move by one hundredth of the range and Page keys by one tenth.",
+              "name": "step",
+              "default": "1",
+              "fieldName": "step"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "How many tick marks to draw, spread along the track.",
+              "name": "ticks",
+              "default": "0",
+              "fieldName": "ticks"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`md` (default), `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No focus, no input, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-slider",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

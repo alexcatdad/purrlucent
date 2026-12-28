@@ -1,0 +1,953 @@
+{
+  "components": {
+    "forms-text-area": {
+      "id": "forms-text-area",
+      "name": "pl-textarea",
+      "path": "./src/components/textarea/textarea.stories.ts",
+      "description": "A multi-line text field. A native textarea inside does the editing, so\ntyping, selection, IME and mobile keyboards behave as usual. The slotted\ntext is a visible label; without it, `label` becomes the textarea's\naccessible name, and without both a native `<label for>` names it. It takes part in forms like a native textarea: it submits\n`name` with its value, a reset returns it to its `value` attribute, a\ndisabled fieldset disables it, and the native validity (`required`,\n`minlength`, `maxlength`) is the element's validity.\n\nThe default width is 60 spacing units (240px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-input-event": {
+          "name": "pl-input",
+          "description": "The value changed through editing. `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The value was committed (blur after an edit). `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After each pl-input, as a native textarea fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After each pl-change, as a native textarea fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "checkValidity-method": {
+          "name": "checkValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "reportValidity-method": {
+          "name": "reportValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "setCustomValidity-method": {
+          "name": "setCustomValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(message: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "field-part": {
+          "name": "field",
+          "description": "The shell around the textarea.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "control-part": {
+          "name": "control",
+          "description": "The native textarea.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "message-part": {
+          "name": "message",
+          "description": "The icon and validation message below the field while it is invalid.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "_labelled": {
+          "name": "_labelled",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "form": {
+          "name": "form",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validity": {
+          "name": "validity",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validationMessage": {
+          "name": "validationMessage",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "willValidate": {
+          "name": "willValidate",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The starting value. The `value` property holds the current one.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name when there is no slotted label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Hint shown while empty.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "The number of visible lines; without it the field is a fixed comfortable height.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "resize": {
+          "name": "resize",
+          "description": "`vertical` (default) or `none`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "vertical",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default), `lg` or `xl`; sets the minimum height and the inline padding.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while the field is empty.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "The value can be selected but not edited.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "minlength": {
+          "name": "minlength",
+          "description": "Shortest valid value.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "maxlength": {
+          "name": "maxlength",
+          "description": "Longest allowed value.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlTextareaAttributes = {\n  /** The starting value. The `value` property holds the current one. */\n  value?: string = \"\";\n  /** The accessible name when there is no slotted label. */\n  label?: string | undefined;\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** Hint shown while empty. */\n  placeholder?: string | undefined;\n  /** The number of visible lines; without it the field is a fixed comfortable height. */\n  rows?: string | undefined;\n  /** `vertical` (default) or `none`. */\n  resize?: \"vertical\" | \"none\" = \"vertical\";\n  /** `md` (default), `lg` or `xl`; sets the minimum height and the inline padding. */\n  size?: \"md\" | \"lg\" | \"xl\" = \"md\";\n  /** The form is invalid while the field is empty. */\n  required?: boolean = false;\n  /** The value can be selected but not edited. */\n  readonly?: boolean = false;\n  /** No focus, nothing submitted. */\n  disabled?: boolean = false;\n  /** Shortest valid value. */\n  minlength?: string | undefined;\n  /** Longest allowed value. */\n  maxlength?: string | undefined;\n}\n```\n\n## Properties\n\n```\nexport type PlTextareaProperties = {\n  _labelled?: boolean = false;\n  readonly form: unknown;\n  readonly labels: unknown;\n  readonly validity: unknown;\n  readonly validationMessage: unknown;\n  readonly willValidate: unknown;\n}\n```\n\n## Events\n\n```\nexport type PlTextareaEvents = {\n  name: CustomEvent;\n  /** The value changed through editing. `detail.value` holds it. */\n  'pl-input': CustomEvent<{ value: string }>;\n  /** The value was committed (blur after an edit). `detail.value` holds it. */\n  'pl-change': CustomEvent<{ value: string }>;\n  /** After each pl-input, as a native textarea fires it. */\n  input: Event;\n  /** After each pl-change, as a native textarea fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlTextareaMethods = {\n  checkValidity(): void;\n  reportValidity(): void;\n  setCustomValidity(message: string): void;\n  formResetCallback(): void;\n  formDisabledCallback(): void;\n  formStateRestoreCallback(state: string): void;\n}\n```\n\n## Slots\n\n- default: The visible label.\n\n## CSS Parts\n\n- label: The visible label.\n- field: The shell around the textarea.\n- control: The native textarea.\n- message: The icon and validation message below the field while it is invalid.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A multi-line text field. A native textarea inside does the editing, so\ntyping, selection, IME and mobile keyboards behave as usual. The slotted\ntext is a visible label; without it, `label` becomes the textarea's\naccessible name, and without both a native `<label for>` names it. It takes part in forms like a native textarea: it submits\n`name` with its value, a reset returns it to its `value` attribute, a\ndisabled fieldset disables it, and the native validity (`required`,\n`minlength`, `maxlength`) is the element's validity.\n\nThe default width is 60 spacing units (240px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+          "name": "PlTextarea",
+          "cssParts": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The shell around the textarea.",
+              "name": "field"
+            },
+            {
+              "description": "The native textarea.",
+              "name": "control"
+            },
+            {
+              "description": "The icon and validation message below the field while it is invalid.",
+              "name": "message"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The visible label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "rows",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "resize",
+              "privacy": "public",
+              "type": {
+                "text": "\"vertical\" | \"none\""
+              },
+              "default": "\"vertical\"",
+              "attribute": "resize",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minlength",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "minlength"
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "maxlength"
+            },
+            {
+              "kind": "field",
+              "name": "_labelled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#touched",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#labelWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#syncLabelled())"
+            },
+            {
+              "kind": "field",
+              "name": "#ariaWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AriaWatch(this, () => this.#sync())"
+            },
+            {
+              "kind": "field",
+              "name": "#control",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity"
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity"
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "\"pl-input\" | \"pl-change\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBlur",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncLabelled",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The value changed through editing. `detail.value` holds it.",
+              "name": "pl-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The value was committed (blur after an edit). `detail.value` holds it.",
+              "name": "pl-change"
+            },
+            {
+              "description": "After each pl-input, as a native textarea fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After each pl-change, as a native textarea fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The starting value. The `value` property holds the current one.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The accessible name when there is no slotted label.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Hint shown while empty.",
+              "name": "placeholder",
+              "fieldName": "placeholder"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The number of visible lines; without it the field is a fixed comfortable height.",
+              "name": "rows",
+              "fieldName": "rows"
+            },
+            {
+              "type": {
+                "text": "\"vertical\" | \"none\""
+              },
+              "description": "`vertical` (default) or `none`.",
+              "name": "resize",
+              "default": "\"vertical\"",
+              "fieldName": "resize"
+            },
+            {
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`md` (default), `lg` or `xl`; sets the minimum height and the inline padding.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The form is invalid while the field is empty.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value can be selected but not edited.",
+              "name": "readonly",
+              "default": "false",
+              "fieldName": "readonly"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No focus, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Shortest valid value.",
+              "name": "minlength",
+              "fieldName": "minlength"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Longest allowed value.",
+              "name": "maxlength",
+              "fieldName": "maxlength"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-textarea",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

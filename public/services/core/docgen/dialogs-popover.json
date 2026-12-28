@@ -1,0 +1,391 @@
+{
+  "components": {
+    "dialogs-popover": {
+      "id": "dialogs-popover",
+      "name": "pl-popover",
+      "path": "./src/components/popover/popover.stories.ts",
+      "description": "A non-modal floating panel anchored to a trigger. The trigger is any\nfocusable control in the `trigger` slot; the element sets `aria-haspopup`\nand `aria-expanded` on it. The panel is a dialog named by `label`: it opens\non a press of the trigger, takes focus to its first focusable content (or to\nitself), and closes on Escape (focus returns to the trigger), on a press\noutside and when focus leaves it. An arrow points at the trigger. The panel\nis as wide as its content, from a minimum that keeps the arrow clear of the\ncorners up to a maximum of `--pl-popover-max-inline-size`, and never wider\nthan the viewport; longer content wraps.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-toggle-event": {
+          "name": "pl-toggle",
+          "description": "The panel opened or closed. `detail.open` says which.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ open: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ open: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "show-method": {
+          "name": "show",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "hide-method": {
+          "name": "hide",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The panel's content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "trigger-slot": {
+          "name": "trigger",
+          "description": "The control that opens the panel.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "panel-part": {
+          "name": "panel",
+          "description": "The floating panel.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "arrow-part": {
+          "name": "arrow",
+          "description": "The arrow pointing at the trigger.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "--pl-popover-max-inline-size": {
+          "name": "--pl-popover-max-inline-size",
+          "description": "The widest the panel grows before its content wraps. Default `calc(var(--pl-spacing) * 45)`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The panel's accessible name. Required.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Where the panel opens: `bottom` (default), `top`, `start` or `end`. It flips when the side has no room.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "top",
+              "bottom",
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"bottom\" | \"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom\""
+            },
+            "category": "attributes"
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "How the panel lines up with the trigger on a `top` or `bottom` placement: `center` (default), `start` or `end` edge. `start` and `end` follow the text direction. It has no effect beside the trigger.",
+          "type": {
+            "name": "other",
+            "value": "Align"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Align"
+            },
+            "defaultValue": {
+              "summary": "\"center\""
+            },
+            "category": "attributes"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "The panel is showing. Opening it closes any other open popover in the same document or shadow root, except one that holds it or sits inside it.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlPopoverAttributes = {\n  /** The panel's accessible name. Required. */\n  label?: string = \"\";\n  /** Where the panel opens: `bottom` (default), `top`, `start` or `end`. It flips when the side has no room. */\n  placement?: \"top\" | \"bottom\" | \"start\" | \"end\" = \"bottom\";\n  /** How the panel lines up with the trigger on a `top` or `bottom` placement: `center` (default), `start` or `end` edge. `start` and `end` follow the text direction. It has no effect beside the trigger. */\n  align?: Align = \"center\";\n  /** The panel is showing. Opening it closes any other open popover in the same document or shadow root, except one that holds it or sits inside it. */\n  open?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlPopoverEvents = {\n  /** The panel opened or closed. `detail.open` says which. */\n  'pl-toggle': CustomEvent<{ open: boolean }>;\n}\n```\n\n## Methods\n\n```\nexport type PlPopoverMethods = {\n  show(): void;\n  hide(): void;\n}\n```\n\n## Slots\n\n- default: The panel's content.\n- trigger: The control that opens the panel.\n\n## CSS Custom Properties\n\n- --pl-popover-max-inline-size: The widest the panel grows before its content wraps. Default `calc(var(--pl-spacing) * 45)`.\n\n## CSS Parts\n\n- panel: The floating panel.\n- arrow: The arrow pointing at the trigger.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A non-modal floating panel anchored to a trigger. The trigger is any\nfocusable control in the `trigger` slot; the element sets `aria-haspopup`\nand `aria-expanded` on it. The panel is a dialog named by `label`: it opens\non a press of the trigger, takes focus to its first focusable content (or to\nitself), and closes on Escape (focus returns to the trigger), on a press\noutside and when focus leaves it. An arrow points at the trigger. The panel\nis as wide as its content, from a minimum that keeps the arrow clear of the\ncorners up to a maximum of `--pl-popover-max-inline-size`, and never wider\nthan the viewport; longer content wraps.",
+          "name": "PlPopover",
+          "cssProperties": [
+            {
+              "description": "The widest the panel grows before its content wraps. Default `calc(var(--pl-spacing) * 45)`.",
+              "name": "--pl-popover-max-inline-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The floating panel.",
+              "name": "panel"
+            },
+            {
+              "description": "The arrow pointing at the trigger.",
+              "name": "arrow"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The panel's content.",
+              "name": ""
+            },
+            {
+              "description": "The control that opens the panel.",
+              "name": "trigger"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"start\" | \"end\""
+              },
+              "default": "\"bottom\"",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "Align"
+              },
+              "default": "\"center\"",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#anchored",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AnchoredController(this, { anchor: () => this.#trigger ?? this, panel: () => this.shadowRoot!.querySelector(\"[part=panel]\")!, placement: () => withAlign(this.placement, this.align), onPlace: (side) => this.#aim(side), })"
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show"
+            },
+            {
+              "kind": "method",
+              "name": "hide"
+            },
+            {
+              "kind": "method",
+              "name": "#close",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "refocus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#closeOthers",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusout",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#aim",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "Side"
+                  }
+                }
+              ],
+              "description": "Points the arrow at the middle of the trigger, measured from the panel's own edge."
+            },
+            {
+              "kind": "method",
+              "name": "#syncTrigger",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#focusInside",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "The panel opened or closed. `detail.open` says which."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The panel's accessible name. Required.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"start\" | \"end\""
+              },
+              "description": "Where the panel opens: `bottom` (default), `top`, `start` or `end`. It flips when the side has no room.",
+              "name": "placement",
+              "default": "\"bottom\"",
+              "fieldName": "placement"
+            },
+            {
+              "type": {
+                "text": "Align"
+              },
+              "description": "How the panel lines up with the trigger on a `top` or `bottom` placement: `center` (default), `start` or `end` edge. `start` and `end` follow the text direction. It has no effect beside the trigger.",
+              "name": "align",
+              "default": "\"center\"",
+              "fieldName": "align"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The panel is showing. Opening it closes any other open popover in the same document or shadow root, except one that holds it or sits inside it.",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-popover",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

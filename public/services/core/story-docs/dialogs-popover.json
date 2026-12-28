@@ -1,0 +1,124 @@
+{
+  "components": {
+    "dialogs-popover": {
+      "id": "dialogs-popover",
+      "name": "pl-popover",
+      "path": "./src/components/popover/popover.stories.ts",
+      "stories": {
+        "dialogs-popover--playground": {
+          "id": "dialogs-popover--playground",
+          "name": "Playground",
+          "snippet": "stage(popover({ placement: undefined, align: undefined }))",
+          "template": [
+            "stage(popover({ placement: ",
+            {
+              "kind": "code",
+              "arg": "placement",
+              "text": "undefined"
+            },
+            ", align: ",
+            {
+              "kind": "code",
+              "arg": "align",
+              "text": "undefined"
+            },
+            " }))"
+          ],
+          "warning": "Incomplete snippet: `...playground( { placement: [\"bottom\", \"top\", \"start\", \"end\"], align: [\"center\", \"start\", \"end\"], }, [\"pl-toggle\"], )` could not be resolved statically."
+        },
+        "dialogs-popover--default": {
+          "id": "dialogs-popover--default",
+          "name": "Default",
+          "snippet": "stage(popover({}))",
+          "template": [
+            "stage(popover({}))"
+          ]
+        },
+        "dialogs-popover--open": {
+          "id": "dialogs-popover--open",
+          "name": "Open",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/popover/popover.stories.ts: (86:20)\n> 86 | export const Open = opened(\"bottom\");\n     |                     ^"
+          }
+        },
+        "dialogs-popover--open-top": {
+          "id": "dialogs-popover--open-top",
+          "name": "Open Top",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/popover/popover.stories.ts: (89:23)\n> 89 | export const OpenTop = opened(\"top\");\n     |                        ^"
+          }
+        },
+        "dialogs-popover--open-start": {
+          "id": "dialogs-popover--open-start",
+          "name": "Open Start",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/popover/popover.stories.ts: (92:25)\n> 92 | export const OpenStart = opened(\"start\");\n     |                          ^"
+          }
+        },
+        "dialogs-popover--open-end": {
+          "id": "dialogs-popover--open-end",
+          "name": "Open End",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/components/popover/popover.stories.ts: (95:23)\n> 95 | export const OpenEnd = opened(\"end\");\n     |                        ^"
+          }
+        },
+        "dialogs-popover--align-start": {
+          "id": "dialogs-popover--align-start",
+          "name": "Align Start",
+          "snippet": "stage(popover({ align: \"start\", open: true }))",
+          "template": [
+            "stage(popover({ align: \"start\", open: true }))"
+          ],
+          "description": "The panel lines up with the start edge of a wide trigger instead of its middle."
+        },
+        "dialogs-popover--align-end": {
+          "id": "dialogs-popover--align-end",
+          "name": "Align End",
+          "snippet": "stage(popover({ align: \"end\", open: true }))",
+          "template": [
+            "stage(popover({ align: \"end\", open: true }))"
+          ],
+          "description": "The panel lines up with the end edge of a wide trigger."
+        },
+        "dialogs-popover--align-start-rtl": {
+          "id": "dialogs-popover--align-start-rtl",
+          "name": "Align Start Rtl",
+          "snippet": "stage(popover({ align: \"start\", open: true }))",
+          "template": [
+            "stage(popover({ align: \"start\", open: true }))"
+          ]
+        },
+        "dialogs-popover--placements": {
+          "id": "dialogs-popover--placements",
+          "name": "Placements",
+          "snippet": "stage(\n  html`<div\n    style=\"display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--pl-spacing) * 60) calc(var(--pl-spacing) * 70);justify-content:center\"\n  >\n    ${([\"top\", \"bottom\", \"start\", \"end\"] as const).map((placement) =>\n      popover({\n        id: placement,\n        placement,\n        open: true,\n        label: `Sharing, ${placement}`,\n      }),\n    )}\n  </div>`,\n)",
+          "template": [
+            "stage(\n  html`<div\n    style=\"display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--pl-spacing) * 60) calc(var(--pl-spacing) * 70);justify-content:center\"\n  >\n    ${([\"top\", \"bottom\", \"start\", \"end\"] as const).map((placement) =>\n      popover({\n        id: placement,\n        placement,\n        open: true,\n        label: `Sharing, ${placement}`,\n      }),\n    )}\n  </div>`,\n)"
+          ],
+          "description": "One popover per side, all open. Opening one later closes the others."
+        },
+        "dialogs-popover--rtl": {
+          "id": "dialogs-popover--rtl",
+          "name": "Rtl",
+          "snippet": "stage(popover({ placement: \"start\", open: true }))",
+          "template": [
+            "stage(popover({ placement: \"start\", open: true }))"
+          ]
+        },
+        "dialogs-popover--glass": {
+          "id": "dialogs-popover--glass",
+          "name": "Glass",
+          "snippet": "stage(popover({ open: true }))",
+          "template": [
+            "stage(popover({ open: true }))"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

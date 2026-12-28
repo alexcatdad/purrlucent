@@ -1,0 +1,109 @@
+{
+  "components": {
+    "containers-separator": {
+      "id": "containers-separator",
+      "name": "pl-separator",
+      "path": "./src/components/separator/separator.stories.ts",
+      "description": "A hairline rule between groups of content. By default it is decoration and\nassistive technology skips it (`role=\"none\"`). Set `semantic` when it divides\ncontent that a screen reader user should know is divided; it then has\n`role=\"separator\"` and `aria-orientation`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "`horizontal` (default) or `vertical`. A vertical rule fills the height of a flex or grid row.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            },
+            "category": "attributes"
+          }
+        },
+        "semantic": {
+          "name": "semantic",
+          "description": "Expose it as a separator instead of hiding it from assistive technology.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlSeparatorAttributes = {\n  /** `horizontal` (default) or `vertical`. A vertical rule fills the height of a flex or grid row. */\n  orientation?: \"horizontal\" | \"vertical\" = \"horizontal\";\n  /** Expose it as a separator instead of hiding it from assistive technology. */\n  semantic?: boolean = false;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A hairline rule between groups of content. By default it is decoration and\nassistive technology skips it (`role=\"none\"`). Set `semantic` when it divides\ncontent that a screen reader user should know is divided; it then has\n`role=\"separator\"` and `aria-orientation`.",
+          "name": "PlSeparator",
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "default": "\"horizontal\"",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "semantic",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "semantic",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "`horizontal` (default) or `vertical`. A vertical rule fills the height of a flex or grid row.",
+              "name": "orientation",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Expose it as a separator instead of hiding it from assistive technology.",
+              "name": "semantic",
+              "default": "false",
+              "fieldName": "semantic"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-separator",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

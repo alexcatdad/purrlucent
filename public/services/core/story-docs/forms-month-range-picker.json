@@ -1,0 +1,138 @@
+{
+  "components": {
+    "forms-month-range-picker": {
+      "id": "forms-month-range-picker",
+      "name": "pl-month-range-picker",
+      "path": "./src/components/month-range-picker/month-range-picker.stories.ts",
+      "stories": {
+        "forms-month-range-picker--playground": {
+          "id": "forms-month-range-picker--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-month-range-picker\n  label=${undefined}\n  value=\"2026-02/2026-05\"\n  ?inline=${undefined}\n  ?clearable=${undefined}\n></pl-month-range-picker>`",
+          "template": [
+            "html`<pl-month-range-picker\n  label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}\n  value=\"2026-02/2026-05\"\n  ?inline=${",
+            {
+              "kind": "code",
+              "arg": "inline",
+              "text": "undefined"
+            },
+            "}\n  ?clearable=${",
+            {
+              "kind": "code",
+              "arg": "clearable",
+              "text": "undefined"
+            },
+            "}\n></pl-month-range-picker>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Period\", inline: false, clearable: true }, [ \"pl-change\", ])` could not be resolved statically."
+        },
+        "forms-month-range-picker--default": {
+          "id": "forms-month-range-picker--default",
+          "name": "Default",
+          "snippet": "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    label=\"Period\"\n    value=\"2026-02/2026-05\"\n  ></pl-month-range-picker>`,\n)",
+          "template": [
+            "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    label=\"Period\"\n    value=\"2026-02/2026-05\"\n  ></pl-month-range-picker>`,\n)"
+          ],
+          "description": "A button that shows the range and opens the months in a popover."
+        },
+        "forms-month-range-picker--with-select": {
+          "id": "forms-month-range-picker--with-select",
+          "name": "With Select",
+          "snippet": "row(\n  html`<pl-select id=\"select\" placeholder=\"Choose a variety\">\n      <span slot=\"label\">Variety</span>\n      <pl-option>McIntosh</pl-option>\n      <pl-option>Fuji</pl-option>\n    </pl-select>\n    <pl-month-range-picker id=\"picker\" value=\"2026-02/2026-05\">\n      <span slot=\"label\">Period</span>\n    </pl-month-range-picker>`,\n)",
+          "template": [
+            "row(\n  html`<pl-select id=\"select\" placeholder=\"Choose a variety\">\n      <span slot=\"label\">Variety</span>\n      <pl-option>McIntosh</pl-option>\n      <pl-option>Fuji</pl-option>\n    </pl-select>\n    <pl-month-range-picker id=\"picker\" value=\"2026-02/2026-05\">\n      <span slot=\"label\">Period</span>\n    </pl-month-range-picker>`,\n)"
+          ],
+          "description": "The field takes the select's height and label, so the two line up in one row."
+        },
+        "forms-month-range-picker--placeholder": {
+          "id": "forms-month-range-picker--placeholder",
+          "name": "Placeholder",
+          "snippet": "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    label=\"Period\"\n    placeholder=\"Choose a period\"\n  ></pl-month-range-picker>`,\n)",
+          "template": [
+            "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    label=\"Period\"\n    placeholder=\"Choose a period\"\n  ></pl-month-range-picker>`,\n)"
+          ],
+          "description": "Without a value the field shows its placeholder."
+        },
+        "forms-month-range-picker--cross-year": {
+          "id": "forms-month-range-picker--cross-year",
+          "name": "Cross Year",
+          "snippet": "row(\n  html`<pl-month-range-picker\n      id=\"picker\"\n      label=\"Period\"\n      value=\"2025-11/2026-02\"\n    ></pl-month-range-picker>\n    <pl-month-range-picker\n      id=\"inline\"\n      inline\n      label=\"Period\"\n      value=\"2025-11/2026-02\"\n    ></pl-month-range-picker>`,\n)",
+          "template": [
+            "row(\n  html`<pl-month-range-picker\n      id=\"picker\"\n      label=\"Period\"\n      value=\"2025-11/2026-02\"\n    ></pl-month-range-picker>\n    <pl-month-range-picker\n      id=\"inline\"\n      inline\n      label=\"Period\"\n      value=\"2025-11/2026-02\"\n    ></pl-month-range-picker>`,\n)"
+          ],
+          "description": "A range across two years shows both years in the field, and its band on each year's page."
+        },
+        "forms-month-range-picker--single-month": {
+          "id": "forms-month-range-picker--single-month",
+          "name": "Single Month",
+          "snippet": "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    inline\n    label=\"Period\"\n    value=\"2026-03/2026-03\"\n  ></pl-month-range-picker>`,\n)",
+          "template": [
+            "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    inline\n    label=\"Period\"\n    value=\"2026-03/2026-03\"\n  ></pl-month-range-picker>`,\n)"
+          ],
+          "description": "A range of one month is a single rounded cap."
+        },
+        "forms-month-range-picker--empty": {
+          "id": "forms-month-range-picker--empty",
+          "name": "Empty",
+          "snippet": "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    inline\n    clearable\n    label=\"Period\"\n  ></pl-month-range-picker>`,\n)",
+          "template": [
+            "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    inline\n    clearable\n    label=\"Period\"\n  ></pl-month-range-picker>`,\n)"
+          ],
+          "description": "Without a value, the Clear button is disabled and this month has a dot."
+        },
+        "forms-month-range-picker--presets": {
+          "id": "forms-month-range-picker--presets",
+          "name": "Presets",
+          "snippet": "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    label=\"Period\"\n    .presets=${[\n      { label: \"First quarter\", start: \"2026-01\", end: \"2026-03\" },\n      { label: \"Second quarter\", start: \"2026-04\", end: \"2026-06\" },\n      { label: \"Year to date\", start: \"2026-01\", end: \"2026-11\" },\n    ]}\n  ></pl-month-range-picker>`,\n)",
+          "template": [
+            "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    label=\"Period\"\n    .presets=${[\n      { label: \"First quarter\", start: \"2026-01\", end: \"2026-03\" },\n      { label: \"Second quarter\", start: \"2026-04\", end: \"2026-06\" },\n      { label: \"Year to date\", start: \"2026-01\", end: \"2026-11\" },\n    ]}\n  ></pl-month-range-picker>`,\n)"
+          ],
+          "description": "Presets choose a ready-made range and close the popover."
+        },
+        "forms-month-range-picker--inline": {
+          "id": "forms-month-range-picker--inline",
+          "name": "Inline",
+          "snippet": "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    inline\n    clearable\n    label=\"Period\"\n    value=\"2026-02/2026-05\"\n  ></pl-month-range-picker>`,\n)",
+          "template": [
+            "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    inline\n    clearable\n    label=\"Period\"\n    value=\"2026-02/2026-05\"\n  ></pl-month-range-picker>`,\n)"
+          ],
+          "description": "The months in place, with a Clear button."
+        },
+        "forms-month-range-picker--with-range": {
+          "id": "forms-month-range-picker--with-range",
+          "name": "With Range",
+          "snippet": "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    inline\n    label=\"Period\"\n    min=\"2025-10\"\n    max=\"2026-03\"\n    value=\"2026-01/2026-01\"\n  ></pl-month-range-picker>`,\n)",
+          "template": [
+            "row(\n  html`<pl-month-range-picker\n    id=\"picker\"\n    inline\n    label=\"Period\"\n    min=\"2025-10\"\n    max=\"2026-03\"\n    value=\"2026-01/2026-01\"\n  ></pl-month-range-picker>`,\n)"
+          ],
+          "description": "Months outside min and max cannot be chosen, and the year buttons stop at the range."
+        },
+        "forms-month-range-picker--locales": {
+          "id": "forms-month-range-picker--locales",
+          "name": "Locales",
+          "snippet": "row(\n  [\"en-US\", \"sv\", \"de\", \"ar\"].map(\n    (locale) =>\n      html`<pl-month-range-picker\n        inline\n        locale=${locale}\n        dir=${locale === \"ar\" ? \"rtl\" : \"ltr\"}\n        label=\"Period\"\n        value=\"2026-02/2026-05\"\n      ></pl-month-range-picker>`,\n  ),\n)",
+          "template": [
+            "row(\n  [\"en-US\", \"sv\", \"de\", \"ar\"].map(\n    (locale) =>\n      html`<pl-month-range-picker\n        inline\n        locale=${locale}\n        dir=${locale === \"ar\" ? \"rtl\" : \"ltr\"}\n        label=\"Period\"\n        value=\"2026-02/2026-05\"\n      ></pl-month-range-picker>`,\n  ),\n)"
+          ],
+          "description": "Month names and the range text follow the locale."
+        },
+        "forms-month-range-picker--in-a-form": {
+          "id": "forms-month-range-picker--in-a-form",
+          "name": "In A Form",
+          "snippet": "row(\n  html`<form id=\"form\">\n    <pl-month-range-picker\n      name=\"period\"\n      label=\"Period\"\n      value=\"2026-02/2026-05\"\n    ></pl-month-range-picker>\n    <button type=\"reset\">Reset</button>\n  </form>`,\n)",
+          "template": [
+            "row(\n  html`<form id=\"form\">\n    <pl-month-range-picker\n      name=\"period\"\n      label=\"Period\"\n      value=\"2026-02/2026-05\"\n    ></pl-month-range-picker>\n    <button type=\"reset\">Reset</button>\n  </form>`,\n)"
+          ],
+          "description": "It submits `name` with `yyyy-mm/yyyy-mm` and a reset returns it to its `value` attribute."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,686 @@
+{
+  "components": {
+    "data-chart": {
+      "id": "data-chart",
+      "name": "pl-chart",
+      "path": "./src/components/chart/chart.stories.ts",
+      "description": "A chart that is named, themed and keyboard-operable by default, drawn by\nTanStack Charts (an optional peer dependency: install `@tanstack/charts`).\nIt is not part of `import \"purrlucent\"`; import `purrlucent/chart`.\n\nFor the common cases give it a `type`, `data` and the keys to read:\n`<pl-chart label=\"Visits by month\" type=\"line\" x=\"month\" y=\"visits\">` with\n`chart.data = [...]`. For anything else pass a TanStack `definition`; it is\ndrawn with the same palette, fonts and tooltip. Either way a native table of\nthe same values is in the page for assistive technology; `show-table` shows\nit. The tooltip and the arrow keys (the chart is one tab stop) are on by\ndefault. Series colors come from `--pl-chart-1` to `--pl-chart-6`, which you\ncan set on the element.\n\n`label` is required: it is the chart's accessible name. Say what is measured,\nfor whom, over which period and in which unit.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-select-event": {
+          "name": "pl-select",
+          "description": "A point was activated with a click, Enter or Space. `detail.datum` is the row it came from.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ x: string | number | Date | null, y: number | null, series: string | null, datum: unknown }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ x: string | number | Date | null, y: number | null, series: string | null, datum: unknown }>"
+            },
+            "category": "events"
+          }
+        },
+        "legend-part": {
+          "name": "legend",
+          "description": "The list of series.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "swatch-part": {
+          "name": "swatch",
+          "description": "A series' color chip in the legend.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "data-part": {
+          "name": "data",
+          "description": "The wrapper of the table of values.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "--pl-chart-1": {
+          "name": "--pl-chart-1",
+          "description": "The first series color. Up to `--pl-chart-6`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "The rows to draw. Assign a new array to redraw.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChartRow"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ChartRow[]"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "xLabel": {
+          "name": "xLabel",
+          "description": "The name of the categories: an axis title and the table's first column heading.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "yLabel": {
+          "name": "yLabel",
+          "description": "The name and unit of the values: an axis title and the heading of a single series.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "aspectRatio": {
+          "name": "aspectRatio",
+          "description": "Width over height. Defaults to 16/9, and 1 for a donut.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "showTable": {
+          "name": "showTable",
+          "description": "Shows the table of values under the chart. It is always in the page for assistive technology.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "definition": {
+          "name": "definition",
+          "description": "A TanStack chart definition, for charts the simple form cannot describe.",
+          "type": {
+            "name": "other",
+            "value": "ChartDefinition"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ChartDefinition"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Formats a value for the ticks, the tooltip and the table. Defaults to the locale's number format.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name. Required; without it the chart warns in the console.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Context a reader needs that is not already nearby, such as how gaps are drawn. It becomes the chart's accessible description.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "`bar`, `line`, `area` or `donut`. Not needed when `definition` is set.",
+          "type": {
+            "name": "other",
+            "value": "ChartType"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "ChartType | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "x": {
+          "name": "x",
+          "description": "The key of the category in each row.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "y": {
+          "name": "y",
+          "description": "The key of the value in each row. A comma-separated list (`desktop,mobile`) draws one series per key, for rows that hold several values.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "series": {
+          "name": "series",
+          "description": "The key that names the series, for rows with one value each.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "x-label": {
+          "name": "x-label",
+          "description": "The name of the categories: an axis title and the table's first column heading.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "y-label": {
+          "name": "y-label",
+          "description": "The name and unit of the values: an axis title and the heading of a single series.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "aspect-ratio": {
+          "name": "aspect-ratio",
+          "description": "Width over height. Defaults to 16/9, and 1 for a donut.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "legend": {
+          "name": "legend",
+          "description": "Lists the series, or a donut's slices, with their colors under the chart.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "show-table": {
+          "name": "show-table",
+          "description": "Shows the table of values under the chart. It is always in the page for assistive technology.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlChartAttributes = {\n  /** The accessible name. Required; without it the chart warns in the console. */\n  label?: string | undefined;\n  /** Context a reader needs that is not already nearby, such as how gaps are drawn. It becomes the chart's accessible description. */\n  description?: string | undefined;\n  /** `bar`, `line`, `area` or `donut`. Not needed when `definition` is set. */\n  type?: ChartType | undefined;\n  /** The key of the category in each row. */\n  x?: string | undefined;\n  /** The key of the value in each row. A comma-separated list (`desktop,mobile`) draws one series per key, for rows that hold several values. */\n  y?: string | undefined;\n  /** The key that names the series, for rows with one value each. */\n  series?: string | undefined;\n  /** The name of the categories: an axis title and the table's first column heading. */\n  'x-label'?: string | undefined; // property: xLabel\n  /** The name and unit of the values: an axis title and the heading of a single series. */\n  'y-label'?: string | undefined; // property: yLabel\n  /** Width over height. Defaults to 16/9, and 1 for a donut. */\n  'aspect-ratio'?: number | undefined; // property: aspectRatio\n  /** Lists the series, or a donut's slices, with their colors under the chart. */\n  legend?: boolean = false;\n  /** Shows the table of values under the chart. It is always in the page for assistive technology. */\n  'show-table'?: boolean = false; // property: showTable\n}\n```\n\n## Properties\n\n```\nexport type PlChartProperties = {\n  /** The rows to draw. Assign a new array to redraw. */\n  data?: ChartRow[];\n  /** A TanStack chart definition, for charts the simple form cannot describe. */\n  definition?: ChartDefinition;\n  /** Formats a value for the ticks, the tooltip and the table. Defaults to the locale's number format. */\n  format?: (value: number) => string;\n}\n```\n\n## Events\n\n```\nexport type PlChartEvents = {\n  /** A point was activated with a click, Enter or Space. `detail.datum` is the row it came from. */\n  'pl-select': CustomEvent<{ x: string | number | Date | null, y: number | null, series: string | null, datum: unknown }>;\n}\n```\n\n## CSS Custom Properties\n\n- --pl-chart-1: The first series color. Up to `--pl-chart-6`.\n\n## CSS Parts\n\n- legend: The list of series.\n- swatch: A series' color chip in the legend.\n- data: The wrapper of the table of values.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A chart that is named, themed and keyboard-operable by default, drawn by\nTanStack Charts (an optional peer dependency: install `@tanstack/charts`).\nIt is not part of `import \"purrlucent\"`; import `purrlucent/chart`.\n\nFor the common cases give it a `type`, `data` and the keys to read:\n`<pl-chart label=\"Visits by month\" type=\"line\" x=\"month\" y=\"visits\">` with\n`chart.data = [...]`. For anything else pass a TanStack `definition`; it is\ndrawn with the same palette, fonts and tooltip. Either way a native table of\nthe same values is in the page for assistive technology; `show-table` shows\nit. The tooltip and the arrow keys (the chart is one tab stop) are on by\ndefault. Series colors come from `--pl-chart-1` to `--pl-chart-6`, which you\ncan set on the element.\n\n`label` is required: it is the chart's accessible name. Say what is measured,\nfor whom, over which period and in which unit.",
+          "name": "PlChart",
+          "cssProperties": [
+            {
+              "description": "The first series color. Up to `--pl-chart-6`.",
+              "name": "--pl-chart-1"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list of series.",
+              "name": "legend"
+            },
+            {
+              "description": "A series' color chip in the legend.",
+              "name": "swatch"
+            },
+            {
+              "description": "The wrapper of the table of values.",
+              "name": "data"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "ChartType | undefined"
+              },
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "data",
+              "privacy": "public",
+              "type": {
+                "text": "ChartRow[]"
+              },
+              "description": "The rows to draw. Assign a new array to redraw."
+            },
+            {
+              "kind": "field",
+              "name": "x",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "x"
+            },
+            {
+              "kind": "field",
+              "name": "y",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "y"
+            },
+            {
+              "kind": "field",
+              "name": "series",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "series"
+            },
+            {
+              "kind": "field",
+              "name": "xLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "x-label"
+            },
+            {
+              "kind": "field",
+              "name": "yLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "y-label"
+            },
+            {
+              "kind": "field",
+              "name": "aspectRatio",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "attribute": "aspect-ratio"
+            },
+            {
+              "kind": "field",
+              "name": "legend",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "legend",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showTable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "show-table",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "definition",
+              "privacy": "public",
+              "type": {
+                "text": "ChartDefinition"
+              },
+              "description": "A TanStack chart definition, for charts the simple form cannot describe."
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "(value: number) => string"
+              },
+              "description": "Formats a value for the ticks, the tooltip and the table. Defaults to the locale's number format."
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "ChartProps | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#table",
+              "privacy": "private",
+              "type": {
+                "text": "TableModel | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#names",
+              "privacy": "private",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#spec",
+              "privacy": "private",
+              "type": {
+                "text": "ChartSpec | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#role",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#warned",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "#specOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ChartSpec | undefined"
+                }
+              },
+              "description": "The rows and keys, when they are all there. Without a type they still make the table and the legend."
+            },
+            {
+              "kind": "method",
+              "name": "#build",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "point",
+                  "type": {
+                    "text": "ChartPoint | null"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-select",
+              "type": {
+                "text": "CustomEvent<{ x: string | number | Date | null, y: number | null, series: string | null, datum: unknown }>"
+              },
+              "description": "A point was activated with a click, Enter or Space. `detail.datum` is the row it came from."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The accessible name. Required; without it the chart warns in the console.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Context a reader needs that is not already nearby, such as how gaps are drawn. It becomes the chart's accessible description.",
+              "name": "description",
+              "fieldName": "description"
+            },
+            {
+              "type": {
+                "text": "ChartType | undefined"
+              },
+              "description": "`bar`, `line`, `area` or `donut`. Not needed when `definition` is set.",
+              "name": "type",
+              "fieldName": "type"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The key of the category in each row.",
+              "name": "x",
+              "fieldName": "x"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The key of the value in each row. A comma-separated list (`desktop,mobile`) draws one series per key, for rows that hold several values.",
+              "name": "y",
+              "fieldName": "y"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The key that names the series, for rows with one value each.",
+              "name": "series",
+              "fieldName": "series"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The name of the categories: an axis title and the table's first column heading.",
+              "name": "x-label",
+              "fieldName": "xLabel"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The name and unit of the values: an axis title and the heading of a single series.",
+              "name": "y-label",
+              "fieldName": "yLabel"
+            },
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Width over height. Defaults to 16/9, and 1 for a donut.",
+              "name": "aspect-ratio",
+              "fieldName": "aspectRatio"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lists the series, or a donut's slices, with their colors under the chart.",
+              "name": "legend",
+              "default": "false",
+              "fieldName": "legend"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the table of values under the chart. It is always in the page for assistive technology.",
+              "name": "show-table",
+              "default": "false",
+              "fieldName": "showTable"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-chart",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

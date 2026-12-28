@@ -1,0 +1,90 @@
+{
+  "components": {
+    "cards-lists-item": {
+      "id": "cards-lists-item",
+      "name": "pl-item",
+      "path": "./src/components/item/item.stories.ts",
+      "stories": {
+        "cards-lists-item--playground": {
+          "id": "cards-lists-item--playground",
+          "name": "Playground",
+          "snippet": "list(\n  html`<pl-item\n    >${doc}<strong slot=\"title\">${undefined}</strong\n    ><span slot=\"description\">${undefined}</span></pl-item\n  >`,\n)",
+          "template": [
+            "list(\n  html`<pl-item\n    >${doc}<strong slot=\"title\">${",
+            {
+              "kind": "code",
+              "arg": "heading",
+              "text": "undefined"
+            },
+            "}</strong\n    ><span slot=\"description\">${",
+            {
+              "kind": "code",
+              "arg": "description",
+              "text": "undefined"
+            },
+            "}</span></pl-item\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ heading: \"Quarterly report\", description: \"Edited yesterday\", })` could not be resolved statically."
+        },
+        "cards-lists-item--default": {
+          "id": "cards-lists-item--default",
+          "name": "Default",
+          "snippet": "list(\n  html`<pl-item pl-texture=${previewTexture()}>\n    ${doc}\n    <strong slot=\"title\">Quarterly report</strong>\n    <span slot=\"description\">Edited yesterday</span>\n    <pl-button slot=\"actions\">Share</pl-button>\n  </pl-item>`,\n)",
+          "template": [
+            "list(\n  html`<pl-item pl-texture=${previewTexture()}>\n    ${doc}\n    <strong slot=\"title\">Quarterly report</strong>\n    <span slot=\"description\">Edited yesterday</span>\n    <pl-button slot=\"actions\">Share</pl-button>\n  </pl-item>`,\n)"
+          ]
+        },
+        "cards-lists-item--link": {
+          "id": "cards-lists-item--link",
+          "name": "Link",
+          "snippet": "list(\n  html`<pl-item pl-texture=${previewTexture()} href=\"#report\">\n    ${doc}\n    <strong slot=\"title\">Quarterly report</strong>\n    <span slot=\"description\">Edited yesterday</span>\n    <pl-button slot=\"actions\">Share</pl-button>\n  </pl-item>`,\n)",
+          "template": [
+            "list(\n  html`<pl-item pl-texture=${previewTexture()} href=\"#report\">\n    ${doc}\n    <strong slot=\"title\">Quarterly report</strong>\n    <span slot=\"description\">Edited yesterday</span>\n    <pl-button slot=\"actions\">Share</pl-button>\n  </pl-item>`,\n)"
+          ],
+          "description": "The whole row is one link; the button stays separate."
+        },
+        "cards-lists-item--title-only": {
+          "id": "cards-lists-item--title-only",
+          "name": "Title Only",
+          "snippet": "list(html`<pl-item><span slot=\"title\">Settings</span></pl-item>`)",
+          "template": [
+            "list(html`<pl-item><span slot=\"title\">Settings</span></pl-item>`)"
+          ]
+        },
+        "cards-lists-item--list": {
+          "id": "cards-lists-item--list",
+          "name": "List",
+          "snippet": "list(\n  html`<div role=\"list\">\n    ${[\"Budget\", \"Roadmap\", \"Notes\"].map(\n      (name) =>\n        html`<pl-item role=\"listitem\" href=\"#${name}\">\n          <span slot=\"title\">${name}</span>\n          <span slot=\"description\">Last opened today</span>\n        </pl-item>`,\n    )}\n  </div>`,\n)",
+          "template": [
+            "list(\n  html`<div role=\"list\">\n    ${[\"Budget\", \"Roadmap\", \"Notes\"].map(\n      (name) =>\n        html`<pl-item role=\"listitem\" href=\"#${name}\">\n          <span slot=\"title\">${name}</span>\n          <span slot=\"description\">Last opened today</span>\n        </pl-item>`,\n    )}\n  </div>`,\n)"
+          ]
+        },
+        "cards-lists-item--long-text": {
+          "id": "cards-lists-item--long-text",
+          "name": "Long Text",
+          "snippet": "list(\n  html`<pl-item pl-texture=${previewTexture()} href=\"#long\">\n    ${doc}\n    <span slot=\"title\"\n      >A title that is long enough that it has to wrap onto a second\n      line</span\n    >\n    <span slot=\"description\"\n      >A description that is also long enough to wrap, with a veryveryvery\n      longwordthatmustbreak inside it</span\n    >\n    <pl-button slot=\"actions\">Share</pl-button>\n  </pl-item>`,\n)",
+          "template": [
+            "list(\n  html`<pl-item pl-texture=${previewTexture()} href=\"#long\">\n    ${doc}\n    <span slot=\"title\"\n      >A title that is long enough that it has to wrap onto a second\n      line</span\n    >\n    <span slot=\"description\"\n      >A description that is also long enough to wrap, with a veryveryvery\n      longwordthatmustbreak inside it</span\n    >\n    <pl-button slot=\"actions\">Share</pl-button>\n  </pl-item>`,\n)"
+          ]
+        },
+        "cards-lists-item--rtl": {
+          "id": "cards-lists-item--rtl",
+          "name": "Rtl",
+          "snippet": "list(\n  html`<pl-item pl-texture=${previewTexture()} href=\"#report\">\n    ${doc}\n    <strong slot=\"title\">Quarterly report</strong>\n    <span slot=\"description\">Edited yesterday</span>\n    <pl-button slot=\"actions\">Share</pl-button>\n  </pl-item>`,\n)",
+          "template": [
+            "list(\n  html`<pl-item pl-texture=${previewTexture()} href=\"#report\">\n    ${doc}\n    <strong slot=\"title\">Quarterly report</strong>\n    <span slot=\"description\">Edited yesterday</span>\n    <pl-button slot=\"actions\">Share</pl-button>\n  </pl-item>`,\n)"
+          ]
+        },
+        "cards-lists-item--glass": {
+          "id": "cards-lists-item--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  list(\n    html`<pl-item href=\"#report\">\n      ${doc}\n      <strong slot=\"title\">Quarterly report</strong>\n      <span slot=\"description\">Edited yesterday</span>\n    </pl-item>`,\n  ),\n)",
+          "template": [
+            "underGlass(\n  list(\n    html`<pl-item href=\"#report\">\n      ${doc}\n      <strong slot=\"title\">Quarterly report</strong>\n      <span slot=\"description\">Edited yesterday</span>\n    </pl-item>`,\n  ),\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

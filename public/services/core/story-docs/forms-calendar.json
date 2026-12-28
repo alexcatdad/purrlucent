@@ -1,0 +1,111 @@
+{
+  "components": {
+    "forms-calendar": {
+      "id": "forms-calendar",
+      "name": "pl-calendar",
+      "path": "./src/components/calendar/calendar.stories.ts",
+      "stories": {
+        "forms-calendar--playground": {
+          "id": "forms-calendar--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-calendar\n  value=\"2026-11-18\"\n  locale=${undefined}\n  first-day=${undefined}\n></pl-calendar>`",
+          "template": [
+            "html`<pl-calendar\n  value=\"2026-11-18\"\n  locale=${",
+            {
+              "kind": "code",
+              "arg": "locale",
+              "text": "undefined"
+            },
+            "}\n  first-day=${",
+            {
+              "kind": "code",
+              "arg": "firstDay",
+              "text": "undefined"
+            },
+            "}\n></pl-calendar>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ locale: [\"en-US\", \"fr-FR\", \"ar-EG\"], firstDay: [7, 1, 6] }, [ \"pl-change\", ])` could not be resolved statically."
+        },
+        "forms-calendar--default": {
+          "id": "forms-calendar--default",
+          "name": "Default",
+          "snippet": "row(html`<pl-calendar id=\"calendar\" value=\"2026-11-18\"></pl-calendar>`)",
+          "template": [
+            "row(html`<pl-calendar id=\"calendar\" value=\"2026-11-18\"></pl-calendar>`)"
+          ]
+        },
+        "forms-calendar--with-range": {
+          "id": "forms-calendar--with-range",
+          "name": "With Range",
+          "snippet": "row(\n  html`<pl-calendar\n    id=\"calendar\"\n    value=\"2026-11-18\"\n    min=\"2026-11-09\"\n    max=\"2026-12-20\"\n  ></pl-calendar>`,\n)",
+          "template": [
+            "row(\n  html`<pl-calendar\n    id=\"calendar\"\n    value=\"2026-11-18\"\n    min=\"2026-11-09\"\n    max=\"2026-12-20\"\n  ></pl-calendar>`,\n)"
+          ],
+          "description": "Days outside min and max cannot be selected, and the month buttons stop at the range."
+        },
+        "forms-calendar--disabled-dates": {
+          "id": "forms-calendar--disabled-dates",
+          "name": "Disabled Dates",
+          "snippet": "row(\n  html`<pl-calendar\n    id=\"calendar\"\n    value=\"2026-11-18\"\n    disabled-dates=\"2026-11-03, 2026-11-11 2026-11-25\"\n  ></pl-calendar>`,\n)",
+          "template": [
+            "row(\n  html`<pl-calendar\n    id=\"calendar\"\n    value=\"2026-11-18\"\n    disabled-dates=\"2026-11-03, 2026-11-11 2026-11-25\"\n  ></pl-calendar>`,\n)"
+          ],
+          "description": "`disabled-dates` takes a list of ISO days; the `disabledDates` property also takes a function."
+        },
+        "forms-calendar--disabled-by-function": {
+          "id": "forms-calendar--disabled-by-function",
+          "name": "Disabled By Function",
+          "snippet": "row(\n  html`<pl-calendar\n    id=\"calendar\"\n    value=\"2026-11-18\"\n    .disabledDates=${(iso: string) =>\n      [0, 6].includes(new Date(`${iso}T00:00:00Z`).getUTCDay())}\n  ></pl-calendar>`,\n)",
+          "template": [
+            "row(\n  html`<pl-calendar\n    id=\"calendar\"\n    value=\"2026-11-18\"\n    .disabledDates=${(iso: string) =>\n      [0, 6].includes(new Date(`${iso}T00:00:00Z`).getUTCDay())}\n  ></pl-calendar>`,\n)"
+          ],
+          "description": "Weekends are off through a function."
+        },
+        "forms-calendar--locales": {
+          "id": "forms-calendar--locales",
+          "name": "Locales",
+          "snippet": "row(\n  [\"en-US\", \"de\", \"fr\", \"ja\"].map(\n    (locale) =>\n      html`<pl-calendar\n        id=${locale}\n        locale=${locale}\n        value=\"2026-11-18\"\n      ></pl-calendar>`,\n  ),\n)",
+          "template": [
+            "row(\n  [\"en-US\", \"de\", \"fr\", \"ja\"].map(\n    (locale) =>\n      html`<pl-calendar\n        id=${locale}\n        locale=${locale}\n        value=\"2026-11-18\"\n      ></pl-calendar>`,\n  ),\n)"
+          ],
+          "description": "The first weekday and the names follow the locale."
+        },
+        "forms-calendar--keyboard": {
+          "id": "forms-calendar--keyboard",
+          "name": "Keyboard",
+          "snippet": "row(html`<pl-calendar id=\"calendar\" value=\"2026-11-18\"></pl-calendar>`)",
+          "template": [
+            "row(html`<pl-calendar id=\"calendar\" value=\"2026-11-18\"></pl-calendar>`)"
+          ],
+          "description": "Arrow keys move through the days, Page Down the month; Enter selects."
+        },
+        "forms-calendar--in-form": {
+          "id": "forms-calendar--in-form",
+          "name": "In Form",
+          "snippet": "html`<form id=\"form\" style=\"padding:var(--pl-space-4)\">\n  <pl-calendar\n    id=\"calendar\"\n    name=\"day\"\n    value=\"2026-11-18\"\n    locale=\"en-US\"\n  ></pl-calendar>\n</form>`",
+          "template": [
+            "html`<form id=\"form\" style=\"padding:var(--pl-space-4)\">\n  <pl-calendar\n    id=\"calendar\"\n    name=\"day\"\n    value=\"2026-11-18\"\n    locale=\"en-US\"\n  ></pl-calendar>\n</form>`"
+          ],
+          "description": "In a form the calendar submits its value and follows reset."
+        },
+        "forms-calendar--rtl": {
+          "id": "forms-calendar--rtl",
+          "name": "Rtl",
+          "snippet": "row(\n  html`<pl-calendar\n    id=\"calendar\"\n    locale=\"ar\"\n    value=\"2026-11-18\"\n  ></pl-calendar>`,\n)",
+          "template": [
+            "row(\n  html`<pl-calendar\n    id=\"calendar\"\n    locale=\"ar\"\n    value=\"2026-11-18\"\n  ></pl-calendar>`,\n)"
+          ]
+        },
+        "forms-calendar--glass": {
+          "id": "forms-calendar--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  row(html`<pl-calendar id=\"calendar\" value=\"2026-11-18\"></pl-calendar>`),\n)",
+          "template": [
+            "underGlass(\n  row(html`<pl-calendar id=\"calendar\" value=\"2026-11-18\"></pl-calendar>`),\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

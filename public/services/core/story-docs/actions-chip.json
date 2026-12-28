@@ -1,0 +1,68 @@
+{
+  "components": {
+    "actions-chip": {
+      "id": "actions-chip",
+      "name": "pl-chip",
+      "path": "./src/components/chip/chip.stories.ts",
+      "stories": {
+        "actions-chip--playground": {
+          "id": "actions-chip--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-chip\n  ?selectable=${undefined}\n  ?selected=${undefined}\n  ?removable=${undefined}\n  ?disabled=${undefined}\n  >${undefined}</pl-chip\n>`",
+          "template": [
+            "html`<pl-chip\n  ?selectable=${",
+            {
+              "kind": "code",
+              "arg": "selectable",
+              "text": "undefined"
+            },
+            "}\n  ?selected=${",
+            {
+              "kind": "code",
+              "arg": "selected",
+              "text": "undefined"
+            },
+            "}\n  ?removable=${",
+            {
+              "kind": "code",
+              "arg": "removable",
+              "text": "undefined"
+            },
+            "}\n  ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n  >${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}</pl-chip\n>`"
+          ],
+          "warning": "Incomplete snippet: `...playground( { label: \"Design\", selectable: true, selected: false, removable: false, disabled: false, }, [\"pl-change\", \"pl-remove\"], )` could not be resolved statically."
+        },
+        "actions-chip--default": {
+          "id": "actions-chip--default",
+          "name": "Default",
+          "snippet": "html`<div style=${row}>\n  <pl-chip>Draft</pl-chip>\n  <pl-chip selectable>Design</pl-chip>\n  <pl-chip selectable selected>Engineering</pl-chip>\n  <pl-chip selectable removable disabled>Operations</pl-chip>\n</div>`",
+          "template": [
+            "html`<div style=${row}>\n  <pl-chip>Draft</pl-chip>\n  <pl-chip selectable>Design</pl-chip>\n  <pl-chip selectable selected>Engineering</pl-chip>\n  <pl-chip selectable removable disabled>Operations</pl-chip>\n</div>`"
+          ]
+        },
+        "actions-chip--removable": {
+          "id": "actions-chip--removable",
+          "name": "Removable",
+          "snippet": "html`<div style=${row} @pl-remove=${removeChip}>\n  <pl-chip selectable selected removable>Design</pl-chip>\n  <pl-chip removable>Engineering</pl-chip>\n  <pl-button>Apply filters</pl-button>\n</div>`",
+          "template": [
+            "html`<div style=${row} @pl-remove=${removeChip}>\n  <pl-chip selectable selected removable>Design</pl-chip>\n  <pl-chip removable>Engineering</pl-chip>\n  <pl-button>Apply filters</pl-button>\n</div>`"
+          ],
+          "description": "Applications handle removal and keep focus near the removed chip."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

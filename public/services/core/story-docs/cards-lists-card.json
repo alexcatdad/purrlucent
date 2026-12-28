@@ -1,0 +1,81 @@
+{
+  "components": {
+    "cards-lists-card": {
+      "id": "cards-lists-card",
+      "name": "pl-card",
+      "path": "./src/components/card/card.stories.ts",
+      "stories": {
+        "cards-lists-card--playground": {
+          "id": "cards-lists-card--playground",
+          "name": "Playground",
+          "snippet": "frame(\n  html`<pl-card\n    ><strong slot=\"title\">${undefined}</strong\n    ><span slot=\"description\">${undefined}</span>${undefined}</pl-card\n  >`,\n)",
+          "template": [
+            "frame(\n  html`<pl-card\n    ><strong slot=\"title\">${",
+            {
+              "kind": "code",
+              "arg": "heading",
+              "text": "undefined"
+            },
+            "}</strong\n    ><span slot=\"description\">${",
+            {
+              "kind": "code",
+              "arg": "description",
+              "text": "undefined"
+            },
+            "}</span>${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "undefined"
+            },
+            "}</pl-card\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ heading: \"Team plan\", description: \"Billed every month.\", content: \"Five members share this plan.\", })` could not be resolved statically."
+        },
+        "cards-lists-card--default": {
+          "id": "cards-lists-card--default",
+          "name": "Default",
+          "snippet": "frame(full())",
+          "template": [
+            "frame(full())"
+          ]
+        },
+        "cards-lists-card--content-only": {
+          "id": "cards-lists-card--content-only",
+          "name": "Content Only",
+          "snippet": "frame(html`<pl-card>Storage is used for projects and backups.</pl-card>`)",
+          "template": [
+            "frame(html`<pl-card>Storage is used for projects and backups.</pl-card>`)"
+          ],
+          "description": "Sections with nothing in them are hidden and add no padding."
+        },
+        "cards-lists-card--header-only": {
+          "id": "cards-lists-card--header-only",
+          "name": "Header Only",
+          "snippet": "frame(\n  html`<pl-card>\n    <strong slot=\"title\">Notifications</strong>\n    <span slot=\"description\">Choose what you hear about.</span>\n  </pl-card>`,\n)",
+          "template": [
+            "frame(\n  html`<pl-card>\n    <strong slot=\"title\">Notifications</strong>\n    <span slot=\"description\">Choose what you hear about.</span>\n  </pl-card>`,\n)"
+          ]
+        },
+        "cards-lists-card--rtl": {
+          "id": "cards-lists-card--rtl",
+          "name": "Rtl",
+          "snippet": "frame(full(true))",
+          "template": [
+            "frame(full(true))"
+          ]
+        },
+        "cards-lists-card--glass": {
+          "id": "cards-lists-card--glass",
+          "name": "Glass",
+          "snippet": "underGlass(frame(full()))",
+          "template": [
+            "underGlass(frame(full()))"
+          ],
+          "description": "The card is a content surface, so glass leaves it solid."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

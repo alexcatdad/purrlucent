@@ -1,0 +1,36 @@
+{
+  "components": {
+    "navigation-step-indicator": {
+      "id": "navigation-step-indicator",
+      "name": "pl-step-indicator",
+      "path": "./src/components/step-indicator/step-indicator.stories.ts",
+      "stories": {
+        "navigation-step-indicator--default": {
+          "id": "navigation-step-indicator--default",
+          "name": "Default",
+          "snippet": "indicator(2)",
+          "template": [
+            "indicator(2)"
+          ]
+        },
+        "navigation-step-indicator--rtl": {
+          "id": "navigation-step-indicator--rtl",
+          "name": "Rtl",
+          "snippet": "indicator(2, [\"تفاصيل الحساب\", \"مساحة العمل\", \"المراجعة\"])",
+          "template": [
+            "indicator(2, [\"تفاصيل الحساب\", \"مساحة العمل\", \"المراجعة\"])"
+          ]
+        },
+        "navigation-step-indicator--empty": {
+          "id": "navigation-step-indicator--empty",
+          "name": "Empty",
+          "snippet": "indicator(1, [])",
+          "template": [
+            "indicator(1, [])"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

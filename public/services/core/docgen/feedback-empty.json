@@ -1,0 +1,132 @@
+{
+  "components": {
+    "feedback-empty": {
+      "id": "feedback-empty",
+      "name": "pl-empty",
+      "path": "./src/components/empty/empty.stories.ts",
+      "description": "An empty state: an optional icon, a title, a description and an action.\nSay what is missing and offer one clear next step. It is plain content, not a\nlive region. For work in progress use `pl-spinner`, not this.",
+      "jsDocTags": {},
+      "argTypes": {
+        "icon-slot": {
+          "name": "icon",
+          "description": "An `svg` shown above the title. Mark it `aria-hidden=\"true\"`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "title-slot": {
+          "name": "title",
+          "description": "What is missing, for example \"No projects\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "description-slot": {
+          "name": "description",
+          "description": "Why, or what the person can do about it.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "action-slot": {
+          "name": "action",
+          "description": "A button or link for the next step.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "icon-part": {
+          "name": "icon",
+          "description": "The icon tile.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "text-part": {
+          "name": "text",
+          "description": "The title and description.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "action-part": {
+          "name": "action",
+          "description": "The action row.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        }
+      },
+      "apiDescription": "## Slots\n\n- icon: An `svg` shown above the title. Mark it `aria-hidden=\"true\"`.\n- title: What is missing, for example \"No projects\".\n- description: Why, or what the person can do about it.\n- action: A button or link for the next step.\n\n## CSS Parts\n\n- icon: The icon tile.\n- text: The title and description.\n- action: The action row.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "An empty state: an optional icon, a title, a description and an action.\nSay what is missing and offer one clear next step. It is plain content, not a\nlive region. For work in progress use `pl-spinner`, not this.",
+          "name": "PlEmpty",
+          "cssParts": [
+            {
+              "description": "The icon tile.",
+              "name": "icon"
+            },
+            {
+              "description": "The title and description.",
+              "name": "text"
+            },
+            {
+              "description": "The action row.",
+              "name": "action"
+            }
+          ],
+          "slots": [
+            {
+              "description": "An `svg` shown above the title. Mark it `aria-hidden=\"true\"`.",
+              "name": "icon"
+            },
+            {
+              "description": "What is missing, for example \"No projects\".",
+              "name": "title"
+            },
+            {
+              "description": "Why, or what the person can do about it.",
+              "name": "description"
+            },
+            {
+              "description": "A button or link for the next step.",
+              "name": "action"
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-empty",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

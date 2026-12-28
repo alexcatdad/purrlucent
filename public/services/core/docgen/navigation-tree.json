@@ -1,0 +1,515 @@
+{
+  "components": {
+    "navigation-tree": {
+      "id": "navigation-tree",
+      "name": "pl-tree",
+      "path": "./src/components/tree/tree.stories.ts",
+      "description": "A single-selection tree view for hierarchical data. Each item has a unique\n`value`, a text `label`, and optional `children`. Up and Down move through\nvisible rows. Home and End go to the ends, the forward arrow opens a branch\nor enters it, and the back arrow closes a branch or moves to its parent.\nLeft and Right swap under RTL. Typing moves to a matching label. Enter and\nSpace select the focused item. The disclosure arrow changes expansion\nwithout changing selection.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The user selected a different item. `detail.value` is its value.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-toggle-event": {
+          "name": "pl-toggle",
+          "description": "The user expanded or collapsed a branch. `detail.value` is its value and `detail.expanded` its new state.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string, expanded: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string, expanded: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions)"
+            },
+            "category": "methods"
+          }
+        },
+        "tree-part": {
+          "name": "tree",
+          "description": "The root list with the tree role.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "item-part": {
+          "name": "item",
+          "description": "A tree item, including its child group.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "row-part": {
+          "name": "row",
+          "description": "The visible row for an item.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "disclosure-part": {
+          "name": "disclosure",
+          "description": "The disclosure hit area and its corresponding spacer on leaf rows.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "chevron-part": {
+          "name": "chevron",
+          "description": "The disclosure arrow for a branch.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The label of an item.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "group-part": {
+          "name": "group",
+          "description": "A branch's visible child group.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "The hierarchical items. Assign a new array when items change.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "readonly PlTreeItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PlTreeItem[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "expanded": {
+          "name": "expanded",
+          "description": "The values of expanded branches. Assign a new array to expand or collapse them from code.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "readonly string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The tree's accessible name.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "The selected item's value. Set the property to change it from code.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlTreeAttributes = {\n  /** The tree's accessible name. */\n  label?: string = \"\";\n  /** The selected item's value. Set the property to change it from code. */\n  selected?: string | undefined;\n}\n```\n\n## Properties\n\n```\nexport type PlTreeProperties = {\n  /** The hierarchical items. Assign a new array when items change. */\n  items?: readonly PlTreeItem[] = [];\n  /** The values of expanded branches. Assign a new array to expand or collapse them from code. */\n  expanded?: readonly string[] = [];\n}\n```\n\n## Events\n\n```\nexport type PlTreeEvents = {\n  /** The user selected a different item. `detail.value` is its value. */\n  'pl-change': CustomEvent<{ value: string }>;\n  /** The user expanded or collapsed a branch. `detail.value` is its value and `detail.expanded` its new state. */\n  'pl-toggle': CustomEvent<{ value: string, expanded: boolean }>;\n}\n```\n\n## Methods\n\n```\nexport type PlTreeMethods = {\n  focus(options?: FocusOptions): void;\n}\n```\n\n## CSS Parts\n\n- tree: The root list with the tree role.\n- item: A tree item, including its child group.\n- row: The visible row for an item.\n- disclosure: The disclosure hit area and its corresponding spacer on leaf rows.\n- chevron: The disclosure arrow for a branch.\n- label: The label of an item.\n- group: A branch's visible child group.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A single-selection tree view for hierarchical data. Each item has a unique\n`value`, a text `label`, and optional `children`. Up and Down move through\nvisible rows. Home and End go to the ends, the forward arrow opens a branch\nor enters it, and the back arrow closes a branch or moves to its parent.\nLeft and Right swap under RTL. Typing moves to a matching label. Enter and\nSpace select the focused item. The disclosure arrow changes expansion\nwithout changing selection.",
+          "name": "PlTree",
+          "cssParts": [
+            {
+              "description": "The root list with the tree role.",
+              "name": "tree"
+            },
+            {
+              "description": "A tree item, including its child group.",
+              "name": "item"
+            },
+            {
+              "description": "The visible row for an item.",
+              "name": "row"
+            },
+            {
+              "description": "The disclosure hit area and its corresponding spacer on leaf rows.",
+              "name": "disclosure"
+            },
+            {
+              "description": "The disclosure arrow for a branch.",
+              "name": "chevron"
+            },
+            {
+              "description": "The label of an item.",
+              "name": "label"
+            },
+            {
+              "description": "A branch's visible child group.",
+              "name": "group"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "privacy": "public",
+              "type": {
+                "text": "readonly PlTreeItem[]"
+              },
+              "default": "[]",
+              "description": "The hierarchical items. Assign a new array when items change."
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "privacy": "public",
+              "type": {
+                "text": "readonly string[]"
+              },
+              "default": "[]",
+              "description": "The values of expanded branches. Assign a new array to expand or collapse them from code."
+            },
+            {
+              "kind": "field",
+              "name": "#visible",
+              "privacy": "private",
+              "type": {
+                "text": "VisibleItem[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#open",
+              "privacy": "private",
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#retainFocus",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#typed",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#typedAt",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#row",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#moveFocus",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "expanded",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onClick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                },
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PlTreeItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusIn",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#typeAhead",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ReturnType<typeof repeat>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "readonly PlTreeItem[]"
+                  }
+                },
+                {
+                  "name": "level",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "path",
+                  "default": "\"group\""
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The user selected a different item. `detail.value` is its value."
+            },
+            {
+              "name": "pl-toggle",
+              "type": {
+                "text": "CustomEvent<{ value: string, expanded: boolean }>"
+              },
+              "description": "The user expanded or collapsed a branch. `detail.value` is its value and `detail.expanded` its new state."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The tree's accessible name.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The selected item's value. Set the property to change it from code.",
+              "name": "selected",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-tree",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

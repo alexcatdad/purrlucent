@@ -1,0 +1,69 @@
+{
+  "components": {
+    "navigation-breadcrumb": {
+      "id": "navigation-breadcrumb",
+      "name": "pl-breadcrumb",
+      "path": "./src/components/breadcrumb/breadcrumb.stories.ts",
+      "stories": {
+        "navigation-breadcrumb--playground": {
+          "id": "navigation-breadcrumb--playground",
+          "name": "Playground",
+          "snippet": "body(\n  html`<pl-breadcrumb\n    ><pl-breadcrumb-item href=\"#home\">Home</pl-breadcrumb-item\n    ><pl-breadcrumb-item href=\"#docs\">Documents</pl-breadcrumb-item\n    ><pl-breadcrumb-item>${undefined}</pl-breadcrumb-item></pl-breadcrumb\n  >`,\n)",
+          "template": [
+            "body(\n  html`<pl-breadcrumb\n    ><pl-breadcrumb-item href=\"#home\">Home</pl-breadcrumb-item\n    ><pl-breadcrumb-item href=\"#docs\">Documents</pl-breadcrumb-item\n    ><pl-breadcrumb-item>${",
+            {
+              "kind": "code",
+              "arg": "currentPage",
+              "text": "undefined"
+            },
+            "}</pl-breadcrumb-item></pl-breadcrumb\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ currentPage: \"Quarterly review\" })` could not be resolved statically."
+        },
+        "navigation-breadcrumb--default": {
+          "id": "navigation-breadcrumb--default",
+          "name": "Default",
+          "snippet": "body(\n  html`<pl-breadcrumb>\n    <pl-breadcrumb-item href=\"#home\">Home</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#docs\">Documents</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#reports\">Reports</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#q3\">Quarterly review</pl-breadcrumb-item>\n  </pl-breadcrumb>`,\n)",
+          "template": [
+            "body(\n  html`<pl-breadcrumb>\n    <pl-breadcrumb-item href=\"#home\">Home</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#docs\">Documents</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#reports\">Reports</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#q3\">Quarterly review</pl-breadcrumb-item>\n  </pl-breadcrumb>`,\n)"
+          ]
+        },
+        "navigation-breadcrumb--text-steps": {
+          "id": "navigation-breadcrumb--text-steps",
+          "name": "Text Steps",
+          "snippet": "body(\n  html`<pl-breadcrumb label=\"Location\">\n    <pl-breadcrumb-item>Library</pl-breadcrumb-item>\n    <pl-breadcrumb-item>Archive</pl-breadcrumb-item>\n  </pl-breadcrumb>`,\n)",
+          "template": [
+            "body(\n  html`<pl-breadcrumb label=\"Location\">\n    <pl-breadcrumb-item>Library</pl-breadcrumb-item>\n    <pl-breadcrumb-item>Archive</pl-breadcrumb-item>\n  </pl-breadcrumb>`,\n)"
+          ],
+          "description": "A step with no `href` is text; a single step is the current page."
+        },
+        "navigation-breadcrumb--long-trail": {
+          "id": "navigation-breadcrumb--long-trail",
+          "name": "Long Trail",
+          "snippet": "html`<div style=\"padding:var(--pl-space-4);inline-size:22rem\">\n  <pl-breadcrumb>\n    <pl-breadcrumb-item href=\"#a\">Home</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#b\"\n      >Customer research and interviews</pl-breadcrumb-item\n    >\n    <pl-breadcrumb-item href=\"#c\"\n      >Synthesis of findings across regions</pl-breadcrumb-item\n    >\n    <pl-breadcrumb-item href=\"#d\"\n      >Recommendations for the next planning cycle</pl-breadcrumb-item\n    >\n  </pl-breadcrumb>\n</div>`",
+          "template": [
+            "html`<div style=\"padding:var(--pl-space-4);inline-size:22rem\">\n  <pl-breadcrumb>\n    <pl-breadcrumb-item href=\"#a\">Home</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#b\"\n      >Customer research and interviews</pl-breadcrumb-item\n    >\n    <pl-breadcrumb-item href=\"#c\"\n      >Synthesis of findings across regions</pl-breadcrumb-item\n    >\n    <pl-breadcrumb-item href=\"#d\"\n      >Recommendations for the next planning cycle</pl-breadcrumb-item\n    >\n  </pl-breadcrumb>\n</div>`"
+          ],
+          "description": "Names shrink to an ellipsis; each offers its full text as the title."
+        },
+        "navigation-breadcrumb--rtl": {
+          "id": "navigation-breadcrumb--rtl",
+          "name": "Rtl",
+          "snippet": "body(\n  html`<pl-breadcrumb>\n    <pl-breadcrumb-item href=\"#home\">Home</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#docs\">Documents</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#reports\">Reports</pl-breadcrumb-item>\n  </pl-breadcrumb>`,\n)",
+          "template": [
+            "body(\n  html`<pl-breadcrumb>\n    <pl-breadcrumb-item href=\"#home\">Home</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#docs\">Documents</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#reports\">Reports</pl-breadcrumb-item>\n  </pl-breadcrumb>`,\n)"
+          ]
+        },
+        "navigation-breadcrumb--glass": {
+          "id": "navigation-breadcrumb--glass",
+          "name": "Glass",
+          "snippet": "body(\n  html`<pl-breadcrumb>\n    <pl-breadcrumb-item href=\"#home\">Home</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#docs\">Documents</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#reports\">Reports</pl-breadcrumb-item>\n  </pl-breadcrumb>`,\n)",
+          "template": [
+            "body(\n  html`<pl-breadcrumb>\n    <pl-breadcrumb-item href=\"#home\">Home</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#docs\">Documents</pl-breadcrumb-item>\n    <pl-breadcrumb-item href=\"#reports\">Reports</pl-breadcrumb-item>\n  </pl-breadcrumb>`,\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

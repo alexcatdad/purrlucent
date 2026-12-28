@@ -1,0 +1,28 @@
+{
+  "components": {
+    "data-timeline": {
+      "id": "data-timeline",
+      "name": "pl-timeline",
+      "path": "./src/components/timeline/timeline.stories.ts",
+      "stories": {
+        "data-timeline--default": {
+          "id": "data-timeline--default",
+          "name": "Default",
+          "snippet": "html`\n  <pl-timeline label=\"Order history\">\n    <pl-timeline-event\n      heading=\"Order received\"\n      datetime=\"2026-04-03T09:30:00Z\"\n      time=\"Apr 3, 9:30 AM UTC\"\n    >\n      The warehouse confirmed the order.\n    </pl-timeline-event>\n    <pl-timeline-event\n      heading=\"Shipped\"\n      datetime=\"2026-04-04T15:40:00Z\"\n      time=\"Apr 4, 3:40 PM UTC\"\n    >\n      <a href=\"#tracking\">Track the package</a>\n    </pl-timeline-event>\n    <pl-timeline-event heading=\"Delivered\" datetime=\"2026-04-06\" time=\"Apr 6\">\n      The courier left the package at reception.\n    </pl-timeline-event>\n  </pl-timeline>\n`",
+          "template": [
+            "html`\n  <pl-timeline label=\"Order history\">\n    <pl-timeline-event\n      heading=\"Order received\"\n      datetime=\"2026-04-03T09:30:00Z\"\n      time=\"Apr 3, 9:30 AM UTC\"\n    >\n      The warehouse confirmed the order.\n    </pl-timeline-event>\n    <pl-timeline-event\n      heading=\"Shipped\"\n      datetime=\"2026-04-04T15:40:00Z\"\n      time=\"Apr 4, 3:40 PM UTC\"\n    >\n      <a href=\"#tracking\">Track the package</a>\n    </pl-timeline-event>\n    <pl-timeline-event heading=\"Delivered\" datetime=\"2026-04-06\" time=\"Apr 6\">\n      The courier left the package at reception.\n    </pl-timeline-event>\n  </pl-timeline>\n`"
+          ]
+        },
+        "data-timeline--rtl": {
+          "id": "data-timeline--rtl",
+          "name": "Rtl",
+          "snippet": "html`\n  <pl-timeline label=\"سجل الطلب\">\n    <pl-timeline-event\n      heading=\"تم استلام الطلب\"\n      datetime=\"2026-04-03\"\n      time=\"٣ أبريل\"\n    >\n      أكد المستودع الطلب.\n    </pl-timeline-event>\n    <pl-timeline-event\n      heading=\"تم الشحن\"\n      datetime=\"2026-04-04\"\n      time=\"٤ أبريل\"\n    >\n      <a href=\"#tracking\">تتبع الشحنة</a>\n    </pl-timeline-event>\n  </pl-timeline>\n`",
+          "template": [
+            "html`\n  <pl-timeline label=\"سجل الطلب\">\n    <pl-timeline-event\n      heading=\"تم استلام الطلب\"\n      datetime=\"2026-04-03\"\n      time=\"٣ أبريل\"\n    >\n      أكد المستودع الطلب.\n    </pl-timeline-event>\n    <pl-timeline-event\n      heading=\"تم الشحن\"\n      datetime=\"2026-04-04\"\n      time=\"٤ أبريل\"\n    >\n      <a href=\"#tracking\">تتبع الشحنة</a>\n    </pl-timeline-event>\n  </pl-timeline>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

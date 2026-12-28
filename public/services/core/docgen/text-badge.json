@@ -1,0 +1,217 @@
+{
+  "components": {
+    "text-badge": {
+      "id": "text-badge",
+      "name": "pl-badge",
+      "path": "./src/components/badge/badge.stories.ts",
+      "description": "A small label for a count or a status. It is presentational and takes no\nfocus. The text always carries the meaning, so a status badge says its status\nin words; the variant only adds color. Put a count in context in the\nsurrounding text, for example \"Inbox\" before a badge reading \"3\".",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The badge text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "dot-part": {
+          "name": "dot",
+          "description": "The status dot, shown with `dot`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`neutral` (default), `accent`, `success`, `warning` or `destructive`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "neutral",
+              "accent",
+              "success",
+              "warning",
+              "destructive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"destructive\""
+            },
+            "defaultValue": {
+              "summary": "\"neutral\""
+            },
+            "category": "attributes"
+          }
+        },
+        "appearance": {
+          "name": "appearance",
+          "description": "`solid` (default), `soft` (a tinted fill under tone-colored text) or `outline` (an edge in the tone, no fill).",
+          "type": {
+            "name": "enum",
+            "value": [
+              "solid",
+              "soft",
+              "outline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"soft\" | \"outline\""
+            },
+            "defaultValue": {
+              "summary": "\"solid\""
+            },
+            "category": "attributes"
+          }
+        },
+        "dot": {
+          "name": "dot",
+          "description": "A status pill: the badge keeps the neutral fill and the variant colors a dot before the text.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlBadgeAttributes = {\n  /** `neutral` (default), `accent`, `success`, `warning` or `destructive`. */\n  variant?: \"neutral\" | \"accent\" | \"success\" | \"warning\" | \"destructive\" = \"neutral\";\n  /** `solid` (default), `soft` (a tinted fill under tone-colored text) or `outline` (an edge in the tone, no fill). */\n  appearance?: \"solid\" | \"soft\" | \"outline\" = \"solid\";\n  /** A status pill: the badge keeps the neutral fill and the variant colors a dot before the text. */\n  dot?: boolean = false;\n}\n```\n\n## Slots\n\n- default: The badge text.\n\n## CSS Parts\n\n- dot: The status dot, shown with `dot`.\n- label: The text.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A small label for a count or a status. It is presentational and takes no\nfocus. The text always carries the meaning, so a status badge says its status\nin words; the variant only adds color. Put a count in context in the\nsurrounding text, for example \"Inbox\" before a badge reading \"3\".",
+          "name": "PlBadge",
+          "cssParts": [
+            {
+              "description": "The status dot, shown with `dot`.",
+              "name": "dot"
+            },
+            {
+              "description": "The text.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The badge text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"destructive\""
+              },
+              "default": "\"neutral\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "appearance",
+              "privacy": "public",
+              "type": {
+                "text": "\"solid\" | \"soft\" | \"outline\""
+              },
+              "default": "\"solid\"",
+              "attribute": "appearance",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dot",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "dot",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#watch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#measure())"
+            },
+            {
+              "kind": "method",
+              "name": "#measure",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"destructive\""
+              },
+              "description": "`neutral` (default), `accent`, `success`, `warning` or `destructive`.",
+              "name": "variant",
+              "default": "\"neutral\"",
+              "fieldName": "variant"
+            },
+            {
+              "type": {
+                "text": "\"solid\" | \"soft\" | \"outline\""
+              },
+              "description": "`solid` (default), `soft` (a tinted fill under tone-colored text) or `outline` (an edge in the tone, no fill).",
+              "name": "appearance",
+              "default": "\"solid\"",
+              "fieldName": "appearance"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A status pill: the badge keeps the neutral fill and the variant colors a dot before the text.",
+              "name": "dot",
+              "default": "false",
+              "fieldName": "dot"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-badge",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "components": {
+    "forms-switch": {
+      "id": "forms-switch",
+      "name": "pl-switch",
+      "path": "./src/components/switch/switch.stories.ts",
+      "stories": {
+        "forms-switch--playground": {
+          "id": "forms-switch--playground",
+          "name": "Playground",
+          "snippet": "<pl-switch size=\"md\">Wi-Fi</pl-switch>"
+        },
+        "forms-switch--default": {
+          "id": "forms-switch--default",
+          "name": "Default",
+          "snippet": "html`<pl-switch id=\"switch\">Wi-Fi</pl-switch>`",
+          "template": [
+            "html`<pl-switch id=\"switch\">Wi-Fi</pl-switch>`"
+          ]
+        },
+        "forms-switch--states": {
+          "id": "forms-switch--states",
+          "name": "States",
+          "snippet": "column([\n  html`<pl-switch>Bluetooth</pl-switch>`,\n  html`<pl-switch checked>Wi-Fi</pl-switch>`,\n  html`<pl-switch disabled>AirDrop</pl-switch>`,\n  html`<pl-switch checked disabled>Hotspot</pl-switch>`,\n  html`<pl-switch aria-label=\"Notifications\"></pl-switch>`,\n])",
+          "template": [
+            "column([\n  html`<pl-switch>Bluetooth</pl-switch>`,\n  html`<pl-switch checked>Wi-Fi</pl-switch>`,\n  html`<pl-switch disabled>AirDrop</pl-switch>`,\n  html`<pl-switch checked disabled>Hotspot</pl-switch>`,\n  html`<pl-switch aria-label=\"Notifications\"></pl-switch>`,\n])"
+          ]
+        },
+        "forms-switch--sizes": {
+          "id": "forms-switch--sizes",
+          "name": "Sizes",
+          "snippet": "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map(\n    (size, i) =>\n      html`<pl-switch size=${size} ?checked=${i === 1}\n        >Size ${size}</pl-switch\n      >`,\n  ),\n)",
+          "template": [
+            "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map(\n    (size, i) =>\n      html`<pl-switch size=${size} ?checked=${i === 1}\n        >Size ${size}</pl-switch\n      >`,\n  ),\n)"
+          ]
+        },
+        "forms-switch--in-form": {
+          "id": "forms-switch--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-switch id=\"wifi\" name=\"wifi\" checked>Wi-Fi</pl-switch>\n      <pl-switch id=\"sync\" name=\"sync\" value=\"yes\" required>Sync</pl-switch>\n    </fieldset>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-switch id=\"wifi\" name=\"wifi\" checked>Wi-Fi</pl-switch>\n      <pl-switch id=\"sync\" name=\"sync\" value=\"yes\" required>Sync</pl-switch>\n    </fieldset>\n  </form>\n`"
+          ],
+          "description": "In a form the switch submits like a checkbox and follows reset and fieldset."
+        },
+        "forms-switch--toggles": {
+          "id": "forms-switch--toggles",
+          "name": "Toggles",
+          "snippet": "html`<pl-switch id=\"switch\">Wi-Fi</pl-switch>`",
+          "template": [
+            "html`<pl-switch id=\"switch\">Wi-Fi</pl-switch>`"
+          ],
+          "description": "Click and Space each toggle once and fire pl-change; Enter does nothing."
+        },
+        "forms-switch--rtl": {
+          "id": "forms-switch--rtl",
+          "name": "Rtl",
+          "snippet": "html`<pl-switch checked>Wi-Fi</pl-switch>`",
+          "template": [
+            "html`<pl-switch checked>Wi-Fi</pl-switch>`"
+          ]
+        },
+        "forms-switch--glass": {
+          "id": "forms-switch--glass",
+          "name": "Glass",
+          "snippet": "column([\n  html`<pl-switch>Bluetooth</pl-switch>`,\n  html`<pl-switch checked>Wi-Fi</pl-switch>`,\n])",
+          "template": [
+            "column([\n  html`<pl-switch>Bluetooth</pl-switch>`,\n  html`<pl-switch checked>Wi-Fi</pl-switch>`,\n])"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

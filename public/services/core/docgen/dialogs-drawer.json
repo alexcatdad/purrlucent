@@ -1,0 +1,964 @@
+{
+  "components": {
+    "dialogs-drawer": {
+      "id": "dialogs-drawer",
+      "name": "pl-drawer",
+      "path": "./src/components/drawer/drawer.stories.ts",
+      "description": "A modal panel anchored to an edge of the screen. A native `<dialog>` inside\nopened with `showModal()` gives the top layer, the inert page, the focus\ntrap and Escape; focus returns to the element that had it before opening.\n\nThe default `side=\"bottom\"` is an iOS-style sheet with a grabber. It can be\ndragged down to dismiss, and with `detents` dragged between a medium height\n(half the screen) and a large one (nearly all of it). The grabber is a real\nbutton, so the same changes are available without a pointer: Enter or Space\ngrows the sheet to its next detent and, at the largest, closes it; the Up and\nDown arrow keys step between detents, and Down at the smallest closes it.\nIts label says which. `start` and `end` are logical edges (mirrored in a\nright-to-left page) for a side panel such as an inspector; they have no\ngrabber and are not dragged. There is no `top` side: Apple's guidelines show\nsheets rising from the bottom and panels at the sides.\n\nThe accessible name is the slotted title, or `label` when there is none, and\nthe `description` slot describes it. An element inside with\n`data-close=\"value\"` closes the drawer with that return value. Entering and\nleaving slide from the edge; with reduced motion they do not move. The page\ncannot scroll while a drawer is open. Show one drawer at a time.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-open-event": {
+          "name": "pl-open",
+          "description": "The drawer opened.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-cancel-event": {
+          "name": "pl-cancel",
+          "description": "Escape, the backdrop of a dismissible drawer, a drag or the grabber asked to close. Cancelable: `preventDefault()` keeps the drawer open.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-close-event": {
+          "name": "pl-close",
+          "description": "The drawer closed. `detail.returnValue` holds the value it closed with.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ returnValue: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ returnValue: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-resize-event": {
+          "name": "pl-resize",
+          "description": "A drag, the grabber or a key moved a bottom sheet to another detent.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ detent: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ detent: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "show-method": {
+          "name": "show",
+          "description": "Opens the drawer modally.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "close-method": {
+          "name": "close",
+          "description": "Closes the drawer. `returnValue` is reported by `pl-close`.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(returnValue = \"\")"
+            },
+            "category": "methods"
+          }
+        },
+        "title-slot": {
+          "name": "title",
+          "description": "The heading.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "description-slot": {
+          "name": "description",
+          "description": "A short explanation under the title.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The scrolling body.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "footer-slot": {
+          "name": "footer",
+          "description": "`pl-button` elements, in the order they are shown.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "dialog-part": {
+          "name": "dialog",
+          "description": "The native dialog.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "surface-part": {
+          "name": "surface",
+          "description": "The panel inside it.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "handle-part": {
+          "name": "handle",
+          "description": "The grabber and header, where a bottom sheet is dragged.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "grabber-part": {
+          "name": "grabber",
+          "description": "The grabber button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "bar-part": {
+          "name": "bar",
+          "description": "The visible bar in the grabber.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "header-part": {
+          "name": "header",
+          "description": "The title and description.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "body-part": {
+          "name": "body",
+          "description": "The scrolling content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "footer-part": {
+          "name": "footer",
+          "description": "The row of actions.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "--pl-drawer-width": {
+          "name": "--pl-drawer-width",
+          "description": "The width of a `start` or `end` panel. Defaults to 320px (80 spacing units) and is capped at the viewport width minus 10 spacing units.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "expandLabel": {
+          "name": "expandLabel",
+          "description": "The grabber's accessible name while it grows the sheet. Defaults to the page language's text (see `setMessages`), in English \"Expand\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "The grabber's accessible name while it closes the sheet. Defaults to the page language's text (see `setMessages`), in English \"Close\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "_scrolls": {
+          "name": "_scrolls",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "returnValue": {
+          "name": "returnValue",
+          "description": "The value returned when the drawer last closed.",
+          "type": {
+            "name": "string"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "The drawer is showing. Setting it opens the drawer modally.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "side": {
+          "name": "side",
+          "description": "`bottom` (default), `start` or `end`.",
+          "type": {
+            "name": "other",
+            "value": "PlDrawerSide"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlDrawerSide"
+            },
+            "defaultValue": {
+              "summary": "\"bottom\""
+            },
+            "category": "attributes"
+          }
+        },
+        "detents": {
+          "name": "detents",
+          "description": "Space-separated heights a bottom sheet can rest at: `medium`, `large` or `medium large`. Without it the sheet is as tall as its content, up to the large height.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "detent": {
+          "name": "detent",
+          "description": "The current detent, one of `detents`; the first when unset or not listed. Reflects dragging and the grabber.",
+          "type": {
+            "name": "other",
+            "value": "Detent | \"\""
+          },
+          "table": {
+            "type": {
+              "summary": "Detent | \"\""
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name when there is no slotted title.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "The accessible description when nothing is slotted in the `description` slot.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "expand-label": {
+          "name": "expand-label",
+          "description": "The grabber's accessible name while it grows the sheet. Defaults to the page language's text (see `setMessages`), in English \"Expand\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "close-label": {
+          "name": "close-label",
+          "description": "The grabber's accessible name while it closes the sheet. Defaults to the page language's text (see `setMessages`), in English \"Close\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "dismissible": {
+          "name": "dismissible",
+          "description": "Pressing the backdrop also asks to close.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlDrawerAttributes = {\n  /** The drawer is showing. Setting it opens the drawer modally. */\n  open?: boolean = false;\n  /** `bottom` (default), `start` or `end`. */\n  side?: PlDrawerSide = \"bottom\";\n  /** Space-separated heights a bottom sheet can rest at: `medium`, `large` or `medium large`. Without it the sheet is as tall as its content, up to the large height. */\n  detents?: string = \"\";\n  /** The current detent, one of `detents`; the first when unset or not listed. Reflects dragging and the grabber. */\n  detent?: Detent | \"\" = \"\";\n  /** The accessible name when there is no slotted title. */\n  label?: string = \"\";\n  /** The accessible description when nothing is slotted in the `description` slot. */\n  description?: string = \"\";\n  /** The grabber's accessible name while it grows the sheet. Defaults to the page language's text (see `setMessages`), in English \"Expand\". */\n  'expand-label'?: string = \"\"; // property: expandLabel\n  /** The grabber's accessible name while it closes the sheet. Defaults to the page language's text (see `setMessages`), in English \"Close\". */\n  'close-label'?: string = \"\"; // property: closeLabel\n  /** Pressing the backdrop also asks to close. */\n  dismissible?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type PlDrawerProperties = {\n  _scrolls?: boolean = false;\n  /** The value returned when the drawer last closed. */\n  readonly returnValue: string;\n}\n```\n\n## Events\n\n```\nexport type PlDrawerEvents = {\n  name: CustomEvent;\n  /** The drawer opened. */\n  'pl-open': Event;\n  /** Escape, the backdrop of a dismissible drawer, a drag or the grabber asked to close. Cancelable: `preventDefault()` keeps the drawer open. */\n  'pl-cancel': Event;\n  /** The drawer closed. `detail.returnValue` holds the value it closed with. */\n  'pl-close': CustomEvent<{ returnValue: string }>;\n  /** A drag, the grabber or a key moved a bottom sheet to another detent. */\n  'pl-resize': CustomEvent<{ detent: string }>;\n}\n```\n\n## Methods\n\n```\nexport type PlDrawerMethods = {\n  /** Opens the drawer modally. */\n  show(): void;\n  /** Closes the drawer. `returnValue` is reported by `pl-close`. */\n  close(returnValue = \"\"): void;\n}\n```\n\n## Slots\n\n- title: The heading.\n- description: A short explanation under the title.\n- default: The scrolling body.\n- footer: `pl-button` elements, in the order they are shown.\n\n## CSS Custom Properties\n\n- --pl-drawer-width: The width of a `start` or `end` panel. Defaults to 320px (80 spacing units) and is capped at the viewport width minus 10 spacing units.\n\n## CSS Parts\n\n- dialog: The native dialog.\n- surface: The panel inside it.\n- handle: The grabber and header, where a bottom sheet is dragged.\n- grabber: The grabber button.\n- bar: The visible bar in the grabber.\n- header: The title and description.\n- body: The scrolling content.\n- footer: The row of actions.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A modal panel anchored to an edge of the screen. A native `<dialog>` inside\nopened with `showModal()` gives the top layer, the inert page, the focus\ntrap and Escape; focus returns to the element that had it before opening.\n\nThe default `side=\"bottom\"` is an iOS-style sheet with a grabber. It can be\ndragged down to dismiss, and with `detents` dragged between a medium height\n(half the screen) and a large one (nearly all of it). The grabber is a real\nbutton, so the same changes are available without a pointer: Enter or Space\ngrows the sheet to its next detent and, at the largest, closes it; the Up and\nDown arrow keys step between detents, and Down at the smallest closes it.\nIts label says which. `start` and `end` are logical edges (mirrored in a\nright-to-left page) for a side panel such as an inspector; they have no\ngrabber and are not dragged. There is no `top` side: Apple's guidelines show\nsheets rising from the bottom and panels at the sides.\n\nThe accessible name is the slotted title, or `label` when there is none, and\nthe `description` slot describes it. An element inside with\n`data-close=\"value\"` closes the drawer with that return value. Entering and\nleaving slide from the edge; with reduced motion they do not move. The page\ncannot scroll while a drawer is open. Show one drawer at a time.",
+          "name": "PlDrawer",
+          "cssProperties": [
+            {
+              "description": "The width of a `start` or `end` panel. Defaults to 320px (80 spacing units) and is capped at the viewport width minus 10 spacing units.",
+              "name": "--pl-drawer-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog.",
+              "name": "dialog"
+            },
+            {
+              "description": "The panel inside it.",
+              "name": "surface"
+            },
+            {
+              "description": "The grabber and header, where a bottom sheet is dragged.",
+              "name": "handle"
+            },
+            {
+              "description": "The grabber button.",
+              "name": "grabber"
+            },
+            {
+              "description": "The visible bar in the grabber.",
+              "name": "bar"
+            },
+            {
+              "description": "The title and description.",
+              "name": "header"
+            },
+            {
+              "description": "The scrolling content.",
+              "name": "body"
+            },
+            {
+              "description": "The row of actions.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The heading.",
+              "name": "title"
+            },
+            {
+              "description": "A short explanation under the title.",
+              "name": "description"
+            },
+            {
+              "description": "The scrolling body.",
+              "name": ""
+            },
+            {
+              "description": "`pl-button` elements, in the order they are shown.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "side",
+              "privacy": "public",
+              "type": {
+                "text": "PlDrawerSide"
+              },
+              "default": "\"bottom\"",
+              "attribute": "side",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "detents",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "detents",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "detent",
+              "privacy": "public",
+              "type": {
+                "text": "Detent | \"\""
+              },
+              "default": "\"\"",
+              "attribute": "detent",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "expandLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "expand-label"
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "close-label"
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "dismissible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_scrolls",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#returnValue",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#locked",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#pressedBackdrop",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#swallowClick",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#drag",
+              "privacy": "private",
+              "type": {
+                "text": "{\n    id: number;\n    y0: number;\n    y: number;\n    t: number;\n    v: number;\n    moved: boolean;\n  } | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => this.#measure())"
+            },
+            {
+              "kind": "field",
+              "name": "returnValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value returned when the drawer last closed.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#dialog",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#body",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#allowed",
+              "privacy": "private",
+              "type": {
+                "text": "Detent[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "Opens the drawer modally."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "default": "\"\""
+                }
+              ],
+              "description": "Closes the drawer. `returnValue` is reported by `pl-close`."
+            },
+            {
+              "kind": "method",
+              "name": "#unlock",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#measure",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#focusInitial",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "detail",
+                  "optional": true,
+                  "type": {
+                    "text": "object"
+                  }
+                },
+                {
+                  "name": "cancelable",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#requestClose",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#setDetent",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "detent",
+                  "type": {
+                    "text": "Detent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onCancel",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClose",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerdown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBackdropClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onActivate",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onGrabberClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onGrabberKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onHandleDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onHandleMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onHandleEnd",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onHandleClick",
+              "privacy": "private",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ capture: true, handleEvent: (event: Event) => { if (!this.#swallowClick) return; event.stopPropagation(); event.preventDefault(); }, }"
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "description": "The drawer opened.",
+              "name": "pl-open"
+            },
+            {
+              "description": "Escape, the backdrop of a dismissible drawer, a drag or the grabber asked to close. Cancelable: `preventDefault()` keeps the drawer open.",
+              "name": "pl-cancel"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ returnValue: string }>"
+              },
+              "description": "The drawer closed. `detail.returnValue` holds the value it closed with.",
+              "name": "pl-close"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ detent: string }>"
+              },
+              "description": "A drag, the grabber or a key moved a bottom sheet to another detent.",
+              "name": "pl-resize"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The drawer is showing. Setting it opens the drawer modally.",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "type": {
+                "text": "PlDrawerSide"
+              },
+              "description": "`bottom` (default), `start` or `end`.",
+              "name": "side",
+              "default": "\"bottom\"",
+              "fieldName": "side"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Space-separated heights a bottom sheet can rest at: `medium`, `large` or `medium large`. Without it the sheet is as tall as its content, up to the large height.",
+              "name": "detents",
+              "default": "\"\"",
+              "fieldName": "detents"
+            },
+            {
+              "type": {
+                "text": "Detent | \"\""
+              },
+              "description": "The current detent, one of `detents`; the first when unset or not listed. Reflects dragging and the grabber.",
+              "name": "detent",
+              "default": "\"\"",
+              "fieldName": "detent"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name when there is no slotted title.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible description when nothing is slotted in the `description` slot.",
+              "name": "description",
+              "default": "\"\"",
+              "fieldName": "description"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The grabber's accessible name while it grows the sheet. Defaults to the page language's text (see `setMessages`), in English \"Expand\".",
+              "name": "expand-label",
+              "default": "\"\"",
+              "fieldName": "expandLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The grabber's accessible name while it closes the sheet. Defaults to the page language's text (see `setMessages`), in English \"Close\".",
+              "name": "close-label",
+              "default": "\"\"",
+              "fieldName": "closeLabel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pressing the backdrop also asks to close.",
+              "name": "dismissible",
+              "default": "false",
+              "fieldName": "dismissible"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-drawer",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

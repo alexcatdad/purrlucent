@@ -1,0 +1,229 @@
+{
+  "components": {
+    "containers-accordion": {
+      "id": "containers-accordion",
+      "name": "pl-accordion",
+      "path": "./src/components/accordion/accordion.stories.ts",
+      "description": "A stack of disclosure sections: each `pl-accordion-item` is a heading with a\nbutton that shows and hides its panel. By default opening one closes the\nothers; `multiple` lets several stay open. Enter and Space toggle the\nfocused button. Every button is a tab stop, and, as the APG's optional\nextras, Up and Down move among the buttons (wrapping), Home and End go to\nthe first and last. `level` sets the heading level of every item so the page\noutline stays correct.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-before-toggle-event": {
+          "name": "pl-before-toggle",
+          "description": "Bubbles from the item before a user toggle. Cancel with `preventDefault()` to keep the current selection.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string, open: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string, open: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-toggle-event": {
+          "name": "pl-toggle",
+          "description": "The person opened or closed an item. It bubbles from the item; `detail.value` is the item's value and `detail.open` the new state. Siblings that close in single mode do not fire `pl-toggle`.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string, open: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string, open: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-after-close-event": {
+          "name": "pl-after-close",
+          "description": "Bubbles from each item once its panel has completed closing.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "`pl-accordion-item` elements.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "The items of this accordion, in order.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PlAccordionItem"
+            }
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlAccordionItem[]"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "Several items may be open at once.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "level": {
+          "name": "level",
+          "description": "The heading level, 1 to 6, of every item's heading. Defaults to 3.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlAccordionAttributes = {\n  /** Several items may be open at once. */\n  multiple?: boolean = false;\n  /** The heading level, 1 to 6, of every item's heading. Defaults to 3. */\n  level?: number = 3;\n}\n```\n\n## Properties\n\n```\nexport type PlAccordionProperties = {\n  /** The items of this accordion, in order. */\n  readonly items: PlAccordionItem[];\n}\n```\n\n## Events\n\n```\nexport type PlAccordionEvents = {\n  /** Bubbles from the item before a user toggle. Cancel with `preventDefault()` to keep the current selection. */\n  'pl-before-toggle': CustomEvent<{ value: string, open: boolean }>;\n  /** The person opened or closed an item. It bubbles from the item; `detail.value` is the item's value and `detail.open` the new state. Siblings that close in single mode do not fire `pl-toggle`. */\n  'pl-toggle': CustomEvent<{ value: string, open: boolean }>;\n  /** Bubbles from each item once its panel has completed closing. */\n  'pl-after-close': CustomEvent<{ value: string }>;\n}\n```\n\n## Slots\n\n- default: `pl-accordion-item` elements.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A stack of disclosure sections: each `pl-accordion-item` is a heading with a\nbutton that shows and hides its panel. By default opening one closes the\nothers; `multiple` lets several stay open. Enter and Space toggle the\nfocused button. Every button is a tab stop, and, as the APG's optional\nextras, Up and Down move among the buttons (wrapping), Home and End go to\nthe first and last. `level` sets the heading level of every item so the page\noutline stays correct.",
+          "name": "PlAccordion",
+          "slots": [
+            {
+              "description": "`pl-accordion-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "level",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "attribute": "level",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingFocusController(this, { items: () => this.items.filter((item) => !item.disabled), orientation: \"vertical\", wrap: true, tabStops: \"all\", // Only keys from this accordion's own buttons: not panel content, not a nested accordion. ignore: (event) => { const origin = event.composedPath()[0]; const root = origin instanceof Element ? origin.getRootNode() : null; return !( origin instanceof HTMLButtonElement && root instanceof ShadowRoot && root.host.parentElement === this ); }, })"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "PlAccordionItem[]"
+              },
+              "description": "The items of this accordion, in order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#syncItems",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string, open: boolean }>"
+              },
+              "description": "Bubbles from the item before a user toggle. Cancel with `preventDefault()` to keep the current selection.",
+              "name": "pl-before-toggle"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string, open: boolean }>"
+              },
+              "description": "The person opened or closed an item. It bubbles from the item; `detail.value` is the item's value and `detail.open` the new state. Siblings that close in single mode do not fire `pl-toggle`.",
+              "name": "pl-toggle"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "Bubbles from each item once its panel has completed closing.",
+              "name": "pl-after-close"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Several items may be open at once.",
+              "name": "multiple",
+              "default": "false",
+              "fieldName": "multiple"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The heading level, 1 to 6, of every item's heading. Defaults to 3.",
+              "name": "level",
+              "default": "3",
+              "fieldName": "level"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-accordion",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

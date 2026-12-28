@@ -1,0 +1,258 @@
+{
+  "components": {
+    "feedback-error-summary": {
+      "id": "feedback-error-summary",
+      "name": "pl-error-summary",
+      "path": "./src/components/error-summary/error-summary.stories.ts",
+      "description": "A summary of form errors with links to the named controls. Place it near\nthe start of the form and provide the same feedback at each field. After\nan unsuccessful submit, assign `errors`, await `updateComplete`, and call\n`focus()`. Errors without a visible, enabled control appear as text. An\nempty list hides the summary.",
+      "jsDocTags": {},
+      "argTypes": {
+        "focus-method": {
+          "name": "focus",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions)"
+            },
+            "category": "methods"
+          }
+        },
+        "summary-part": {
+          "name": "summary",
+          "description": "The focusable group.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "heading-part": {
+          "name": "heading",
+          "description": "The group's visible title.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "list-part": {
+          "name": "list",
+          "description": "The list of errors.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "link-part": {
+          "name": "link",
+          "description": "Each link to a form control.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "errors": {
+          "name": "errors",
+          "description": "Errors in form order. Replace the array when a message changes.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "readonly PlFieldError"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PlFieldError[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "heading": {
+          "name": "heading",
+          "description": "The summary title. Defaults to the page language's text (see `setMessages`), in English \"Check the form\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "form": {
+          "name": "form",
+          "description": "ID of the form in the same document or shadow root. Omit it inside a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlErrorSummaryAttributes = {\n  /** The summary title. Defaults to the page language's text (see `setMessages`), in English \"Check the form\". */\n  heading?: string = \"\";\n  /** ID of the form in the same document or shadow root. Omit it inside a form. */\n  form?: string | undefined;\n}\n```\n\n## Properties\n\n```\nexport type PlErrorSummaryProperties = {\n  /** Errors in form order. Replace the array when a message changes. */\n  errors?: readonly PlFieldError[] = [];\n}\n```\n\n## Methods\n\n```\nexport type PlErrorSummaryMethods = {\n  focus(options?: FocusOptions): void;\n}\n```\n\n## CSS Parts\n\n- summary: The focusable group.\n- heading: The group's visible title.\n- list: The list of errors.\n- link: Each link to a form control.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A summary of form errors with links to the named controls. Place it near\nthe start of the form and provide the same feedback at each field. After\nan unsuccessful submit, assign `errors`, await `updateComplete`, and call\n`focus()`. Errors without a visible, enabled control appear as text. An\nempty list hides the summary.",
+          "name": "PlErrorSummary",
+          "cssParts": [
+            {
+              "description": "The focusable group.",
+              "name": "summary"
+            },
+            {
+              "description": "The group's visible title.",
+              "name": "heading"
+            },
+            {
+              "description": "The list of errors.",
+              "name": "list"
+            },
+            {
+              "description": "Each link to a form control.",
+              "name": "link"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "errors",
+              "privacy": "public",
+              "type": {
+                "text": "readonly PlFieldError[]"
+              },
+              "description": "Errors in form order. Replace the array when a message changes.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "form"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#watchFields",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())"
+            },
+            {
+              "kind": "field",
+              "name": "#pendingDefinitions",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "field",
+              "name": "#observedForm",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLFormElement | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#findForm",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#field",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The summary title. Defaults to the page language's text (see `setMessages`), in English \"Check the form\".",
+              "name": "heading",
+              "default": "\"\"",
+              "fieldName": "heading"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "ID of the form in the same document or shadow root. Omit it inside a form.",
+              "name": "form",
+              "fieldName": "form"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-error-summary",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "components": {
+    "text-marker": {
+      "id": "text-marker",
+      "name": "pl-marker",
+      "path": "./src/components/marker/marker.stories.ts",
+      "description": "A row in a conversation that is not a message: a status such as \"Thinking…\"\nor \"Explored 4 files\", a system note, or a labelled separator such as\n\"Today\". It has no role of its own. Set `role=\"status\"` on a row that\nreports live progress so assistive technology announces it. Do not set\n`role=\"separator\"` on the separator variant: that role would hide the label\nfrom screen readers. The icon is decorative and hidden from them.\n\nWith an `href` the row is a link; with `interactive` it is a button. Listen\nfor `click` on the element. The icon and the label are then one control.",
+      "jsDocTags": {},
+      "argTypes": {
+        "icon-slot": {
+          "name": "icon",
+          "description": "A decorative icon; it is given `aria-hidden=\"true\"`. A `pl-spinner` marks work in progress.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "icon-part": {
+          "name": "icon",
+          "description": "The wrapper around the icon.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The wrapper around the text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "control-part": {
+          "name": "control",
+          "description": "The link or button, when the row is one.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`default`, `border` (a rule under the row) or `separator` (the label centered between two rules).",
+          "type": {
+            "name": "other",
+            "value": "PlMarkerVariant"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlMarkerVariant"
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            },
+            "category": "attributes"
+          }
+        },
+        "shimmer": {
+          "name": "shimmer",
+          "description": "A dimmer band sweeps across the text, in reading direction. It is plain text under reduced motion and forced colors, and where the browser cannot clip a background to text.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Makes the row a link to this address.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Where the link opens, as on `a`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "The link's relationship, as on `a`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "interactive": {
+          "name": "interactive",
+          "description": "Makes the row a button. Ignored when there is an `href`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlMarkerAttributes = {\n  /** `default`, `border` (a rule under the row) or `separator` (the label centered between two rules). */\n  variant?: PlMarkerVariant = \"default\";\n  /** A dimmer band sweeps across the text, in reading direction. It is plain text under reduced motion and forced colors, and where the browser cannot clip a background to text. */\n  shimmer?: boolean = false;\n  /** Makes the row a link to this address. */\n  href?: string | null = null;\n  /** Where the link opens, as on `a`. */\n  target?: string | null = null;\n  /** The link's relationship, as on `a`. */\n  rel?: string | null = null;\n  /** Makes the row a button. Ignored when there is an `href`. */\n  interactive?: boolean = false;\n}\n```\n\n## Slots\n\n- icon: A decorative icon; it is given `aria-hidden=\"true\"`. A `pl-spinner` marks work in progress.\n- default: The text.\n\n## CSS Parts\n\n- icon: The wrapper around the icon.\n- label: The wrapper around the text.\n- control: The link or button, when the row is one.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A row in a conversation that is not a message: a status such as \"Thinking…\"\nor \"Explored 4 files\", a system note, or a labelled separator such as\n\"Today\". It has no role of its own. Set `role=\"status\"` on a row that\nreports live progress so assistive technology announces it. Do not set\n`role=\"separator\"` on the separator variant: that role would hide the label\nfrom screen readers. The icon is decorative and hidden from them.\n\nWith an `href` the row is a link; with `interactive` it is a button. Listen\nfor `click` on the element. The icon and the label are then one control.",
+          "name": "PlMarker",
+          "cssParts": [
+            {
+              "description": "The wrapper around the icon.",
+              "name": "icon"
+            },
+            {
+              "description": "The wrapper around the text.",
+              "name": "label"
+            },
+            {
+              "description": "The link or button, when the row is one.",
+              "name": "control"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A decorative icon; it is given `aria-hidden=\"true\"`. A `pl-spinner` marks work in progress.",
+              "name": "icon"
+            },
+            {
+              "description": "The text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "PlMarkerVariant"
+              },
+              "default": "\"default\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shimmer",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "shimmer",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "interactive",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "interactive",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#onIcon",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "PlMarkerVariant"
+              },
+              "description": "`default`, `border` (a rule under the row) or `separator` (the label centered between two rules).",
+              "name": "variant",
+              "default": "\"default\"",
+              "fieldName": "variant"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A dimmer band sweeps across the text, in reading direction. It is plain text under reduced motion and forced colors, and where the browser cannot clip a background to text.",
+              "name": "shimmer",
+              "default": "false",
+              "fieldName": "shimmer"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Makes the row a link to this address.",
+              "name": "href",
+              "default": "null",
+              "fieldName": "href"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Where the link opens, as on `a`.",
+              "name": "target",
+              "default": "null",
+              "fieldName": "target"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The link's relationship, as on `a`.",
+              "name": "rel",
+              "default": "null",
+              "fieldName": "rel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the row a button. Ignored when there is an `href`.",
+              "name": "interactive",
+              "default": "false",
+              "fieldName": "interactive"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-marker",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

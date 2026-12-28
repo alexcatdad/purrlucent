@@ -1,0 +1,471 @@
+{
+  "components": {
+    "forms-radio-group": {
+      "id": "forms-radio-group",
+      "name": "pl-radio-group",
+      "path": "./src/components/radio-group/radio-group.stories.ts",
+      "description": "A set of radios that offers one choice, as a native radio group does. Tab\nenters on the chosen radio, else on the first enabled one. Arrow keys move\nfocus and choose, wrap, and follow the visual direction under `dir=\"rtl\"`;\nSpace chooses the focused radio. The group is the form control: it submits\n`name` with the chosen `value`, a form reset returns to the radio marked\n`checked`, and a disabled fieldset disables it. Always set `label`: without\nit the group has no accessible name.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The user chose a radio. `detail.selected` is a one-item array of its value.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ selected: string[] }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ selected: string[] }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After pl-change, as a native radio fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After input, as a native radio fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "`pl-radio` elements.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the chosen radio. Empty when none is.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the group. Required.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "`vertical` (default) or `horizontal`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while no radio is chosen.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables every radio: no focus, no feedback, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlRadioGroupAttributes = {\n  /** The value of the chosen radio. Empty when none is. */\n  value?: string = \"\";\n  /** The accessible name of the group. Required. */\n  label?: string = \"\";\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** `vertical` (default) or `horizontal`. */\n  orientation?: \"vertical\" | \"horizontal\" = \"vertical\";\n  /** The form is invalid while no radio is chosen. */\n  required?: boolean = false;\n  /** Disables every radio: no focus, no feedback, nothing submitted. */\n  disabled?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlRadioGroupEvents = {\n  /** The user chose a radio. `detail.selected` is a one-item array of its value. */\n  'pl-change': CustomEvent<{ selected: string[] }>;\n  /** After pl-change, as a native radio fires it. */\n  input: Event;\n  /** After input, as a native radio fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlRadioGroupMethods = {\n  formResetCallback(): void;\n  formStateRestoreCallback(state: string): void;\n  formDisabledCallback(): void;\n}\n```\n\n## Slots\n\n- default: `pl-radio` elements.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A set of radios that offers one choice, as a native radio group does. Tab\nenters on the chosen radio, else on the first enabled one. Arrow keys move\nfocus and choose, wrap, and follow the visual direction under `dir=\"rtl\"`;\nSpace chooses the focused radio. The group is the form control: it submits\n`name` with the chosen `value`, a form reset returns to the radio marked\n`checked`, and a disabled fieldset disables it. Always set `label`: without\nit the group has no accessible name.",
+          "name": "PlRadioGroup",
+          "slots": [
+            {
+              "description": "`pl-radio` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "\"vertical\" | \"horizontal\""
+              },
+              "default": "\"vertical\"",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#selection",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new SelectionController<string>(this, { mode: \"single\", required: false, })"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingFocusController(this, { items: () => this.#enabled, orientation: \"horizontal\", wrap: true, })"
+            },
+            {
+              "kind": "field",
+              "name": "#radios",
+              "privacy": "private",
+              "type": {
+                "text": "PlRadio[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#syncing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "True while the selection is synced from `value`: not a user change."
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The user's choice; the native events follow pl-change, as on a native radio."
+            },
+            {
+              "kind": "field",
+              "name": "#enabled",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#initial",
+              "privacy": "private",
+              "description": "The value of the radio marked `checked` in the markup.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "description": "A key that moved focus also chooses the radio that now has it. Up and\nDown move like Left and Right; the roving focus controller only handles\nthe horizontal arrows."
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ selected: string[] }>"
+              },
+              "description": "The user chose a radio. `detail.selected` is a one-item array of its value.",
+              "name": "pl-change"
+            },
+            {
+              "description": "After pl-change, as a native radio fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After input, as a native radio fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The value of the chosen radio. Empty when none is.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the group. Required.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "\"vertical\" | \"horizontal\""
+              },
+              "description": "`vertical` (default) or `horizontal`.",
+              "name": "orientation",
+              "default": "\"vertical\"",
+              "fieldName": "orientation"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The form is invalid while no radio is chosen.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every radio: no focus, no feedback, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-radio-group",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

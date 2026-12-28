@@ -1,0 +1,137 @@
+{
+  "components": {
+    "forms-field": {
+      "id": "forms-field",
+      "name": "pl-field",
+      "path": "./src/components/field/field.stories.ts",
+      "stories": {
+        "forms-field--playground": {
+          "id": "forms-field--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-field orientation=${undefined}\n    ><label slot=\"label\">${undefined}</label\n    ><pl-input type=\"email\" placeholder=\"you@example.com\"></pl-input\n    ><span slot=\"description\">${undefined}</span></pl-field\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-field orientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            "}\n    ><label slot=\"label\">${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}</label\n    ><pl-input type=\"email\" placeholder=\"you@example.com\"></pl-input\n    ><span slot=\"description\">${",
+            {
+              "kind": "code",
+              "arg": "description",
+              "text": "undefined"
+            },
+            "}</span></pl-field\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Email\", description: \"We only use it to send your receipt.\", orientation: [\"vertical\", \"horizontal\", \"responsive\"], })` could not be resolved statically."
+        },
+        "forms-field--default": {
+          "id": "forms-field--default",
+          "name": "Default",
+          "snippet": "column(\n  html`<pl-field id=\"field\">\n    <label slot=\"label\" id=\"label\">Email</label>\n    <pl-input\n      id=\"control\"\n      type=\"email\"\n      placeholder=\"you@example.com\"\n    ></pl-input>\n    <span slot=\"description\" id=\"description\"\n      >We only use it to send your receipt.</span\n    >\n  </pl-field>`,\n)",
+          "template": [
+            "column(\n  html`<pl-field id=\"field\">\n    <label slot=\"label\" id=\"label\">Email</label>\n    <pl-input\n      id=\"control\"\n      type=\"email\"\n      placeholder=\"you@example.com\"\n    ></pl-input>\n    <span slot=\"description\" id=\"description\"\n      >We only use it to send your receipt.</span\n    >\n  </pl-field>`,\n)"
+          ]
+        },
+        "forms-field--input-group": {
+          "id": "forms-field--input-group",
+          "name": "Input Group",
+          "snippet": "column(\n  html`<pl-field id=\"field\" invalid>\n    <label slot=\"label\" id=\"label\">Invite link</label>\n    <pl-input-group>\n      <pl-button slot=\"start\" id=\"addon\">Copy</pl-button>\n      <pl-input id=\"control\" value=\"example.test/invite\"></pl-input>\n    </pl-input-group>\n    <span slot=\"description\">Anyone with the link can join.</span>\n    <span slot=\"error\">The link has expired.</span>\n  </pl-field>`,\n)",
+          "template": [
+            "column(\n  html`<pl-field id=\"field\" invalid>\n    <label slot=\"label\" id=\"label\">Invite link</label>\n    <pl-input-group>\n      <pl-button slot=\"start\" id=\"addon\">Copy</pl-button>\n      <pl-input id=\"control\" value=\"example.test/invite\"></pl-input>\n    </pl-input-group>\n    <span slot=\"description\">Anyone with the link can join.</span>\n    <span slot=\"error\">The link has expired.</span>\n  </pl-field>`,\n)"
+          ]
+        },
+        "forms-field--invalid": {
+          "id": "forms-field--invalid",
+          "name": "Invalid",
+          "snippet": "column(\n  html`<pl-field id=\"field\" invalid>\n    <label slot=\"label\">Email</label>\n    <pl-input id=\"control\" type=\"email\" value=\"nope\"></pl-input>\n    <span slot=\"description\">We only use it to send your receipt.</span>\n    <span slot=\"error\" id=\"error\"\n      >Enter an address such as name@example.com.</span\n    >\n  </pl-field>`,\n)",
+          "template": [
+            "column(\n  html`<pl-field id=\"field\" invalid>\n    <label slot=\"label\">Email</label>\n    <pl-input id=\"control\" type=\"email\" value=\"nope\"></pl-input>\n    <span slot=\"description\">We only use it to send your receipt.</span>\n    <span slot=\"error\" id=\"error\"\n      >Enter an address such as name@example.com.</span\n    >\n  </pl-field>`,\n)"
+          ]
+        },
+        "forms-field--textarea": {
+          "id": "forms-field--textarea",
+          "name": "Textarea",
+          "snippet": "column(\n  html`<pl-field id=\"field\">\n    <label slot=\"label\">Notes</label>\n    <pl-textarea id=\"control\"></pl-textarea>\n    <span slot=\"description\">Visible to your team.</span>\n  </pl-field>`,\n)",
+          "template": [
+            "column(\n  html`<pl-field id=\"field\">\n    <label slot=\"label\">Notes</label>\n    <pl-textarea id=\"control\"></pl-textarea>\n    <span slot=\"description\">Visible to your team.</span>\n  </pl-field>`,\n)"
+          ]
+        },
+        "forms-field--span-label": {
+          "id": "forms-field--span-label",
+          "name": "Span Label",
+          "snippet": "column(\n  html`<pl-field id=\"field\">\n    <span slot=\"label\" id=\"label\">Display name</span>\n    <pl-input id=\"control\"></pl-input>\n  </pl-field>`,\n)",
+          "template": [
+            "column(\n  html`<pl-field id=\"field\">\n    <span slot=\"label\" id=\"label\">Display name</span>\n    <pl-input id=\"control\"></pl-input>\n  </pl-field>`,\n)"
+          ],
+          "description": "The label is not a label element: the field copies its text to the control and still focuses it on click."
+        },
+        "forms-field--horizontal": {
+          "id": "forms-field--horizontal",
+          "name": "Horizontal",
+          "snippet": "column(\n  html`<pl-field id=\"field\" orientation=\"horizontal\">\n    <label slot=\"label\">Display name</label>\n    <pl-input id=\"control\"></pl-input>\n    <span slot=\"description\">Shown on your profile.</span>\n  </pl-field>`,\n  \"40rem\",\n)",
+          "template": [
+            "column(\n  html`<pl-field id=\"field\" orientation=\"horizontal\">\n    <label slot=\"label\">Display name</label>\n    <pl-input id=\"control\"></pl-input>\n    <span slot=\"description\">Shown on your profile.</span>\n  </pl-field>`,\n  \"40rem\",\n)"
+          ]
+        },
+        "forms-field--responsive": {
+          "id": "forms-field--responsive",
+          "name": "Responsive",
+          "snippet": "column(\n  [\n    html`<div id=\"narrow\" style=\"inline-size:20rem\">\n      <pl-field orientation=\"responsive\">\n        <label slot=\"label\">Display name</label>\n        <pl-input></pl-input>\n      </pl-field>\n    </div>`,\n    html`<div id=\"wide\" style=\"inline-size:40rem\">\n      <pl-field orientation=\"responsive\">\n        <label slot=\"label\">Display name</label>\n        <pl-input></pl-input>\n      </pl-field>\n    </div>`,\n  ],\n  \"40rem\",\n)",
+          "template": [
+            "column(\n  [\n    html`<div id=\"narrow\" style=\"inline-size:20rem\">\n      <pl-field orientation=\"responsive\">\n        <label slot=\"label\">Display name</label>\n        <pl-input></pl-input>\n      </pl-field>\n    </div>`,\n    html`<div id=\"wide\" style=\"inline-size:40rem\">\n      <pl-field orientation=\"responsive\">\n        <label slot=\"label\">Display name</label>\n        <pl-input></pl-input>\n      </pl-field>\n    </div>`,\n  ],\n  \"40rem\",\n)"
+          ],
+          "description": "Narrow, the field stacks; at 32rem and wider the label moves beside the control."
+        },
+        "forms-field--toggles": {
+          "id": "forms-field--toggles",
+          "name": "Toggles",
+          "snippet": "column([\n  html`<pl-field id=\"checkbox\" orientation=\"horizontal\">\n    <label slot=\"label\">Accept the terms</label>\n    <pl-checkbox></pl-checkbox>\n    <span slot=\"description\">You can read them before you agree.</span>\n  </pl-field>`,\n  html`<pl-field id=\"switch\" orientation=\"horizontal\">\n    <label slot=\"label\">Notifications</label>\n    <pl-switch></pl-switch>\n    <span slot=\"description\">Alerts for new replies.</span>\n  </pl-field>`,\n])",
+          "template": [
+            "column([\n  html`<pl-field id=\"checkbox\" orientation=\"horizontal\">\n    <label slot=\"label\">Accept the terms</label>\n    <pl-checkbox></pl-checkbox>\n    <span slot=\"description\">You can read them before you agree.</span>\n  </pl-field>`,\n  html`<pl-field id=\"switch\" orientation=\"horizontal\">\n    <label slot=\"label\">Notifications</label>\n    <pl-switch></pl-switch>\n    <span slot=\"description\">Alerts for new replies.</span>\n  </pl-field>`,\n])"
+          ]
+        },
+        "forms-field--fieldset": {
+          "id": "forms-field--fieldset",
+          "name": "Fieldset",
+          "snippet": "column(\n  html`<pl-fieldset id=\"fieldset\">\n    <span slot=\"legend\" id=\"legend\">Profile</span>\n    <span slot=\"description\" id=\"description\"\n      >This appears on your public page.</span\n    >\n    <pl-field>\n      <label slot=\"label\">Name</label>\n      <pl-input id=\"name\"></pl-input>\n    </pl-field>\n    <pl-field orientation=\"horizontal\">\n      <label slot=\"label\">Show my email</label>\n      <pl-switch id=\"email\"></pl-switch>\n    </pl-field>\n  </pl-fieldset>`,\n)",
+          "template": [
+            "column(\n  html`<pl-fieldset id=\"fieldset\">\n    <span slot=\"legend\" id=\"legend\">Profile</span>\n    <span slot=\"description\" id=\"description\"\n      >This appears on your public page.</span\n    >\n    <pl-field>\n      <label slot=\"label\">Name</label>\n      <pl-input id=\"name\"></pl-input>\n    </pl-field>\n    <pl-field orientation=\"horizontal\">\n      <label slot=\"label\">Show my email</label>\n      <pl-switch id=\"email\"></pl-switch>\n    </pl-field>\n  </pl-fieldset>`,\n)"
+          ]
+        },
+        "forms-field--disabled-fieldset": {
+          "id": "forms-field--disabled-fieldset",
+          "name": "Disabled Fieldset",
+          "snippet": "column(\n  html`<pl-fieldset id=\"fieldset\" disabled>\n    <span slot=\"legend\">Billing</span>\n    <pl-field>\n      <label slot=\"label\">Card holder</label>\n      <pl-input id=\"name\"></pl-input>\n    </pl-field>\n    <pl-field orientation=\"horizontal\">\n      <label slot=\"label\">Save this card</label>\n      <pl-checkbox id=\"save\"></pl-checkbox>\n    </pl-field>\n  </pl-fieldset>`,\n)",
+          "template": [
+            "column(\n  html`<pl-fieldset id=\"fieldset\" disabled>\n    <span slot=\"legend\">Billing</span>\n    <pl-field>\n      <label slot=\"label\">Card holder</label>\n      <pl-input id=\"name\"></pl-input>\n    </pl-field>\n    <pl-field orientation=\"horizontal\">\n      <label slot=\"label\">Save this card</label>\n      <pl-checkbox id=\"save\"></pl-checkbox>\n    </pl-field>\n  </pl-fieldset>`,\n)"
+          ]
+        },
+        "forms-field--rtl": {
+          "id": "forms-field--rtl",
+          "name": "Rtl",
+          "snippet": "column(\n  html`<pl-field id=\"field\" orientation=\"horizontal\">\n    <label slot=\"label\">Name</label>\n    <pl-input id=\"control\"></pl-input>\n    <span slot=\"description\"\n      >${isolate(true, \"Shown on your profile.\")}</span\n    >\n  </pl-field>`,\n  \"40rem\",\n)",
+          "template": [
+            "column(\n  html`<pl-field id=\"field\" orientation=\"horizontal\">\n    <label slot=\"label\">Name</label>\n    <pl-input id=\"control\"></pl-input>\n    <span slot=\"description\"\n      >${isolate(true, \"Shown on your profile.\")}</span\n    >\n  </pl-field>`,\n  \"40rem\",\n)"
+          ]
+        },
+        "forms-field--glass": {
+          "id": "forms-field--glass",
+          "name": "Glass",
+          "snippet": "column(\n  html`<pl-field id=\"field\" invalid>\n    <label slot=\"label\">Email</label>\n    <pl-input type=\"email\" value=\"nope\"></pl-input>\n    <span slot=\"description\">We only use it to send your receipt.</span>\n    <span slot=\"error\">Enter an address such as name@example.com.</span>\n  </pl-field>`,\n)",
+          "template": [
+            "column(\n  html`<pl-field id=\"field\" invalid>\n    <label slot=\"label\">Email</label>\n    <pl-input type=\"email\" value=\"nope\"></pl-input>\n    <span slot=\"description\">We only use it to send your receipt.</span>\n    <span slot=\"error\">Enter an address such as name@example.com.</span>\n  </pl-field>`,\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

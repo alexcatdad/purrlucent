@@ -1,0 +1,134 @@
+{
+  "components": {
+    "actions-button-group": {
+      "id": "actions-button-group",
+      "name": "pl-button-group",
+      "path": "./src/components/button-group/button-group.stories.ts",
+      "description": "A set of related `pl-button` elements joined into one shape: the borders\nmeet and only the outer corners are round. It is layout and a label only. It\nholds no selection and fires no events; each button keeps its own press, tab\nstop and form behavior. For one choice from a set use `pl-toggle-group`.\nAlways set `label` (or `aria-label`): without either the group has no\naccessible name. Give the buttons in a group equal weight: one size, one\nvariant.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "`pl-button` elements.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the group.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "`horizontal` (default) or `vertical`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlButtonGroupAttributes = {\n  /** The accessible name of the group. */\n  label?: string = \"\";\n  /** `horizontal` (default) or `vertical`. */\n  orientation?: \"horizontal\" | \"vertical\" = \"horizontal\";\n}\n```\n\n## Slots\n\n- default: `pl-button` elements.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A set of related `pl-button` elements joined into one shape: the borders\nmeet and only the outer corners are round. It is layout and a label only. It\nholds no selection and fires no events; each button keeps its own press, tab\nstop and form behavior. For one choice from a set use `pl-toggle-group`.\nAlways set `label` (or `aria-label`): without either the group has no\naccessible name. Give the buttons in a group equal weight: one size, one\nvariant.",
+          "name": "PlButtonGroup",
+          "slots": [
+            {
+              "description": "`pl-button` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "default": "\"horizontal\"",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#owned",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "True while the group's own aria-label is set, so a consumer's is never removed."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the group.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "`horizontal` (default) or `vertical`.",
+              "name": "orientation",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-button-group",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "components": {
+    "containers-carousel": {
+      "id": "containers-carousel",
+      "name": "pl-carousel",
+      "path": "./src/components/carousel/carousel.stories.ts",
+      "stories": {
+        "containers-carousel--playground": {
+          "id": "containers-carousel--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-carousel label=\"Featured\"\n  >${Array.from({ length: undefined }, (_, i) => slide(i + 1))}</pl-carousel\n>`",
+          "template": [
+            "html`<pl-carousel label=\"Featured\"\n  >${Array.from({ length: ",
+            {
+              "kind": "code",
+              "arg": "slideCount",
+              "text": "undefined"
+            },
+            " }, (_, i) => slide(i + 1))}</pl-carousel\n>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ slideCount: [5, 3, 1] }, [\"pl-change\"])` could not be resolved statically."
+        },
+        "containers-carousel--default": {
+          "id": "containers-carousel--default",
+          "name": "Default",
+          "snippet": "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`",
+          "template": [
+            "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`"
+          ]
+        },
+        "containers-carousel--glass": {
+          "id": "containers-carousel--glass",
+          "name": "Glass",
+          "snippet": "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`",
+          "template": [
+            "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`"
+          ]
+        },
+        "containers-carousel--light": {
+          "id": "containers-carousel--light",
+          "name": "Light",
+          "snippet": "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`",
+          "template": [
+            "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`"
+          ]
+        },
+        "containers-carousel--dark": {
+          "id": "containers-carousel--dark",
+          "name": "Dark",
+          "snippet": "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`",
+          "template": [
+            "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`"
+          ]
+        },
+        "containers-carousel--more-contrast": {
+          "id": "containers-carousel--more-contrast",
+          "name": "More Contrast",
+          "snippet": "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`",
+          "template": [
+            "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`"
+          ]
+        },
+        "containers-carousel--with-buttons": {
+          "id": "containers-carousel--with-buttons",
+          "name": "With Buttons",
+          "snippet": "html`\n  <pl-carousel id=\"control\" label=\"Offers\">\n    ${[1, 2, 3].map(\n      (n) =>\n        html`<pl-carousel-item>\n          <div\n            style=\"display: grid; place-items: center; gap: var(--pl-space-3); block-size: calc(var(--pl-spacing) * 40); background: var(--pl-color-muted-1); color: var(--pl-color-foreground);\"\n          >\n            Offer ${n}\n            <pl-button>Read more</pl-button>\n          </div>\n        </pl-carousel-item>`,\n    )}\n  </pl-carousel>\n`",
+          "template": [
+            "html`\n  <pl-carousel id=\"control\" label=\"Offers\">\n    ${[1, 2, 3].map(\n      (n) =>\n        html`<pl-carousel-item>\n          <div\n            style=\"display: grid; place-items: center; gap: var(--pl-space-3); block-size: calc(var(--pl-spacing) * 40); background: var(--pl-color-muted-1); color: var(--pl-color-foreground);\"\n          >\n            Offer ${n}\n            <pl-button>Read more</pl-button>\n          </div>\n        </pl-carousel-item>`,\n    )}\n  </pl-carousel>\n`"
+          ],
+          "description": "Slides may hold focusable content; focusing it scrolls its slide into view."
+        },
+        "containers-carousel--single-slide": {
+          "id": "containers-carousel--single-slide",
+          "name": "Single Slide",
+          "snippet": "html`\n  <pl-carousel id=\"control\" label=\"Single\">${slide(1)}</pl-carousel>\n`",
+          "template": [
+            "html`\n  <pl-carousel id=\"control\" label=\"Single\">${slide(1)}</pl-carousel>\n`"
+          ],
+          "description": "With one slide there is nothing to page through, so the controls are hidden."
+        },
+        "containers-carousel--rtl": {
+          "id": "containers-carousel--rtl",
+          "name": "Rtl",
+          "snippet": "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`",
+          "template": [
+            "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`"
+          ],
+          "description": "Under right-to-left the slides run from the right and the arrows swap sides."
+        },
+        "containers-carousel--keyboard": {
+          "id": "containers-carousel--keyboard",
+          "name": "Keyboard",
+          "snippet": "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`",
+          "template": [
+            "html`\n  <pl-carousel id=\"control\" label=\"Featured\">\n    ${[1, 2, 3, 4, 5].map(slide)}\n  </pl-carousel>\n`"
+          ],
+          "description": "Focus the scrolling area and press the arrow keys: the page changes."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

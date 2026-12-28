@@ -1,0 +1,1063 @@
+{
+  "components": {
+    "forms-date-time-picker": {
+      "id": "forms-date-time-picker",
+      "name": "pl-date-time-picker",
+      "path": "./src/components/date-time-picker/date-time-picker.stories.ts",
+      "description": "A field for a date and time together. The browser provides locale-aware\nediting, keyboard navigation and a native picker where supported. The value\nrepresents wall-clock time, with no time zone or UTC offset.\nIt participates in forms and a reset restores the starting value.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-input-event": {
+          "name": "pl-input",
+          "description": "The date and time changed through the native control. `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The native control committed an edit. `detail.value` holds the new date and time.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "The native input event after `pl-input`.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "A native-style change event after `pl-change`.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "checkValidity-method": {
+          "name": "checkValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "reportValidity-method": {
+          "name": "reportValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "setCustomValidity-method": {
+          "name": "setCustomValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(message: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "field-part": {
+          "name": "field",
+          "description": "The shell around the native input.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "control-part": {
+          "name": "control",
+          "description": "The native date and time input.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "message-part": {
+          "name": "message",
+          "description": "The validation message.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "form": {
+          "name": "form",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validity": {
+          "name": "validity",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validationMessage": {
+          "name": "validationMessage",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "willValidate": {
+          "name": "willValidate",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The starting local date and time, `yyyy-mm-ddTHH:mm` with optional seconds and fractional seconds. The `value` property holds the current date and time, or an empty string.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name when there is no slotted label. A native `<label for>` can also name the field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name used in form submission.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The earliest allowed local date and time.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The latest allowed local date and time.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "The increment in seconds. Defaults to 60. Use `any` to accept any valid date and time.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while the field is empty.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "The date and time can be read but cannot be edited.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, no editing, and no form value.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`sm`, `md` (default), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlDateTimePickerAttributes = {\n  /** The starting local date and time, `yyyy-mm-ddTHH:mm` with optional seconds and fractional seconds. The `value` property holds the current date and time, or an empty string. */\n  value?: string;\n  /** The accessible name when there is no slotted label. A native `<label for>` can also name the field. */\n  label?: string | undefined;\n  /** The name used in form submission. */\n  name?: string = \"\";\n  /** The earliest allowed local date and time. */\n  min?: string | undefined;\n  /** The latest allowed local date and time. */\n  max?: string | undefined;\n  /** The increment in seconds. Defaults to 60. Use `any` to accept any valid date and time. */\n  step?: string | number | undefined;\n  /** The form is invalid while the field is empty. */\n  required?: boolean = false;\n  /** The date and time can be read but cannot be edited. */\n  readonly?: boolean = false;\n  /** No focus, no editing, and no form value. */\n  disabled?: boolean = false;\n  /** `sm`, `md` (default), `lg` or `xl`. */\n  size?: \"sm\" | \"md\" | \"lg\" | \"xl\" = \"md\";\n}\n```\n\n## Properties\n\n```\nexport type PlDateTimePickerProperties = {\n  readonly form: unknown;\n  readonly labels: unknown;\n  readonly validity: unknown;\n  readonly validationMessage: unknown;\n  readonly willValidate: unknown;\n}\n```\n\n## Events\n\n```\nexport type PlDateTimePickerEvents = {\n  /** The date and time changed through the native control. `detail.value` holds it. */\n  'pl-input': CustomEvent<{ value: string }>;\n  /** The native control committed an edit. `detail.value` holds the new date and time. */\n  'pl-change': CustomEvent<{ value: string }>;\n  /** The native input event after `pl-input`. */\n  input: Event;\n  /** A native-style change event after `pl-change`. */\n  change: Event;\n  name: CustomEvent;\n}\n```\n\n## Methods\n\n```\nexport type PlDateTimePickerMethods = {\n  checkValidity(): void;\n  reportValidity(): void;\n  setCustomValidity(message: string): void;\n  formResetCallback(): void;\n  formDisabledCallback(): void;\n  formStateRestoreCallback(state: string): void;\n}\n```\n\n## Slots\n\n- default: The visible label.\n\n## CSS Parts\n\n- label: The visible label.\n- field: The shell around the native input.\n- control: The native date and time input.\n- message: The validation message.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A field for a date and time together. The browser provides locale-aware\nediting, keyboard navigation and a native picker where supported. The value\nrepresents wall-clock time, with no time zone or UTC offset.\nIt participates in forms and a reset restores the starting value.",
+          "name": "PlDateTimePicker",
+          "cssParts": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The shell around the native input.",
+              "name": "field"
+            },
+            {
+              "description": "The native date and time input.",
+              "name": "control"
+            },
+            {
+              "description": "The validation message.",
+              "name": "message"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The visible label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "inputType",
+              "type": {
+                "text": "\"time\" | \"datetime-local\""
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "\"datetime-local\"",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "min",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "max",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "string | number | undefined"
+              },
+              "attribute": "step",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#labelWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#ariaWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AriaWatch(this, () => this.#sync())",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#initialValue",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#touched",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#input",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hasSlottedLabel",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#markTouched",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "\"pl-input\" | \"pl-change\""
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The date and time changed through the native control. `detail.value` holds it.",
+              "name": "pl-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The native control committed an edit. `detail.value` holds the new date and time.",
+              "name": "pl-change"
+            },
+            {
+              "description": "The native input event after `pl-input`.",
+              "name": "input"
+            },
+            {
+              "description": "A native-style change event after `pl-change`.",
+              "name": "change"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The starting local date and time, `yyyy-mm-ddTHH:mm` with optional seconds and fractional seconds. The `value` property holds the current date and time, or an empty string.",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "label",
+              "description": "The accessible name when there is no slotted label. A native `<label for>` can also name the field.",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "name",
+              "description": "The name used in form submission.",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "min",
+              "description": "The earliest allowed local date and time.",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "max",
+              "description": "The latest allowed local date and time.",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "string | number | undefined"
+              },
+              "fieldName": "step",
+              "description": "The increment in seconds. Defaults to 60. Use `any` to accept any valid date and time.",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "required",
+              "description": "The form is invalid while the field is empty.",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "readonly",
+              "description": "The date and time can be read but cannot be edited.",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled",
+              "description": "No focus, no editing, and no form value.",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "fieldName": "size",
+              "description": "`sm`, `md` (default), `lg` or `xl`.",
+              "inheritedFrom": {
+                "name": "NativeTemporalPicker",
+                "module": "src/components/time-picker/native-temporal-picker.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "NativeTemporalPicker",
+            "module": "/src/components/time-picker/native-temporal-picker.ts"
+          },
+          "tagName": "pl-date-time-picker",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

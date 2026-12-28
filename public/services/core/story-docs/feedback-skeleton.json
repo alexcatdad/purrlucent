@@ -1,0 +1,89 @@
+{
+  "components": {
+    "feedback-skeleton": {
+      "id": "feedback-skeleton",
+      "name": "pl-skeleton",
+      "path": "./src/components/skeleton/skeleton.stories.ts",
+      "stories": {
+        "feedback-skeleton--playground": {
+          "id": "feedback-skeleton--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-skeleton\n    shape=${undefined}\n    ?shimmer=${undefined}\n    style=${undefined === \"rect\" ? \"inline-size:calc(var(--pl-spacing) * 50)\" : \"\"}\n  ></pl-skeleton>`,\n)",
+          "template": [
+            "column(\n  html`<pl-skeleton\n    shape=${",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "undefined"
+            },
+            "}\n    ?shimmer=${",
+            {
+              "kind": "code",
+              "arg": "shimmer",
+              "text": "undefined"
+            },
+            "}\n    style=${",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "undefined"
+            },
+            " === \"rect\" ? \"inline-size:calc(var(--pl-spacing) * 50)\" : \"\"}\n  ></pl-skeleton>`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ shape: [\"rect\", \"circle\"], shimmer: false })` could not be resolved statically."
+        },
+        "feedback-skeleton--default": {
+          "id": "feedback-skeleton--default",
+          "name": "Default",
+          "snippet": "column(\n  html`<pl-skeleton\n    id=\"skeleton\"\n    style=\"inline-size:calc(var(--pl-spacing) * 50)\"\n  ></pl-skeleton>`,\n)",
+          "template": [
+            "column(\n  html`<pl-skeleton\n    id=\"skeleton\"\n    style=\"inline-size:calc(var(--pl-spacing) * 50)\"\n  ></pl-skeleton>`,\n)"
+          ]
+        },
+        "feedback-skeleton--shapes": {
+          "id": "feedback-skeleton--shapes",
+          "name": "Shapes",
+          "snippet": "html`<div\n  style=\"display:flex;align-items:center;gap:var(--pl-space-4);padding:var(--pl-space-4)\"\n>\n  <pl-skeleton id=\"circle\" shape=\"circle\"></pl-skeleton>\n  <pl-skeleton\n    id=\"rect\"\n    style=\"inline-size:calc(var(--pl-spacing) * 40)\"\n  ></pl-skeleton>\n</div>`",
+          "template": [
+            "html`<div\n  style=\"display:flex;align-items:center;gap:var(--pl-space-4);padding:var(--pl-space-4)\"\n>\n  <pl-skeleton id=\"circle\" shape=\"circle\"></pl-skeleton>\n  <pl-skeleton\n    id=\"rect\"\n    style=\"inline-size:calc(var(--pl-spacing) * 40)\"\n  ></pl-skeleton>\n</div>`"
+          ]
+        },
+        "feedback-skeleton--shimmer": {
+          "id": "feedback-skeleton--shimmer",
+          "name": "Shimmer",
+          "snippet": "column(\n  html`<pl-skeleton\n    id=\"skeleton\"\n    shimmer\n    style=\"inline-size:calc(var(--pl-spacing) * 50)\"\n  ></pl-skeleton>`,\n)",
+          "template": [
+            "column(\n  html`<pl-skeleton\n    id=\"skeleton\"\n    shimmer\n    style=\"inline-size:calc(var(--pl-spacing) * 50)\"\n  ></pl-skeleton>`,\n)"
+          ]
+        },
+        "feedback-skeleton--loading-region": {
+          "id": "feedback-skeleton--loading-region",
+          "name": "Loading Region",
+          "snippet": "html`<section\n  id=\"region\"\n  aria-label=\"Profile\"\n  aria-busy=\"true\"\n  style=\"display:flex;align-items:center;gap:var(--pl-space-4);padding:var(--pl-space-4)\"\n>\n  <pl-skeleton shape=\"circle\" shimmer></pl-skeleton>\n  <div\n    style=\"display:grid;gap:var(--pl-space-2);inline-size:calc(var(--pl-spacing) * 50)\"\n  >\n    <pl-skeleton shimmer></pl-skeleton>\n    <pl-skeleton shimmer style=\"inline-size:60%\"></pl-skeleton>\n  </div>\n</section>`",
+          "template": [
+            "html`<section\n  id=\"region\"\n  aria-label=\"Profile\"\n  aria-busy=\"true\"\n  style=\"display:flex;align-items:center;gap:var(--pl-space-4);padding:var(--pl-space-4)\"\n>\n  <pl-skeleton shape=\"circle\" shimmer></pl-skeleton>\n  <div\n    style=\"display:grid;gap:var(--pl-space-2);inline-size:calc(var(--pl-spacing) * 50)\"\n  >\n    <pl-skeleton shimmer></pl-skeleton>\n    <pl-skeleton shimmer style=\"inline-size:60%\"></pl-skeleton>\n  </div>\n</section>`"
+          ],
+          "description": "The region carries `aria-busy`; the placeholders inside it are hidden."
+        },
+        "feedback-skeleton--loaded": {
+          "id": "feedback-skeleton--loaded",
+          "name": "Loaded",
+          "snippet": "html`<section\n  aria-label=\"Profile\"\n  style=\"display:flex;align-items:center;gap:var(--pl-space-4);padding:var(--pl-space-4)\"\n>\n  <pl-avatar name=\"Ada Lovelace\"></pl-avatar>\n  <div>\n    <strong>Ada Lovelace</strong>\n    <div>Mathematician</div>\n  </div>\n</section>`",
+          "template": [
+            "html`<section\n  aria-label=\"Profile\"\n  style=\"display:flex;align-items:center;gap:var(--pl-space-4);padding:var(--pl-space-4)\"\n>\n  <pl-avatar name=\"Ada Lovelace\"></pl-avatar>\n  <div>\n    <strong>Ada Lovelace</strong>\n    <div>Mathematician</div>\n  </div>\n</section>`"
+          ],
+          "description": "The same region once its content has arrived."
+        },
+        "feedback-skeleton--glass": {
+          "id": "feedback-skeleton--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  column(\n    html`<pl-skeleton\n      shimmer\n      style=\"inline-size:calc(var(--pl-spacing) * 50)\"\n    ></pl-skeleton>`,\n  ),\n)",
+          "template": [
+            "underGlass(\n  column(\n    html`<pl-skeleton\n      shimmer\n      style=\"inline-size:calc(var(--pl-spacing) * 50)\"\n    ></pl-skeleton>`,\n  ),\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

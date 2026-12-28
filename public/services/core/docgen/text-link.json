@@ -1,0 +1,214 @@
+{
+  "components": {
+    "text-link": {
+      "id": "text-link",
+      "name": "pl-link",
+      "path": "./src/components/link/link.stories.ts",
+      "description": "An inline text link with a native anchor. Give it text that describes its\ndestination. With no href the content is plain text.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The link text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "link-part": {
+          "name": "link",
+          "description": "The native anchor.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "The destination, as on a native anchor.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Where to open the link, as on a native anchor.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "The link relationship.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "download": {
+          "name": "download",
+          "description": "As on a native anchor, an empty value requests a download with the default filename.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlLinkAttributes = {\n  /** The destination, as on a native anchor. */\n  href?: string | null = null;\n  /** Where to open the link, as on a native anchor. */\n  target?: string | null = null;\n  /** The link relationship. */\n  rel?: string | null = null;\n  /** As on a native anchor, an empty value requests a download with the default filename. */\n  download?: string | null = null;\n}\n```\n\n## Slots\n\n- default: The link text.\n\n## CSS Parts\n\n- link: The native anchor.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "An inline text link with a native anchor. Give it text that describes its\ndestination. With no href the content is plain text.",
+          "name": "PlLink",
+          "cssParts": [
+            {
+              "description": "The native anchor.",
+              "name": "link"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The link text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "download",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "download"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The destination, as on a native anchor.",
+              "name": "href",
+              "default": "null",
+              "fieldName": "href"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Where to open the link, as on a native anchor.",
+              "name": "target",
+              "default": "null",
+              "fieldName": "target"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The link relationship.",
+              "name": "rel",
+              "default": "null",
+              "fieldName": "rel"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "As on a native anchor, an empty value requests a download with the default filename.",
+              "name": "download",
+              "default": "null",
+              "fieldName": "download"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-link",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

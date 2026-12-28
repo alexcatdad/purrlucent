@@ -1,0 +1,76 @@
+{
+  "components": {
+    "containers-separator": {
+      "id": "containers-separator",
+      "name": "pl-separator",
+      "path": "./src/components/separator/separator.stories.ts",
+      "stories": {
+        "containers-separator--playground": {
+          "id": "containers-separator--playground",
+          "name": "Playground",
+          "snippet": "html`<div\n  style=\"display:flex;flex-direction:${undefined === \"vertical\" ? \"row\" : \"column\"};gap:var(--pl-space-3);padding:var(--pl-space-4)\"\n>\n  <span>Account</span\n  ><pl-separator orientation=${undefined}></pl-separator\n  ><span>Notifications</span>\n</div>`",
+          "template": [
+            "html`<div\n  style=\"display:flex;flex-direction:${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            " === \"vertical\" ? \"row\" : \"column\"};gap:var(--pl-space-3);padding:var(--pl-space-4)\"\n>\n  <span>Account</span\n  ><pl-separator orientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            "}></pl-separator\n  ><span>Notifications</span>\n</div>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ orientation: [\"horizontal\", \"vertical\"] })` could not be resolved statically."
+        },
+        "containers-separator--default": {
+          "id": "containers-separator--default",
+          "name": "Default",
+          "snippet": "html`<div style=${box}>\n  <p>Account</p>\n  <pl-separator id=\"rule\"></pl-separator>\n  <p>Notifications</p>\n</div>`",
+          "template": [
+            "html`<div style=${box}>\n  <p>Account</p>\n  <pl-separator id=\"rule\"></pl-separator>\n  <p>Notifications</p>\n</div>`"
+          ],
+          "description": "Decoration by default: assistive technology skips it."
+        },
+        "containers-separator--vertical": {
+          "id": "containers-separator--vertical",
+          "name": "Vertical",
+          "snippet": "html`<div\n  style=\"display:flex;align-items:center;gap:var(--pl-space-3);padding:var(--pl-space-4)\"\n>\n  <span>Docs</span>\n  <pl-separator id=\"rule\" orientation=\"vertical\"></pl-separator>\n  <span>Blog</span>\n  <pl-separator orientation=\"vertical\"></pl-separator>\n  <span>Source</span>\n</div>`",
+          "template": [
+            "html`<div\n  style=\"display:flex;align-items:center;gap:var(--pl-space-3);padding:var(--pl-space-4)\"\n>\n  <span>Docs</span>\n  <pl-separator id=\"rule\" orientation=\"vertical\"></pl-separator>\n  <span>Blog</span>\n  <pl-separator orientation=\"vertical\"></pl-separator>\n  <span>Source</span>\n</div>`"
+          ],
+          "description": "A vertical rule fills the height of the row it sits in."
+        },
+        "containers-separator--semantic": {
+          "id": "containers-separator--semantic",
+          "name": "Semantic",
+          "snippet": "html`<div style=${box}>\n  <p>Account</p>\n  <pl-separator id=\"rule\" semantic></pl-separator>\n  <p>Notifications</p>\n</div>`",
+          "template": [
+            "html`<div style=${box}>\n  <p>Account</p>\n  <pl-separator id=\"rule\" semantic></pl-separator>\n  <p>Notifications</p>\n</div>`"
+          ],
+          "description": "With `semantic` it is a separator that a screen reader announces."
+        },
+        "containers-separator--rtl": {
+          "id": "containers-separator--rtl",
+          "name": "Rtl",
+          "snippet": "html`<div\n  dir=\"rtl\"\n  style=\"display:flex;align-items:center;gap:var(--pl-space-3);padding:var(--pl-space-4)\"\n>\n  <span>Docs</span>\n  <pl-separator id=\"rule\" orientation=\"vertical\"></pl-separator>\n  <span>Blog</span>\n</div>`",
+          "template": [
+            "html`<div\n  dir=\"rtl\"\n  style=\"display:flex;align-items:center;gap:var(--pl-space-3);padding:var(--pl-space-4)\"\n>\n  <span>Docs</span>\n  <pl-separator id=\"rule\" orientation=\"vertical\"></pl-separator>\n  <span>Blog</span>\n</div>`"
+          ]
+        },
+        "containers-separator--glass": {
+          "id": "containers-separator--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  html`<div style=${box}>\n    <p>Account</p>\n    <pl-separator></pl-separator>\n    <p>Notifications</p>\n  </div>`,\n)",
+          "template": [
+            "underGlass(\n  html`<div style=${box}>\n    <p>Account</p>\n    <pl-separator></pl-separator>\n    <p>Notifications</p>\n  </div>`,\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

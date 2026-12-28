@@ -1,0 +1,40 @@
+{
+  "components": {
+    "patterns-chat": {
+      "id": "patterns-chat",
+      "name": "Chat",
+      "path": "./src/patterns/chat.stories.ts",
+      "stories": {
+        "patterns-chat--conversation": {
+          "id": "patterns-chat--conversation",
+          "name": "Conversation",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "A conversation: a date separator, messages from the person and the assistant, attachments, a reaction and the prompt below. Press Send: the message joins the transcript, Thinking shimmers, then the reply streams in. Stop ends it early."
+        },
+        "patterns-chat--streaming": {
+          "id": "patterns-chat--streaming",
+          "name": "Streaming",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "A reply part way through: the first words are in, the scroller is busy and the prompt offers Stop."
+        },
+        "patterns-chat--empty": {
+          "id": "patterns-chat--empty",
+          "name": "Empty",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "A new chat: an empty state until the first message."
+        },
+        "patterns-chat--rtl": {
+          "id": "patterns-chat--rtl",
+          "name": "Rtl",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "patterns-chat--glass": {
+          "id": "patterns-chat--glass",
+          "name": "Glass",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

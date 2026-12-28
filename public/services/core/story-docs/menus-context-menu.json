@@ -1,0 +1,78 @@
+{
+  "components": {
+    "menus-context-menu": {
+      "id": "menus-context-menu",
+      "name": "pl-context-menu",
+      "path": "./src/components/context-menu/context-menu.stories.ts",
+      "stories": {
+        "menus-context-menu--playground": {
+          "id": "menus-context-menu--playground",
+          "name": "Playground",
+          "snippet": "stage(region(undefined))",
+          "template": [
+            "stage(region(",
+            {
+              "kind": "code",
+              "arg": "disableEditing",
+              "text": "undefined"
+            },
+            "))"
+          ],
+          "warning": "Incomplete snippet: `...playground({ disableEditing: false }, [ \"pl-open\", \"pl-close\", \"pl-select\", ])` could not be resolved statically."
+        },
+        "menus-context-menu--default": {
+          "id": "menus-context-menu--default",
+          "name": "Default",
+          "snippet": "stage(region())",
+          "template": [
+            "stage(region())"
+          ]
+        },
+        "menus-context-menu--open": {
+          "id": "menus-context-menu--open",
+          "name": "Open",
+          "snippet": "stage(region())",
+          "template": [
+            "stage(region())"
+          ],
+          "description": "The menu opens at the pointer; its first item is focused."
+        },
+        "menus-context-menu--disabled": {
+          "id": "menus-context-menu--disabled",
+          "name": "Disabled",
+          "snippet": "stage(region(true))",
+          "template": [
+            "stage(region(true))"
+          ],
+          "description": "Items that cannot be chosen are dimmed and skipped by the keyboard."
+        },
+        "menus-context-menu--submenu": {
+          "id": "menus-context-menu--submenu",
+          "name": "Submenu",
+          "snippet": "stage(region())",
+          "template": [
+            "stage(region())"
+          ],
+          "description": "The Share row opens its submenu beside it, with its second item highlighted."
+        },
+        "menus-context-menu--rtl": {
+          "id": "menus-context-menu--rtl",
+          "name": "Rtl",
+          "snippet": "stage(region(false, true))",
+          "template": [
+            "stage(region(false, true))"
+          ]
+        },
+        "menus-context-menu--glass": {
+          "id": "menus-context-menu--glass",
+          "name": "Glass",
+          "snippet": "stage(region())",
+          "template": [
+            "stage(region())"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

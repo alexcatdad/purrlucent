@@ -1,0 +1,73 @@
+{
+  "components": {
+    "feedback-empty": {
+      "id": "feedback-empty",
+      "name": "pl-empty",
+      "path": "./src/components/empty/empty.stories.ts",
+      "stories": {
+        "feedback-empty--playground": {
+          "id": "feedback-empty--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-empty\n  ><strong slot=\"title\">${undefined}</strong\n  ><span slot=\"description\">${undefined}</span></pl-empty\n>`",
+          "template": [
+            "html`<pl-empty\n  ><strong slot=\"title\">${",
+            {
+              "kind": "code",
+              "arg": "heading",
+              "text": "undefined"
+            },
+            "}</strong\n  ><span slot=\"description\">${",
+            {
+              "kind": "code",
+              "arg": "description",
+              "text": "undefined"
+            },
+            "}</span></pl-empty\n>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ heading: \"No results\", description: \"Try a different search.\", })` could not be resolved statically."
+        },
+        "feedback-empty--default": {
+          "id": "feedback-empty--default",
+          "name": "Default",
+          "snippet": "full()",
+          "template": [
+            "full()"
+          ]
+        },
+        "feedback-empty--title-only": {
+          "id": "feedback-empty--title-only",
+          "name": "Title Only",
+          "snippet": "html`<pl-empty><strong slot=\"title\">No results</strong></pl-empty>`",
+          "template": [
+            "html`<pl-empty><strong slot=\"title\">No results</strong></pl-empty>`"
+          ]
+        },
+        "feedback-empty--without-icon": {
+          "id": "feedback-empty--without-icon",
+          "name": "Without Icon",
+          "snippet": "html`<pl-empty>\n  <strong slot=\"title\">No messages</strong>\n  <span slot=\"description\">Messages you receive appear here.</span>\n</pl-empty>`",
+          "template": [
+            "html`<pl-empty>\n  <strong slot=\"title\">No messages</strong>\n  <span slot=\"description\">Messages you receive appear here.</span>\n</pl-empty>`"
+          ]
+        },
+        "feedback-empty--rtl": {
+          "id": "feedback-empty--rtl",
+          "name": "Rtl",
+          "snippet": "full(true)",
+          "template": [
+            "full(true)"
+          ]
+        },
+        "feedback-empty--glass": {
+          "id": "feedback-empty--glass",
+          "name": "Glass",
+          "snippet": "underGlass(full())",
+          "template": [
+            "underGlass(full())"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

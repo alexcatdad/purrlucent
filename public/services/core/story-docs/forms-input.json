@@ -1,0 +1,154 @@
+{
+  "components": {
+    "forms-input": {
+      "id": "forms-input",
+      "name": "pl-input",
+      "path": "./src/components/input/input.stories.ts",
+      "stories": {
+        "forms-input--playground": {
+          "id": "forms-input--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-input\n  label=${undefined}\n  placeholder=${undefined}\n  size=${undefined}\n  ?disabled=${undefined}\n></pl-input>`",
+          "template": [
+            "html`<pl-input\n  label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}\n  placeholder=${",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "undefined"
+            },
+            "}\n  size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "undefined"
+            },
+            "}\n  ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n></pl-input>`"
+          ],
+          "warning": "Incomplete snippet: `...playground( { label: \"Name\", placeholder: \"Enter your name\", size: [\"md\", \"lg\", \"xl\"], disabled: false, }, [\"pl-input\", \"pl-change\"], )` could not be resolved statically."
+        },
+        "forms-input--default": {
+          "id": "forms-input--default",
+          "name": "Default",
+          "snippet": "html`<pl-input id=\"input\" label=\"Name\" placeholder=\"Name\"></pl-input>`",
+          "template": [
+            "html`<pl-input id=\"input\" label=\"Name\" placeholder=\"Name\"></pl-input>`"
+          ]
+        },
+        "forms-input--labelled": {
+          "id": "forms-input--labelled",
+          "name": "Labelled",
+          "snippet": "column(html`<pl-input id=\"input\" value=\"Ada\">Name</pl-input>`)",
+          "template": [
+            "column(html`<pl-input id=\"input\" value=\"Ada\">Name</pl-input>`)"
+          ]
+        },
+        "forms-input--sizes": {
+          "id": "forms-input--sizes",
+          "name": "Sizes",
+          "snippet": "column(\n  ([\"sm\", \"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-input\n        size=${size}\n        label=\"Size ${size}\"\n        value=\"Size ${size}\"\n      ></pl-input>`,\n  ),\n)",
+          "template": [
+            "column(\n  ([\"sm\", \"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-input\n        size=${size}\n        label=\"Size ${size}\"\n        value=\"Size ${size}\"\n      ></pl-input>`,\n  ),\n)"
+          ]
+        },
+        "forms-input--widths": {
+          "id": "forms-input--widths",
+          "name": "Widths",
+          "snippet": "widths(\n  (style, label) =>\n    html`<pl-input\n      style=${style}\n      label=${label}\n      placeholder=${label}\n    ></pl-input>`,\n)",
+          "template": [
+            "widths(\n  (style, label) =>\n    html`<pl-input\n      style=${style}\n      label=${label}\n      placeholder=${label}\n    ></pl-input>`,\n)"
+          ],
+          "description": "The width is the host's `inline-size`: small, medium, large and full."
+        },
+        "forms-input--states": {
+          "id": "forms-input--states",
+          "name": "States",
+          "snippet": "column([\n  html`<pl-input label=\"Empty\"></pl-input>`,\n  html`<pl-input label=\"Placeholder\" placeholder=\"Placeholder\"></pl-input>`,\n  html`<pl-input label=\"Value\" value=\"Value\"></pl-input>`,\n  html`<pl-input label=\"Disabled\" value=\"Value\" disabled></pl-input>`,\n  html`<pl-input label=\"Read only\" value=\"Value\" readonly></pl-input>`,\n  html`<pl-input\n    id=\"invalid\"\n    label=\"Invalid\"\n    type=\"email\"\n    value=\"nope\"\n  ></pl-input>`,\n])",
+          "template": [
+            "column([\n  html`<pl-input label=\"Empty\"></pl-input>`,\n  html`<pl-input label=\"Placeholder\" placeholder=\"Placeholder\"></pl-input>`,\n  html`<pl-input label=\"Value\" value=\"Value\"></pl-input>`,\n  html`<pl-input label=\"Disabled\" value=\"Value\" disabled></pl-input>`,\n  html`<pl-input label=\"Read only\" value=\"Value\" readonly></pl-input>`,\n  html`<pl-input\n    id=\"invalid\"\n    label=\"Invalid\"\n    type=\"email\"\n    value=\"nope\"\n  ></pl-input>`,\n])"
+          ]
+        },
+        "forms-input--search": {
+          "id": "forms-input--search",
+          "name": "Search",
+          "snippet": "column([\n  html`<pl-input\n    type=\"search\"\n    label=\"Search\"\n    placeholder=\"Search\"\n  ></pl-input>`,\n  html`<pl-input\n    type=\"search\"\n    label=\"Search with text\"\n    value=\"Value\"\n  ></pl-input>`,\n  html`<pl-input\n    type=\"search\"\n    label=\"Search disabled\"\n    value=\"Value\"\n    disabled\n  ></pl-input>`,\n])",
+          "template": [
+            "column([\n  html`<pl-input\n    type=\"search\"\n    label=\"Search\"\n    placeholder=\"Search\"\n  ></pl-input>`,\n  html`<pl-input\n    type=\"search\"\n    label=\"Search with text\"\n    value=\"Value\"\n  ></pl-input>`,\n  html`<pl-input\n    type=\"search\"\n    label=\"Search disabled\"\n    value=\"Value\"\n    disabled\n  ></pl-input>`,\n])"
+          ]
+        },
+        "forms-input--password": {
+          "id": "forms-input--password",
+          "name": "Password",
+          "snippet": "column([\n  html`<pl-input type=\"password\" label=\"Password\"></pl-input>`,\n  html`<pl-input\n    type=\"password\"\n    label=\"Password filled\"\n    value=\"synthetic\"\n  ></pl-input>`,\n])",
+          "template": [
+            "column([\n  html`<pl-input type=\"password\" label=\"Password\"></pl-input>`,\n  html`<pl-input\n    type=\"password\"\n    label=\"Password filled\"\n    value=\"synthetic\"\n  ></pl-input>`,\n])"
+          ]
+        },
+        "forms-input--in-form": {
+          "id": "forms-input--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-input id=\"name\" name=\"name\" value=\"Ada\">Name</pl-input>\n      <pl-input id=\"email\" name=\"email\" type=\"email\" required>Email</pl-input>\n      <pl-input id=\"find\" name=\"q\" type=\"search\" label=\"Find\"></pl-input>\n    </fieldset>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-input id=\"name\" name=\"name\" value=\"Ada\">Name</pl-input>\n      <pl-input id=\"email\" name=\"email\" type=\"email\" required>Email</pl-input>\n      <pl-input id=\"find\" name=\"q\" type=\"search\" label=\"Find\"></pl-input>\n    </fieldset>\n  </form>\n`"
+          ],
+          "description": "In a form the field submits its value and follows reset, fieldset and validity."
+        },
+        "forms-input--types": {
+          "id": "forms-input--types",
+          "name": "Types",
+          "snippet": "html`<pl-input id=\"input\" type=\"search\" label=\"Search\"></pl-input>`",
+          "template": [
+            "html`<pl-input id=\"input\" type=\"search\" label=\"Search\"></pl-input>`"
+          ],
+          "description": "Typing fires pl-input per edit; the search field clears with its button and Escape."
+        },
+        "forms-input--rtl": {
+          "id": "forms-input--rtl",
+          "name": "Rtl",
+          "snippet": "column([\n  html`<pl-input label=\"Name\" value=\"Value\"></pl-input>`,\n  html`<pl-input type=\"search\" label=\"Search\" value=\"Value\"></pl-input>`,\n])",
+          "template": [
+            "column([\n  html`<pl-input label=\"Name\" value=\"Value\"></pl-input>`,\n  html`<pl-input type=\"search\" label=\"Search\" value=\"Value\"></pl-input>`,\n])"
+          ]
+        },
+        "forms-input--glass": {
+          "id": "forms-input--glass",
+          "name": "Glass",
+          "snippet": "column([\n  html`<pl-input label=\"Name\" value=\"Value\"></pl-input>`,\n  html`<pl-input\n    type=\"search\"\n    label=\"Search\"\n    placeholder=\"Search\"\n  ></pl-input>`,\n])",
+          "template": [
+            "column([\n  html`<pl-input label=\"Name\" value=\"Value\"></pl-input>`,\n  html`<pl-input\n    type=\"search\"\n    label=\"Search\"\n    placeholder=\"Search\"\n  ></pl-input>`,\n])"
+          ]
+        },
+        "forms-input--host-aria": {
+          "id": "forms-input--host-aria",
+          "name": "Host Aria",
+          "snippet": "column(html`\n  <pl-input\n    id=\"input\"\n    label=\"Email\"\n    aria-required=\"true\"\n    aria-invalid=\"true\"\n    aria-describedby=\"hint\"\n    aria-errormessage=\"problem\"\n  ></pl-input>\n  <p id=\"hint\" style=\"margin:0\">We only use it to send the receipt.</p>\n  <p id=\"problem\" style=\"margin:0\">Enter an email address.</p>\n`)",
+          "template": [
+            "column(html`\n  <pl-input\n    id=\"input\"\n    label=\"Email\"\n    aria-required=\"true\"\n    aria-invalid=\"true\"\n    aria-describedby=\"hint\"\n    aria-errormessage=\"problem\"\n  ></pl-input>\n  <p id=\"hint\" style=\"margin:0\">We only use it to send the receipt.</p>\n  <p id=\"problem\" style=\"margin:0\">Enter an email address.</p>\n`)"
+          ],
+          "description": "A form that validates itself sets `aria-required`, `aria-describedby`, `aria-invalid` and `aria-errormessage` on the host; the field forwards them to its native input."
+        },
+        "forms-input--in-dialog": {
+          "id": "forms-input--in-dialog",
+          "name": "In Dialog",
+          "snippet": "html`\n  <pl-button\n    @click=${(event: Event) =>\n      (\n        (event.currentTarget as HTMLElement).nextElementSibling as PlDialog\n      ).show()}\n    >Rename…</pl-button\n  >\n  <pl-dialog id=\"dialog\" variant=\"sheet\" label=\"Rename\">\n    <form id=\"form\" novalidate>\n      <pl-input id=\"first\" label=\"Name\" value=\"Untitled\"></pl-input>\n      <pl-input id=\"second\" label=\"Tag\"></pl-input>\n    </form>\n    <pl-button slot=\"actions\" cancel data-close=\"cancel\">Cancel</pl-button>\n    <pl-button slot=\"actions\" default data-close=\"rename\">Rename</pl-button>\n  </pl-dialog>\n`",
+          "template": [
+            "html`\n  <pl-button\n    @click=${(event: Event) =>\n      (\n        (event.currentTarget as HTMLElement).nextElementSibling as PlDialog\n      ).show()}\n    >Rename…</pl-button\n  >\n  <pl-dialog id=\"dialog\" variant=\"sheet\" label=\"Rename\">\n    <form id=\"form\" novalidate>\n      <pl-input id=\"first\" label=\"Name\" value=\"Untitled\"></pl-input>\n      <pl-input id=\"second\" label=\"Tag\"></pl-input>\n    </form>\n    <pl-button slot=\"actions\" cancel data-close=\"cancel\">Cancel</pl-button>\n    <pl-button slot=\"actions\" default data-close=\"rename\">Rename</pl-button>\n  </pl-dialog>\n`"
+          ],
+          "description": "Return in a field of a form without a submit button presses the dialog's default action."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

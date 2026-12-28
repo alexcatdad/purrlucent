@@ -1,0 +1,49 @@
+{
+  "components": {
+    "text-link": {
+      "id": "text-link",
+      "name": "pl-link",
+      "path": "./src/components/link/link.stories.ts",
+      "stories": {
+        "text-link--playground": {
+          "id": "text-link--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-link href=${undefined || nothing}>${undefined}</pl-link>`",
+          "template": [
+            "html`<pl-link href=${",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "undefined"
+            },
+            " || nothing}>${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}</pl-link>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Read the guide\", href: \"#guide\" })` could not be resolved statically."
+        },
+        "text-link--default": {
+          "id": "text-link--default",
+          "name": "Default",
+          "snippet": "html`\n  <p>For more detail, <pl-link href=\"#guide\">read the guide</pl-link>.</p>\n  <h2 id=\"guide\">Guide</h2>\n`",
+          "template": [
+            "html`\n  <p>For more detail, <pl-link href=\"#guide\">read the guide</pl-link>.</p>\n  <h2 id=\"guide\">Guide</h2>\n`"
+          ]
+        },
+        "text-link--destinations": {
+          "id": "text-link--destinations",
+          "name": "Destinations",
+          "snippet": "html`\n  <ul>\n    <li>\n      <pl-link\n        href=\"https://purrlucent.escu.dev/\"\n        target=\"_blank\"\n        rel=\"noopener\"\n        >Open Purrlucent in a new tab</pl-link\n      >\n    </li>\n    <li>\n      <pl-link href=\"data:text/plain,Project%20notes\" download=\"notes.txt\"\n        >Download project notes</pl-link\n      >\n    </li>\n    <li><pl-link>Release notes</pl-link></li>\n  </ul>\n`",
+          "template": [
+            "html`\n  <ul>\n    <li>\n      <pl-link\n        href=\"https://purrlucent.escu.dev/\"\n        target=\"_blank\"\n        rel=\"noopener\"\n        >Open Purrlucent in a new tab</pl-link\n      >\n    </li>\n    <li>\n      <pl-link href=\"data:text/plain,Project%20notes\" download=\"notes.txt\"\n        >Download project notes</pl-link\n      >\n    </li>\n    <li><pl-link>Release notes</pl-link></li>\n  </ul>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

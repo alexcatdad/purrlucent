@@ -1,0 +1,284 @@
+{
+  "components": {
+    "containers-resizable": {
+      "id": "containers-resizable",
+      "name": "pl-resizable",
+      "path": "./src/components/resizable/resizable.stories.ts",
+      "description": "Panels that people resize by dragging the dividers between them: a split\nview. Put `pl-resizable-panel` children in the group with a\n`pl-resizable-handle` between each two. Sizes are percentages that add up to\n100, each held within its panel's `min` and `max`. Each divider is a window\nsplitter (WAI-ARIA): arrow keys along the group's axis move it by one\npercent, Home and End move it to the smallest and largest size the panel\nbefore it may take, and Enter collapses a `collapsible` panel next to it or\nrestores a collapsed one. A divider next to a collapsed panel moves nothing\nuntil that panel is restored. Give the group a definite size along its axis;\nit has none of its own.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-resize-event": {
+          "name": "pl-resize",
+          "description": "A person moved a divider, or collapsed or restored a panel. `detail.sizes` holds every panel's new size in percent, in order, 0 for a collapsed panel. Setting `sizes`, `collapsed` or a panel's attributes from script fires nothing.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ sizes: number[] }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ sizes: number[] }>"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "`pl-resizable-panel` and `pl-resizable-handle` children.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "sizes": {
+          "name": "sizes",
+          "description": "Every panel's size in percent, in order, 0 for a collapsed panel. Setting it lays the panels out again.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "`horizontal` (default) puts the panels side by side, `vertical` stacks them.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlResizableAttributes = {\n  /** `horizontal` (default) puts the panels side by side, `vertical` stacks them. */\n  orientation?: \"horizontal\" | \"vertical\" = \"horizontal\";\n}\n```\n\n## Properties\n\n```\nexport type PlResizableProperties = {\n  /** Every panel's size in percent, in order, 0 for a collapsed panel. Setting it lays the panels out again. */\n  sizes?: number[];\n}\n```\n\n## Events\n\n```\nexport type PlResizableEvents = {\n  /** A person moved a divider, or collapsed or restored a panel. `detail.sizes` holds every panel's new size in percent, in order, 0 for a collapsed panel. Setting `sizes`, `collapsed` or a panel's attributes from script fires nothing. */\n  'pl-resize': CustomEvent<{ sizes: number[] }>;\n}\n```\n\n## Slots\n\n- default: `pl-resizable-panel` and `pl-resizable-handle` children.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Panels that people resize by dragging the dividers between them: a split\nview. Put `pl-resizable-panel` children in the group with a\n`pl-resizable-handle` between each two. Sizes are percentages that add up to\n100, each held within its panel's `min` and `max`. Each divider is a window\nsplitter (WAI-ARIA): arrow keys along the group's axis move it by one\npercent, Home and End move it to the smallest and largest size the panel\nbefore it may take, and Enter collapses a `collapsible` panel next to it or\nrestores a collapsed one. A divider next to a collapsed panel moves nothing\nuntil that panel is restored. Give the group a definite size along its axis;\nit has none of its own.",
+          "name": "PlResizable",
+          "slots": [
+            {
+              "description": "`pl-resizable-panel` and `pl-resizable-handle` children.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "default": "\"horizontal\"",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#panels",
+              "privacy": "private",
+              "type": {
+                "text": "PlResizablePanel[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#links",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map< PlResizableHandle, [PlResizablePanel, PlResizablePanel] >()"
+            },
+            {
+              "kind": "field",
+              "name": "#sizes",
+              "privacy": "private",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#closed",
+              "privacy": "private",
+              "default": "new Set<PlResizablePanel>()"
+            },
+            {
+              "kind": "field",
+              "name": "#restore",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakMap<PlResizablePanel, number>()"
+            },
+            {
+              "kind": "field",
+              "name": "#drag",
+              "privacy": "private",
+              "type": {
+                "text": "{\n    handle: PlResizableHandle;\n    i: number;\n    sizes: number[];\n    from: number;\n    total: number;\n  } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#watcher",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#syncCollapsed())"
+            },
+            {
+              "kind": "field",
+              "name": "sizes",
+              "type": {
+                "text": "number[]"
+              },
+              "description": "Every panel's size in percent, in order, 0 for a collapsed panel. Setting it lays the panels out again."
+            },
+            {
+              "kind": "field",
+              "name": "#vertical",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#limits",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotchange",
+              "privacy": "private",
+              "description": "The panels and dividers, in document order, and the sizes laid out from the panels' own attributes."
+            },
+            {
+              "kind": "method",
+              "name": "#reset",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#paint",
+              "privacy": "private",
+              "description": "Writes the layout to the panels and the splitter values to the dividers."
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#apply",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "number[]"
+                  }
+                }
+              ],
+              "description": "Takes new sizes from a person's move; tells the app if they differ."
+            },
+            {
+              "kind": "method",
+              "name": "#setCollapsed",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "PlResizablePanel"
+                  }
+                },
+                {
+                  "name": "collapse",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Collapses or restores a panel; false when nothing changed (the last open panel stays)."
+            },
+            {
+              "kind": "method",
+              "name": "#syncCollapsed",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#endDrag",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-resize",
+              "type": {
+                "text": "CustomEvent<{ sizes: number[] }>"
+              },
+              "description": "A person moved a divider, or collapsed or restored a panel. `detail.sizes` holds every panel's new size in percent, in order, 0 for a collapsed panel. Setting `sizes`, `collapsed` or a panel's attributes from script fires nothing."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "`horizontal` (default) puts the panels side by side, `vertical` stacks them.",
+              "name": "orientation",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-resizable",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

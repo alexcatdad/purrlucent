@@ -1,0 +1,214 @@
+{
+  "components": {
+    "data-data-table": {
+      "id": "data-data-table",
+      "name": "pl-data-table",
+      "path": "./src/components/data-table/data-table.stories.ts",
+      "stories": {
+        "data-data-table--playground": {
+          "id": "data-data-table--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-data-table\n  pl-texture=${previewTexture()}\n  caption=${undefined}\n  ?selectable=${undefined}\n  ?filterable=${undefined}\n  .columns=${columns}\n  .rows=${rows}\n></pl-data-table>`",
+          "template": [
+            "html`<pl-data-table\n  pl-texture=${previewTexture()}\n  caption=${",
+            {
+              "kind": "code",
+              "arg": "caption",
+              "text": "undefined"
+            },
+            "}\n  ?selectable=${",
+            {
+              "kind": "code",
+              "arg": "selectable",
+              "text": "undefined"
+            },
+            "}\n  ?filterable=${",
+            {
+              "kind": "code",
+              "arg": "filterable",
+              "text": "undefined"
+            },
+            "}\n  .columns=${columns}\n  .rows=${rows}\n></pl-data-table>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ caption: \"Pioneers\", selectable: false, filterable: false }, [ \"pl-sort\", \"pl-selection-change\", \"pl-filter\", ])` could not be resolved statically."
+        },
+        "data-data-table--default": {
+          "id": "data-data-table--default",
+          "name": "Default",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`"
+          ]
+        },
+        "data-data-table--large-paginated": {
+          "id": "data-data-table--large-paginated",
+          "name": "Large Paginated",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Inventory\"\n    page-size=\"25\"\n    filterable\n    .columns=${inventoryColumns}\n    .rows=${inventory}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Inventory\"\n    page-size=\"25\"\n    filterable\n    .columns=${inventoryColumns}\n    .rows=${inventory}\n  ></pl-data-table>\n`"
+          ],
+          "description": "A 1,000-record inventory renders 25 rows at a time. Sorting and filtering apply to all records."
+        },
+        "data-data-table--glass": {
+          "id": "data-data-table--glass",
+          "name": "Glass",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`"
+          ]
+        },
+        "data-data-table--light": {
+          "id": "data-data-table--light",
+          "name": "Light",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`"
+          ]
+        },
+        "data-data-table--dark": {
+          "id": "data-data-table--dark",
+          "name": "Dark",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`"
+          ]
+        },
+        "data-data-table--more-contrast": {
+          "id": "data-data-table--more-contrast",
+          "name": "More Contrast",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`"
+          ]
+        },
+        "data-data-table--sorted": {
+          "id": "data-data-table--sorted",
+          "name": "Sorted",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    sort-column=\"age\"\n    sort-direction=\"descending\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    sort-column=\"age\"\n    sort-direction=\"descending\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`"
+          ],
+          "description": "A sorted column starts the table in that order."
+        },
+        "data-data-table--selectable": {
+          "id": "data-data-table--selectable",
+          "name": "Selectable",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    selectable\n    .columns=${columns}\n    .rows=${rows}\n    .selected=${[\"grace\"]}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    selectable\n    .columns=${columns}\n    .rows=${rows}\n    .selected=${[\"grace\"]}\n  ></pl-data-table>\n`"
+          ],
+          "description": "Each row has a checkbox, and the header selects all or shows mixed."
+        },
+        "data-data-table--filterable": {
+          "id": "data-data-table--filterable",
+          "name": "Filterable",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    filterable\n    .columns=${columns}\n    .rows=${roster}\n  >\n    <span slot=\"empty\">Nobody matches this filter.</span>\n  </pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    filterable\n    .columns=${columns}\n    .rows=${roster}\n  >\n    <span slot=\"empty\">Nobody matches this filter.</span>\n  </pl-data-table>\n`"
+          ],
+          "description": "The search field keeps the rows that match any column, ignoring case and accents."
+        },
+        "data-data-table--paginated": {
+          "id": "data-data-table--paginated",
+          "name": "Paginated",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    page-size=\"4\"\n    .columns=${columns}\n    .rows=${roster}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    page-size=\"4\"\n    .columns=${columns}\n    .rows=${roster}\n  ></pl-data-table>\n`"
+          ],
+          "description": "With a page size the rows are paged and pagination moves through them."
+        },
+        "data-data-table--model-grouped": {
+          "id": "data-data-table--model-grouped",
+          "name": "Model Grouped",
+          "snippet": "const ModelGrouped = () => {\n  const open = new Set([\"eng\"]);\n  return html`\n    <pl-data-table\n      pl-texture=${previewTexture()}\n      id=\"control\"\n      caption=\"Teams\"\n      style=\"max-inline-size: calc(var(--pl-spacing) * 120)\"\n      .model=${groupedModel(open)}\n      @pl-expand=${(e: CustomEvent<{ row: string; expanded: boolean }>) => {\n        if (e.detail.expanded) open.add(e.detail.row);\n        else open.delete(e.detail.row);\n        (e.currentTarget as PlDataTable).model = groupedModel(open);\n      }}\n    ></pl-data-table>\n  `;\n};",
+          "template": [
+            "const ModelGrouped = () => {\n  const open = new Set([\"eng\"]);\n  return html`\n    <pl-data-table\n      pl-texture=${previewTexture()}\n      id=\"control\"\n      caption=\"Teams\"\n      style=\"max-inline-size: calc(var(--pl-spacing) * 120)\"\n      .model=${groupedModel(open)}\n      @pl-expand=${(e: CustomEvent<{ row: string; expanded: boolean }>) => {\n        if (e.detail.expanded) open.add(e.detail.row);\n        else open.delete(e.detail.row);\n        (e.currentTarget as PlDataTable).model = groupedModel(open);\n      }}\n    ></pl-data-table>\n  `;\n};"
+          ],
+          "description": "The table draws a supplied model: header groups, group rows, aggregates, a pinned row and pinned columns."
+        },
+        "data-data-table--model-grouped-rtl": {
+          "id": "data-data-table--model-grouped-rtl",
+          "name": "Model Grouped Rtl",
+          "snippet": "const ModelGroupedRtl = () => {\n  const open = new Set([\"eng\"]);\n  return html`\n    <pl-data-table\n      pl-texture=${previewTexture()}\n      id=\"control\"\n      caption=\"Teams\"\n      style=\"max-inline-size: calc(var(--pl-spacing) * 120)\"\n      .model=${groupedModel(open)}\n      @pl-expand=${(e: CustomEvent<{ row: string; expanded: boolean }>) => {\n        if (e.detail.expanded) open.add(e.detail.row);\n        else open.delete(e.detail.row);\n        (e.currentTarget as PlDataTable).model = groupedModel(open);\n      }}\n    ></pl-data-table>\n  `;\n};",
+          "template": [
+            "const ModelGroupedRtl = () => {\n  const open = new Set([\"eng\"]);\n  return html`\n    <pl-data-table\n      pl-texture=${previewTexture()}\n      id=\"control\"\n      caption=\"Teams\"\n      style=\"max-inline-size: calc(var(--pl-spacing) * 120)\"\n      .model=${groupedModel(open)}\n      @pl-expand=${(e: CustomEvent<{ row: string; expanded: boolean }>) => {\n        if (e.detail.expanded) open.add(e.detail.row);\n        else open.delete(e.detail.row);\n        (e.currentTarget as PlDataTable).model = groupedModel(open);\n      }}\n    ></pl-data-table>\n  `;\n};"
+          ],
+          "description": "In a right-to-left page the start column pins to the right edge."
+        },
+        "data-data-table--model-interactive": {
+          "id": "data-data-table--model-interactive",
+          "name": "Model Interactive",
+          "snippet": "const ModelInteractive = () => {\n  const state: InteractiveState = {\n    columns: modelColumns.map((c) => ({ ...c, resizable: true })),\n    role: \"\",\n    rowPins: {},\n    cells: new Set(),\n  };\n  const column = (key: string) => state.columns.find((c) => c.key === key)!;\n  const on =\n    <T>(change: (detail: T) => void) =>\n    (e: CustomEvent<T>) => {\n      change(e.detail);\n      (e.currentTarget as PlDataTable).model = interactiveModel(state);\n    };\n  return html`\n    <pl-data-table\n      pl-texture=${previewTexture()}\n      id=\"control\"\n      caption=\"People\"\n      row-menu\n      cell-select\n      style=\"max-inline-size: calc(var(--pl-spacing) * 240)\"\n      .model=${interactiveModel(state)}\n      @pl-sort=${on<NonNullable<InteractiveState[\"sort\"]>>((d) => (state.sort = d))}\n      @pl-filter=${on<{ value: string }>((d) => (state.role = d.value))}\n      @pl-column-visibility=${on<{ column: string; visible: boolean }>(\n        (d) => (column(d.column).visible = d.visible),\n      )}\n      @pl-column-order=${on<{ column: string; index: number }>((d) => {\n        const [moved] = state.columns.splice(\n          state.columns.indexOf(column(d.column)),\n          1,\n        );\n        state.columns.splice(d.index, 0, moved!);\n      })}\n      @pl-column-pin=${on<{ column: string; side: PlPin | null }>(\n        (d) => (column(d.column).pinned = d.side ?? undefined),\n      )}\n      @pl-column-resize=${on<{ column: string; width: number }>(\n        (d) => (column(d.column).width = d.width),\n      )}\n      @pl-column-group=${on<{ column: string; grouped: boolean }>(\n        (d) => (column(d.column).grouped = d.grouped),\n      )}\n      @pl-row-pin=${on<{ row: string; side: \"top\" | \"bottom\" | null }>((d) => {\n        if (d.side) state.rowPins[d.row] = d.side;\n        else delete state.rowPins[d.row];\n      })}\n      @pl-cell-select=${on<{ cells: string[] }>((d) => (state.cells = new Set(d.cells)))}\n    ></pl-data-table>\n  `;\n};",
+          "template": [
+            "const ModelInteractive = () => {\n  const state: InteractiveState = {\n    columns: modelColumns.map((c) => ({ ...c, resizable: true })),\n    role: \"\",\n    rowPins: {},\n    cells: new Set(),\n  };\n  const column = (key: string) => state.columns.find((c) => c.key === key)!;\n  const on =\n    <T>(change: (detail: T) => void) =>\n    (e: CustomEvent<T>) => {\n      change(e.detail);\n      (e.currentTarget as PlDataTable).model = interactiveModel(state);\n    };\n  return html`\n    <pl-data-table\n      pl-texture=${previewTexture()}\n      id=\"control\"\n      caption=\"People\"\n      row-menu\n      cell-select\n      style=\"max-inline-size: calc(var(--pl-spacing) * 240)\"\n      .model=${interactiveModel(state)}\n      @pl-sort=${on<NonNullable<InteractiveState[\"sort\"]>>((d) => (state.sort = d))}\n      @pl-filter=${on<{ value: string }>((d) => (state.role = d.value))}\n      @pl-column-visibility=${on<{ column: string; visible: boolean }>(\n        (d) => (column(d.column).visible = d.visible),\n      )}\n      @pl-column-order=${on<{ column: string; index: number }>((d) => {\n        const [moved] = state.columns.splice(\n          state.columns.indexOf(column(d.column)),\n          1,\n        );\n        state.columns.splice(d.index, 0, moved!);\n      })}\n      @pl-column-pin=${on<{ column: string; side: PlPin | null }>(\n        (d) => (column(d.column).pinned = d.side ?? undefined),\n      )}\n      @pl-column-resize=${on<{ column: string; width: number }>(\n        (d) => (column(d.column).width = d.width),\n      )}\n      @pl-column-group=${on<{ column: string; grouped: boolean }>(\n        (d) => (column(d.column).grouped = d.grouped),\n      )}\n      @pl-row-pin=${on<{ row: string; side: \"top\" | \"bottom\" | null }>((d) => {\n        if (d.side) state.rowPins[d.row] = d.side;\n        else delete state.rowPins[d.row];\n      })}\n      @pl-cell-select=${on<{ cells: string[] }>((d) => (state.cells = new Set(d.cells)))}\n    ></pl-data-table>\n  `;\n};"
+          ],
+          "description": "Menus on the headings and rows, a Columns menu, a heading filter, resize handles and a selectable cell range, each answered by the app."
+        },
+        "data-data-table--model-interactive-rtl": {
+          "id": "data-data-table--model-interactive-rtl",
+          "name": "Model Interactive Rtl",
+          "snippet": "const ModelInteractiveRtl = () => {\n  const state: InteractiveState = {\n    columns: modelColumns.map((c) => ({ ...c, resizable: true })),\n    role: \"\",\n    rowPins: {},\n    cells: new Set(),\n  };\n  const column = (key: string) => state.columns.find((c) => c.key === key)!;\n  const on =\n    <T>(change: (detail: T) => void) =>\n    (e: CustomEvent<T>) => {\n      change(e.detail);\n      (e.currentTarget as PlDataTable).model = interactiveModel(state);\n    };\n  return html`\n    <pl-data-table\n      pl-texture=${previewTexture()}\n      id=\"control\"\n      caption=\"People\"\n      row-menu\n      cell-select\n      style=\"max-inline-size: calc(var(--pl-spacing) * 240)\"\n      .model=${interactiveModel(state)}\n      @pl-sort=${on<NonNullable<InteractiveState[\"sort\"]>>((d) => (state.sort = d))}\n      @pl-filter=${on<{ value: string }>((d) => (state.role = d.value))}\n      @pl-column-visibility=${on<{ column: string; visible: boolean }>(\n        (d) => (column(d.column).visible = d.visible),\n      )}\n      @pl-column-order=${on<{ column: string; index: number }>((d) => {\n        const [moved] = state.columns.splice(\n          state.columns.indexOf(column(d.column)),\n          1,\n        );\n        state.columns.splice(d.index, 0, moved!);\n      })}\n      @pl-column-pin=${on<{ column: string; side: PlPin | null }>(\n        (d) => (column(d.column).pinned = d.side ?? undefined),\n      )}\n      @pl-column-resize=${on<{ column: string; width: number }>(\n        (d) => (column(d.column).width = d.width),\n      )}\n      @pl-column-group=${on<{ column: string; grouped: boolean }>(\n        (d) => (column(d.column).grouped = d.grouped),\n      )}\n      @pl-row-pin=${on<{ row: string; side: \"top\" | \"bottom\" | null }>((d) => {\n        if (d.side) state.rowPins[d.row] = d.side;\n        else delete state.rowPins[d.row];\n      })}\n      @pl-cell-select=${on<{ cells: string[] }>((d) => (state.cells = new Set(d.cells)))}\n    ></pl-data-table>\n  `;\n};",
+          "template": [
+            "const ModelInteractiveRtl = () => {\n  const state: InteractiveState = {\n    columns: modelColumns.map((c) => ({ ...c, resizable: true })),\n    role: \"\",\n    rowPins: {},\n    cells: new Set(),\n  };\n  const column = (key: string) => state.columns.find((c) => c.key === key)!;\n  const on =\n    <T>(change: (detail: T) => void) =>\n    (e: CustomEvent<T>) => {\n      change(e.detail);\n      (e.currentTarget as PlDataTable).model = interactiveModel(state);\n    };\n  return html`\n    <pl-data-table\n      pl-texture=${previewTexture()}\n      id=\"control\"\n      caption=\"People\"\n      row-menu\n      cell-select\n      style=\"max-inline-size: calc(var(--pl-spacing) * 240)\"\n      .model=${interactiveModel(state)}\n      @pl-sort=${on<NonNullable<InteractiveState[\"sort\"]>>((d) => (state.sort = d))}\n      @pl-filter=${on<{ value: string }>((d) => (state.role = d.value))}\n      @pl-column-visibility=${on<{ column: string; visible: boolean }>(\n        (d) => (column(d.column).visible = d.visible),\n      )}\n      @pl-column-order=${on<{ column: string; index: number }>((d) => {\n        const [moved] = state.columns.splice(\n          state.columns.indexOf(column(d.column)),\n          1,\n        );\n        state.columns.splice(d.index, 0, moved!);\n      })}\n      @pl-column-pin=${on<{ column: string; side: PlPin | null }>(\n        (d) => (column(d.column).pinned = d.side ?? undefined),\n      )}\n      @pl-column-resize=${on<{ column: string; width: number }>(\n        (d) => (column(d.column).width = d.width),\n      )}\n      @pl-column-group=${on<{ column: string; grouped: boolean }>(\n        (d) => (column(d.column).grouped = d.grouped),\n      )}\n      @pl-row-pin=${on<{ row: string; side: \"top\" | \"bottom\" | null }>((d) => {\n        if (d.side) state.rowPins[d.row] = d.side;\n        else delete state.rowPins[d.row];\n      })}\n      @pl-cell-select=${on<{ cells: string[] }>((d) => (state.cells = new Set(d.cells)))}\n    ></pl-data-table>\n  `;\n};"
+          ],
+          "description": "The same table right to left: a leftward drag widens a column."
+        },
+        "data-data-table--rich-cells": {
+          "id": "data-data-table--rich-cells",
+          "name": "Rich Cells",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n    .renderCell=${(row: PlDataTableRow, column: PlDataTableColumn) => {\n      if (column.key === \"name\")\n        return html`<a href=\"#${row.id}\">${row.name}</a>`;\n      if (column.key === \"role\") {\n        const node = document.createElement(\"em\");\n        node.textContent = String(row.role);\n        return node;\n      }\n      if (column.key === \"age\")\n        return html`<pl-checkbox\n          aria-label=\"Verified ${row.name}\"\n        ></pl-checkbox>`;\n      return undefined;\n    }}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n    .renderCell=${(row: PlDataTableRow, column: PlDataTableColumn) => {\n      if (column.key === \"name\")\n        return html`<a href=\"#${row.id}\">${row.name}</a>`;\n      if (column.key === \"role\") {\n        const node = document.createElement(\"em\");\n        node.textContent = String(row.role);\n        return node;\n      }\n      if (column.key === \"age\")\n        return html`<pl-checkbox\n          aria-label=\"Verified ${row.name}\"\n        ></pl-checkbox>`;\n      return undefined;\n    }}\n  ></pl-data-table>\n`"
+          ],
+          "description": "`renderCell` returns a template, a Node or a string in place of a cell's text; returning nothing keeps the text."
+        },
+        "data-data-table--model-rich-cells": {
+          "id": "data-data-table--model-rich-cells",
+          "name": "Model Rich Cells",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"People\"\n    cell-select\n    .model=${\n      {\n        columns: modelColumns.map((c) => ({\n          ...c,\n          pinned: undefined,\n          width: undefined,\n        })),\n        headerGroups: [\n          modelColumns.map((c) => ({\n            id: `h-${c.key}`,\n            column: c.key,\n            label: c.label,\n            colSpan: 1,\n          })),\n        ],\n        rows: everyone.map((p) => ({\n          id: p.id,\n          depth: 0,\n          cells: rowCells(p.id, p).map((cell) => ({\n            ...cell,\n            pinned: undefined,\n          })),\n        })),\n      } satisfies PlDataTableModel\n    }\n    .renderCell=${(row: PlModelRow, column: PlModelColumn) => {\n      const cell = row.cells.find((c) => c.column === column.key);\n      if (column.key === \"name\")\n        return html`<a href=\"#${row.id}\">${cell?.value}</a>`;\n      if (column.key === \"city\")\n        return html`<pl-button>Map ${cell?.value}</pl-button>`;\n      return undefined;\n    }}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"People\"\n    cell-select\n    .model=${\n      {\n        columns: modelColumns.map((c) => ({\n          ...c,\n          pinned: undefined,\n          width: undefined,\n        })),\n        headerGroups: [\n          modelColumns.map((c) => ({\n            id: `h-${c.key}`,\n            column: c.key,\n            label: c.label,\n            colSpan: 1,\n          })),\n        ],\n        rows: everyone.map((p) => ({\n          id: p.id,\n          depth: 0,\n          cells: rowCells(p.id, p).map((cell) => ({\n            ...cell,\n            pinned: undefined,\n          })),\n        })),\n      } satisfies PlDataTableModel\n    }\n    .renderCell=${(row: PlModelRow, column: PlModelColumn) => {\n      const cell = row.cells.find((c) => c.column === column.key);\n      if (column.key === \"name\")\n        return html`<a href=\"#${row.id}\">${cell?.value}</a>`;\n      if (column.key === \"city\")\n        return html`<pl-button>Map ${cell?.value}</pl-button>`;\n      return undefined;\n    }}\n  ></pl-data-table>\n`"
+          ],
+          "description": "In model mode a cell renderer receives the model row and column; the arrow keys still move between cells, and a button in a cell stays in the tab order."
+        },
+        "data-data-table--empty": {
+          "id": "data-data-table--empty",
+          "name": "Empty",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    selectable\n    .columns=${columns}\n  >\n    <span slot=\"empty\">Nobody matches this filter.</span>\n  </pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    selectable\n    .columns=${columns}\n  >\n    <span slot=\"empty\">Nobody matches this filter.</span>\n  </pl-data-table>\n`"
+          ],
+          "description": "With no rows, the empty slot replaces the body."
+        },
+        "data-data-table--sticky-header": {
+          "id": "data-data-table--sticky-header",
+          "name": "Sticky Header",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    sticky-header\n    style=\"max-block-size: ${stickyHeight}\"\n    .columns=${columns}\n    .rows=${[...rows, ...rows.map((r) => ({ ...r, id: `${r.id}-2` }))]}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    sticky-header\n    style=\"max-block-size: ${stickyHeight}\"\n    .columns=${columns}\n    .rows=${[...rows, ...rows.map((r) => ({ ...r, id: `${r.id}-2` }))]}\n  ></pl-data-table>\n`"
+          ],
+          "description": "With a bounded height the headings stay while the rows scroll."
+        },
+        "data-data-table--rtl": {
+          "id": "data-data-table--rtl",
+          "name": "Rtl",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`"
+          ],
+          "description": "Under right-to-left the columns and the sort glyphs mirror."
+        },
+        "data-data-table--keyboard": {
+          "id": "data-data-table--keyboard",
+          "name": "Keyboard",
+          "snippet": "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`",
+          "template": [
+            "html`\n  <pl-data-table\n    pl-texture=${previewTexture()}\n    id=\"control\"\n    caption=\"Pioneers\"\n    .columns=${columns}\n    .rows=${rows}\n  ></pl-data-table>\n`"
+          ],
+          "description": "Enter on a focused heading button sorts by it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

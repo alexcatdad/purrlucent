@@ -1,0 +1,44 @@
+{
+  "components": {
+    "forms-transfer-list": {
+      "id": "forms-transfer-list",
+      "name": "pl-transfer-list",
+      "path": "./src/components/transfer-list/transfer-list.stories.ts",
+      "stories": {
+        "forms-transfer-list--default": {
+          "id": "forms-transfer-list--default",
+          "name": "Default",
+          "snippet": "team()",
+          "template": [
+            "team()"
+          ]
+        },
+        "forms-transfer-list--move-and-return": {
+          "id": "forms-transfer-list--move-and-return",
+          "name": "Move And Return",
+          "snippet": "team()",
+          "template": [
+            "team()"
+          ]
+        },
+        "forms-transfer-list--disabled": {
+          "id": "forms-transfer-list--disabled",
+          "name": "Disabled",
+          "snippet": "team(true)",
+          "template": [
+            "team(true)"
+          ]
+        },
+        "forms-transfer-list--rtl": {
+          "id": "forms-transfer-list--rtl",
+          "name": "Rtl",
+          "snippet": "html`\n  <pl-transfer-list\n    label=\"فريق المشروع\"\n    available-label=\"الأشخاص المتاحون\"\n    selected-label=\"أعضاء الفريق\"\n    add-label=\"إضافة إلى الفريق\"\n    remove-label=\"إزالة من الفريق\"\n    .options=${[\n      { value: \"ali\", label: \"علي\" },\n      { value: \"maryam\", label: \"مريم\" },\n      { value: \"layla\", label: \"ليلى\" },\n    ]}\n    .value=${[\"maryam\"]}\n  ></pl-transfer-list>\n`",
+          "template": [
+            "html`\n  <pl-transfer-list\n    label=\"فريق المشروع\"\n    available-label=\"الأشخاص المتاحون\"\n    selected-label=\"أعضاء الفريق\"\n    add-label=\"إضافة إلى الفريق\"\n    remove-label=\"إزالة من الفريق\"\n    .options=${[\n      { value: \"ali\", label: \"علي\" },\n      { value: \"maryam\", label: \"مريم\" },\n      { value: \"layla\", label: \"ليلى\" },\n    ]}\n    .value=${[\"maryam\"]}\n  ></pl-transfer-list>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

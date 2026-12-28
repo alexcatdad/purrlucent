@@ -1,0 +1,509 @@
+{
+  "components": {
+    "forms-switch": {
+      "id": "forms-switch",
+      "name": "pl-switch",
+      "path": "./src/components/switch/switch.stories.ts",
+      "description": "A switch: an on/off setting that takes effect at once. The slotted text is\nits label and accessible name; without it, set `aria-label`. It takes part\nin forms like a checkbox: when on it submits `name` with `value`, a form\nreset returns it to its `checked` attribute, and a disabled fieldset\ndisables it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The user turned the switch on or off. `detail.checked` holds the new state.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ checked: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ checked: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After pl-change, as a native switch fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After input, as a native switch fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "track-part": {
+          "name": "track",
+          "description": "The groove.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "thumb-part": {
+          "name": "thumb",
+          "description": "The knob.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The wrapper around the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "Always `checkbox`, as on a native switch, so form libraries read `checked`.",
+          "type": {
+            "name": "string"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"checkbox\""
+            },
+            "category": "properties"
+          }
+        },
+        "pressable": {
+          "name": "pressable",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "new PressableController(this, { disabled: () => this.matches(\":disabled\"), enter: false, })"
+            },
+            "category": "properties"
+          }
+        },
+        "checked": {
+          "name": "checked",
+          "description": "The starting state. The `checked` property holds the current one.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value submitted when on. Defaults to `on`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"on\""
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while the switch is off.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, no feedback, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlSwitchAttributes = {\n  /** The starting state. The `checked` property holds the current one. */\n  checked?: boolean = false;\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** The value submitted when on. Defaults to `on`. */\n  value?: string = \"on\";\n  /** `md` (default), `lg` or `xl`. */\n  size?: \"md\" | \"lg\" | \"xl\" = \"md\";\n  /** The form is invalid while the switch is off. */\n  required?: boolean = false;\n  /** No focus, no feedback, nothing submitted. */\n  disabled?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type PlSwitchProperties = {\n  /** Always `checkbox`, as on a native switch, so form libraries read `checked`. */\n  readonly type: string = \"checkbox\";\n  readonly pressable: unknown = new PressableController(this, { disabled: () => this.matches(\":disabled\"), enter: false, });\n}\n```\n\n## Events\n\n```\nexport type PlSwitchEvents = {\n  /** The user turned the switch on or off. `detail.checked` holds the new state. */\n  'pl-change': CustomEvent<{ checked: boolean }>;\n  /** After pl-change, as a native switch fires it. */\n  input: Event;\n  /** After input, as a native switch fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlSwitchMethods = {\n  formResetCallback(): void;\n  formStateRestoreCallback(state: string): void;\n  formDisabledCallback(): void;\n}\n```\n\n## Slots\n\n- default: The label.\n\n## CSS Parts\n\n- track: The groove.\n- thumb: The knob.\n- label: The wrapper around the label.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A switch: an on/off setting that takes effect at once. The slotted text is\nits label and accessible name; without it, set `aria-label`. It takes part\nin forms like a checkbox: when on it submits `name` with `value`, a form\nreset returns it to its `checked` attribute, and a disabled fieldset\ndisables it.",
+          "name": "PlSwitch",
+          "cssParts": [
+            {
+              "description": "The groove.",
+              "name": "track"
+            },
+            {
+              "description": "The knob.",
+              "name": "thumb"
+            },
+            {
+              "description": "The wrapper around the label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "checked"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"on\"",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "default": "\"checkbox\"",
+              "description": "Always `checkbox`, as on a native switch, so form libraries read `checked`."
+            },
+            {
+              "kind": "field",
+              "name": "pressable",
+              "readonly": true,
+              "default": "new PressableController(this, { disabled: () => this.matches(\":disabled\"), enter: false, })"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "#syncChecked",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#syncLabelled",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#labelObserver",
+              "privacy": "private",
+              "default": "new MutationObserver(this.#syncLabelled)"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ checked: boolean }>"
+              },
+              "description": "The user turned the switch on or off. `detail.checked` holds the new state.",
+              "name": "pl-change"
+            },
+            {
+              "description": "After pl-change, as a native switch fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After input, as a native switch fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The starting state. The `checked` property holds the current one.",
+              "name": "checked",
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The value submitted when on. Defaults to `on`.",
+              "name": "value",
+              "default": "\"on\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`md` (default), `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The form is invalid while the switch is off.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No focus, no feedback, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-switch",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

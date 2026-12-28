@@ -1,0 +1,104 @@
+{
+  "components": {
+    "text-badge": {
+      "id": "text-badge",
+      "name": "pl-badge",
+      "path": "./src/components/badge/badge.stories.ts",
+      "stories": {
+        "text-badge--playground": {
+          "id": "text-badge--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-badge variant=${undefined} appearance=${undefined} ?dot=${undefined}\n  >${undefined}</pl-badge\n>`",
+          "template": [
+            "html`<pl-badge variant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "undefined"
+            },
+            "} appearance=${",
+            {
+              "kind": "code",
+              "arg": "appearance",
+              "text": "undefined"
+            },
+            "} ?dot=${",
+            {
+              "kind": "code",
+              "arg": "dot",
+              "text": "undefined"
+            },
+            "}\n  >${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}</pl-badge\n>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Draft\", variant: [\"neutral\", \"accent\", \"success\", \"warning\", \"destructive\"], appearance: [\"solid\", \"soft\", \"outline\"], dot: false, })` could not be resolved statically."
+        },
+        "text-badge--default": {
+          "id": "text-badge--default",
+          "name": "Default",
+          "snippet": "html`<pl-badge id=\"badge\">3</pl-badge>`",
+          "template": [
+            "html`<pl-badge id=\"badge\">3</pl-badge>`"
+          ]
+        },
+        "text-badge--variants": {
+          "id": "text-badge--variants",
+          "name": "Variants",
+          "snippet": "html`<div style=${row}>\n  <pl-badge id=\"neutral\">Draft</pl-badge>\n  <pl-badge id=\"accent\" variant=\"accent\">New</pl-badge>\n  <pl-badge id=\"success\" variant=\"success\">Done</pl-badge>\n  <pl-badge id=\"warning\" variant=\"warning\">Behind</pl-badge>\n  <pl-badge id=\"destructive\" variant=\"destructive\">Failed</pl-badge>\n</div>`",
+          "template": [
+            "html`<div style=${row}>\n  <pl-badge id=\"neutral\">Draft</pl-badge>\n  <pl-badge id=\"accent\" variant=\"accent\">New</pl-badge>\n  <pl-badge id=\"success\" variant=\"success\">Done</pl-badge>\n  <pl-badge id=\"warning\" variant=\"warning\">Behind</pl-badge>\n  <pl-badge id=\"destructive\" variant=\"destructive\">Failed</pl-badge>\n</div>`"
+          ],
+          "description": "The text always says the status; the color only adds to it."
+        },
+        "text-badge--status": {
+          "id": "text-badge--status",
+          "name": "Status",
+          "snippet": "html`<div style=${row}>\n  <pl-badge dot>Idle</pl-badge>\n  <pl-badge dot variant=\"accent\">Collecting</pl-badge>\n  <pl-badge dot variant=\"success\">Up to date</pl-badge>\n  <pl-badge dot variant=\"warning\">Behind</pl-badge>\n  <pl-badge dot variant=\"destructive\">Needs you</pl-badge>\n</div>`",
+          "template": [
+            "html`<div style=${row}>\n  <pl-badge dot>Idle</pl-badge>\n  <pl-badge dot variant=\"accent\">Collecting</pl-badge>\n  <pl-badge dot variant=\"success\">Up to date</pl-badge>\n  <pl-badge dot variant=\"warning\">Behind</pl-badge>\n  <pl-badge dot variant=\"destructive\">Needs you</pl-badge>\n</div>`"
+          ],
+          "description": "`dot` makes a status pill: the neutral fill, with the variant coloring a dot."
+        },
+        "text-badge--appearances": {
+          "id": "text-badge--appearances",
+          "name": "Appearances",
+          "snippet": "html`<div\n  style=\"display:grid;gap:var(--pl-space-3);padding:var(--pl-space-4)\"\n>\n  ${([\"solid\", \"soft\", \"outline\"] as const).map(\n    (appearance) =>\n      html`<div style=${row.replace(\"padding:var(--pl-space-4)\", \"\")}>\n        <pl-badge id=\"${appearance}-neutral\" appearance=${appearance}\n          >Draft</pl-badge\n        >\n        <pl-badge\n          id=\"${appearance}-accent\"\n          variant=\"accent\"\n          appearance=${appearance}\n          >New</pl-badge\n        >\n        <pl-badge\n          id=\"${appearance}-success\"\n          variant=\"success\"\n          appearance=${appearance}\n          >Done</pl-badge\n        >\n        <pl-badge\n          id=\"${appearance}-warning\"\n          variant=\"warning\"\n          appearance=${appearance}\n          >Behind</pl-badge\n        >\n        <pl-badge\n          id=\"${appearance}-destructive\"\n          variant=\"destructive\"\n          appearance=${appearance}\n          >Failed</pl-badge\n        >\n      </div>`,\n  )}\n</div>`",
+          "template": [
+            "html`<div\n  style=\"display:grid;gap:var(--pl-space-3);padding:var(--pl-space-4)\"\n>\n  ${([\"solid\", \"soft\", \"outline\"] as const).map(\n    (appearance) =>\n      html`<div style=${row.replace(\"padding:var(--pl-space-4)\", \"\")}>\n        <pl-badge id=\"${appearance}-neutral\" appearance=${appearance}\n          >Draft</pl-badge\n        >\n        <pl-badge\n          id=\"${appearance}-accent\"\n          variant=\"accent\"\n          appearance=${appearance}\n          >New</pl-badge\n        >\n        <pl-badge\n          id=\"${appearance}-success\"\n          variant=\"success\"\n          appearance=${appearance}\n          >Done</pl-badge\n        >\n        <pl-badge\n          id=\"${appearance}-warning\"\n          variant=\"warning\"\n          appearance=${appearance}\n          >Behind</pl-badge\n        >\n        <pl-badge\n          id=\"${appearance}-destructive\"\n          variant=\"destructive\"\n          appearance=${appearance}\n          >Failed</pl-badge\n        >\n      </div>`,\n  )}\n</div>`"
+          ],
+          "description": "`appearance` sets how a variant is drawn: solid (default), soft or outline."
+        },
+        "text-badge--counts": {
+          "id": "text-badge--counts",
+          "name": "Counts",
+          "snippet": "html`<div style=${row}>\n  <pl-badge id=\"one\">1</pl-badge>\n  <pl-badge id=\"many\" variant=\"accent\">128</pl-badge>\n</div>`",
+          "template": [
+            "html`<div style=${row}>\n  <pl-badge id=\"one\">1</pl-badge>\n  <pl-badge id=\"many\" variant=\"accent\">128</pl-badge>\n</div>`"
+          ]
+        },
+        "text-badge--rtl": {
+          "id": "text-badge--rtl",
+          "name": "Rtl",
+          "snippet": "html`<div dir=\"rtl\" style=${row}>\n  صندوق الوارد <pl-badge id=\"badge\" variant=\"accent\">3</pl-badge>\n</div>`",
+          "template": [
+            "html`<div dir=\"rtl\" style=${row}>\n  صندوق الوارد <pl-badge id=\"badge\" variant=\"accent\">3</pl-badge>\n</div>`"
+          ]
+        },
+        "text-badge--glass": {
+          "id": "text-badge--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  html`<div style=${row}>\n    <pl-badge>Draft</pl-badge>\n    <pl-badge variant=\"accent\">New</pl-badge>\n    <pl-badge variant=\"destructive\">Failed</pl-badge>\n  </div>`,\n)",
+          "template": [
+            "underGlass(\n  html`<div style=${row}>\n    <pl-badge>Draft</pl-badge>\n    <pl-badge variant=\"accent\">New</pl-badge>\n    <pl-badge variant=\"destructive\">Failed</pl-badge>\n  </div>`,\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

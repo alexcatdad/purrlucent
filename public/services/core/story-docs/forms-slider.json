@@ -1,0 +1,121 @@
+{
+  "components": {
+    "forms-slider": {
+      "id": "forms-slider",
+      "name": "pl-slider",
+      "path": "./src/components/slider/slider.stories.ts",
+      "stories": {
+        "forms-slider--playground": {
+          "id": "forms-slider--playground",
+          "name": "Playground",
+          "snippet": "column(slider({ label: undefined, step: undefined, disabled: undefined, value: 50 }))",
+          "template": [
+            "column(slider({ label: ",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            ", step: ",
+            {
+              "kind": "code",
+              "arg": "step",
+              "text": "undefined"
+            },
+            ", disabled: ",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            ", value: 50 }))"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Volume\", step: [\"1\", \"5\", \"10\"], disabled: false }, [ \"pl-input\", \"pl-change\", ])` could not be resolved statically."
+        },
+        "forms-slider--default": {
+          "id": "forms-slider--default",
+          "name": "Default",
+          "snippet": "column(slider({ id: \"slider\", label: \"Volume\", value: 50 }))",
+          "template": [
+            "column(slider({ id: \"slider\", label: \"Volume\", value: 50 }))"
+          ]
+        },
+        "forms-slider--sizes": {
+          "id": "forms-slider--sizes",
+          "name": "Sizes",
+          "snippet": "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map((size) =>\n    slider({ size, label: `Size ${size}`, value: 50 }),\n  ),\n)",
+          "template": [
+            "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map((size) =>\n    slider({ size, label: `Size ${size}`, value: 50 }),\n  ),\n)"
+          ]
+        },
+        "forms-slider--values": {
+          "id": "forms-slider--values",
+          "name": "Values",
+          "snippet": "column(\n  [0, 25, 75, 100].map((value) =>\n    slider({ label: `Value ${value}`, value }),\n  ),\n)",
+          "template": [
+            "column(\n  [0, 25, 75, 100].map((value) =>\n    slider({ label: `Value ${value}`, value }),\n  ),\n)"
+          ]
+        },
+        "forms-slider--continuous": {
+          "id": "forms-slider--continuous",
+          "name": "Continuous",
+          "snippet": "column(\n  slider({\n    label: \"Continuous\",\n    min: 0,\n    max: 10,\n    step: \"any\",\n    value: 5,\n  }),\n)",
+          "template": [
+            "column(\n  slider({\n    label: \"Continuous\",\n    min: 0,\n    max: 10,\n    step: \"any\",\n    value: 5,\n  }),\n)"
+          ]
+        },
+        "forms-slider--ticks": {
+          "id": "forms-slider--ticks",
+          "name": "Ticks",
+          "snippet": "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map((size) =>\n    slider({\n      size,\n      label: `Ticked ${size}`,\n      ticks: 5,\n      step: \"25\",\n      value: 50,\n    }),\n  ),\n)",
+          "template": [
+            "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map((size) =>\n    slider({\n      size,\n      label: `Ticked ${size}`,\n      ticks: 5,\n      step: \"25\",\n      value: 50,\n    }),\n  ),\n)"
+          ]
+        },
+        "forms-slider--states": {
+          "id": "forms-slider--states",
+          "name": "States",
+          "snippet": "column([\n  slider({ label: \"Idle\", value: 50 }),\n  slider({ label: \"Disabled\", value: 50, disabled: true }),\n  slider({\n    label: \"Ticked, disabled\",\n    ticks: 5,\n    step: \"25\",\n    value: 50,\n    disabled: true,\n  }),\n])",
+          "template": [
+            "column([\n  slider({ label: \"Idle\", value: 50 }),\n  slider({ label: \"Disabled\", value: 50, disabled: true }),\n  slider({\n    label: \"Ticked, disabled\",\n    ticks: 5,\n    step: \"25\",\n    value: 50,\n    disabled: true,\n  }),\n])"
+          ]
+        },
+        "forms-slider--in-form": {
+          "id": "forms-slider--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-slider\n        id=\"volume\"\n        name=\"volume\"\n        label=\"Volume\"\n        value=\"30\"\n      ></pl-slider>\n      <pl-slider id=\"bass\" name=\"bass\" label=\"Bass\"></pl-slider>\n    </fieldset>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-slider\n        id=\"volume\"\n        name=\"volume\"\n        label=\"Volume\"\n        value=\"30\"\n      ></pl-slider>\n      <pl-slider id=\"bass\" name=\"bass\" label=\"Bass\"></pl-slider>\n    </fieldset>\n  </form>\n`"
+          ],
+          "description": "In a form the slider submits its value and follows reset and fieldset."
+        },
+        "forms-slider--keyboard": {
+          "id": "forms-slider--keyboard",
+          "name": "Keyboard",
+          "snippet": "column(slider({ id: \"slider\", label: \"Volume\", value: 50 }))",
+          "template": [
+            "column(slider({ id: \"slider\", label: \"Volume\", value: 50 }))"
+          ],
+          "description": "Keys move the value and fire pl-input and pl-change."
+        },
+        "forms-slider--rtl": {
+          "id": "forms-slider--rtl",
+          "name": "Rtl",
+          "snippet": "column(slider({ label: \"Volume\", ticks: 5, step: \"25\", value: 25 }))",
+          "template": [
+            "column(slider({ label: \"Volume\", ticks: 5, step: \"25\", value: 25 }))"
+          ]
+        },
+        "forms-slider--glass": {
+          "id": "forms-slider--glass",
+          "name": "Glass",
+          "snippet": "column([\n  slider({ label: \"Volume\", value: 50 }),\n  slider({ label: \"Ticked\", ticks: 5, step: \"25\", value: 50 }),\n])",
+          "template": [
+            "column([\n  slider({ label: \"Volume\", value: 50 }),\n  slider({ label: \"Ticked\", ticks: 5, step: \"25\", value: 50 }),\n])"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

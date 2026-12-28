@@ -1,0 +1,286 @@
+{
+  "components": {
+    "actions-chip": {
+      "id": "actions-chip",
+      "name": "pl-chip",
+      "path": "./src/components/chip/chip.stories.ts",
+      "description": "A compact label for a tag or filter. A selectable chip is a toggle button\nwith a stable name and aria-pressed state. A removable chip has a separate\nbutton so removing the chip does not toggle it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "A selection change with its proposed state. Cancel it to keep the current state.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{selected: boolean}>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{selected: boolean}>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-remove-event": {
+          "name": "pl-remove",
+          "description": "The remove button was activated. The app removes the chip and chooses where focus goes next.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The chip's label text. Keep it short and descriptive.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The label or toggle button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "remove-part": {
+          "name": "remove",
+          "description": "The remove button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "selectable": {
+          "name": "selectable",
+          "description": "Makes the label a toggle button.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "The toggle's current state.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "removable": {
+          "name": "removable",
+          "description": "Shows a remove button named for the chip.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables both actions.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlChipAttributes = {\n  /** Makes the label a toggle button. */\n  selectable?: boolean = false;\n  /** The toggle's current state. */\n  selected?: boolean = false;\n  /** Shows a remove button named for the chip. */\n  removable?: boolean = false;\n  /** Disables both actions. */\n  disabled?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlChipEvents = {\n  /** A selection change with its proposed state. Cancel it to keep the current state. */\n  'pl-change': CustomEvent<{selected: boolean}>;\n  /** The remove button was activated. The app removes the chip and chooses where focus goes next. */\n  'pl-remove': CustomEvent;\n}\n```\n\n## Slots\n\n- default: The chip's label text. Keep it short and descriptive.\n\n## CSS Parts\n\n- label: The label or toggle button.\n- remove: The remove button.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A compact label for a tag or filter. A selectable chip is a toggle button\nwith a stable name and aria-pressed state. A removable chip has a separate\nbutton so removing the chip does not toggle it.",
+          "name": "PlChip",
+          "cssParts": [
+            {
+              "description": "The label or toggle button.",
+              "name": "label"
+            },
+            {
+              "description": "The remove button.",
+              "name": "remove"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The chip's label text. Keep it short and descriptive.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selectable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "selectable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "removable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "removable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#labelChanges",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())"
+            },
+            {
+              "kind": "method",
+              "name": "#change",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#remove",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-change",
+              "type": {
+                "text": "CustomEvent<{selected: boolean}>"
+              },
+              "description": "A selection change with its proposed state. Cancel it to keep the current state."
+            },
+            {
+              "name": "pl-remove",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The remove button was activated. The app removes the chip and chooses where focus goes next."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the label a toggle button.",
+              "name": "selectable",
+              "default": "false",
+              "fieldName": "selectable"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The toggle's current state.",
+              "name": "selected",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a remove button named for the chip.",
+              "name": "removable",
+              "default": "false",
+              "fieldName": "removable"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables both actions.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-chip",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

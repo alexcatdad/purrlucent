@@ -1,0 +1,94 @@
+{
+  "components": {
+    "menus-command": {
+      "id": "menus-command",
+      "name": "pl-command",
+      "path": "./src/components/command/command.stories.ts",
+      "stories": {
+        "menus-command--playground": {
+          "id": "menus-command--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-command label=\"Commands\" placeholder=${undefined}\n    >${commands}</pl-command\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-command label=\"Commands\" placeholder=${",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "undefined"
+            },
+            "}\n    >${commands}</pl-command\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ placeholder: \"Search commands\" }, [\"pl-input\", \"pl-select\"])` could not be resolved statically."
+        },
+        "menus-command--default": {
+          "id": "menus-command--default",
+          "name": "Default",
+          "snippet": "column(\n  html`<pl-command\n    id=\"command\"\n    label=\"Commands\"\n    placeholder=\"Search commands\"\n    >${commands}</pl-command\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-command\n    id=\"command\"\n    label=\"Commands\"\n    placeholder=\"Search commands\"\n    >${commands}</pl-command\n  >`,\n)"
+          ]
+        },
+        "menus-command--ungrouped": {
+          "id": "menus-command--ungrouped",
+          "name": "Ungrouped",
+          "snippet": "column(\n  html`<pl-command id=\"command\" label=\"Commands\">\n    <pl-command-item value=\"new\" detail=\"⌘N\">New file</pl-command-item>\n    <pl-command-item value=\"open\" detail=\"⌘O\">Open file</pl-command-item>\n    <pl-command-item value=\"prefs\" detail=\"⌘,\">Preferences</pl-command-item>\n  </pl-command>`,\n)",
+          "template": [
+            "column(\n  html`<pl-command id=\"command\" label=\"Commands\">\n    <pl-command-item value=\"new\" detail=\"⌘N\">New file</pl-command-item>\n    <pl-command-item value=\"open\" detail=\"⌘O\">Open file</pl-command-item>\n    <pl-command-item value=\"prefs\" detail=\"⌘,\">Preferences</pl-command-item>\n  </pl-command>`,\n)"
+          ]
+        },
+        "menus-command--filtered": {
+          "id": "menus-command--filtered",
+          "name": "Filtered",
+          "snippet": "column(\n  html`<pl-command\n    id=\"command\"\n    label=\"Commands\"\n    placeholder=\"Search commands\"\n    >${commands}</pl-command\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-command\n    id=\"command\"\n    label=\"Commands\"\n    placeholder=\"Search commands\"\n    >${commands}</pl-command\n  >`,\n)"
+          ],
+          "description": "Typing narrows the list; a group with nothing left hides."
+        },
+        "menus-command--no-results": {
+          "id": "menus-command--no-results",
+          "name": "No Results",
+          "snippet": "column(\n  html`<pl-command\n    id=\"command\"\n    label=\"Commands\"\n    placeholder=\"Search commands\"\n    >${commands}</pl-command\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-command\n    id=\"command\"\n    label=\"Commands\"\n    placeholder=\"Search commands\"\n    >${commands}</pl-command\n  >`,\n)"
+          ]
+        },
+        "menus-command--active": {
+          "id": "menus-command--active",
+          "name": "Active",
+          "snippet": "column(\n  html`<pl-command\n    id=\"command\"\n    label=\"Commands\"\n    placeholder=\"Search commands\"\n    >${commands}</pl-command\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-command\n    id=\"command\"\n    label=\"Commands\"\n    placeholder=\"Search commands\"\n    >${commands}</pl-command\n  >`,\n)"
+          ],
+          "description": "The list is always showing and the first item is active before any key."
+        },
+        "menus-command--in-dialog": {
+          "id": "menus-command--in-dialog",
+          "name": "In Dialog",
+          "snippet": "dialog",
+          "template": [
+            "dialog"
+          ],
+          "description": "Inside a dialog: the search field takes focus, and Escape clears the text before it closes the dialog."
+        },
+        "menus-command--rtl": {
+          "id": "menus-command--rtl",
+          "name": "Rtl",
+          "snippet": "column(\n  html`<pl-command\n    id=\"command\"\n    label=\"Commands\"\n    placeholder=\"Search commands\"\n    >${commands}</pl-command\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-command\n    id=\"command\"\n    label=\"Commands\"\n    placeholder=\"Search commands\"\n    >${commands}</pl-command\n  >`,\n)"
+          ]
+        },
+        "menus-command--glass": {
+          "id": "menus-command--glass",
+          "name": "Glass",
+          "snippet": "dialog",
+          "template": [
+            "dialog"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

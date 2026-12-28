@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-density": {
+      "id": "foundations-density",
+      "name": "Density",
+      "path": "./src/tokens/density.stories.ts",
+      "stories": {
+        "foundations-density--controls": {
+          "id": "foundations-density--controls",
+          "name": "Controls",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Controls, a menu row and a table row at the page's density. Switch the\nDensity toolbar item to `comfortable` to raise their heights, line heights\nand vertical padding; widths and font sizes stay as they are."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

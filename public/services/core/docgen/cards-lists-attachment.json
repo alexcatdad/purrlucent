@@ -1,0 +1,499 @@
+{
+  "components": {
+    "cards-lists-attachment": {
+      "id": "cards-lists-attachment",
+      "name": "pl-attachment",
+      "path": "./src/components/attachment/attachment.stories.ts",
+      "description": "A file or other item attached to a message or a draft: media, a title, a\ndescription and actions. With an `href` or `clickable` the whole card is one\ntarget, named by the title; buttons in the `actions` slot stay separate. While\n`uploading` or `processing` the title shimmers (still under reduced motion),\nand in `error` the card uses the destructive colors; keep the reason in the\ndescription text, since color alone does not say it. A hidden status word is\nadded to the title's name for the states that need one.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-press-event": {
+          "name": "pl-press",
+          "description": "When a `clickable` card is activated by pointer, Enter or Space. Presses of buttons in the `actions` slot do not reach the card.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{}>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{}>"
+            },
+            "category": "events"
+          }
+        },
+        "media-slot": {
+          "name": "media",
+          "description": "An svg icon, or an image when `media=\"image\"`. Give an image `alt=\"\"` when the title says the same.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "title-slot": {
+          "name": "title",
+          "description": "The attachment's name. It names the link or button when the card is one.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "description-slot": {
+          "name": "description",
+          "description": "Secondary text, such as the size or, in `error`, the reason.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "actions-slot": {
+          "name": "actions",
+          "description": "Icon buttons, each with an `aria-label` that names the action and the attachment. They stay separate from the card's own target.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "trigger-part": {
+          "name": "trigger",
+          "description": "The link or button, when the card is one.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "text-part": {
+          "name": "text",
+          "description": "The title and description.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "statusLabel": {
+          "name": "statusLabel",
+          "description": "The hidden word added to the name while the state is `uploading`, `processing` or `error`. Defaults to the page language's text (see `setMessages`), in English \"Uploading\", \"Processing\" or \"Error\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "properties"
+          }
+        },
+        "state": {
+          "name": "state",
+          "description": "`idle`, `uploading`, `processing`, `error` or `done` (default). Idle looks like done.",
+          "type": {
+            "name": "other",
+            "value": "PlAttachmentState"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlAttachmentState"
+            },
+            "defaultValue": {
+              "summary": "\"done\""
+            },
+            "category": "attributes"
+          }
+        },
+        "media": {
+          "name": "media",
+          "description": "What the `media` slot holds: `icon` (default) in a tile, or `image`, which fills it.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "icon",
+              "image"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"icon\" | \"image\""
+            },
+            "defaultValue": {
+              "summary": "\"icon\""
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`default`, `sm` or `xs`.",
+          "type": {
+            "name": "other",
+            "value": "PlAttachmentSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlAttachmentSize"
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            },
+            "category": "attributes"
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "`horizontal` (default) or `vertical`, with the media above the text.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            },
+            "category": "attributes"
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Makes the card a link to this address.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Where the link opens, as on `a`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "The link's relationship, as on `a`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "clickable": {
+          "name": "clickable",
+          "description": "Makes the card a button that fires `pl-press`. Ignored when there is an `href`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "status-label": {
+          "name": "status-label",
+          "description": "The hidden word added to the name while the state is `uploading`, `processing` or `error`. Defaults to the page language's text (see `setMessages`), in English \"Uploading\", \"Processing\" or \"Error\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlAttachmentAttributes = {\n  /** `idle`, `uploading`, `processing`, `error` or `done` (default). Idle looks like done. */\n  state?: PlAttachmentState = \"done\";\n  /** What the `media` slot holds: `icon` (default) in a tile, or `image`, which fills it. */\n  media?: \"icon\" | \"image\" = \"icon\";\n  /** `default`, `sm` or `xs`. */\n  size?: PlAttachmentSize = \"default\";\n  /** `horizontal` (default) or `vertical`, with the media above the text. */\n  orientation?: \"horizontal\" | \"vertical\" = \"horizontal\";\n  /** Makes the card a link to this address. */\n  href?: string | null = null;\n  /** Where the link opens, as on `a`. */\n  target?: string | null = null;\n  /** The link's relationship, as on `a`. */\n  rel?: string | null = null;\n  /** Makes the card a button that fires `pl-press`. Ignored when there is an `href`. */\n  clickable?: boolean = false;\n  /** The hidden word added to the name while the state is `uploading`, `processing` or `error`. Defaults to the page language's text (see `setMessages`), in English \"Uploading\", \"Processing\" or \"Error\". */\n  'status-label'?: string | null = null; // property: statusLabel\n}\n```\n\n## Events\n\n```\nexport type PlAttachmentEvents = {\n  /** When a `clickable` card is activated by pointer, Enter or Space. Presses of buttons in the `actions` slot do not reach the card. */\n  'pl-press': CustomEvent<{}>;\n}\n```\n\n## Slots\n\n- media: An svg icon, or an image when `media=\"image\"`. Give an image `alt=\"\"` when the title says the same.\n- title: The attachment's name. It names the link or button when the card is one.\n- description: Secondary text, such as the size or, in `error`, the reason.\n- actions: Icon buttons, each with an `aria-label` that names the action and the attachment. They stay separate from the card's own target.\n\n## CSS Parts\n\n- trigger: The link or button, when the card is one.\n- text: The title and description.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A file or other item attached to a message or a draft: media, a title, a\ndescription and actions. With an `href` or `clickable` the whole card is one\ntarget, named by the title; buttons in the `actions` slot stay separate. While\n`uploading` or `processing` the title shimmers (still under reduced motion),\nand in `error` the card uses the destructive colors; keep the reason in the\ndescription text, since color alone does not say it. A hidden status word is\nadded to the title's name for the states that need one.",
+          "name": "PlAttachment",
+          "cssParts": [
+            {
+              "description": "The link or button, when the card is one.",
+              "name": "trigger"
+            },
+            {
+              "description": "The title and description.",
+              "name": "text"
+            }
+          ],
+          "slots": [
+            {
+              "description": "An svg icon, or an image when `media=\"image\"`. Give an image `alt=\"\"` when the title says the same.",
+              "name": "media"
+            },
+            {
+              "description": "The attachment's name. It names the link or button when the card is one.",
+              "name": "title"
+            },
+            {
+              "description": "Secondary text, such as the size or, in `error`, the reason.",
+              "name": "description"
+            },
+            {
+              "description": "Icon buttons, each with an `aria-label` that names the action and the attachment. They stay separate from the card's own target.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "state",
+              "privacy": "public",
+              "type": {
+                "text": "PlAttachmentState"
+              },
+              "default": "\"done\"",
+              "attribute": "state",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "media",
+              "privacy": "public",
+              "type": {
+                "text": "\"icon\" | \"image\""
+              },
+              "default": "\"icon\"",
+              "attribute": "media",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "PlAttachmentSize"
+              },
+              "default": "\"default\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "default": "\"horizontal\"",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "clickable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "clickable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "statusLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "status-label"
+            },
+            {
+              "kind": "method",
+              "name": "#press",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-press",
+              "type": {
+                "text": "CustomEvent<{}>"
+              },
+              "description": "When a `clickable` card is activated by pointer, Enter or Space. Presses of buttons in the `actions` slot do not reach the card."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "PlAttachmentState"
+              },
+              "description": "`idle`, `uploading`, `processing`, `error` or `done` (default). Idle looks like done.",
+              "name": "state",
+              "default": "\"done\"",
+              "fieldName": "state"
+            },
+            {
+              "type": {
+                "text": "\"icon\" | \"image\""
+              },
+              "description": "What the `media` slot holds: `icon` (default) in a tile, or `image`, which fills it.",
+              "name": "media",
+              "default": "\"icon\"",
+              "fieldName": "media"
+            },
+            {
+              "type": {
+                "text": "PlAttachmentSize"
+              },
+              "description": "`default`, `sm` or `xs`.",
+              "name": "size",
+              "default": "\"default\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "\"horizontal\" | \"vertical\""
+              },
+              "description": "`horizontal` (default) or `vertical`, with the media above the text.",
+              "name": "orientation",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Makes the card a link to this address.",
+              "name": "href",
+              "default": "null",
+              "fieldName": "href"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Where the link opens, as on `a`.",
+              "name": "target",
+              "default": "null",
+              "fieldName": "target"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The link's relationship, as on `a`.",
+              "name": "rel",
+              "default": "null",
+              "fieldName": "rel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the card a button that fires `pl-press`. Ignored when there is an `href`.",
+              "name": "clickable",
+              "default": "false",
+              "fieldName": "clickable"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The hidden word added to the name while the state is `uploading`, `processing` or `error`. Defaults to the page language's text (see `setMessages`), in English \"Uploading\", \"Processing\" or \"Error\".",
+              "name": "status-label",
+              "default": "null",
+              "fieldName": "statusLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-attachment",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

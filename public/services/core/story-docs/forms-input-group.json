@@ -1,0 +1,107 @@
+{
+  "components": {
+    "forms-input-group": {
+      "id": "forms-input-group",
+      "name": "pl-input-group",
+      "path": "./src/components/input-group/input-group.stories.ts",
+      "stories": {
+        "forms-input-group--playground": {
+          "id": "forms-input-group--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-input-group\n    ><span slot=\"start\">${undefined}</span><pl-input>Amount</pl-input\n    ><span slot=\"end\">${undefined}</span></pl-input-group\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-input-group\n    ><span slot=\"start\">${",
+            {
+              "kind": "code",
+              "arg": "prefix",
+              "text": "undefined"
+            },
+            "}</span><pl-input>Amount</pl-input\n    ><span slot=\"end\">${",
+            {
+              "kind": "code",
+              "arg": "suffix",
+              "text": "undefined"
+            },
+            "}</span></pl-input-group\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ prefix: \"$\", suffix: \"USD\" }, [\"pl-input\", \"pl-change\"])` could not be resolved statically."
+        },
+        "forms-input-group--default": {
+          "id": "forms-input-group--default",
+          "name": "Default",
+          "snippet": "column(\n  html`<pl-input-group id=\"group\">\n    <span slot=\"start\">$</span>\n    <pl-input id=\"input\">Amount</pl-input>\n    <span slot=\"end\">USD</span>\n  </pl-input-group>`,\n)",
+          "template": [
+            "column(\n  html`<pl-input-group id=\"group\">\n    <span slot=\"start\">$</span>\n    <pl-input id=\"input\">Amount</pl-input>\n    <span slot=\"end\">USD</span>\n  </pl-input-group>`,\n)"
+          ]
+        },
+        "forms-input-group--addons": {
+          "id": "forms-input-group--addons",
+          "name": "Addons",
+          "snippet": "column([\n  html`<pl-input-group>\n    ${link}\n    <pl-input>Website</pl-input>\n  </pl-input-group>`,\n  html`<pl-input-group>\n    <span slot=\"start\">https://</span>\n    <pl-input>Domain</pl-input>\n    <span slot=\"end\">.com</span>\n  </pl-input-group>`,\n  html`<pl-input-group>\n    <pl-input type=\"search\" label=\"Search\" placeholder=\"Search\"></pl-input>\n    <pl-button slot=\"end\" variant=\"primary\">Go</pl-button>\n  </pl-input-group>`,\n  html`<pl-input-group>\n    <pl-button slot=\"start\">Copy</pl-button>\n    <pl-input label=\"Invite link\" value=\"example.test/invite\"></pl-input>\n  </pl-input-group>`,\n])",
+          "template": [
+            "column([\n  html`<pl-input-group>\n    ${link}\n    <pl-input>Website</pl-input>\n  </pl-input-group>`,\n  html`<pl-input-group>\n    <span slot=\"start\">https://</span>\n    <pl-input>Domain</pl-input>\n    <span slot=\"end\">.com</span>\n  </pl-input-group>`,\n  html`<pl-input-group>\n    <pl-input type=\"search\" label=\"Search\" placeholder=\"Search\"></pl-input>\n    <pl-button slot=\"end\" variant=\"primary\">Go</pl-button>\n  </pl-input-group>`,\n  html`<pl-input-group>\n    <pl-button slot=\"start\">Copy</pl-button>\n    <pl-input label=\"Invite link\" value=\"example.test/invite\"></pl-input>\n  </pl-input-group>`,\n])"
+          ]
+        },
+        "forms-input-group--widths": {
+          "id": "forms-input-group--widths",
+          "name": "Widths",
+          "snippet": "widths(\n  (style, label) =>\n    html`<pl-input-group style=${style}>\n      <span slot=\"start\">$</span>\n      <pl-input placeholder=${label}>${label}</pl-input>\n    </pl-input-group>`,\n)",
+          "template": [
+            "widths(\n  (style, label) =>\n    html`<pl-input-group style=${style}>\n      <span slot=\"start\">$</span>\n      <pl-input placeholder=${label}>${label}</pl-input>\n    </pl-input-group>`,\n)"
+          ],
+          "description": "The width is the group's `inline-size`; the field takes what the addons leave."
+        },
+        "forms-input-group--sizes": {
+          "id": "forms-input-group--sizes",
+          "name": "Sizes",
+          "snippet": "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-input-group>\n        <span slot=\"start\">$</span>\n        <pl-input\n          size=${size}\n          label=\"Size ${size}\"\n          value=\"Size ${size}\"\n        ></pl-input>\n        <span slot=\"end\">USD</span>\n      </pl-input-group>`,\n  ),\n)",
+          "template": [
+            "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-input-group>\n        <span slot=\"start\">$</span>\n        <pl-input\n          size=${size}\n          label=\"Size ${size}\"\n          value=\"Size ${size}\"\n        ></pl-input>\n        <span slot=\"end\">USD</span>\n      </pl-input-group>`,\n  ),\n)"
+          ]
+        },
+        "forms-input-group--textarea": {
+          "id": "forms-input-group--textarea",
+          "name": "Textarea",
+          "snippet": "column(\n  html`<pl-input-group id=\"group\">\n    ${link}\n    <pl-textarea label=\"Notes\" placeholder=\"Notes\"></pl-textarea>\n  </pl-input-group>`,\n)",
+          "template": [
+            "column(\n  html`<pl-input-group id=\"group\">\n    ${link}\n    <pl-textarea label=\"Notes\" placeholder=\"Notes\"></pl-textarea>\n  </pl-input-group>`,\n)"
+          ]
+        },
+        "forms-input-group--states": {
+          "id": "forms-input-group--states",
+          "name": "States",
+          "snippet": "column([\n  html`<pl-input-group>\n    <span slot=\"start\">$</span>\n    <pl-input label=\"Disabled\" value=\"10\" disabled></pl-input>\n    <span slot=\"end\">USD</span>\n  </pl-input-group>`,\n  html`<pl-input-group id=\"invalid\">\n    <span slot=\"start\">@</span>\n    <pl-input\n      id=\"email\"\n      label=\"Invalid\"\n      type=\"email\"\n      value=\"nope\"\n    ></pl-input>\n  </pl-input-group>`,\n])",
+          "template": [
+            "column([\n  html`<pl-input-group>\n    <span slot=\"start\">$</span>\n    <pl-input label=\"Disabled\" value=\"10\" disabled></pl-input>\n    <span slot=\"end\">USD</span>\n  </pl-input-group>`,\n  html`<pl-input-group id=\"invalid\">\n    <span slot=\"start\">@</span>\n    <pl-input\n      id=\"email\"\n      label=\"Invalid\"\n      type=\"email\"\n      value=\"nope\"\n    ></pl-input>\n  </pl-input-group>`,\n])"
+          ]
+        },
+        "forms-input-group--described": {
+          "id": "forms-input-group--described",
+          "name": "Described",
+          "snippet": "column(\n  html`<pl-input-group>\n    <pl-input aria-describedby=\"unit\">Weight</pl-input>\n    <span slot=\"end\" id=\"unit\">kilograms</span>\n  </pl-input-group>`,\n)",
+          "template": [
+            "column(\n  html`<pl-input-group>\n    <pl-input aria-describedby=\"unit\">Weight</pl-input>\n    <span slot=\"end\" id=\"unit\">kilograms</span>\n  </pl-input-group>`,\n)"
+          ],
+          "description": "The field's `aria-describedby` names an addon, so the control reads it as its description."
+        },
+        "forms-input-group--rtl": {
+          "id": "forms-input-group--rtl",
+          "name": "Rtl",
+          "snippet": "column([\n  html`<pl-input-group>\n    <span slot=\"start\">$</span>\n    <pl-input label=\"Amount\" value=\"10\"></pl-input>\n    <span slot=\"end\">USD</span>\n  </pl-input-group>`,\n  html`<pl-input-group>\n    <pl-input label=\"Search\" value=\"Value\"></pl-input>\n    <pl-button slot=\"end\">Go</pl-button>\n  </pl-input-group>`,\n])",
+          "template": [
+            "column([\n  html`<pl-input-group>\n    <span slot=\"start\">$</span>\n    <pl-input label=\"Amount\" value=\"10\"></pl-input>\n    <span slot=\"end\">USD</span>\n  </pl-input-group>`,\n  html`<pl-input-group>\n    <pl-input label=\"Search\" value=\"Value\"></pl-input>\n    <pl-button slot=\"end\">Go</pl-button>\n  </pl-input-group>`,\n])"
+          ]
+        },
+        "forms-input-group--glass": {
+          "id": "forms-input-group--glass",
+          "name": "Glass",
+          "snippet": "column(\n  html`<pl-input-group>\n    <span slot=\"start\">$</span>\n    <pl-input label=\"Amount\" value=\"10\"></pl-input>\n    <span slot=\"end\">USD</span>\n  </pl-input-group>`,\n)",
+          "template": [
+            "column(\n  html`<pl-input-group>\n    <span slot=\"start\">$</span>\n    <pl-input label=\"Amount\" value=\"10\"></pl-input>\n    <span slot=\"end\">USD</span>\n  </pl-input-group>`,\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,512 @@
+{
+  "components": {
+    "forms-slide-to-confirm": {
+      "id": "forms-slide-to-confirm",
+      "name": "pl-slide-to-confirm",
+      "path": "./src/components/slide-to-confirm/slide-to-confirm.stories.ts",
+      "description": "Confirms an action when the thumb is dragged at least 90% toward the\ninline end and released. A separate button opens a keyboard- and\npointer-operable Confirm/Cancel step without a drag. Destructive mode\nrequires that explicit final confirmation after a completed drag as well.\nReleasing early or interrupting the drag resets it. Escape dismisses the\nconfirmation step and returns focus to the non-drag button.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-confirm-event": {
+          "name": "pl-confirm",
+          "description": "The user confirmed the action. The source identifies the route that started confirmation.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ source: \"drag\" | \"button\" }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ source: \"drag\" | \"button\" }>"
+            },
+            "category": "events"
+          }
+        },
+        "track-part": {
+          "name": "track",
+          "description": "The drag track.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "thumb-part": {
+          "name": "thumb",
+          "description": "The draggable thumb.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "actions-part": {
+          "name": "actions",
+          "description": "The wrapper of the non-drag actions.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "alternative-part": {
+          "name": "alternative",
+          "description": "The button that starts confirmation without dragging.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "confirm-part": {
+          "name": "confirm",
+          "description": "The final confirmation button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "cancel-part": {
+          "name": "cancel",
+          "description": "The button that dismisses confirmation.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "alternativeLabel": {
+          "name": "alternativeLabel",
+          "description": "The text of the non-drag button. Defaults to \"Confirm without dragging\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Confirm without dragging\""
+            },
+            "category": "properties"
+          }
+        },
+        "confirmLabel": {
+          "name": "confirmLabel",
+          "description": "The text of the final confirmation button. Defaults to \"Confirm\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Confirm\""
+            },
+            "category": "properties"
+          }
+        },
+        "cancelLabel": {
+          "name": "cancelLabel",
+          "description": "The text of the button that dismisses confirmation. Defaults to \"Cancel\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Cancel\""
+            },
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The visible instruction and accessible group name. Defaults to \"Slide to confirm\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Slide to confirm\""
+            },
+            "category": "attributes"
+          }
+        },
+        "alternative-label": {
+          "name": "alternative-label",
+          "description": "The text of the non-drag button. Defaults to \"Confirm without dragging\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Confirm without dragging\""
+            },
+            "category": "attributes"
+          }
+        },
+        "confirm-label": {
+          "name": "confirm-label",
+          "description": "The text of the final confirmation button. Defaults to \"Confirm\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Confirm\""
+            },
+            "category": "attributes"
+          }
+        },
+        "cancel-label": {
+          "name": "cancel-label",
+          "description": "The text of the button that dismisses confirmation. Defaults to \"Cancel\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Cancel\""
+            },
+            "category": "attributes"
+          }
+        },
+        "destructive": {
+          "name": "destructive",
+          "description": "Requires the final confirmation after a drag and marks the confirm button as destructive.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables both ways to confirm.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlSlideToConfirmAttributes = {\n  /** The visible instruction and accessible group name. Defaults to \"Slide to confirm\". */\n  label?: string = \"Slide to confirm\";\n  /** The text of the non-drag button. Defaults to \"Confirm without dragging\". */\n  'alternative-label'?: string = \"Confirm without dragging\"; // property: alternativeLabel\n  /** The text of the final confirmation button. Defaults to \"Confirm\". */\n  'confirm-label'?: string = \"Confirm\"; // property: confirmLabel\n  /** The text of the button that dismisses confirmation. Defaults to \"Cancel\". */\n  'cancel-label'?: string = \"Cancel\"; // property: cancelLabel\n  /** Requires the final confirmation after a drag and marks the confirm button as destructive. */\n  destructive?: boolean = false;\n  /** Disables both ways to confirm. */\n  disabled?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlSlideToConfirmEvents = {\n  /** The user confirmed the action. The source identifies the route that started confirmation. */\n  'pl-confirm': CustomEvent<{ source: \"drag\" | \"button\" }>;\n}\n```\n\n## CSS Parts\n\n- track: The drag track.\n- thumb: The draggable thumb.\n- actions: The wrapper of the non-drag actions.\n- alternative: The button that starts confirmation without dragging.\n- confirm: The final confirmation button.\n- cancel: The button that dismisses confirmation.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Confirms an action when the thumb is dragged at least 90% toward the\ninline end and released. A separate button opens a keyboard- and\npointer-operable Confirm/Cancel step without a drag. Destructive mode\nrequires that explicit final confirmation after a completed drag as well.\nReleasing early or interrupting the drag resets it. Escape dismisses the\nconfirmation step and returns focus to the non-drag button.",
+          "name": "PlSlideToConfirm",
+          "cssParts": [
+            {
+              "description": "The drag track.",
+              "name": "track"
+            },
+            {
+              "description": "The draggable thumb.",
+              "name": "thumb"
+            },
+            {
+              "description": "The wrapper of the non-drag actions.",
+              "name": "actions"
+            },
+            {
+              "description": "The button that starts confirmation without dragging.",
+              "name": "alternative"
+            },
+            {
+              "description": "The final confirmation button.",
+              "name": "confirm"
+            },
+            {
+              "description": "The button that dismisses confirmation.",
+              "name": "cancel"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Slide to confirm\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "alternativeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Confirm without dragging\"",
+              "attribute": "alternative-label"
+            },
+            {
+              "kind": "field",
+              "name": "confirmLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Confirm\"",
+              "attribute": "confirm-label"
+            },
+            {
+              "kind": "field",
+              "name": "cancelLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Cancel\"",
+              "attribute": "cancel-label"
+            },
+            {
+              "kind": "field",
+              "name": "destructive",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "destructive",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#drag",
+              "privacy": "private",
+              "type": {
+                "text": "Drag | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#progress",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#pending",
+              "privacy": "private",
+              "type": {
+                "text": "ConfirmationSource | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#resetDrag",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#start",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#move",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#release",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#cancelDrag",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#focus",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "part",
+                  "type": {
+                    "text": "\"alternative\" | \"cancel\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#prepare",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "ConfirmationSource"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#confirm",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "ConfirmationSource"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#alternative",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#commit",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#cancel",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-confirm",
+              "type": {
+                "text": "CustomEvent<{ source: \"drag\" | \"button\" }>"
+              },
+              "description": "The user confirmed the action. The source identifies the route that started confirmation."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The visible instruction and accessible group name. Defaults to \"Slide to confirm\".",
+              "name": "label",
+              "default": "\"Slide to confirm\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The text of the non-drag button. Defaults to \"Confirm without dragging\".",
+              "name": "alternative-label",
+              "default": "\"Confirm without dragging\"",
+              "fieldName": "alternativeLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The text of the final confirmation button. Defaults to \"Confirm\".",
+              "name": "confirm-label",
+              "default": "\"Confirm\"",
+              "fieldName": "confirmLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The text of the button that dismisses confirmation. Defaults to \"Cancel\".",
+              "name": "cancel-label",
+              "default": "\"Cancel\"",
+              "fieldName": "cancelLabel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires the final confirmation after a drag and marks the confirm button as destructive.",
+              "name": "destructive",
+              "default": "false",
+              "fieldName": "destructive"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables both ways to confirm.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-slide-to-confirm",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

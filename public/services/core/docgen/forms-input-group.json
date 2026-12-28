@@ -1,0 +1,180 @@
+{
+  "components": {
+    "forms-input-group": {
+      "id": "forms-input-group",
+      "name": "pl-input-group",
+      "path": "./src/components/input-group/input-group.stories.ts",
+      "description": "One field border and focus ring around a `pl-input` or `pl-textarea` and the\naddons beside it: text, an svg icon or a `pl-button`. The field keeps its own\nlabel, accessible name, value, validation and events; the group only draws\nthe shared edge. Slot an addon as `slot=\"start\"` or `slot=\"end\"`; they\nfollow the text direction. Text and icons are not focusable; a button is a\ntab stop before or after the field. Mark an svg icon `aria-hidden=\"true\"`.\nTo describe the field with addon text, give the addon an `id` and list it in\nthe field's `aria-describedby`; the group passes that text on to the control.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The `pl-input` or `pl-textarea`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "start-slot": {
+          "name": "start",
+          "description": "An addon before the field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "end-slot": {
+          "name": "end",
+          "description": "An addon after the field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "shell-part": {
+          "name": "shell",
+          "description": "The box behind the field and addons that draws the edge, fill and ring.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        }
+      },
+      "apiDescription": "## Slots\n\n- default: The `pl-input` or `pl-textarea`.\n- start: An addon before the field.\n- end: An addon after the field.\n\n## CSS Parts\n\n- shell: The box behind the field and addons that draws the edge, fill and ring.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "One field border and focus ring around a `pl-input` or `pl-textarea` and the\naddons beside it: text, an svg icon or a `pl-button`. The field keeps its own\nlabel, accessible name, value, validation and events; the group only draws\nthe shared edge. Slot an addon as `slot=\"start\"` or `slot=\"end\"`; they\nfollow the text direction. Text and icons are not focusable; a button is a\ntab stop before or after the field. Mark an svg icon `aria-hidden=\"true\"`.\nTo describe the field with addon text, give the addon an `id` and list it in\nthe field's `aria-describedby`; the group passes that text on to the control.",
+          "name": "PlInputGroup",
+          "cssParts": [
+            {
+              "description": "The box behind the field and addons that draws the edge, fill and ring.",
+              "name": "shell"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `pl-input` or `pl-textarea`.",
+              "name": ""
+            },
+            {
+              "description": "An addon before the field.",
+              "name": "start"
+            },
+            {
+              "description": "An addon after the field.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => this.#measure())"
+            },
+            {
+              "kind": "field",
+              "name": "#watch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#describe())"
+            },
+            {
+              "kind": "field",
+              "name": "#track",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#sync())"
+            },
+            {
+              "kind": "field",
+              "name": "#field",
+              "privacy": "private",
+              "type": {
+                "text": "Field | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#setState",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "description": "`:host(:has())` never matches, so the field's traits become states of the group."
+            },
+            {
+              "kind": "method",
+              "name": "#measure",
+              "privacy": "private",
+              "description": "The shell and addons follow the field row, which a label and a message move."
+            },
+            {
+              "kind": "method",
+              "name": "#describe",
+              "privacy": "private",
+              "description": "Addon text the field lists in `aria-describedby`, set as `aria-description`\non the control. While the field shows an error message the control's own\n`aria-describedby` wins, so the message is read and the addon text is not."
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#adopt",
+              "privacy": "private",
+              "description": "Group the field and follow its size; runs on a new field and on reconnect."
+            },
+            {
+              "kind": "field",
+              "name": "#onAddonClick",
+              "privacy": "private",
+              "description": "A click on a text or icon addon edits the field, as a click on its shell does."
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-input-group",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

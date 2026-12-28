@@ -1,0 +1,58 @@
+{
+  "components": {
+    "foundations-surfaces": {
+      "id": "foundations-surfaces",
+      "name": "Surfaces",
+      "path": "./src/surfaces/surfaces.stories.ts",
+      "stories": {
+        "foundations-surfaces--default": {
+          "id": "foundations-surfaces--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-surfaces--text-only": {
+          "id": "foundations-surfaces--text-only",
+          "name": "Text Only",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "The text surfaces without the field's text input, for real screen readers.\nA focused text input puts NVDA into focus mode, which stops reading the page,\nand a page with nothing focusable lets Guidepup's Tab move NVDA into the\nbrowser toolbar, so the story starts with one plain button."
+        },
+        "foundations-surfaces--patterned-backdrop": {
+          "id": "foundations-surfaces--patterned-backdrop",
+          "name": "Patterned Backdrop",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "The surfaces over a high-contrast checkerboard, the hardest backdrop for text and edges."
+        },
+        "foundations-surfaces--clear": {
+          "id": "foundations-surfaces--clear",
+          "name": "Clear",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "pl-glass=\"clear\": a dark film over a dimmed backdrop, with light text, for controls over photos and video."
+        },
+        "foundations-surfaces--tinted": {
+          "id": "foundations-surfaces--tinted",
+          "name": "Tinted",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "A tint mixed into the glass fill, set on a pl-material=\"glass\" element. Apple tints glass sparingly."
+        },
+        "foundations-surfaces--over-a-picture": {
+          "id": "foundations-surfaces--over-a-picture",
+          "name": "Over A Picture",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Glass over a picture: a floating bar, a panel and round buttons that\nrefract (in Chromium) over stripes, letters and a checkerboard."
+        },
+        "foundations-surfaces--glass": {
+          "id": "foundations-surfaces--glass",
+          "name": "Glass",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-surfaces--background-textures": {
+          "id": "foundations-surfaces--background-textures",
+          "name": "Background Textures",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Compare the same glass toolbar over each texture in light and dark."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

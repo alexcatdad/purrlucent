@@ -1,0 +1,214 @@
+{
+  "components": {
+    "actions-speed-dial": {
+      "id": "actions-speed-dial",
+      "name": "pl-speed-dial",
+      "path": "./src/components/speed-dial/speed-dial.stories.ts",
+      "description": "A floating button that reveals a small group of related actions. Place it\nbeside the content the actions affect. The trigger retains focus on open,\nand Tab reaches the actions in order. Escape closes and returns focus.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-toggle-event": {
+          "name": "pl-toggle",
+          "description": "The group opened or closed.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ open: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ open: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The actions, as buttons or links.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "icon-slot": {
+          "name": "icon",
+          "description": "A decorative svg for the trigger. Defaults to an ellipsis.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "button-part": {
+          "name": "button",
+          "description": "The native button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "actions-part": {
+          "name": "actions",
+          "description": "The action group.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The trigger and group name. Defaults to the page language's text, in English \"Show options\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "The actions are shown.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlSpeedDialAttributes = {\n  /** The trigger and group name. Defaults to the page language's text, in English \"Show options\". */\n  label?: string = \"\";\n  /** The actions are shown. */\n  open?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlSpeedDialEvents = {\n  /** The group opened or closed. */\n  'pl-toggle': CustomEvent<{ open: boolean }>;\n}\n```\n\n## Slots\n\n- default: The actions, as buttons or links.\n- icon: A decorative svg for the trigger. Defaults to an ellipsis.\n\n## CSS Parts\n\n- button: The native button.\n- actions: The action group.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A floating button that reveals a small group of related actions. Place it\nbeside the content the actions affect. The trigger retains focus on open,\nand Tab reaches the actions in order. Escape closes and returns focus.",
+          "name": "PlSpeedDial",
+          "cssParts": [
+            {
+              "description": "The native button.",
+              "name": "button"
+            },
+            {
+              "description": "The action group.",
+              "name": "actions"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The actions, as buttons or links.",
+              "name": ""
+            },
+            {
+              "description": "A decorative svg for the trigger. Defaults to an ellipsis.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#anchored",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AnchoredController(this, { anchor: () => this.#button, panel: () => this.renderRoot.querySelector<HTMLElement>('[part=\"actions\"]')!, placement: () => \"top-end\", })"
+            },
+            {
+              "kind": "field",
+              "name": "#button",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "The group opened or closed."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The trigger and group name. Defaults to the page language's text, in English \"Show options\".",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The actions are shown.",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-speed-dial",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

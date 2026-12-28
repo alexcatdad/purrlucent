@@ -1,0 +1,163 @@
+{
+  "components": {
+    "actions-toggle-group": {
+      "id": "actions-toggle-group",
+      "name": "pl-toggle-group",
+      "path": "./src/components/toggle-group/toggle-group.stories.ts",
+      "stories": {
+        "actions-toggle-group--playground": {
+          "id": "actions-toggle-group--playground",
+          "name": "Playground",
+          "snippet": "toggleGroup(undefined, undefined)",
+          "template": [
+            "toggleGroup(",
+            {
+              "kind": "code",
+              "arg": "fitContent",
+              "text": "undefined"
+            },
+            ", ",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            ")"
+          ],
+          "warning": "Incomplete snippet: `...playground({ fitContent: false, disabled: false }, [\"pl-change\"])` could not be resolved statically."
+        },
+        "actions-toggle-group--default": {
+          "id": "actions-toggle-group--default",
+          "name": "Default",
+          "snippet": "toggleGroup(false, false)",
+          "template": [
+            "toggleGroup(false, false)"
+          ]
+        },
+        "actions-toggle-group--fit-content": {
+          "id": "actions-toggle-group--fit-content",
+          "name": "Fit Content",
+          "snippet": "html`\n  <div style=\"max-inline-size: 20rem; padding: var(--pl-space-4)\">\n    <pl-toggle-group id=\"control\" label=\"Source\" fit-content>\n      <pl-toggle-group-item value=\"all\">All 4.1k</pl-toggle-group-item>\n      <pl-toggle-group-item value=\"tapas\">Tapas 1.2k</pl-toggle-group-item>\n      <pl-toggle-group-item value=\"webtoon\">Webtoon 980</pl-toggle-group-item>\n      <pl-toggle-group-item value=\"tappytoon\"\n        >Tappytoon 640</pl-toggle-group-item\n      >\n      <pl-toggle-group-item value=\"toomics\">Toomics 410</pl-toggle-group-item>\n      <pl-toggle-group-item value=\"other\">Other 12</pl-toggle-group-item>\n    </pl-toggle-group>\n  </div>\n`",
+          "template": [
+            "html`\n  <div style=\"max-inline-size: 20rem; padding: var(--pl-space-4)\">\n    <pl-toggle-group id=\"control\" label=\"Source\" fit-content>\n      <pl-toggle-group-item value=\"all\">All 4.1k</pl-toggle-group-item>\n      <pl-toggle-group-item value=\"tapas\">Tapas 1.2k</pl-toggle-group-item>\n      <pl-toggle-group-item value=\"webtoon\">Webtoon 980</pl-toggle-group-item>\n      <pl-toggle-group-item value=\"tappytoon\"\n        >Tappytoon 640</pl-toggle-group-item\n      >\n      <pl-toggle-group-item value=\"toomics\">Toomics 410</pl-toggle-group-item>\n      <pl-toggle-group-item value=\"other\">Other 12</pl-toggle-group-item>\n    </pl-toggle-group>\n  </div>\n`"
+          ],
+          "description": "`fit-content`: items as wide as their text; on a narrow screen the group scrolls sideways."
+        },
+        "actions-toggle-group--preselected": {
+          "id": "actions-toggle-group--preselected",
+          "name": "Preselected",
+          "snippet": "html`\n  <pl-toggle-group id=\"control\" label=\"Calendar range\">\n    <pl-toggle-group-item value=\"day\">Day</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"week\">Week</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"month\" selected>Month</pl-toggle-group-item>\n  </pl-toggle-group>\n`",
+          "template": [
+            "html`\n  <pl-toggle-group id=\"control\" label=\"Calendar range\">\n    <pl-toggle-group-item value=\"day\">Day</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"week\">Week</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"month\" selected>Month</pl-toggle-group-item>\n  </pl-toggle-group>\n`"
+          ],
+          "description": "A segment marked `selected` is the starting selection."
+        },
+        "actions-toggle-group--glass": {
+          "id": "actions-toggle-group--glass",
+          "name": "Glass",
+          "snippet": "toggleGroup(false, false)",
+          "template": [
+            "toggleGroup(false, false)"
+          ]
+        },
+        "actions-toggle-group--light": {
+          "id": "actions-toggle-group--light",
+          "name": "Light",
+          "snippet": "toggleGroup(false, false)",
+          "template": [
+            "toggleGroup(false, false)"
+          ]
+        },
+        "actions-toggle-group--dark": {
+          "id": "actions-toggle-group--dark",
+          "name": "Dark",
+          "snippet": "toggleGroup(false, false)",
+          "template": [
+            "toggleGroup(false, false)"
+          ]
+        },
+        "actions-toggle-group--more-contrast": {
+          "id": "actions-toggle-group--more-contrast",
+          "name": "More Contrast",
+          "snippet": "toggleGroup(false, false)",
+          "template": [
+            "toggleGroup(false, false)"
+          ]
+        },
+        "actions-toggle-group--disabled": {
+          "id": "actions-toggle-group--disabled",
+          "name": "Disabled",
+          "snippet": "html`\n  <pl-toggle-group id=\"control\" label=\"Calendar range\" disabled>\n    <pl-toggle-group-item value=\"day\">Day</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"week\" selected>Week</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"month\">Month</pl-toggle-group-item>\n  </pl-toggle-group>\n`",
+          "template": [
+            "html`\n  <pl-toggle-group id=\"control\" label=\"Calendar range\" disabled>\n    <pl-toggle-group-item value=\"day\">Day</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"week\" selected>Week</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"month\">Month</pl-toggle-group-item>\n  </pl-toggle-group>\n`"
+          ],
+          "description": "A disabled control keeps its selection visible and gives no feedback."
+        },
+        "actions-toggle-group--disabled-item": {
+          "id": "actions-toggle-group--disabled-item",
+          "name": "Disabled Item",
+          "snippet": "html`\n  <pl-toggle-group id=\"control\" label=\"Calendar range\">\n    <pl-toggle-group-item value=\"day\">Day</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"week\" disabled>Week</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"month\">Month</pl-toggle-group-item>\n  </pl-toggle-group>\n`",
+          "template": [
+            "html`\n  <pl-toggle-group id=\"control\" label=\"Calendar range\">\n    <pl-toggle-group-item value=\"day\">Day</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"week\" disabled>Week</pl-toggle-group-item>\n    <pl-toggle-group-item value=\"month\">Month</pl-toggle-group-item>\n  </pl-toggle-group>\n`"
+          ],
+          "description": "One segment is unavailable: it takes no focus and cannot be selected."
+        },
+        "actions-toggle-group--in-form": {
+          "id": "actions-toggle-group--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset id=\"fieldset\" style=\"border:0;padding:0;margin:0\">\n      <pl-toggle-group id=\"control\" name=\"range\" label=\"Calendar range\">\n        <pl-toggle-group-item value=\"day\">Day</pl-toggle-group-item>\n        <pl-toggle-group-item value=\"week\" selected\n          >Week</pl-toggle-group-item\n        >\n        <pl-toggle-group-item value=\"month\">Month</pl-toggle-group-item>\n      </pl-toggle-group>\n    </fieldset>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset id=\"fieldset\" style=\"border:0;padding:0;margin:0\">\n      <pl-toggle-group id=\"control\" name=\"range\" label=\"Calendar range\">\n        <pl-toggle-group-item value=\"day\">Day</pl-toggle-group-item>\n        <pl-toggle-group-item value=\"week\" selected\n          >Week</pl-toggle-group-item\n        >\n        <pl-toggle-group-item value=\"month\">Month</pl-toggle-group-item>\n      </pl-toggle-group>\n    </fieldset>\n  </form>\n`"
+          ],
+          "description": "In a form the group submits its value and follows reset and fieldset."
+        },
+        "actions-toggle-group--icons": {
+          "id": "actions-toggle-group--icons",
+          "name": "Icons",
+          "snippet": "html`\n  <pl-toggle-group id=\"control\" label=\"Text alignment\">\n    <pl-toggle-group-item value=\"left\" aria-label=\"Align left\"\n      >${icon(\"M4 6h16M4 12h10M4 18h14\")}</pl-toggle-group-item\n    >\n    <pl-toggle-group-item value=\"center\" aria-label=\"Align center\"\n      >${icon(\"M4 6h16M7 12h10M5 18h14\")}</pl-toggle-group-item\n    >\n    <pl-toggle-group-item value=\"right\" aria-label=\"Align right\"\n      >${icon(\"M4 6h16M10 12h10M6 18h14\")}</pl-toggle-group-item\n    >\n  </pl-toggle-group>\n`",
+          "template": [
+            "html`\n  <pl-toggle-group id=\"control\" label=\"Text alignment\">\n    <pl-toggle-group-item value=\"left\" aria-label=\"Align left\"\n      >${icon(\"M4 6h16M4 12h10M4 18h14\")}</pl-toggle-group-item\n    >\n    <pl-toggle-group-item value=\"center\" aria-label=\"Align center\"\n      >${icon(\"M4 6h16M7 12h10M5 18h14\")}</pl-toggle-group-item\n    >\n    <pl-toggle-group-item value=\"right\" aria-label=\"Align right\"\n      >${icon(\"M4 6h16M10 12h10M6 18h14\")}</pl-toggle-group-item\n    >\n  </pl-toggle-group>\n`"
+          ],
+          "description": "Icon-only segments: each item has an `aria-label`, and the svg is hidden."
+        },
+        "actions-toggle-group--rtl": {
+          "id": "actions-toggle-group--rtl",
+          "name": "Rtl",
+          "snippet": "toggleGroup(false, false)",
+          "template": [
+            "toggleGroup(false, false)"
+          ],
+          "description": "Under right-to-left the group mirrors."
+        },
+        "actions-toggle-group--keyboard": {
+          "id": "actions-toggle-group--keyboard",
+          "name": "Keyboard",
+          "snippet": "toggleGroup(false, false)",
+          "template": [
+            "toggleGroup(false, false)"
+          ],
+          "description": "Tab enters on the selected segment, and ArrowRight selects the next."
+        },
+        "actions-toggle-group--keyboard-rtl": {
+          "id": "actions-toggle-group--keyboard-rtl",
+          "name": "Keyboard Rtl",
+          "snippet": "toggleGroup(false, false)",
+          "template": [
+            "toggleGroup(false, false)"
+          ],
+          "description": "Under right-to-left, the arrow keys follow the visual direction."
+        },
+        "actions-toggle-group--cancelable": {
+          "id": "actions-toggle-group--cancelable",
+          "name": "Cancelable",
+          "snippet": "toggleGroup(false, false)",
+          "template": [
+            "toggleGroup(false, false)"
+          ],
+          "description": "A listener that calls preventDefault on pl-change keeps the selection and fires no input or change."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

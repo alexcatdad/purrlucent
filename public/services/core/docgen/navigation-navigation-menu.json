@@ -1,0 +1,105 @@
+{
+  "components": {
+    "navigation-navigation-menu": {
+      "id": "navigation-navigation-menu",
+      "name": "pl-navigation-menu",
+      "path": "./src/components/navigation-menu/navigation-menu.stories.ts",
+      "description": "Site navigation: the host is the `navigation` landmark, holding `pl-navigation-item` children in a\nrow. Each item is a link or a disclosure button that opens a panel of links\n(the APG disclosure navigation pattern, not a menu). Every link and button is\na tab stop. One panel is open at a time: opening one closes the others.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "`pl-navigation-item` children.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "list-part": {
+          "name": "list",
+          "description": "The row that lays out the items.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the navigation landmark. Required.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlNavigationMenuAttributes = {\n  /** The accessible name of the navigation landmark. Required. */\n  label?: string = \"\";\n}\n```\n\n## Slots\n\n- default: `pl-navigation-item` children.\n\n## CSS Parts\n\n- list: The row that lays out the items.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Site navigation: the host is the `navigation` landmark, holding `pl-navigation-item` children in a\nrow. Each item is a link or a disclosure button that opens a panel of links\n(the APG disclosure navigation pattern, not a menu). Every link and button is\na tab stop. One panel is open at a time: opening one closes the others.",
+          "name": "PlNavigationMenu",
+          "cssParts": [
+            {
+              "description": "The row that lays out the items.",
+              "name": "list"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`pl-navigation-item` children.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggle",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the navigation landmark. Required.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-navigation-menu",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

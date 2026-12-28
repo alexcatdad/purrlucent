@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{s as t,t as n}from"./lit-DkQ7ggbD.js";import{i as r,r as i}from"./glyphs-DrO1xFQn.js";function a(e,t,n,r=t.validationMessage){e.querySelector(`[part=message] span`).textContent=n?r:``,n?t.setAttribute(`aria-describedby`,`message`):t.removeAttribute(`aria-describedby`)}var o;function s(){return(s=e((()=>{n(),r(),o=t`<div part="message" id="message">
+  ${i}<span></span>
+</div>`})))()}export{s as n,a as r,o as t};

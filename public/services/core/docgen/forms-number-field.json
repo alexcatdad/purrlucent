@@ -1,0 +1,1222 @@
+{
+  "components": {
+    "forms-number-field": {
+      "id": "forms-number-field",
+      "name": "pl-number-field",
+      "path": "./src/components/number-field/number-field.stories.ts",
+      "description": "A numeric field with up and down stepper buttons, following the WAI-ARIA\nspinbutton pattern. ArrowUp and ArrowDown step, PageUp and PageDown step ten\ntimes, Home and End go to `min` and `max` when they are set. Shift-click on\na stepper button also steps ten times, held or not. A typed number\nis clamped to the range and snapped to the step grid when it is committed\n(blur or Enter). The stepper buttons are not tab stops, repeat while held\nand disable at the limits. The slotted text is a visible label; without it,\n`label` becomes the accessible name, and without both a native\n`<label for>` names it. It takes part in forms like a native\ninput: it submits `name` with its value, a reset returns it to its `value`\nattribute and a disabled fieldset disables it.\n\nThe field reads the locale from the closest `lang` attribute (else the\ndocument's, else the browser's). Its decimal separator is accepted when a\nnumber is typed or pasted and is shown in the committed value, so \"1,5\" under\n`lang=\"de\"` is 1.5. Characters that cannot be part of a number there are\nnot inserted: only digits, one separator and a leading minus. The form value\nand the `value` property stay plain numbers.\n\nThe default width is 16 spacing units plus the stepper width, as a number needs few digits, not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-input-event": {
+          "name": "pl-input",
+          "description": "The value changed through typing, keys or the buttons. `detail.value` holds the number, or null while the field is empty.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: number | null }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: number | null }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The value was committed (blur, Enter, keys or buttons). `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: number | null }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: number | null }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After each pl-input, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After each pl-change, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "checkValidity-method": {
+          "name": "checkValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "reportValidity-method": {
+          "name": "reportValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "setCustomValidity-method": {
+          "name": "setCustomValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(message: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "group-part": {
+          "name": "group",
+          "description": "The field and the outside stepper.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "field-part": {
+          "name": "field",
+          "description": "The shell around the input.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "control-part": {
+          "name": "control",
+          "description": "The native input.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "stepper-part": {
+          "name": "stepper",
+          "description": "The two stepper buttons.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "increment-part": {
+          "name": "increment",
+          "description": "The up button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "decrement-part": {
+          "name": "decrement",
+          "description": "The down button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "message-part": {
+          "name": "message",
+          "description": "The icon and validation message below the field while it is invalid.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "increaseLabel": {
+          "name": "increaseLabel",
+          "description": "The up button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Increase\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "decreaseLabel": {
+          "name": "decreaseLabel",
+          "description": "The down button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Decrease\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "_labelled": {
+          "name": "_labelled",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "form": {
+          "name": "form",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validity": {
+          "name": "validity",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validationMessage": {
+          "name": "validationMessage",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "willValidate": {
+          "name": "willValidate",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The starting value; empty means no value. The `value` property holds the current number, or null.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Smallest value.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Largest value.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "The step, 1 by default. Values snap to the grid that starts at `min` (or 0).",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name when there is no slotted label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "stepper": {
+          "name": "stepper",
+          "description": "`inside` (default) puts the stepper in the field, `outside` beside it.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "inside",
+              "outside"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"inside\" | \"outside\""
+            },
+            "defaultValue": {
+              "summary": "\"inside\""
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while the field is empty.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "The value can be selected but not changed.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "increase-label": {
+          "name": "increase-label",
+          "description": "The up button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Increase\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "decrease-label": {
+          "name": "decrease-label",
+          "description": "The down button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Decrease\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlNumberFieldAttributes = {\n  /** The starting value; empty means no value. The `value` property holds the current number, or null. */\n  value?: number | null = null;\n  /** Smallest value. */\n  min?: number | null = null;\n  /** Largest value. */\n  max?: number | null = null;\n  /** The step, 1 by default. Values snap to the grid that starts at `min` (or 0). */\n  step?: number = 1;\n  /** The accessible name when there is no slotted label. */\n  label?: string | undefined;\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** `md` (default), `lg` or `xl`. */\n  size?: \"md\" | \"lg\" | \"xl\" = \"md\";\n  /** `inside` (default) puts the stepper in the field, `outside` beside it. */\n  stepper?: \"inside\" | \"outside\" = \"inside\";\n  /** The form is invalid while the field is empty. */\n  required?: boolean = false;\n  /** The value can be selected but not changed. */\n  readonly?: boolean = false;\n  /** No focus, nothing submitted. */\n  disabled?: boolean = false;\n  /** The up button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Increase\". */\n  'increase-label'?: string = \"\"; // property: increaseLabel\n  /** The down button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Decrease\". */\n  'decrease-label'?: string = \"\"; // property: decreaseLabel\n}\n```\n\n## Properties\n\n```\nexport type PlNumberFieldProperties = {\n  _labelled?: boolean = false;\n  readonly form: unknown;\n  readonly labels: unknown;\n  readonly validity: unknown;\n  readonly validationMessage: unknown;\n  readonly willValidate: unknown;\n}\n```\n\n## Events\n\n```\nexport type PlNumberFieldEvents = {\n  name: CustomEvent;\n  /** The value changed through typing, keys or the buttons. `detail.value` holds the number, or null while the field is empty. */\n  'pl-input': CustomEvent<{ value: number | null }>;\n  /** The value was committed (blur, Enter, keys or buttons). `detail.value` holds it. */\n  'pl-change': CustomEvent<{ value: number | null }>;\n  /** After each pl-input, as a native input fires it. */\n  input: Event;\n  /** After each pl-change, as a native input fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlNumberFieldMethods = {\n  checkValidity(): void;\n  reportValidity(): void;\n  setCustomValidity(message: string): void;\n  formResetCallback(): void;\n  formDisabledCallback(): void;\n  formStateRestoreCallback(state: string): void;\n}\n```\n\n## Slots\n\n- default: The visible label.\n\n## CSS Parts\n\n- label: The visible label.\n- group: The field and the outside stepper.\n- field: The shell around the input.\n- control: The native input.\n- stepper: The two stepper buttons.\n- increment: The up button.\n- decrement: The down button.\n- message: The icon and validation message below the field while it is invalid.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A numeric field with up and down stepper buttons, following the WAI-ARIA\nspinbutton pattern. ArrowUp and ArrowDown step, PageUp and PageDown step ten\ntimes, Home and End go to `min` and `max` when they are set. Shift-click on\na stepper button also steps ten times, held or not. A typed number\nis clamped to the range and snapped to the step grid when it is committed\n(blur or Enter). The stepper buttons are not tab stops, repeat while held\nand disable at the limits. The slotted text is a visible label; without it,\n`label` becomes the accessible name, and without both a native\n`<label for>` names it. It takes part in forms like a native\ninput: it submits `name` with its value, a reset returns it to its `value`\nattribute and a disabled fieldset disables it.\n\nThe field reads the locale from the closest `lang` attribute (else the\ndocument's, else the browser's). Its decimal separator is accepted when a\nnumber is typed or pasted and is shown in the committed value, so \"1,5\" under\n`lang=\"de\"` is 1.5. Characters that cannot be part of a number there are\nnot inserted: only digits, one separator and a leading minus. The form value\nand the `value` property stay plain numbers.\n\nThe default width is 16 spacing units plus the stepper width, as a number needs few digits, not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+          "name": "PlNumberField",
+          "cssParts": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The field and the outside stepper.",
+              "name": "group"
+            },
+            {
+              "description": "The shell around the input.",
+              "name": "field"
+            },
+            {
+              "description": "The native input.",
+              "name": "control"
+            },
+            {
+              "description": "The two stepper buttons.",
+              "name": "stepper"
+            },
+            {
+              "description": "The up button.",
+              "name": "increment"
+            },
+            {
+              "description": "The down button.",
+              "name": "decrement"
+            },
+            {
+              "description": "The icon and validation message below the field while it is invalid.",
+              "name": "message"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The visible label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "stepper",
+              "privacy": "public",
+              "type": {
+                "text": "\"inside\" | \"outside\""
+              },
+              "default": "\"inside\"",
+              "attribute": "stepper",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "increaseLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "increase-label"
+            },
+            {
+              "kind": "field",
+              "name": "decreaseLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "decrease-label"
+            },
+            {
+              "kind": "field",
+              "name": "_labelled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#touched",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#labelWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#syncLabelled())"
+            },
+            {
+              "kind": "field",
+              "name": "#input",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#bounds",
+              "privacy": "private",
+              "type": {
+                "text": "Bounds"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity"
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity"
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#showValue",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "default": "this.value"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "\"pl-input\" | \"pl-change\""
+                  }
+                },
+                {
+                  "name": "value",
+                  "default": "this.value"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#separator",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#text",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#parse",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "description": "Takes the typed text as the value; text that is not a number is dropped."
+            },
+            {
+              "kind": "method",
+              "name": "#moveTo",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                }
+              ],
+              "description": "Moves to a new value from the current text; false when nothing changed."
+            },
+            {
+              "kind": "field",
+              "name": "#current",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                },
+                {
+                  "name": "steps",
+                  "default": "1"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#press",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                },
+                {
+                  "name": "steps",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#release",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBeforeinput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncLabelled",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#button",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "part",
+                  "type": {
+                    "text": "\"increment\" | \"decrement\""
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: number | null }>"
+              },
+              "description": "The value changed through typing, keys or the buttons. `detail.value` holds the number, or null while the field is empty.",
+              "name": "pl-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: number | null }>"
+              },
+              "description": "The value was committed (blur, Enter, keys or buttons). `detail.value` holds it.",
+              "name": "pl-change"
+            },
+            {
+              "description": "After each pl-input, as a native input fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After each pl-change, as a native input fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "number | null"
+              },
+              "description": "The starting value; empty means no value. The `value` property holds the current number, or null.",
+              "name": "value",
+              "default": "null",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "number | null"
+              },
+              "description": "Smallest value.",
+              "name": "min",
+              "default": "null",
+              "fieldName": "min"
+            },
+            {
+              "type": {
+                "text": "number | null"
+              },
+              "description": "Largest value.",
+              "name": "max",
+              "default": "null",
+              "fieldName": "max"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The step, 1 by default. Values snap to the grid that starts at `min` (or 0).",
+              "name": "step",
+              "default": "1",
+              "fieldName": "step"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The accessible name when there is no slotted label.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`md` (default), `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "\"inside\" | \"outside\""
+              },
+              "description": "`inside` (default) puts the stepper in the field, `outside` beside it.",
+              "name": "stepper",
+              "default": "\"inside\"",
+              "fieldName": "stepper"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The form is invalid while the field is empty.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value can be selected but not changed.",
+              "name": "readonly",
+              "default": "false",
+              "fieldName": "readonly"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No focus, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The up button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Increase\".",
+              "name": "increase-label",
+              "default": "\"\"",
+              "fieldName": "increaseLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The down button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Decrease\".",
+              "name": "decrease-label",
+              "default": "\"\"",
+              "fieldName": "decreaseLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-number-field",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

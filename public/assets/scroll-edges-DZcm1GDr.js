@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";var t;function n(){return(n=e((()=>{t=(e,t=!0)=>{let n=e.scrollWidth-e.clientWidth,r=Math.abs(e.scrollLeft),i=t&&n>1?[r>1&&`start`,r<n-1&&`end`].filter(Boolean).join(` `):``;i?e.setAttribute(`data-scrollable`,i):e.removeAttribute(`data-scrollable`)}})))()}export{t as n,n as t};

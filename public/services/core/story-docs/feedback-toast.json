@@ -1,0 +1,137 @@
+{
+  "components": {
+    "feedback-toast": {
+      "id": "feedback-toast",
+      "name": "pl-toast",
+      "path": "./src/components/toast/toast.stories.ts",
+      "stories": {
+        "feedback-toast--playground": {
+          "id": "feedback-toast--playground",
+          "name": "Playground",
+          "snippet": "page(\n  html`<pl-toaster\n    ><pl-toast duration=\"0\" variant=${undefined}\n      ><strong slot=\"title\">${undefined}</strong>Your changes are\n      saved.</pl-toast\n    ></pl-toaster\n  >`,\n)",
+          "template": [
+            "page(\n  html`<pl-toaster\n    ><pl-toast duration=\"0\" variant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "undefined"
+            },
+            "}\n      ><strong slot=\"title\">${",
+            {
+              "kind": "code",
+              "arg": "heading",
+              "text": "undefined"
+            },
+            "}</strong>Your changes are\n      saved.</pl-toast\n    ></pl-toaster\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground( { heading: \"Saved\", variant: [\"default\", \"success\", \"warning\", \"destructive\"], }, [\"pl-close\"], )` could not be resolved statically."
+        },
+        "feedback-toast--default": {
+          "id": "feedback-toast--default",
+          "name": "Default",
+          "snippet": "page(html`<pl-toaster>${saved}</pl-toaster>`)",
+          "template": [
+            "page(html`<pl-toaster>${saved}</pl-toaster>`)"
+          ]
+        },
+        "feedback-toast--variants": {
+          "id": "feedback-toast--variants",
+          "name": "Variants",
+          "snippet": "page(\n  html`<pl-toaster>\n    ${saved}\n    <pl-toast variant=\"destructive\" duration=\"0\">\n      <strong slot=\"title\">The message could not be sent</strong>\n      Check the network connection and try again.\n    </pl-toast>\n    <pl-toast variant=\"success\" duration=\"0\">\n      <strong slot=\"title\">Backup complete</strong>\n      Every file is backed up.\n    </pl-toast>\n    <pl-toast variant=\"warning\" duration=\"0\">\n      <strong slot=\"title\">Storage almost full</strong>\n      Less than 1 GB is left.\n    </pl-toast>\n  </pl-toaster>`,\n)",
+          "template": [
+            "page(\n  html`<pl-toaster>\n    ${saved}\n    <pl-toast variant=\"destructive\" duration=\"0\">\n      <strong slot=\"title\">The message could not be sent</strong>\n      Check the network connection and try again.\n    </pl-toast>\n    <pl-toast variant=\"success\" duration=\"0\">\n      <strong slot=\"title\">Backup complete</strong>\n      Every file is backed up.\n    </pl-toast>\n    <pl-toast variant=\"warning\" duration=\"0\">\n      <strong slot=\"title\">Storage almost full</strong>\n      Less than 1 GB is left.\n    </pl-toast>\n  </pl-toaster>`,\n)"
+          ]
+        },
+        "feedback-toast--with-action": {
+          "id": "feedback-toast--with-action",
+          "name": "With Action",
+          "snippet": "page(\n  html`<pl-toaster>\n    <pl-toast duration=\"500\">\n      <strong slot=\"title\">Message deleted</strong>\n      It is gone from every device.\n      <pl-button slot=\"action\" variant=\"tinted\">Undo</pl-button>\n    </pl-toast>\n  </pl-toaster>`,\n)",
+          "template": [
+            "page(\n  html`<pl-toaster>\n    <pl-toast duration=\"500\">\n      <strong slot=\"title\">Message deleted</strong>\n      It is gone from every device.\n      <pl-button slot=\"action\" variant=\"tinted\">Undo</pl-button>\n    </pl-toast>\n  </pl-toaster>`,\n)"
+          ],
+          "description": "A toast with an action never dismisses itself; its duration is ignored."
+        },
+        "feedback-toast--stack": {
+          "id": "feedback-toast--stack",
+          "name": "Stack",
+          "snippet": "page(\n  html`<pl-toaster>\n    <pl-toast duration=\"0\"><strong slot=\"title\">First</strong></pl-toast>\n    <pl-toast duration=\"0\"><strong slot=\"title\">Second</strong></pl-toast>\n    <pl-toast duration=\"0\"><strong slot=\"title\">Third</strong></pl-toast>\n  </pl-toaster>`,\n)",
+          "template": [
+            "page(\n  html`<pl-toaster>\n    <pl-toast duration=\"0\"><strong slot=\"title\">First</strong></pl-toast>\n    <pl-toast duration=\"0\"><strong slot=\"title\">Second</strong></pl-toast>\n    <pl-toast duration=\"0\"><strong slot=\"title\">Third</strong></pl-toast>\n  </pl-toaster>`,\n)"
+          ],
+          "description": "Newest last, nearest the edge."
+        },
+        "feedback-toast--auto-dismiss": {
+          "id": "feedback-toast--auto-dismiss",
+          "name": "Auto Dismiss",
+          "snippet": "page(\n  html`<pl-toaster>\n    <pl-toast duration=\"60000\">\n      <strong slot=\"title\">Copied</strong>\n      The link is on the clipboard.\n    </pl-toast>\n  </pl-toaster>`,\n)",
+          "template": [
+            "page(\n  html`<pl-toaster>\n    <pl-toast duration=\"60000\">\n      <strong slot=\"title\">Copied</strong>\n      The link is on the clipboard.\n    </pl-toast>\n  </pl-toaster>`,\n)"
+          ],
+          "description": "It dismisses itself after its duration; the tests shorten it."
+        },
+        "feedback-toast--imperative": {
+          "id": "feedback-toast--imperative",
+          "name": "Imperative",
+          "snippet": "page(\n  html`<pl-toaster id=\"toaster\"></pl-toaster>\n    <div style=\"display:flex;gap:var(--pl-space-2)\">\n      <pl-button\n        id=\"plain\"\n        @click=${() =>\n          PlToaster.show({\n            title: \"Saved\",\n            description: \"Your changes are saved.\",\n            duration: 0,\n          })}\n        >Plain</pl-button\n      >\n      <pl-button\n        id=\"action\"\n        @click=${() =>\n          PlToaster.show({\n            title: \"Message deleted\",\n            action: {\n              label: \"Undo\",\n              onClick: () => {\n                (window as never as { undone: boolean }).undone = true;\n              },\n            },\n          })}\n        >With action</pl-button\n      >\n      <pl-button\n        id=\"destructive\"\n        @click=${() =>\n          PlToaster.show({\n            title: \"Not saved\",\n            variant: \"destructive\",\n            duration: 0,\n          })}\n        >Destructive</pl-button\n      >\n    </div>`,\n)",
+          "template": [
+            "page(\n  html`<pl-toaster id=\"toaster\"></pl-toaster>\n    <div style=\"display:flex;gap:var(--pl-space-2)\">\n      <pl-button\n        id=\"plain\"\n        @click=${() =>\n          PlToaster.show({\n            title: \"Saved\",\n            description: \"Your changes are saved.\",\n            duration: 0,\n          })}\n        >Plain</pl-button\n      >\n      <pl-button\n        id=\"action\"\n        @click=${() =>\n          PlToaster.show({\n            title: \"Message deleted\",\n            action: {\n              label: \"Undo\",\n              onClick: () => {\n                (window as never as { undone: boolean }).undone = true;\n              },\n            },\n          })}\n        >With action</pl-button\n      >\n      <pl-button\n        id=\"destructive\"\n        @click=${() =>\n          PlToaster.show({\n            title: \"Not saved\",\n            variant: \"destructive\",\n            duration: 0,\n          })}\n        >Destructive</pl-button\n      >\n    </div>`,\n)"
+          ],
+          "description": "`show()` on the page's toaster builds toasts from script."
+        },
+        "feedback-toast--long-description": {
+          "id": "feedback-toast--long-description",
+          "name": "Long Description",
+          "snippet": "page(\n  html`<pl-toaster>\n    <pl-toast duration=\"0\">\n      <strong slot=\"title\">Import finished</strong>\n      <span style=\"white-space:pre-line\"\n        >${Array.from(\n          { length: 30 },\n          (_, i) => `Row ${i + 1} imported`,\n        ).join(\"\\n\")}</span\n      >\n    </pl-toast>\n  </pl-toaster>`,\n)",
+          "template": [
+            "page(\n  html`<pl-toaster>\n    <pl-toast duration=\"0\">\n      <strong slot=\"title\">Import finished</strong>\n      <span style=\"white-space:pre-line\"\n        >${Array.from(\n          { length: 30 },\n          (_, i) => `Row ${i + 1} imported`,\n        ).join(\"\\n\")}</span\n      >\n    </pl-toast>\n  </pl-toaster>`,\n)"
+          ],
+          "description": "A description past a set height scrolls and can be reached with the keyboard."
+        },
+        "feedback-toast--described": {
+          "id": "feedback-toast--described",
+          "name": "Described",
+          "snippet": "page(\n  html`<pl-toaster id=\"toaster\"></pl-toaster>\n    <div style=\"display:flex;gap:var(--pl-space-2)\">\n      <pl-button\n        id=\"details\"\n        @click=${() => {\n          const details = document.createElement(\"details\");\n          const summary = document.createElement(\"summary\");\n          summary.textContent = \"Technical details\";\n          details.append(summary, \"Error 503 from the sync service.\");\n          PlToaster.show({\n            title: \"Sync failed\",\n            description: details,\n            variant: \"destructive\",\n            duration: 0,\n          });\n        }}\n        >Details</pl-button\n      >\n      <pl-button\n        id=\"lines\"\n        @click=${() =>\n          PlToaster.show({\n            title: \"Imported\",\n            description: \"First line\\nSecond line\",\n            variant: \"success\",\n            duration: 0,\n          })}\n        >Lines</pl-button\n      >\n      <pl-button\n        id=\"progress\"\n        @click=${() => {\n          const w = window as never as { step: number };\n          w.step = (w.step ?? 0) + 1;\n          PlToaster.show({\n            id: \"upload\",\n            title: `Upload step ${w.step}`,\n            variant: \"warning\",\n            duration: 0,\n          });\n        }}\n        >Progress</pl-button\n      >\n    </div>`,\n)",
+          "template": [
+            "page(\n  html`<pl-toaster id=\"toaster\"></pl-toaster>\n    <div style=\"display:flex;gap:var(--pl-space-2)\">\n      <pl-button\n        id=\"details\"\n        @click=${() => {\n          const details = document.createElement(\"details\");\n          const summary = document.createElement(\"summary\");\n          summary.textContent = \"Technical details\";\n          details.append(summary, \"Error 503 from the sync service.\");\n          PlToaster.show({\n            title: \"Sync failed\",\n            description: details,\n            variant: \"destructive\",\n            duration: 0,\n          });\n        }}\n        >Details</pl-button\n      >\n      <pl-button\n        id=\"lines\"\n        @click=${() =>\n          PlToaster.show({\n            title: \"Imported\",\n            description: \"First line\\nSecond line\",\n            variant: \"success\",\n            duration: 0,\n          })}\n        >Lines</pl-button\n      >\n      <pl-button\n        id=\"progress\"\n        @click=${() => {\n          const w = window as never as { step: number };\n          w.step = (w.step ?? 0) + 1;\n          PlToaster.show({\n            id: \"upload\",\n            title: `Upload step ${w.step}`,\n            variant: \"warning\",\n            duration: 0,\n          });\n        }}\n        >Progress</pl-button\n      >\n    </div>`,\n)"
+          ],
+          "description": "`show()` takes a node as a description, a repeated `id` replaces a toast in place, and a string keeps its line breaks."
+        },
+        "feedback-toast--without-toaster": {
+          "id": "feedback-toast--without-toaster",
+          "name": "Without Toaster",
+          "snippet": "page(\n  html`<pl-button\n    id=\"show\"\n    @click=${() => PlToaster.show({ title: \"Saved\", duration: 0 })}\n    >Show</pl-button\n  >`,\n)",
+          "template": [
+            "page(\n  html`<pl-button\n    id=\"show\"\n    @click=${() => PlToaster.show({ title: \"Saved\", duration: 0 })}\n    >Show</pl-button\n  >`,\n)"
+          ],
+          "description": "With no toaster on the page, `PlToaster.show()` makes one."
+        },
+        "feedback-toast--rtl": {
+          "id": "feedback-toast--rtl",
+          "name": "Rtl",
+          "snippet": "page(html`<pl-toaster>${saved}</pl-toaster>`)",
+          "template": [
+            "page(html`<pl-toaster>${saved}</pl-toaster>`)"
+          ]
+        },
+        "feedback-toast--glass": {
+          "id": "feedback-toast--glass",
+          "name": "Glass",
+          "snippet": "page(html`<pl-toaster>${saved}</pl-toaster>`)",
+          "template": [
+            "page(html`<pl-toaster>${saved}</pl-toaster>`)"
+          ]
+        },
+        "feedback-toast--dismissed": {
+          "id": "feedback-toast--dismissed",
+          "name": "Dismissed",
+          "snippet": "page(html`<pl-toaster>${saved}</pl-toaster>`)",
+          "template": [
+            "page(html`<pl-toaster>${saved}</pl-toaster>`)"
+          ],
+          "description": "The close button closes the toast."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

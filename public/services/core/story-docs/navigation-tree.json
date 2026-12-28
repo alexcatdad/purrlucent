@@ -1,0 +1,52 @@
+{
+  "components": {
+    "navigation-tree": {
+      "id": "navigation-tree",
+      "name": "pl-tree",
+      "path": "./src/components/tree/tree.stories.ts",
+      "stories": {
+        "navigation-tree--playground": {
+          "id": "navigation-tree--playground",
+          "name": "Playground",
+          "snippet": "html`\n  <pl-tree label=${undefined} .items=${items} .expanded=${[\"projects\"]}></pl-tree>\n`",
+          "template": [
+            "html`\n  <pl-tree label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "} .items=${items} .expanded=${[\"projects\"]}></pl-tree>\n`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Workspace\" }, [\"pl-change\", \"pl-toggle\"])` could not be resolved statically."
+        },
+        "navigation-tree--default": {
+          "id": "navigation-tree--default",
+          "name": "Default",
+          "snippet": "render()",
+          "template": [
+            "render()"
+          ]
+        },
+        "navigation-tree--preselected": {
+          "id": "navigation-tree--preselected",
+          "name": "Preselected",
+          "snippet": "html`\n  <pl-tree\n    id=\"control\"\n    label=\"Workspace\"\n    .items=${items}\n    .expanded=${[\"projects\", \"design\"]}\n    selected=\"logo\"\n  ></pl-tree>\n`",
+          "template": [
+            "html`\n  <pl-tree\n    id=\"control\"\n    label=\"Workspace\"\n    .items=${items}\n    .expanded=${[\"projects\", \"design\"]}\n    selected=\"logo\"\n  ></pl-tree>\n`"
+          ],
+          "description": "A visible selected row receives the first tab stop."
+        },
+        "navigation-tree--rtl": {
+          "id": "navigation-tree--rtl",
+          "name": "Rtl",
+          "snippet": "render()",
+          "template": [
+            "render()"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

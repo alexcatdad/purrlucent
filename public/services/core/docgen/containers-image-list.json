@@ -1,0 +1,80 @@
+{
+  "components": {
+    "containers-image-list": {
+      "id": "containers-image-list",
+      "name": "pl-image-list",
+      "path": "./src/components/image-list/image-list.stories.ts",
+      "description": "A responsive grid. Direct images crop to a common ratio. Wrap captioned content in a figure to manage its proportions independently.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Images with appropriate alt text or self-contained items.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "--pl-image-list-min": {
+          "name": "--pl-image-list-min",
+          "description": "Minimum column width, capped by available space.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "--pl-image-list-ratio": {
+          "name": "--pl-image-list-ratio",
+          "description": "Aspect ratio for images, square by default.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        }
+      },
+      "apiDescription": "## Slots\n\n- default: Images with appropriate alt text or self-contained items.\n\n## CSS Custom Properties\n\n- --pl-image-list-min: Minimum column width, capped by available space.\n- --pl-image-list-ratio: Aspect ratio for images, square by default.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A responsive grid. Direct images crop to a common ratio. Wrap captioned content in a figure to manage its proportions independently.",
+          "name": "PlImageList",
+          "cssProperties": [
+            {
+              "description": "Minimum column width, capped by available space.",
+              "name": "--pl-image-list-min"
+            },
+            {
+              "description": "Aspect ratio for images, square by default.",
+              "name": "--pl-image-list-ratio"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Images with appropriate alt text or self-contained items.",
+              "name": ""
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-image-list",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

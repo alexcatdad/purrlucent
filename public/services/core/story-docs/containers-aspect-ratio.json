@@ -1,0 +1,68 @@
+{
+  "components": {
+    "containers-aspect-ratio": {
+      "id": "containers-aspect-ratio",
+      "name": "pl-aspect-ratio",
+      "path": "./src/components/aspect-ratio/aspect-ratio.stories.ts",
+      "stories": {
+        "containers-aspect-ratio--playground": {
+          "id": "containers-aspect-ratio--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-aspect-ratio ratio=${undefined}\n    >${picture(\"Cat on a sofa\")}</pl-aspect-ratio\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-aspect-ratio ratio=${",
+            {
+              "kind": "code",
+              "arg": "ratio",
+              "text": "undefined"
+            },
+            "}\n    >${picture(\"Cat on a sofa\")}</pl-aspect-ratio\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ ratio: [\"16/9\", \"4/3\", \"1\", \"3/4\", \"21/9\"] })` could not be resolved statically."
+        },
+        "containers-aspect-ratio--default": {
+          "id": "containers-aspect-ratio--default",
+          "name": "Default",
+          "snippet": "column(\n  html`<pl-aspect-ratio id=\"box\" ratio=\"16/9\"\n    >${picture(\"Cat on a sofa\")}</pl-aspect-ratio\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-aspect-ratio id=\"box\" ratio=\"16/9\"\n    >${picture(\"Cat on a sofa\")}</pl-aspect-ratio\n  >`,\n)"
+          ]
+        },
+        "containers-aspect-ratio--ratios": {
+          "id": "containers-aspect-ratio--ratios",
+          "name": "Ratios",
+          "snippet": "column(\n  [\"1\", \"4/3\", \"16/9\", \"21/9\", \"3/4\"].map(\n    (ratio) =>\n      html`<pl-aspect-ratio ratio=${ratio}\n        >${picture(`Picture ${ratio}`)}</pl-aspect-ratio\n      >`,\n  ),\n)",
+          "template": [
+            "column(\n  [\"1\", \"4/3\", \"16/9\", \"21/9\", \"3/4\"].map(\n    (ratio) =>\n      html`<pl-aspect-ratio ratio=${ratio}\n        >${picture(`Picture ${ratio}`)}</pl-aspect-ratio\n      >`,\n  ),\n)"
+          ]
+        },
+        "containers-aspect-ratio--updates": {
+          "id": "containers-aspect-ratio--updates",
+          "name": "Updates",
+          "snippet": "column(\n  html`<pl-aspect-ratio id=\"box\" ratio=\"2\"\n    >${picture(\"Cat on a sofa\")}</pl-aspect-ratio\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-aspect-ratio id=\"box\" ratio=\"2\"\n    >${picture(\"Cat on a sofa\")}</pl-aspect-ratio\n  >`,\n)"
+          ],
+          "description": "Changing `ratio` resizes the box; a value that is not a ratio falls back to 1."
+        },
+        "containers-aspect-ratio--rtl": {
+          "id": "containers-aspect-ratio--rtl",
+          "name": "Rtl",
+          "snippet": "column(\n  html`<pl-aspect-ratio ratio=\"16/9\"\n    >${picture(\"Cat on a sofa\")}</pl-aspect-ratio\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-aspect-ratio ratio=\"16/9\"\n    >${picture(\"Cat on a sofa\")}</pl-aspect-ratio\n  >`,\n)"
+          ]
+        },
+        "containers-aspect-ratio--glass": {
+          "id": "containers-aspect-ratio--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  column(\n    html`<pl-aspect-ratio ratio=\"16/9\"\n      >${picture(\"Cat on a sofa\")}</pl-aspect-ratio\n    >`,\n  ),\n)",
+          "template": [
+            "underGlass(\n  column(\n    html`<pl-aspect-ratio ratio=\"16/9\"\n      >${picture(\"Cat on a sofa\")}</pl-aspect-ratio\n    >`,\n  ),\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

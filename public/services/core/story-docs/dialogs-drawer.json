@@ -1,0 +1,135 @@
+{
+  "components": {
+    "dialogs-drawer": {
+      "id": "dialogs-drawer",
+      "name": "pl-drawer",
+      "path": "./src/components/drawer/drawer.stories.ts",
+      "stories": {
+        "dialogs-drawer--playground": {
+          "id": "dialogs-drawer--playground",
+          "name": "Playground",
+          "snippet": "scene(\n  \"Show drawer\",\n  html`<pl-drawer side=${undefined} ?dismissible=${undefined}\n    >${heading}\n    <p>Choose how to share this photo.</p>\n    ${footer}</pl-drawer\n  >`,\n)",
+          "template": [
+            "scene(\n  \"Show drawer\",\n  html`<pl-drawer side=${",
+            {
+              "kind": "code",
+              "arg": "side",
+              "text": "undefined"
+            },
+            "} ?dismissible=${",
+            {
+              "kind": "code",
+              "arg": "dismissible",
+              "text": "undefined"
+            },
+            "}\n    >${heading}\n    <p>Choose how to share this photo.</p>\n    ${footer}</pl-drawer\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ side: [\"bottom\", \"start\", \"end\"], dismissible: true }, [ \"pl-open\", \"pl-close\", \"pl-cancel\", ])` could not be resolved statically."
+        },
+        "dialogs-drawer--default": {
+          "id": "dialogs-drawer--default",
+          "name": "Default",
+          "snippet": "scene(\"Show sheet\", bottom)",
+          "template": [
+            "scene(\"Show sheet\", bottom)"
+          ]
+        },
+        "dialogs-drawer--open-bottom": {
+          "id": "dialogs-drawer--open-bottom",
+          "name": "Open Bottom",
+          "snippet": "scene(\"Show sheet\", bottom)",
+          "template": [
+            "scene(\"Show sheet\", bottom)"
+          ],
+          "description": "A bottom sheet as tall as its content. The grabber closes it."
+        },
+        "dialogs-drawer--open-detents": {
+          "id": "dialogs-drawer--open-detents",
+          "name": "Open Detents",
+          "snippet": "scene(\"Show sheet\", detents())",
+          "template": [
+            "scene(\"Show sheet\", detents())"
+          ],
+          "description": "Detents: medium (half the screen) and large. The grabber grows, then closes."
+        },
+        "dialogs-drawer--open-large-detent": {
+          "id": "dialogs-drawer--open-large-detent",
+          "name": "Open Large Detent",
+          "snippet": "scene(\"Show sheet\", detents(\"large\"))",
+          "template": [
+            "scene(\"Show sheet\", detents(\"large\"))"
+          ],
+          "description": "Starts at the large detent."
+        },
+        "dialogs-drawer--open-long-content": {
+          "id": "dialogs-drawer--open-long-content",
+          "name": "Open Long Content",
+          "snippet": "scene(\n  \"Show terms\",\n  html`<pl-drawer id=\"drawer\" dismissible>\n    <h2 slot=\"title\">Terms of use</h2>\n    ${Array.from({ length: 24 }, (_, i) => paragraph(i + 1))}\n    <pl-button slot=\"footer\" data-close=\"decline\">Decline</pl-button>\n    <pl-button slot=\"footer\" variant=\"primary\" data-close=\"accept\"\n      >Accept</pl-button\n    >\n  </pl-drawer>`,\n)",
+          "template": [
+            "scene(\n  \"Show terms\",\n  html`<pl-drawer id=\"drawer\" dismissible>\n    <h2 slot=\"title\">Terms of use</h2>\n    ${Array.from({ length: 24 }, (_, i) => paragraph(i + 1))}\n    <pl-button slot=\"footer\" data-close=\"decline\">Decline</pl-button>\n    <pl-button slot=\"footer\" variant=\"primary\" data-close=\"accept\"\n      >Accept</pl-button\n    >\n  </pl-drawer>`,\n)"
+          ],
+          "description": "The body scrolls; the grabber, title and actions stay in view."
+        },
+        "dialogs-drawer--open-described-by-attribute": {
+          "id": "dialogs-drawer--open-described-by-attribute",
+          "name": "Open Described By Attribute",
+          "snippet": "scene(\n  \"Show sheet\",\n  html`<pl-drawer\n    id=\"drawer\"\n    description=\"Sharing can be turned off at any time.\"\n  >\n    <h2 slot=\"title\">Share this photo</h2>\n    <p style=\"margin:0\">The photo is shared at its original size.</p>\n    ${footer}\n  </pl-drawer>`,\n)",
+          "template": [
+            "scene(\n  \"Show sheet\",\n  html`<pl-drawer\n    id=\"drawer\"\n    description=\"Sharing can be turned off at any time.\"\n  >\n    <h2 slot=\"title\">Share this photo</h2>\n    <p style=\"margin:0\">The photo is shared at its original size.</p>\n    ${footer}\n  </pl-drawer>`,\n)"
+          ],
+          "description": "The `description` attribute describes a drawer that has no description slot."
+        },
+        "dialogs-drawer--open-with-dialog": {
+          "id": "dialogs-drawer--open-with-dialog",
+          "name": "Open With Dialog",
+          "snippet": "scene(\n  \"Show sheet\",\n  html`<pl-drawer id=\"drawer\">\n    <h2 slot=\"title\">Share this photo</h2>\n    <pl-button\n      id=\"inner-trigger\"\n      @click=${(event: Event) =>\n        (\n          (event.currentTarget as HTMLElement)\n            .nextElementSibling as PlDialog\n        ).show()}\n      >Remove photo</pl-button\n    >\n    <pl-dialog id=\"inner-dialog\" variant=\"alert\">\n      <h2 slot=\"title\">Remove this photo?</h2>\n      It will be removed from the album.\n      <pl-button slot=\"actions\" size=\"lg\" data-close=\"cancel\"\n        >Cancel</pl-button\n      >\n      <pl-button slot=\"actions\" size=\"lg\" data-close=\"remove\"\n        >Remove</pl-button\n      >\n    </pl-dialog>\n  </pl-drawer>`,\n)",
+          "template": [
+            "scene(\n  \"Show sheet\",\n  html`<pl-drawer id=\"drawer\">\n    <h2 slot=\"title\">Share this photo</h2>\n    <pl-button\n      id=\"inner-trigger\"\n      @click=${(event: Event) =>\n        (\n          (event.currentTarget as HTMLElement)\n            .nextElementSibling as PlDialog\n        ).show()}\n      >Remove photo</pl-button\n    >\n    <pl-dialog id=\"inner-dialog\" variant=\"alert\">\n      <h2 slot=\"title\">Remove this photo?</h2>\n      It will be removed from the album.\n      <pl-button slot=\"actions\" size=\"lg\" data-close=\"cancel\"\n        >Cancel</pl-button\n      >\n      <pl-button slot=\"actions\" size=\"lg\" data-close=\"remove\"\n        >Remove</pl-button\n      >\n    </pl-dialog>\n  </pl-drawer>`,\n)"
+          ],
+          "description": "A dialog opened from inside the open drawer: Escape closes the dialog first."
+        },
+        "dialogs-drawer--open-start": {
+          "id": "dialogs-drawer--open-start",
+          "name": "Open Start",
+          "snippet": "scene(\"Show inspector\", panel(\"start\"))",
+          "template": [
+            "scene(\"Show inspector\", panel(\"start\"))"
+          ]
+        },
+        "dialogs-drawer--open-end": {
+          "id": "dialogs-drawer--open-end",
+          "name": "Open End",
+          "snippet": "scene(\"Show inspector\", panel(\"end\"))",
+          "template": [
+            "scene(\"Show inspector\", panel(\"end\"))"
+          ]
+        },
+        "dialogs-drawer--rtl": {
+          "id": "dialogs-drawer--rtl",
+          "name": "Rtl",
+          "snippet": "scene(\"Show inspector\", panel(\"start\", true))",
+          "template": [
+            "scene(\"Show inspector\", panel(\"start\", true))"
+          ]
+        },
+        "dialogs-drawer--glass": {
+          "id": "dialogs-drawer--glass",
+          "name": "Glass",
+          "snippet": "scene(\"Show sheet\", detents())",
+          "template": [
+            "scene(\"Show sheet\", detents())"
+          ]
+        },
+        "dialogs-drawer--glass-panel": {
+          "id": "dialogs-drawer--glass-panel",
+          "name": "Glass Panel",
+          "snippet": "scene(\"Show inspector\", panel(\"end\"))",
+          "template": [
+            "scene(\"Show inspector\", panel(\"end\"))"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

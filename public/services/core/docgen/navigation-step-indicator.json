@@ -1,0 +1,202 @@
+{
+  "components": {
+    "navigation-step-indicator": {
+      "id": "navigation-step-indicator",
+      "name": "pl-step-indicator",
+      "path": "./src/components/step-indicator/step-indicator.stories.ts",
+      "description": "Shows where a person is in an ordered process. Place it near the current\nstep's heading. The steps are text and the current one carries\n`aria-current=\"step\"`. Put Back and Continue controls in the form.",
+      "jsDocTags": {},
+      "argTypes": {
+        "list-part": {
+          "name": "list",
+          "description": "The ordered list.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "step-part": {
+          "name": "step",
+          "description": "Each step in the list.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "number-part": {
+          "name": "number",
+          "description": "The visible number of each step.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "currentStep": {
+          "name": "currentStep",
+          "description": "One-based index of the current step. Defaults to 1.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "properties"
+          }
+        },
+        "steps": {
+          "name": "steps",
+          "description": "Step labels in order, as a JSON array in HTML or an array assigned to `steps`.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "readonly string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "attributes"
+          }
+        },
+        "current-step": {
+          "name": "current-step",
+          "description": "One-based index of the current step. Defaults to 1.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "A short accessible name for the list, such as \"Account setup\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlStepIndicatorAttributes = {\n  /** Step labels in order, as a JSON array in HTML or an array assigned to `steps`. */\n  steps?: readonly string[] = [];\n  /** One-based index of the current step. Defaults to 1. */\n  'current-step'?: number = 1; // property: currentStep\n  /** A short accessible name for the list, such as \"Account setup\". */\n  label?: string = \"\";\n}\n```\n\n## CSS Parts\n\n- list: The ordered list.\n- step: Each step in the list.\n- number: The visible number of each step.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Shows where a person is in an ordered process. Place it near the current\nstep's heading. The steps are text and the current one carries\n`aria-current=\"step\"`. Put Back and Continue controls in the form.",
+          "name": "PlStepIndicator",
+          "cssParts": [
+            {
+              "description": "The ordered list.",
+              "name": "list"
+            },
+            {
+              "description": "Each step in the list.",
+              "name": "step"
+            },
+            {
+              "description": "The visible number of each step.",
+              "name": "number"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "steps",
+              "privacy": "public",
+              "type": {
+                "text": "readonly string[]"
+              },
+              "default": "[]",
+              "attribute": "steps"
+            },
+            {
+              "kind": "field",
+              "name": "currentStep",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "current-step"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "readonly string[]"
+              },
+              "description": "Step labels in order, as a JSON array in HTML or an array assigned to `steps`.",
+              "name": "steps",
+              "default": "[]",
+              "fieldName": "steps"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "One-based index of the current step. Defaults to 1.",
+              "name": "current-step",
+              "default": "1",
+              "fieldName": "currentStep"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "A short accessible name for the list, such as \"Account setup\".",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-step-indicator",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,595 @@
+{
+  "components": {
+    "menus-menu": {
+      "id": "menus-menu",
+      "name": "pl-menu",
+      "path": "./src/components/menu/menu.stories.ts",
+      "description": "A menu: a list of commands that opens from a trigger (the menu button\npattern), at a point (a context menu, see `showAt`) or from a parent item (a\nsubmenu, `slot=\"submenu\"`). The items are the light-DOM children, so focus\nmoves to them while the menu is open and returns to the trigger on close.\nArrow keys move with wrap, Home and End jump, typing jumps to a label,\nEnter and Space activate, Escape closes one level, Tab closes all of them.\nActivating an item dispatches `click` on the item, closes every level and\nfires `pl-select`. `show()` and `open` open it from code with the first item\nfocused, as a keyboard open does.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-select-event": {
+          "name": "pl-select",
+          "description": "An item was activated. `detail.value` holds its value and `detail.item` the item element.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string; item: PlMenuItem }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string; item: PlMenuItem }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-toggle-event": {
+          "name": "pl-toggle",
+          "description": "The menu opened or closed. `detail.open` says which. A submenu fires it on itself and it does not bubble.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ open: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ open: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "showAt-method": {
+          "name": "showAt",
+          "description": "Opens the menu with its corner at viewport point (x, y), for a context menu.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(x: number, y: number)"
+            },
+            "category": "methods"
+          }
+        },
+        "show-method": {
+          "name": "show",
+          "description": "Opens the menu at its trigger with the first item focused, as a keyboard open does.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "hide-method": {
+          "name": "hide",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "trigger-slot": {
+          "name": "trigger",
+          "description": "A focusable control that opens the menu. It gets `aria-haspopup` and `aria-expanded`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "header-slot": {
+          "name": "header",
+          "description": "Non-interactive content above the items, such as a name and email block or an empty state.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The `pl-menu-item`, `pl-menu-separator` and `pl-menu-label` children.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "menu-part": {
+          "name": "menu",
+          "description": "The popup.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "header-part": {
+          "name": "header",
+          "description": "The wrapper of the header content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "hasHeader": {
+          "name": "hasHeader",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the menu.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "The menu is showing.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Where the menu opens from its trigger: `bottom-start` (default), `bottom-end`, `top-start`, `top-end`, `start` or `end` (beside the trigger, centred), or `start-start`, `start-end`, `end-start` or `end-end` (beside the trigger, with the menu's top, for `-start`, or bottom, for `-end`, level with the trigger's). Start and end follow the text direction. It flips when the side has no room. From a `pl-sidebar-item`, a side placement opens past the sidebar's edge.",
+          "type": {
+            "name": "other",
+            "value": "MenuPlacement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "MenuPlacement"
+            },
+            "defaultValue": {
+              "summary": "\"bottom-start\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlMenuAttributes = {\n  /** The accessible name of the menu. */\n  label?: string = \"\";\n  /** The menu is showing. */\n  open?: boolean = false;\n  /** Where the menu opens from its trigger: `bottom-start` (default), `bottom-end`, `top-start`, `top-end`, `start` or `end` (beside the trigger, centred), or `start-start`, `start-end`, `end-start` or `end-end` (beside the trigger, with the menu's top, for `-start`, or bottom, for `-end`, level with the trigger's). Start and end follow the text direction. It flips when the side has no room. From a `pl-sidebar-item`, a side placement opens past the sidebar's edge. */\n  placement?: MenuPlacement = \"bottom-start\";\n}\n```\n\n## Properties\n\n```\nexport type PlMenuProperties = {\n  hasHeader?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlMenuEvents = {\n  /** An item was activated. `detail.value` holds its value and `detail.item` the item element. */\n  'pl-select': CustomEvent<{ value: string; item: PlMenuItem }>;\n  /** The menu opened or closed. `detail.open` says which. A submenu fires it on itself and it does not bubble. */\n  'pl-toggle': CustomEvent<{ open: boolean }>;\n}\n```\n\n## Methods\n\n```\nexport type PlMenuMethods = {\n  /** Opens the menu with its corner at viewport point (x, y), for a context menu. */\n  showAt(x: number, y: number): void;\n  /** Opens the menu at its trigger with the first item focused, as a keyboard open does. */\n  show(): void;\n  hide(): void;\n}\n```\n\n## Slots\n\n- trigger: A focusable control that opens the menu. It gets `aria-haspopup` and `aria-expanded`.\n- header: Non-interactive content above the items, such as a name and email block or an empty state.\n- default: The `pl-menu-item`, `pl-menu-separator` and `pl-menu-label` children.\n\n## CSS Parts\n\n- menu: The popup.\n- header: The wrapper of the header content.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A menu: a list of commands that opens from a trigger (the menu button\npattern), at a point (a context menu, see `showAt`) or from a parent item (a\nsubmenu, `slot=\"submenu\"`). The items are the light-DOM children, so focus\nmoves to them while the menu is open and returns to the trigger on close.\nArrow keys move with wrap, Home and End jump, typing jumps to a label,\nEnter and Space activate, Escape closes one level, Tab closes all of them.\nActivating an item dispatches `click` on the item, closes every level and\nfires `pl-select`. `show()` and `open` open it from code with the first item\nfocused, as a keyboard open does.",
+          "name": "PlMenu",
+          "cssParts": [
+            {
+              "description": "The popup.",
+              "name": "menu"
+            },
+            {
+              "description": "The wrapper of the header content.",
+              "name": "header"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A focusable control that opens the menu. It gets `aria-haspopup` and `aria-expanded`.",
+              "name": "trigger"
+            },
+            {
+              "description": "Non-interactive content above the items, such as a name and email block or an empty state.",
+              "name": "header"
+            },
+            {
+              "description": "The `pl-menu-item`, `pl-menu-separator` and `pl-menu-label` children.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "\"bottom-start\"",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#query",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hover",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#focusOnOpen",
+              "privacy": "private",
+              "type": {
+                "text": "\"first\" | \"last\" | null"
+              },
+              "default": "\"first\""
+            },
+            {
+              "kind": "field",
+              "name": "#opener",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#atPoint",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#parent",
+              "privacy": "private",
+              "type": {
+                "text": "PlMenuItem | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#root",
+              "privacy": "private",
+              "type": {
+                "text": "PlMenu"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#items",
+              "privacy": "private",
+              "type": {
+                "text": "PlMenuItem[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#enabled",
+              "privacy": "private",
+              "type": {
+                "text": "PlMenuItem[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#list",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "showAt",
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Opens the menu with its corner at viewport point (x, y), for a context menu."
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "Opens the menu at its trigger with the first item focused, as a keyboard open does."
+            },
+            {
+              "kind": "method",
+              "name": "hide"
+            },
+            {
+              "kind": "method",
+              "name": "#close",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "refocus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#openSub",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PlMenuItem"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#closeSubsExcept",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "keep",
+                  "type": {
+                    "text": "PlMenuItem | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PlMenuItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#openFromTrigger",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "which",
+                  "type": {
+                    "text": "\"first\" | \"last\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#focusItem",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#owns",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onMousedown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerover",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#reposition",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncAnchor",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onItems",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#types",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#onItems())"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-select",
+              "type": {
+                "text": "CustomEvent<{ value: string; item: PlMenuItem }>"
+              },
+              "description": "An item was activated. `detail.value` holds its value and `detail.item` the item element."
+            },
+            {
+              "name": "pl-toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "The menu opened or closed. `detail.open` says which. A submenu fires it on itself and it does not bubble."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the menu.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The menu is showing.",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "description": "Where the menu opens from its trigger: `bottom-start` (default), `bottom-end`, `top-start`, `top-end`, `start` or `end` (beside the trigger, centred), or `start-start`, `start-end`, `end-start` or `end-end` (beside the trigger, with the menu's top, for `-start`, or bottom, for `-end`, level with the trigger's). Start and end follow the text direction. It flips when the side has no room. From a `pl-sidebar-item`, a side placement opens past the sidebar's edge.",
+              "name": "placement",
+              "default": "\"bottom-start\"",
+              "fieldName": "placement"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-menu",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

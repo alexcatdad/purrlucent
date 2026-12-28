@@ -1,0 +1,103 @@
+{
+  "components": {
+    "dialogs-tooltip": {
+      "id": "dialogs-tooltip",
+      "name": "pl-tooltip",
+      "path": "./src/components/tooltip/tooltip.stories.ts",
+      "stories": {
+        "dialogs-tooltip--playground": {
+          "id": "dialogs-tooltip--playground",
+          "name": "Playground",
+          "snippet": "stage(tip(undefined))",
+          "template": [
+            "stage(tip(",
+            {
+              "kind": "code",
+              "arg": "placement",
+              "text": "undefined"
+            },
+            "))"
+          ],
+          "warning": "Incomplete snippet: `...playground({ placement: [\"bottom\", \"top\", \"start\", \"end\"] })` could not be resolved statically."
+        },
+        "dialogs-tooltip--default": {
+          "id": "dialogs-tooltip--default",
+          "name": "Default",
+          "snippet": "stage(tip())",
+          "template": [
+            "stage(tip())"
+          ]
+        },
+        "dialogs-tooltip--open": {
+          "id": "dialogs-tooltip--open",
+          "name": "Open",
+          "snippet": "stage(tip())",
+          "template": [
+            "stage(tip())"
+          ]
+        },
+        "dialogs-tooltip--placements": {
+          "id": "dialogs-tooltip--placements",
+          "name": "Placements",
+          "snippet": "stage(\n  html`<div\n    style=\"display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--pl-spacing) * 30) calc(var(--pl-spacing) * 70);justify-content:center\"\n  >\n    ${([\"top\", \"bottom\", \"start\", \"end\"] as const).map((placement) =>\n      tip(placement, placement),\n    )}\n  </div>`,\n)",
+          "template": [
+            "stage(\n  html`<div\n    style=\"display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--pl-spacing) * 30) calc(var(--pl-spacing) * 70);justify-content:center\"\n  >\n    ${([\"top\", \"bottom\", \"start\", \"end\"] as const).map((placement) =>\n      tip(placement, placement),\n    )}\n  </div>`,\n)"
+          ],
+          "description": "One tooltip per side, all showing."
+        },
+        "dialogs-tooltip--rich": {
+          "id": "dialogs-tooltip--rich",
+          "name": "Rich",
+          "snippet": "stage(\n  html`<pl-tooltip id=\"rich\">\n    <pl-button>Shortcuts</pl-button>\n    <div slot=\"content\">\n      <dl\n        style=\"display:grid;grid-template-columns:auto auto;gap:var(--pl-space-0-5) var(--pl-space-3);margin:0\"\n      >\n        <dt>Copy</dt>\n        <dd style=\"margin:0\">Cmd C</dd>\n        <dt>Paste</dt>\n        <dd style=\"margin:0\">Cmd V</dd>\n      </dl>\n    </div>\n  </pl-tooltip>`,\n)",
+          "template": [
+            "stage(\n  html`<pl-tooltip id=\"rich\">\n    <pl-button>Shortcuts</pl-button>\n    <div slot=\"content\">\n      <dl\n        style=\"display:grid;grid-template-columns:auto auto;gap:var(--pl-space-0-5) var(--pl-space-3);margin:0\"\n      >\n        <dt>Copy</dt>\n        <dd style=\"margin:0\">Cmd C</dd>\n        <dt>Paste</dt>\n        <dd style=\"margin:0\">Cmd V</dd>\n      </dl>\n    </div>\n  </pl-tooltip>`,\n)"
+          ],
+          "description": "Rich, non-interactive content in the `content` slot, in place of `text`."
+        },
+        "dialogs-tooltip--long-text": {
+          "id": "dialogs-tooltip--long-text",
+          "name": "Long Text",
+          "snippet": "stage(\n  html`<pl-tooltip\n    id=\"long\"\n    text=\"Adds a new item to the end of the list, copying the settings of the item that is selected now, and keeps the list in its current order.\"\n  >\n    <pl-button>Add</pl-button>\n  </pl-tooltip>`,\n)",
+          "template": [
+            "stage(\n  html`<pl-tooltip\n    id=\"long\"\n    text=\"Adds a new item to the end of the list, copying the settings of the item that is selected now, and keeps the list in its current order.\"\n  >\n    <pl-button>Add</pl-button>\n  </pl-tooltip>`,\n)"
+          ],
+          "description": "A long text wraps at `--pl-tooltip-max-inline-size` instead of running on in one line."
+        },
+        "dialogs-tooltip--align": {
+          "id": "dialogs-tooltip--align",
+          "name": "Align",
+          "snippet": "stage(\n  html`<div\n    style=\"display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--pl-spacing) * 30) calc(var(--pl-spacing) * 70);justify-content:center\"\n  >\n    ${([\"center\", \"start\", \"end\"] as const).map(\n      (align) =>\n        html`<pl-tooltip id=${align} text=\"Add a new item\" align=${align}>\n          <pl-button style=\"inline-size:calc(var(--pl-spacing) * 60)\"\n            >Add</pl-button\n          >\n        </pl-tooltip>`,\n    )}\n  </div>`,\n)",
+          "template": [
+            "stage(\n  html`<div\n    style=\"display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--pl-spacing) * 30) calc(var(--pl-spacing) * 70);justify-content:center\"\n  >\n    ${([\"center\", \"start\", \"end\"] as const).map(\n      (align) =>\n        html`<pl-tooltip id=${align} text=\"Add a new item\" align=${align}>\n          <pl-button style=\"inline-size:calc(var(--pl-spacing) * 60)\"\n            >Add</pl-button\n          >\n        </pl-tooltip>`,\n    )}\n  </div>`,\n)"
+          ],
+          "description": "The bubble lines up with the start or end edge of a wide target instead of its middle."
+        },
+        "dialogs-tooltip--align-rtl": {
+          "id": "dialogs-tooltip--align-rtl",
+          "name": "Align Rtl",
+          "snippet": "stage(\n  html`<pl-tooltip id=\"start\" text=\"Add a new item\" align=\"start\">\n    <pl-button style=\"inline-size:calc(var(--pl-spacing) * 60)\"\n      >Add</pl-button\n    >\n  </pl-tooltip>`,\n)",
+          "template": [
+            "stage(\n  html`<pl-tooltip id=\"start\" text=\"Add a new item\" align=\"start\">\n    <pl-button style=\"inline-size:calc(var(--pl-spacing) * 60)\"\n      >Add</pl-button\n    >\n  </pl-tooltip>`,\n)"
+          ]
+        },
+        "dialogs-tooltip--rtl": {
+          "id": "dialogs-tooltip--rtl",
+          "name": "Rtl",
+          "snippet": "stage(tip(\"start\"))",
+          "template": [
+            "stage(tip(\"start\"))"
+          ]
+        },
+        "dialogs-tooltip--glass": {
+          "id": "dialogs-tooltip--glass",
+          "name": "Glass",
+          "snippet": "stage(tip())",
+          "template": [
+            "stage(tip())"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

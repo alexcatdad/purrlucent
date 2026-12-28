@@ -1,0 +1,444 @@
+{
+  "components": {
+    "dialogs-hover-card": {
+      "id": "dialogs-hover-card",
+      "name": "pl-hover-card",
+      "path": "./src/components/hover-card/hover-card.stories.ts",
+      "description": "Supplementary content that previews what its trigger points at: a floating\ncard anchored to the trigger. It opens after a short delay when the pointer\nrests on the trigger or keyboard focus reaches it, and at once on a press.\nOn a touch screen a first tap on the trigger opens it instead of activating\nthe trigger; a tap while it is open activates the trigger as usual. It stays\nopen while the pointer or focus is on the trigger or inside the card, and\ncloses after a short delay when both have left, on Escape (focus that was in\nthe card returns to the trigger) and on a press outside. Nothing is\nreachable only by hover, but the card is supplementary: what it says must\nalso be available without it, and it never holds the only way to do\nsomething.\n\nThe element sets `aria-expanded` on the trigger. The card is a group, named\nby `label` when you give one, in the reading order right after the trigger:\nan id reference cannot reach into a shadow root, so the trigger is not\ngiven `aria-describedby`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-toggle-event": {
+          "name": "pl-toggle",
+          "description": "The card opened or closed. `detail.open` says which.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ open: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ open: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "show-method": {
+          "name": "show",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "hide-method": {
+          "name": "hide",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The card's content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "trigger-slot": {
+          "name": "trigger",
+          "description": "The control or link the card is about.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "panel-part": {
+          "name": "panel",
+          "description": "The floating card.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "arrow-part": {
+          "name": "arrow",
+          "description": "The arrow pointing at the trigger.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "--pl-hover-card-open-delay": {
+          "name": "--pl-hover-card-open-delay",
+          "description": "How long the pointer or focus must rest on the trigger before the card opens. Default `700ms`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "--pl-hover-card-close-delay": {
+          "name": "--pl-hover-card-close-delay",
+          "description": "How long the card waits after the pointer and focus have both left before it closes. Default `300ms`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The card's accessible name. Optional.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Where the card opens: `bottom` (default), `top`, `start` or `end`. It flips when the side has no room.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "top",
+              "bottom",
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"bottom\" | \"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom\""
+            },
+            "category": "attributes"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "The card is showing. Opening it closes any other open hover card in the same document or shadow root, except one that holds it or sits inside it.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlHoverCardAttributes = {\n  /** The card's accessible name. Optional. */\n  label?: string = \"\";\n  /** Where the card opens: `bottom` (default), `top`, `start` or `end`. It flips when the side has no room. */\n  placement?: \"top\" | \"bottom\" | \"start\" | \"end\" = \"bottom\";\n  /** The card is showing. Opening it closes any other open hover card in the same document or shadow root, except one that holds it or sits inside it. */\n  open?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlHoverCardEvents = {\n  /** The card opened or closed. `detail.open` says which. */\n  'pl-toggle': CustomEvent<{ open: boolean }>;\n}\n```\n\n## Methods\n\n```\nexport type PlHoverCardMethods = {\n  show(): void;\n  hide(): void;\n}\n```\n\n## Slots\n\n- default: The card's content.\n- trigger: The control or link the card is about.\n\n## CSS Custom Properties\n\n- --pl-hover-card-open-delay: How long the pointer or focus must rest on the trigger before the card opens. Default `700ms`.\n- --pl-hover-card-close-delay: How long the card waits after the pointer and focus have both left before it closes. Default `300ms`.\n\n## CSS Parts\n\n- panel: The floating card.\n- arrow: The arrow pointing at the trigger.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Supplementary content that previews what its trigger points at: a floating\ncard anchored to the trigger. It opens after a short delay when the pointer\nrests on the trigger or keyboard focus reaches it, and at once on a press.\nOn a touch screen a first tap on the trigger opens it instead of activating\nthe trigger; a tap while it is open activates the trigger as usual. It stays\nopen while the pointer or focus is on the trigger or inside the card, and\ncloses after a short delay when both have left, on Escape (focus that was in\nthe card returns to the trigger) and on a press outside. Nothing is\nreachable only by hover, but the card is supplementary: what it says must\nalso be available without it, and it never holds the only way to do\nsomething.\n\nThe element sets `aria-expanded` on the trigger. The card is a group, named\nby `label` when you give one, in the reading order right after the trigger:\nan id reference cannot reach into a shadow root, so the trigger is not\ngiven `aria-describedby`.",
+          "name": "PlHoverCard",
+          "cssProperties": [
+            {
+              "description": "How long the pointer or focus must rest on the trigger before the card opens. Default `700ms`.",
+              "name": "--pl-hover-card-open-delay"
+            },
+            {
+              "description": "How long the card waits after the pointer and focus have both left before it closes. Default `300ms`.",
+              "name": "--pl-hover-card-close-delay"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The floating card.",
+              "name": "panel"
+            },
+            {
+              "description": "The arrow pointing at the trigger.",
+              "name": "arrow"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The card's content.",
+              "name": ""
+            },
+            {
+              "description": "The control or link the card is about.",
+              "name": "trigger"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"start\" | \"end\""
+              },
+              "default": "\"bottom\"",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#hovered",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#focused",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#pointerType",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#refocusing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#anchored",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AnchoredController(this, { anchor: () => this.#trigger ?? this, panel: () => this.#panel, placement: () => this.placement as Placement, onPlace: (side) => this.#aim(side), })"
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show"
+            },
+            {
+              "kind": "method",
+              "name": "hide"
+            },
+            {
+              "kind": "method",
+              "name": "#delay",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "opening",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#settle",
+              "privacy": "private",
+              "description": "Moves toward what the pointer and focus say: open while either is on the card, closed once both have left."
+            },
+            {
+              "kind": "method",
+              "name": "#dismiss",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onEnter",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerdown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusin",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusout",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#closeOthers",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#aim",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "Side"
+                  }
+                }
+              ],
+              "description": "Points the arrow at the middle of the trigger, measured from the panel's own edge."
+            },
+            {
+              "kind": "method",
+              "name": "#syncTrigger",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "The card opened or closed. `detail.open` says which."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The card's accessible name. Optional.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"start\" | \"end\""
+              },
+              "description": "Where the card opens: `bottom` (default), `top`, `start` or `end`. It flips when the side has no room.",
+              "name": "placement",
+              "default": "\"bottom\"",
+              "fieldName": "placement"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The card is showing. Opening it closes any other open hover card in the same document or shadow root, except one that holds it or sits inside it.",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-hover-card",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

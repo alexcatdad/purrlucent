@@ -1,0 +1,341 @@
+{
+  "components": {
+    "ai-chat-bubble": {
+      "id": "ai-chat-bubble",
+      "name": "pl-bubble",
+      "path": "./src/components/bubble/bubble.stories.ts",
+      "description": "A chat message bubble. It sizes to its content up to 80% of its container\n(`--pl-bubble-max-inline-size`); `ghost` is unframed and full width, for\nassistant text, markdown and code. The bubble never parses markdown: slot\nthe rendered content. An `href` makes the body a link, `interactive` a\nbutton; reactions stay outside both, so no control nests in another.\n\nThe `destructive` variant draws an error mark beside the text; the message\nitself must say what went wrong, as color is not the only cue.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The message content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "reactions-slot": {
+          "name": "reactions",
+          "description": "A `pl-bubble-reactions` over the bubble's edge.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "body-part": {
+          "name": "body",
+          "description": "The filled shape: a link, a button or a div.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "content-part": {
+          "name": "content",
+          "description": "The slotted content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "--pl-bubble-max-inline-size": {
+          "name": "--pl-bubble-max-inline-size",
+          "description": "The widest the bubble grows.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "80%"
+            },
+            "category": "css custom properties"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`default` (strong accent, for the person's own messages), `secondary`, `muted`, `tinted`, `outline`, `ghost` or `destructive`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "default",
+              "secondary",
+              "muted",
+              "tinted",
+              "outline",
+              "ghost",
+              "destructive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "| \"default\"\n    | \"secondary\"\n    | \"muted\"\n    | \"tinted\"\n    | \"outline\"\n    | \"ghost\"\n    | \"destructive\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            },
+            "category": "attributes"
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "`start` (default) or `end`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            },
+            "category": "attributes"
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Makes the body a link to this address.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Where the link opens, as on `a`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "The link's relationship, as on `a`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "interactive": {
+          "name": "interactive",
+          "description": "Makes the body a button. Listen for `click`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlBubbleAttributes = {\n  /** `default` (strong accent, for the person's own messages), `secondary`, `muted`, `tinted`, `outline`, `ghost` or `destructive`. */\n  variant?: | \"default\"\n    | \"secondary\"\n    | \"muted\"\n    | \"tinted\"\n    | \"outline\"\n    | \"ghost\"\n    | \"destructive\" = \"default\";\n  /** `start` (default) or `end`. */\n  align?: \"start\" | \"end\" = \"start\";\n  /** Makes the body a link to this address. */\n  href?: string | null = null;\n  /** Where the link opens, as on `a`. */\n  target?: string | null = null;\n  /** The link's relationship, as on `a`. */\n  rel?: string | null = null;\n  /** Makes the body a button. Listen for `click`. */\n  interactive?: boolean = false;\n}\n```\n\n## Slots\n\n- default: The message content.\n- reactions: A `pl-bubble-reactions` over the bubble's edge.\n\n## CSS Custom Properties\n\n- --pl-bubble-max-inline-size: The widest the bubble grows. Default: 80%.\n\n## CSS Parts\n\n- body: The filled shape: a link, a button or a div.\n- content: The slotted content.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A chat message bubble. It sizes to its content up to 80% of its container\n(`--pl-bubble-max-inline-size`); `ghost` is unframed and full width, for\nassistant text, markdown and code. The bubble never parses markdown: slot\nthe rendered content. An `href` makes the body a link, `interactive` a\nbutton; reactions stay outside both, so no control nests in another.\n\nThe `destructive` variant draws an error mark beside the text; the message\nitself must say what went wrong, as color is not the only cue.",
+          "name": "PlBubble",
+          "cssProperties": [
+            {
+              "description": "The widest the bubble grows.",
+              "name": "--pl-bubble-max-inline-size",
+              "default": "80%"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The filled shape: a link, a button or a div.",
+              "name": "body"
+            },
+            {
+              "description": "The slotted content.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message content.",
+              "name": ""
+            },
+            {
+              "description": "A `pl-bubble-reactions` over the bubble's edge.",
+              "name": "reactions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "| \"default\"\n    | \"secondary\"\n    | \"muted\"\n    | \"tinted\"\n    | \"outline\"\n    | \"ghost\"\n    | \"destructive\""
+              },
+              "default": "\"default\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "\"start\" | \"end\""
+              },
+              "default": "\"start\"",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "interactive",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "interactive",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "| \"default\"\n    | \"secondary\"\n    | \"muted\"\n    | \"tinted\"\n    | \"outline\"\n    | \"ghost\"\n    | \"destructive\""
+              },
+              "description": "`default` (strong accent, for the person's own messages), `secondary`, `muted`, `tinted`, `outline`, `ghost` or `destructive`.",
+              "name": "variant",
+              "default": "\"default\"",
+              "fieldName": "variant"
+            },
+            {
+              "type": {
+                "text": "\"start\" | \"end\""
+              },
+              "description": "`start` (default) or `end`.",
+              "name": "align",
+              "default": "\"start\"",
+              "fieldName": "align"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Makes the body a link to this address.",
+              "name": "href",
+              "default": "null",
+              "fieldName": "href"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Where the link opens, as on `a`.",
+              "name": "target",
+              "default": "null",
+              "fieldName": "target"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The link's relationship, as on `a`.",
+              "name": "rel",
+              "default": "null",
+              "fieldName": "rel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the body a button. Listen for `click`.",
+              "name": "interactive",
+              "default": "false",
+              "fieldName": "interactive"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-bubble",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

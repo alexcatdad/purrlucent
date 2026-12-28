@@ -1,0 +1,49 @@
+{
+  "components": {
+    "actions-speed-dial": {
+      "id": "actions-speed-dial",
+      "name": "pl-speed-dial",
+      "path": "./src/components/speed-dial/speed-dial.stories.ts",
+      "stories": {
+        "actions-speed-dial--playground": {
+          "id": "actions-speed-dial--playground",
+          "name": "Playground",
+          "snippet": "example(undefined, undefined)",
+          "template": [
+            "example(",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            ", ",
+            {
+              "kind": "code",
+              "arg": "open",
+              "text": "undefined"
+            },
+            ")"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Create\", open: false }, [\"pl-toggle\"])` could not be resolved statically."
+        },
+        "actions-speed-dial--default": {
+          "id": "actions-speed-dial--default",
+          "name": "Default",
+          "snippet": "example()",
+          "template": [
+            "example()"
+          ]
+        },
+        "actions-speed-dial--open": {
+          "id": "actions-speed-dial--open",
+          "name": "Open",
+          "snippet": "example(\"Create\", true)",
+          "template": [
+            "example(\"Create\", true)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

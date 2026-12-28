@@ -1,0 +1,602 @@
+{
+  "components": {
+    "menus-command": {
+      "id": "menus-command",
+      "name": "pl-command",
+      "path": "./src/components/command/command.stories.ts",
+      "description": "A command palette: a search field above a list of commands that is always\nshowing. It follows the editable combobox pattern with list autocomplete: a\nnative input does the editing and keeps focus, the `pl-command-item`\nchildren (loose or inside `pl-command-group`) are the options, and the\nactive one is the input's active descendant. Typing hides the items whose\nlabel does not contain the text, case-insensitively, and groups left empty;\nthe first item that remains becomes active, and a \"No results\" row shows when\nnone does. Down and Up move the active item with wrap and skip disabled\nones, Home and End jump to the first and last, Enter activates it, and\nEscape clears the text. Escape with no text is left to the page, so inside a\n`pl-dialog` it closes the dialog. Activating an item, with Enter or a click,\nfires `pl-select`. It does not close or reset anything itself.\n\nPut `autofocus` on it to focus the search field when a dialog opens.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-input-event": {
+          "name": "pl-input",
+          "description": "The search text changed through typing, Escape or the clear button. `detail.query` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ query: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ query: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-select-event": {
+          "name": "pl-select",
+          "description": "An item was activated. `detail.value` holds its value.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After each pl-input, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The `pl-command-item` and `pl-command-group` children.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "field-part": {
+          "name": "field",
+          "description": "The shell around the search input.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "glyph-part": {
+          "name": "glyph",
+          "description": "The magnifier.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "control-part": {
+          "name": "control",
+          "description": "The native input.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "clear-part": {
+          "name": "clear",
+          "description": "The clear button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "list-part": {
+          "name": "list",
+          "description": "The list of items.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "empty-part": {
+          "name": "empty",
+          "description": "The \"no results\" row.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "emptyLabel": {
+          "name": "emptyLabel",
+          "description": "The text shown when no item matches. Defaults to the page language's text (see `setMessages`), in English \"No results\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "clearLabel": {
+          "name": "clearLabel",
+          "description": "The clear button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Clear\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "_active": {
+          "name": "_active",
+          "type": {
+            "name": "other",
+            "value": "PlCommandItem"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlCommandItem | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the field and the list. Defaults to the page language's text (see `setMessages`), in English \"Commands\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Hint shown while the field is empty. Defaults to the page language's text (see `setMessages`), in English \"Search\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "query": {
+          "name": "query",
+          "description": "The text in the search field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "empty-label": {
+          "name": "empty-label",
+          "description": "The text shown when no item matches. Defaults to the page language's text (see `setMessages`), in English \"No results\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "clear-label": {
+          "name": "clear-label",
+          "description": "The clear button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Clear\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlCommandAttributes = {\n  /** The accessible name of the field and the list. Defaults to the page language's text (see `setMessages`), in English \"Commands\". */\n  label?: string = \"\";\n  /** Hint shown while the field is empty. Defaults to the page language's text (see `setMessages`), in English \"Search\". */\n  placeholder?: string = \"\";\n  /** The text in the search field. */\n  query?: string = \"\";\n  /** The text shown when no item matches. Defaults to the page language's text (see `setMessages`), in English \"No results\". */\n  'empty-label'?: string = \"\"; // property: emptyLabel\n  /** The clear button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Clear\". */\n  'clear-label'?: string = \"\"; // property: clearLabel\n}\n```\n\n## Properties\n\n```\nexport type PlCommandProperties = {\n  _active?: PlCommandItem | null = null;\n}\n```\n\n## Events\n\n```\nexport type PlCommandEvents = {\n  name: CustomEvent;\n  /** The search text changed through typing, Escape or the clear button. `detail.query` holds it. */\n  'pl-input': CustomEvent<{ query: string }>;\n  /** An item was activated. `detail.value` holds its value. */\n  'pl-select': CustomEvent<{ value: string }>;\n  /** After each pl-input, as a native input fires it. */\n  input: Event;\n}\n```\n\n## Slots\n\n- default: The `pl-command-item` and `pl-command-group` children.\n\n## CSS Parts\n\n- field: The shell around the search input.\n- glyph: The magnifier.\n- control: The native input.\n- clear: The clear button.\n- list: The list of items.\n- empty: The \"no results\" row.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A command palette: a search field above a list of commands that is always\nshowing. It follows the editable combobox pattern with list autocomplete: a\nnative input does the editing and keeps focus, the `pl-command-item`\nchildren (loose or inside `pl-command-group`) are the options, and the\nactive one is the input's active descendant. Typing hides the items whose\nlabel does not contain the text, case-insensitively, and groups left empty;\nthe first item that remains becomes active, and a \"No results\" row shows when\nnone does. Down and Up move the active item with wrap and skip disabled\nones, Home and End jump to the first and last, Enter activates it, and\nEscape clears the text. Escape with no text is left to the page, so inside a\n`pl-dialog` it closes the dialog. Activating an item, with Enter or a click,\nfires `pl-select`. It does not close or reset anything itself.\n\nPut `autofocus` on it to focus the search field when a dialog opens.",
+          "name": "PlCommand",
+          "cssParts": [
+            {
+              "description": "The shell around the search input.",
+              "name": "field"
+            },
+            {
+              "description": "The magnifier.",
+              "name": "glyph"
+            },
+            {
+              "description": "The native input.",
+              "name": "control"
+            },
+            {
+              "description": "The clear button.",
+              "name": "clear"
+            },
+            {
+              "description": "The list of items.",
+              "name": "list"
+            },
+            {
+              "description": "The \"no results\" row.",
+              "name": "empty"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `pl-command-item` and `pl-command-group` children.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "placeholder",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "query",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "query",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "emptyLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "empty-label"
+            },
+            {
+              "kind": "field",
+              "name": "clearLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "clear-label"
+            },
+            {
+              "kind": "field",
+              "name": "_active",
+              "privacy": "public",
+              "type": {
+                "text": "PlCommandItem | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#watch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.requestUpdate())"
+            },
+            {
+              "kind": "field",
+              "name": "#items",
+              "privacy": "private",
+              "type": {
+                "text": "PlCommandItem[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "PlCommandItem[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#enabled",
+              "privacy": "private",
+              "type": {
+                "text": "PlCommandItem[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#input",
+              "privacy": "private",
+              "type": {
+                "text": "ActiveDescendantHost"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#list",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "\"pl-input\" | \"pl-select\""
+                  }
+                },
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "object"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#setQuery",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "query",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#clear",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PlCommandItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#reveal",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerover",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ query: string }>"
+              },
+              "description": "The search text changed through typing, Escape or the clear button. `detail.query` holds it.",
+              "name": "pl-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "An item was activated. `detail.value` holds its value.",
+              "name": "pl-select"
+            },
+            {
+              "description": "After each pl-input, as a native input fires it.",
+              "name": "input"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the field and the list. Defaults to the page language's text (see `setMessages`), in English \"Commands\".",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Hint shown while the field is empty. Defaults to the page language's text (see `setMessages`), in English \"Search\".",
+              "name": "placeholder",
+              "default": "\"\"",
+              "fieldName": "placeholder"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The text in the search field.",
+              "name": "query",
+              "default": "\"\"",
+              "fieldName": "query"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The text shown when no item matches. Defaults to the page language's text (see `setMessages`), in English \"No results\".",
+              "name": "empty-label",
+              "default": "\"\"",
+              "fieldName": "emptyLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The clear button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Clear\".",
+              "name": "clear-label",
+              "default": "\"\"",
+              "fieldName": "clearLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-command",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

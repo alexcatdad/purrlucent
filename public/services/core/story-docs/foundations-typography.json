@@ -1,0 +1,32 @@
+{
+  "components": {
+    "foundations-typography": {
+      "id": "foundations-typography",
+      "name": "Typography",
+      "path": "./src/typography/typography.stories.ts",
+      "stories": {
+        "foundations-typography--default": {
+          "id": "foundations-typography--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-typography--dark": {
+          "id": "foundations-typography--dark",
+          "name": "Dark",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-typography--rtl": {
+          "id": "foundations-typography--rtl",
+          "name": "Rtl",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "foundations-typography--glass": {
+          "id": "foundations-typography--glass",
+          "name": "Glass",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

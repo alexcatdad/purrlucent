@@ -1,0 +1,376 @@
+{
+  "components": {
+    "data-table": {
+      "id": "data-table",
+      "name": "pl-table",
+      "path": "./src/components/table/table.stories.ts",
+      "description": "Styles a native table. Slot one `<table>` (with `<caption>`, `<thead>`,\n`<tbody>`, `<th scope>`) and it keeps its table semantics: a custom element\ncannot sit inside `<table>`, so this one wraps it instead of replacing it.\nThe rules are adopted as a stylesheet into the root the element is in. The\nwrapper scrolls when the table is wider or taller than the space it gets,\nand then takes a tab stop so the keyboard can scroll it. It is named by\n`label`, or else by the table's caption; without either, the scroll area\nhas no accessible name. Set a `max-block-size` on the element to make\n`sticky-header` useful. A static table is not a grid: do not add `role=grid`.\nA row with `data-interactive`, or one holding an `a[data-stretched]` link\nthat covers the row, gets a hover tint, a focus ring and a pointer. Prefer\nthe stretched link: other controls in that row need `position: relative` and\n`z-index: 1` to stay above its overlay. The page owns the role and the\nEnter/Space handling of a focusable `data-interactive` row. A\n`<th aria-sort>` holding a `<button>` is styled as a sort control, with a\nglyph that follows `aria-sort`; the page owns the sorting. A row with\n`aria-selected=\"true\"` or `data-selected` gets the selection tint. A `td` or\n`th` with `align=\"end\"` or `data-numeric` is right-aligned with tabular\nfigures. A plain link in a cell takes the accent colour and defaults to\nsemibold and underlined. Its underline thickens on hover. An\n`a[data-stretched]` link keeps the row behaviour.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "A native `<table>`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "scroller-part": {
+          "name": "scroller",
+          "description": "The scroll container.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "--pl-table-header-weight": {
+          "name": "--pl-table-header-weight",
+          "description": "The font weight of header cells. Set it on the `pl-table`, a `th` or `:root`; the table's rules are unlayered, so a utility class on a cell does not override them.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "600"
+            },
+            "category": "css custom properties"
+          }
+        },
+        "--pl-table-link-weight": {
+          "name": "--pl-table-link-weight",
+          "description": "The font weight of a plain link in a cell. Set it on the `pl-table`, a cell, the link or `:root`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "600"
+            },
+            "category": "css custom properties"
+          }
+        },
+        "--pl-table-link-decoration": {
+          "name": "--pl-table-link-decoration",
+          "description": "The text decoration for plain cell links. Use `none` on a table or theme scope to remove the underline at rest and on hover when the cell context makes the link clear.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "underline"
+            },
+            "category": "css custom properties"
+          }
+        },
+        "--pl-table-stripe-background": {
+          "name": "--pl-table-stripe-background",
+          "description": "The background of even body rows on striped tables. Set it on a table or theme scope. Hover and selection take precedence.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "var(--pl-color-muted-1)"
+            },
+            "category": "css custom properties"
+          }
+        },
+        "stickyHeader": {
+          "name": "stickyHeader",
+          "description": "The header cells stay at the top while the rows scroll.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "_scrollable": {
+          "name": "_scrollable",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "_caption": {
+          "name": "_caption",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the scroll area. Defaults to the table's caption.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "striped": {
+          "name": "striped",
+          "description": "Even body rows get a faint alternate fill; hover and selection override it.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "density": {
+          "name": "density",
+          "description": "Row height and cell padding. Unset, it follows the page's `data-pl-density`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "regular",
+              "compact"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"regular\" | \"compact\" | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "sticky-header": {
+          "name": "sticky-header",
+          "description": "The header cells stay at the top while the rows scroll.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlTableAttributes = {\n  /** The accessible name of the scroll area. Defaults to the table's caption. */\n  label?: string | undefined;\n  /** Even body rows get a faint alternate fill; hover and selection override it. */\n  striped?: boolean = false;\n  /** Row height and cell padding. Unset, it follows the page's `data-pl-density`. */\n  density?: \"regular\" | \"compact\" | undefined;\n  /** The header cells stay at the top while the rows scroll. */\n  'sticky-header'?: boolean = false; // property: stickyHeader\n}\n```\n\n## Properties\n\n```\nexport type PlTableProperties = {\n  _scrollable?: boolean = false;\n  _caption?: string = \"\";\n}\n```\n\n## Slots\n\n- default: A native `<table>`.\n\n## CSS Custom Properties\n\n- --pl-table-header-weight: The font weight of header cells. Set it on the `pl-table`, a `th` or `:root`; the table's rules are unlayered, so a utility class on a cell does not override them. Default: 600.\n- --pl-table-link-weight: The font weight of a plain link in a cell. Set it on the `pl-table`, a cell, the link or `:root`. Default: 600.\n- --pl-table-link-decoration: The text decoration for plain cell links. Use `none` on a table or theme scope to remove the underline at rest and on hover when the cell context makes the link clear. Default: underline.\n- --pl-table-stripe-background: The background of even body rows on striped tables. Set it on a table or theme scope. Hover and selection take precedence. Default: var(--pl-color-muted-1).\n\n## CSS Parts\n\n- scroller: The scroll container.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Styles a native table. Slot one `<table>` (with `<caption>`, `<thead>`,\n`<tbody>`, `<th scope>`) and it keeps its table semantics: a custom element\ncannot sit inside `<table>`, so this one wraps it instead of replacing it.\nThe rules are adopted as a stylesheet into the root the element is in. The\nwrapper scrolls when the table is wider or taller than the space it gets,\nand then takes a tab stop so the keyboard can scroll it. It is named by\n`label`, or else by the table's caption; without either, the scroll area\nhas no accessible name. Set a `max-block-size` on the element to make\n`sticky-header` useful. A static table is not a grid: do not add `role=grid`.\nA row with `data-interactive`, or one holding an `a[data-stretched]` link\nthat covers the row, gets a hover tint, a focus ring and a pointer. Prefer\nthe stretched link: other controls in that row need `position: relative` and\n`z-index: 1` to stay above its overlay. The page owns the role and the\nEnter/Space handling of a focusable `data-interactive` row. A\n`<th aria-sort>` holding a `<button>` is styled as a sort control, with a\nglyph that follows `aria-sort`; the page owns the sorting. A row with\n`aria-selected=\"true\"` or `data-selected` gets the selection tint. A `td` or\n`th` with `align=\"end\"` or `data-numeric` is right-aligned with tabular\nfigures. A plain link in a cell takes the accent colour and defaults to\nsemibold and underlined. Its underline thickens on hover. An\n`a[data-stretched]` link keeps the row behaviour.",
+          "name": "PlTable",
+          "cssProperties": [
+            {
+              "description": "The font weight of header cells. Set it on the `pl-table`, a `th` or `:root`; the table's rules are unlayered, so a utility class on a cell does not override them.",
+              "name": "--pl-table-header-weight",
+              "default": "600"
+            },
+            {
+              "description": "The font weight of a plain link in a cell. Set it on the `pl-table`, a cell, the link or `:root`.",
+              "name": "--pl-table-link-weight",
+              "default": "600"
+            },
+            {
+              "description": "The text decoration for plain cell links. Use `none` on a table or theme scope to remove the underline at rest and on hover when the cell context makes the link clear.",
+              "name": "--pl-table-link-decoration",
+              "default": "underline"
+            },
+            {
+              "description": "The background of even body rows on striped tables. Set it on a table or theme scope. Hover and selection take precedence.",
+              "name": "--pl-table-stripe-background",
+              "default": "var(--pl-color-muted-1)"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The scroll container.",
+              "name": "scroller"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A native `<table>`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "striped",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "striped",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "\"regular\" | \"compact\" | undefined"
+              },
+              "attribute": "density",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "stickyHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "sticky-header",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_scrollable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_caption",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => this.#measure())"
+            },
+            {
+              "kind": "field",
+              "name": "#mutation",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#measure())"
+            },
+            {
+              "kind": "field",
+              "name": "#scroller",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#observe",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#measure",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The accessible name of the scroll area. Defaults to the table's caption.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Even body rows get a faint alternate fill; hover and selection override it.",
+              "name": "striped",
+              "default": "false",
+              "fieldName": "striped"
+            },
+            {
+              "type": {
+                "text": "\"regular\" | \"compact\" | undefined"
+              },
+              "description": "Row height and cell padding. Unset, it follows the page's `data-pl-density`.",
+              "name": "density",
+              "fieldName": "density"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The header cells stay at the top while the rows scroll.",
+              "name": "sticky-header",
+              "default": "false",
+              "fieldName": "stickyHeader"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-table",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

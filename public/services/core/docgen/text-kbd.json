@@ -1,0 +1,62 @@
+{
+  "components": {
+    "text-kbd": {
+      "id": "text-kbd",
+      "name": "pl-kbd",
+      "path": "./src/components/kbd/kbd.stories.ts",
+      "description": "A key or a shortcut, shown in a keycap style. It is presentational: it takes\nno focus and does nothing when pressed. Write a shortcut as symbols with the\nmodifiers in the order Control, Option, Shift, Command and the key last, for\nexample `⌃⌥⇧⌘K`, or use one element for each key.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The key text, for example `⌘K` or `Esc`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "key-part": {
+          "name": "key",
+          "description": "The `kbd` element.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        }
+      },
+      "apiDescription": "## Slots\n\n- default: The key text, for example `⌘K` or `Esc`.\n\n## CSS Parts\n\n- key: The `kbd` element.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A key or a shortcut, shown in a keycap style. It is presentational: it takes\nno focus and does nothing when pressed. Write a shortcut as symbols with the\nmodifiers in the order Control, Option, Shift, Command and the key last, for\nexample `⌃⌥⇧⌘K`, or use one element for each key.",
+          "name": "PlKbd",
+          "cssParts": [
+            {
+              "description": "The `kbd` element.",
+              "name": "key"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The key text, for example `⌘K` or `Esc`.",
+              "name": ""
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-kbd",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

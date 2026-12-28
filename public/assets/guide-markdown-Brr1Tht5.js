@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{p as t,r as n,s as r}from"./blocks-Dav4ot7s.js";var i;function a(){return(a=e((()=>{t(),i={overrides:{...r,code:n,a:{props:{target:`_top`}}}}})))()}export{a as n,i as t};

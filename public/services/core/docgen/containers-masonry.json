@@ -1,0 +1,64 @@
+{
+  "components": {
+    "containers-masonry": {
+      "id": "containers-masonry",
+      "name": "pl-masonry",
+      "path": "./src/components/masonry/masonry.stories.ts",
+      "description": "Balances variable-height items in columns. Reading and keyboard order runs down each column before moving to the next. Use a grid when row order matters.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Images with appropriate alt text or self-contained items.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "--pl-masonry-width": {
+          "name": "--pl-masonry-width",
+          "description": "Preferred column width.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        }
+      },
+      "apiDescription": "## Slots\n\n- default: Images with appropriate alt text or self-contained items.\n\n## CSS Custom Properties\n\n- --pl-masonry-width: Preferred column width.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Balances variable-height items in columns. Reading and keyboard order runs down each column before moving to the next. Use a grid when row order matters.",
+          "name": "PlMasonry",
+          "cssProperties": [
+            {
+              "description": "Preferred column width.",
+              "name": "--pl-masonry-width"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Images with appropriate alt text or self-contained items.",
+              "name": ""
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-masonry",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

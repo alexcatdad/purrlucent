@@ -1,0 +1,148 @@
+{
+  "components": {
+    "containers-accordion": {
+      "id": "containers-accordion",
+      "name": "pl-accordion",
+      "path": "./src/components/accordion/accordion.stories.ts",
+      "stories": {
+        "containers-accordion--playground": {
+          "id": "containers-accordion--playground",
+          "name": "Playground",
+          "snippet": "accordion(undefined)",
+          "template": [
+            "accordion(",
+            {
+              "kind": "code",
+              "arg": "multiple",
+              "text": "undefined"
+            },
+            ")"
+          ],
+          "warning": "Incomplete snippet: `...playground({ multiple: false }, [ \"pl-before-toggle\", \"pl-toggle\", \"pl-after-close\", ])` could not be resolved statically."
+        },
+        "containers-accordion--default": {
+          "id": "containers-accordion--default",
+          "name": "Default",
+          "snippet": "accordion(false)",
+          "template": [
+            "accordion(false)"
+          ]
+        },
+        "containers-accordion--preselected": {
+          "id": "containers-accordion--preselected",
+          "name": "Preselected",
+          "snippet": "html`\n  <pl-accordion id=\"control\">\n    <pl-accordion-item value=\"shipping\" heading=\"Shipping\">\n      <p>Orders leave the warehouse within two working days.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"returns\" heading=\"Returns\" open>\n      <p>Send an item back within thirty days for a full refund.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"warranty\" heading=\"Warranty\">\n      <p>Every product has a two year warranty.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`",
+          "template": [
+            "html`\n  <pl-accordion id=\"control\">\n    <pl-accordion-item value=\"shipping\" heading=\"Shipping\">\n      <p>Orders leave the warehouse within two working days.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"returns\" heading=\"Returns\" open>\n      <p>Send an item back within thirty days for a full refund.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"warranty\" heading=\"Warranty\">\n      <p>Every product has a two year warranty.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`"
+          ],
+          "description": "An item marked `open` starts open."
+        },
+        "containers-accordion--controlled-selection": {
+          "id": "containers-accordion--controlled-selection",
+          "name": "Controlled Selection",
+          "snippet": "const ControlledSelection = () => {\n  let pending: { item: PlAccordionItem; open: boolean } | undefined;\n  return html`\n    <div>\n      <pl-accordion\n        id=\"control\"\n        @pl-before-toggle=${(event: CustomEvent<{ open: boolean }>) => {\n          event.preventDefault();\n          pending = {\n            item: event.target as PlAccordionItem,\n            open: event.detail.open,\n          };\n          (\n            event.currentTarget as HTMLElement\n          ).nextElementSibling!.removeAttribute(\"disabled\");\n        }}\n      >\n        <pl-accordion-item value=\"overview\" heading=\"Overview\" open>\n          <p>View your account details.</p>\n        </pl-accordion-item>\n        <pl-accordion-item value=\"preferences\" heading=\"Preferences\">\n          <p>Manage your email preferences.</p>\n        </pl-accordion-item>\n      </pl-accordion>\n      <button\n        type=\"button\"\n        disabled\n        @click=${(event: MouseEvent) => {\n          if (!pending) return;\n          pending.item.open = pending.open;\n          pending.item.focus();\n          pending = undefined;\n          (event.currentTarget as HTMLButtonElement).disabled = true;\n        }}\n      >\n        Apply requested change\n      </button>\n    </div>\n  `;\n};",
+          "template": [
+            "const ControlledSelection = () => {\n  let pending: { item: PlAccordionItem; open: boolean } | undefined;\n  return html`\n    <div>\n      <pl-accordion\n        id=\"control\"\n        @pl-before-toggle=${(event: CustomEvent<{ open: boolean }>) => {\n          event.preventDefault();\n          pending = {\n            item: event.target as PlAccordionItem,\n            open: event.detail.open,\n          };\n          (\n            event.currentTarget as HTMLElement\n          ).nextElementSibling!.removeAttribute(\"disabled\");\n        }}\n      >\n        <pl-accordion-item value=\"overview\" heading=\"Overview\" open>\n          <p>View your account details.</p>\n        </pl-accordion-item>\n        <pl-accordion-item value=\"preferences\" heading=\"Preferences\">\n          <p>Manage your email preferences.</p>\n        </pl-accordion-item>\n      </pl-accordion>\n      <button\n        type=\"button\"\n        disabled\n        @click=${(event: MouseEvent) => {\n          if (!pending) return;\n          pending.item.open = pending.open;\n          pending.item.focus();\n          pending = undefined;\n          (event.currentTarget as HTMLButtonElement).disabled = true;\n        }}\n      >\n        Apply requested change\n      </button>\n    </div>\n  `;\n};"
+          ],
+          "description": "An application can wait for navigation to commit before updating the open item."
+        },
+        "containers-accordion--lazy-panel": {
+          "id": "containers-accordion--lazy-panel",
+          "name": "Lazy Panel",
+          "snippet": "html`\n  <pl-accordion id=\"control\">\n    <pl-accordion-item\n      value=\"draft\"\n      heading=\"Draft\"\n      @pl-before-toggle=${(event: CustomEvent<{ open: boolean }>) => {\n        const item = event.currentTarget as PlAccordionItem;\n        if (event.detail.open && !item.querySelector(\"form\")) {\n          const template = item.querySelector(\"template\")!;\n          item.append(template.content.cloneNode(true));\n        }\n      }}\n      @pl-after-close=${(event: Event) => {\n        (event.currentTarget as PlAccordionItem)\n          .querySelector(\"form\")\n          ?.remove();\n      }}\n    >\n      <template>\n        <form>\n          <label for=\"draft-note\">Note</label>\n          <input id=\"draft-note\" name=\"note\" />\n        </form>\n      </template>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"instructions\" heading=\"Instructions\">\n      <p>Open the draft to edit a note.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`",
+          "template": [
+            "html`\n  <pl-accordion id=\"control\">\n    <pl-accordion-item\n      value=\"draft\"\n      heading=\"Draft\"\n      @pl-before-toggle=${(event: CustomEvent<{ open: boolean }>) => {\n        const item = event.currentTarget as PlAccordionItem;\n        if (event.detail.open && !item.querySelector(\"form\")) {\n          const template = item.querySelector(\"template\")!;\n          item.append(template.content.cloneNode(true));\n        }\n      }}\n      @pl-after-close=${(event: Event) => {\n        (event.currentTarget as PlAccordionItem)\n          .querySelector(\"form\")\n          ?.remove();\n      }}\n    >\n      <template>\n        <form>\n          <label for=\"draft-note\">Note</label>\n          <input id=\"draft-note\" name=\"note\" />\n        </form>\n      </template>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"instructions\" heading=\"Instructions\">\n      <p>Open the draft to edit a note.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`"
+          ],
+          "description": "Mount the draft form on open and remove it after the panel has finished closing."
+        },
+        "containers-accordion--multiple": {
+          "id": "containers-accordion--multiple",
+          "name": "Multiple",
+          "snippet": "html`\n  <pl-accordion id=\"control\" multiple>\n    <pl-accordion-item value=\"shipping\" heading=\"Shipping\" open>\n      <p>Orders leave the warehouse within two working days.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"returns\" heading=\"Returns\" open>\n      <p>Send an item back within thirty days for a full refund.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"warranty\" heading=\"Warranty\">\n      <p>Every product has a two year warranty.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`",
+          "template": [
+            "html`\n  <pl-accordion id=\"control\" multiple>\n    <pl-accordion-item value=\"shipping\" heading=\"Shipping\" open>\n      <p>Orders leave the warehouse within two working days.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"returns\" heading=\"Returns\" open>\n      <p>Send an item back within thirty days for a full refund.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"warranty\" heading=\"Warranty\">\n      <p>Every product has a two year warranty.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`"
+          ],
+          "description": "With `multiple`, opening a section leaves the others as they are."
+        },
+        "containers-accordion--heading-level": {
+          "id": "containers-accordion--heading-level",
+          "name": "Heading Level",
+          "snippet": "html`\n  <pl-accordion id=\"control\" level=\"2\">\n    <pl-accordion-item value=\"shipping\" heading=\"Shipping\">\n      <p>Orders leave the warehouse within two working days.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"returns\" heading=\"Returns\">\n      <p>Send an item back within thirty days for a full refund.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`",
+          "template": [
+            "html`\n  <pl-accordion id=\"control\" level=\"2\">\n    <pl-accordion-item value=\"shipping\" heading=\"Shipping\">\n      <p>Orders leave the warehouse within two working days.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"returns\" heading=\"Returns\">\n      <p>Send an item back within thirty days for a full refund.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`"
+          ],
+          "description": "`level` sets the heading level, so the sections fit the page outline."
+        },
+        "containers-accordion--disabled-item": {
+          "id": "containers-accordion--disabled-item",
+          "name": "Disabled Item",
+          "snippet": "html`\n  <pl-accordion id=\"control\">\n    <pl-accordion-item value=\"shipping\" heading=\"Shipping\">\n      <p>Orders leave the warehouse within two working days.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"returns\" heading=\"Returns\" disabled>\n      <p>Send an item back within thirty days for a full refund.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"warranty\" heading=\"Warranty\">\n      <p>Every product has a two year warranty.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`",
+          "template": [
+            "html`\n  <pl-accordion id=\"control\">\n    <pl-accordion-item value=\"shipping\" heading=\"Shipping\">\n      <p>Orders leave the warehouse within two working days.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"returns\" heading=\"Returns\" disabled>\n      <p>Send an item back within thirty days for a full refund.</p>\n    </pl-accordion-item>\n    <pl-accordion-item value=\"warranty\" heading=\"Warranty\">\n      <p>Every product has a two year warranty.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`"
+          ],
+          "description": "A disabled section takes no focus, and the arrow keys skip it."
+        },
+        "containers-accordion--rich-heading": {
+          "id": "containers-accordion--rich-heading",
+          "name": "Rich Heading",
+          "snippet": "html`\n  <pl-accordion id=\"control\">\n    <pl-accordion-item value=\"shipping\">\n      <span slot=\"heading\">Shipping <em>(free over 50)</em></span>\n      <p>Orders leave the warehouse within two working days.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`",
+          "template": [
+            "html`\n  <pl-accordion id=\"control\">\n    <pl-accordion-item value=\"shipping\">\n      <span slot=\"heading\">Shipping <em>(free over 50)</em></span>\n      <p>Orders leave the warehouse within two working days.</p>\n    </pl-accordion-item>\n  </pl-accordion>\n`"
+          ],
+          "description": "The `heading` slot holds richer button content than plain text."
+        },
+        "containers-accordion--glass": {
+          "id": "containers-accordion--glass",
+          "name": "Glass",
+          "snippet": "underGlass(render())",
+          "template": [
+            "underGlass(render())"
+          ]
+        },
+        "containers-accordion--light": {
+          "id": "containers-accordion--light",
+          "name": "Light",
+          "snippet": "accordion(false)",
+          "template": [
+            "accordion(false)"
+          ]
+        },
+        "containers-accordion--dark": {
+          "id": "containers-accordion--dark",
+          "name": "Dark",
+          "snippet": "accordion(false)",
+          "template": [
+            "accordion(false)"
+          ]
+        },
+        "containers-accordion--more-contrast": {
+          "id": "containers-accordion--more-contrast",
+          "name": "More Contrast",
+          "snippet": "accordion(false)",
+          "template": [
+            "accordion(false)"
+          ]
+        },
+        "containers-accordion--rtl": {
+          "id": "containers-accordion--rtl",
+          "name": "Rtl",
+          "snippet": "accordion(false)",
+          "template": [
+            "accordion(false)"
+          ],
+          "description": "Under right-to-left the arrow mirrors and the text starts on the right."
+        },
+        "containers-accordion--keyboard": {
+          "id": "containers-accordion--keyboard",
+          "name": "Keyboard",
+          "snippet": "accordion(false)",
+          "template": [
+            "accordion(false)"
+          ],
+          "description": "Tab reaches a button, Enter opens its section and ArrowDown moves on."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

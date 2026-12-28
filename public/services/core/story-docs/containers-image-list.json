@@ -1,0 +1,36 @@
+{
+  "components": {
+    "containers-image-list": {
+      "id": "containers-image-list",
+      "name": "pl-image-list",
+      "path": "./src/components/image-list/image-list.stories.ts",
+      "stories": {
+        "containers-image-list--default": {
+          "id": "containers-image-list--default",
+          "name": "Default",
+          "snippet": "html`<pl-image-list style=\"max-inline-size:calc(var(--pl-spacing)*160)\"\n  >${images()}</pl-image-list\n>`",
+          "template": [
+            "html`<pl-image-list style=\"max-inline-size:calc(var(--pl-spacing)*160)\"\n  >${images()}</pl-image-list\n>`"
+          ]
+        },
+        "containers-image-list--rtl": {
+          "id": "containers-image-list--rtl",
+          "name": "Rtl",
+          "snippet": "html`<pl-image-list style=\"max-inline-size:calc(var(--pl-spacing)*160)\"\n  >${images()}</pl-image-list\n>`",
+          "template": [
+            "html`<pl-image-list style=\"max-inline-size:calc(var(--pl-spacing)*160)\"\n  >${images()}</pl-image-list\n>`"
+          ]
+        },
+        "containers-image-list--landscape": {
+          "id": "containers-image-list--landscape",
+          "name": "Landscape",
+          "snippet": "html`<pl-image-list\n  style=\"--pl-image-list-ratio: 16/9; --pl-image-list-min: calc(var(--pl-spacing)*56)\"\n  >${images()}</pl-image-list\n>`",
+          "template": [
+            "html`<pl-image-list\n  style=\"--pl-image-list-ratio: 16/9; --pl-image-list-min: calc(var(--pl-spacing)*56)\"\n  >${images()}</pl-image-list\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

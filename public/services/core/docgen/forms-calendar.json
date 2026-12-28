@@ -1,0 +1,769 @@
+{
+  "components": {
+    "forms-calendar": {
+      "id": "forms-calendar",
+      "name": "pl-calendar",
+      "path": "./src/components/calendar/calendar.stories.ts",
+      "description": "A month calendar for choosing one day, as the WAI-ARIA date grid: the days\nare a `grid` with one tab stop, and the arrow keys, Home, End, Page Up and\nPage Down move through them (Shift with Page Up or Down moves a year), Enter\nor Space selects. Buttons above the grid show the previous and next month.\nThe value is an ISO day, `yyyy-mm-dd`. Month and weekday names, the first day\nof the week and the writing direction follow the locale. It takes part in\nforms like a native input: it submits `name` with its value and a reset\nreturns it to its `value` attribute.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "A day was selected. `detail.value` holds it. Selecting the day that is already selected fires nothing.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After each pl-change, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After each pl-change, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "focusDay-method": {
+          "name": "focusDay",
+          "description": "Moves focus to the day that holds the tab stop: the selected day, or today.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "header-part": {
+          "name": "header",
+          "description": "The row with the month buttons and the title.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "title-part": {
+          "name": "title",
+          "description": "The month and year.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "nav-part": {
+          "name": "nav",
+          "description": "A month button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "grid-part": {
+          "name": "grid",
+          "description": "The table of days.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "weekday-part": {
+          "name": "weekday",
+          "description": "A weekday heading.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "day-part": {
+          "name": "day",
+          "description": "A day cell.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "firstDay": {
+          "name": "firstDay",
+          "description": "The first day of the week, 1 (Monday) to 7 (Sunday). Defaults to the locale's.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "disabledDates": {
+          "name": "disabledDates",
+          "description": "Days that cannot be selected, as ISO days separated by commas or spaces. The `disabledDates` property also takes a function from an ISO day to a boolean.",
+          "type": {
+            "name": "other",
+            "value": "PlCalendarDisabledDates"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlCalendarDisabledDates"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "prevLabel": {
+          "name": "prevLabel",
+          "description": "The previous month button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Previous month\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "nextLabel": {
+          "name": "nextLabel",
+          "description": "The next month button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Next month\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "_focus": {
+          "name": "_focus",
+          "description": "The day that holds the tab stop, and with it the month on show. Empty until a day is chosen or focused.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "form": {
+          "name": "form",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The selected day, `yyyy-mm-dd`, or empty. The `value` property holds the current one.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The earliest day that can be selected, `yyyy-mm-dd`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The latest day that can be selected, `yyyy-mm-dd`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "disabled-dates": {
+          "name": "disabled-dates",
+          "description": "Days that cannot be selected, as ISO days separated by commas or spaces. The `disabledDates` property also takes a function from an ISO day to a boolean.",
+          "type": {
+            "name": "other",
+            "value": "PlCalendarDisabledDates"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlCalendarDisabledDates"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "attributes"
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "A BCP 47 tag for names, the first weekday and the direction of the numbers. Defaults to the closest `lang`, else the document's, else the browser's.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "first-day": {
+          "name": "first-day",
+          "description": "The first day of the week, 1 (Monday) to 7 (Sunday). Defaults to the locale's.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "prev-label": {
+          "name": "prev-label",
+          "description": "The previous month button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Previous month\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "next-label": {
+          "name": "next-label",
+          "description": "The next month button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Next month\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlCalendarAttributes = {\n  /** The selected day, `yyyy-mm-dd`, or empty. The `value` property holds the current one. */\n  value?: string = \"\";\n  /** The earliest day that can be selected, `yyyy-mm-dd`. */\n  min?: string | undefined;\n  /** The latest day that can be selected, `yyyy-mm-dd`. */\n  max?: string | undefined;\n  /** Days that cannot be selected, as ISO days separated by commas or spaces. The `disabledDates` property also takes a function from an ISO day to a boolean. */\n  'disabled-dates'?: PlCalendarDisabledDates = []; // property: disabledDates\n  /** A BCP 47 tag for names, the first weekday and the direction of the numbers. Defaults to the closest `lang`, else the document's, else the browser's. */\n  locale?: string | undefined;\n  /** The first day of the week, 1 (Monday) to 7 (Sunday). Defaults to the locale's. */\n  'first-day'?: number | undefined; // property: firstDay\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** The previous month button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Previous month\". */\n  'prev-label'?: string = \"\"; // property: prevLabel\n  /** The next month button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Next month\". */\n  'next-label'?: string = \"\"; // property: nextLabel\n}\n```\n\n## Properties\n\n```\nexport type PlCalendarProperties = {\n  /** The day that holds the tab stop, and with it the month on show. Empty until a day is chosen or focused. */\n  _focus?: string = \"\";\n  readonly form: unknown;\n}\n```\n\n## Events\n\n```\nexport type PlCalendarEvents = {\n  /** A day was selected. `detail.value` holds it. Selecting the day that is already selected fires nothing. */\n  'pl-change': CustomEvent<{ value: string }>;\n  /** After each pl-change, as a native input fires it. */\n  input: Event;\n  /** After each pl-change, as a native input fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlCalendarMethods = {\n  formResetCallback(): void;\n  formStateRestoreCallback(state: string): void;\n  /** Moves focus to the day that holds the tab stop: the selected day, or today. */\n  focusDay(): void;\n}\n```\n\n## CSS Parts\n\n- header: The row with the month buttons and the title.\n- title: The month and year.\n- nav: A month button.\n- grid: The table of days.\n- weekday: A weekday heading.\n- day: A day cell.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A month calendar for choosing one day, as the WAI-ARIA date grid: the days\nare a `grid` with one tab stop, and the arrow keys, Home, End, Page Up and\nPage Down move through them (Shift with Page Up or Down moves a year), Enter\nor Space selects. Buttons above the grid show the previous and next month.\nThe value is an ISO day, `yyyy-mm-dd`. Month and weekday names, the first day\nof the week and the writing direction follow the locale. It takes part in\nforms like a native input: it submits `name` with its value and a reset\nreturns it to its `value` attribute.",
+          "name": "PlCalendar",
+          "cssParts": [
+            {
+              "description": "The row with the month buttons and the title.",
+              "name": "header"
+            },
+            {
+              "description": "The month and year.",
+              "name": "title"
+            },
+            {
+              "description": "A month button.",
+              "name": "nav"
+            },
+            {
+              "description": "The table of days.",
+              "name": "grid"
+            },
+            {
+              "description": "A weekday heading.",
+              "name": "weekday"
+            },
+            {
+              "description": "A day cell.",
+              "name": "day"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "locale",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "firstDay",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "attribute": "first-day"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabledDates",
+              "privacy": "public",
+              "type": {
+                "text": "PlCalendarDisabledDates"
+              },
+              "default": "[]",
+              "attribute": "disabled-dates"
+            },
+            {
+              "kind": "field",
+              "name": "prevLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "prev-label"
+            },
+            {
+              "kind": "field",
+              "name": "nextLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "next-label"
+            },
+            {
+              "kind": "field",
+              "name": "_focus",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The day that holds the tab stop, and with it the month on show. Empty until a day is chosen or focused.",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focusDay",
+              "description": "Moves focus to the day that holds the tab stop: the selected day, or today."
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#firstDay",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#min",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#max",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#focusDay",
+              "privacy": "private",
+              "description": "The day with the tab stop: the one last chosen or moved to, else the value, else today, kept inside min and max.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#off",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "iso",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "iso",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#moveTo",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#shift",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "months",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#navOff",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "months",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "A month button is off when no day of the month it leads to can be reached."
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "A day was selected. `detail.value` holds it. Selecting the day that is already selected fires nothing."
+            },
+            {
+              "description": "After each pl-change, as a native input fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After each pl-change, as a native input fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The selected day, `yyyy-mm-dd`, or empty. The `value` property holds the current one.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The earliest day that can be selected, `yyyy-mm-dd`.",
+              "name": "min",
+              "fieldName": "min"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The latest day that can be selected, `yyyy-mm-dd`.",
+              "name": "max",
+              "fieldName": "max"
+            },
+            {
+              "type": {
+                "text": "PlCalendarDisabledDates"
+              },
+              "description": "Days that cannot be selected, as ISO days separated by commas or spaces. The `disabledDates` property also takes a function from an ISO day to a boolean.",
+              "name": "disabled-dates",
+              "default": "[]",
+              "fieldName": "disabledDates"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A BCP 47 tag for names, the first weekday and the direction of the numbers. Defaults to the closest `lang`, else the document's, else the browser's.",
+              "name": "locale",
+              "fieldName": "locale"
+            },
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The first day of the week, 1 (Monday) to 7 (Sunday). Defaults to the locale's.",
+              "name": "first-day",
+              "fieldName": "firstDay"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The previous month button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Previous month\".",
+              "name": "prev-label",
+              "default": "\"\"",
+              "fieldName": "prevLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The next month button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Next month\".",
+              "name": "next-label",
+              "default": "\"\"",
+              "fieldName": "nextLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-calendar",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

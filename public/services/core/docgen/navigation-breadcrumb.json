@@ -1,0 +1,114 @@
+{
+  "components": {
+    "navigation-breadcrumb": {
+      "id": "navigation-breadcrumb",
+      "name": "pl-breadcrumb",
+      "path": "./src/components/breadcrumb/breadcrumb.stories.ts",
+      "description": "The path to the current page: a navigation landmark holding an ordered list\nof `pl-breadcrumb-item`s. The last item is the current page and carries\n`aria-current=\"page\"`. The chevrons between items are decorative and hidden\nfrom assistive technology. Long trails shrink their items to ellipses, each\noffering its full text.\n\nPut it in the window body, not in a toolbar or status bar.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The `pl-breadcrumb-item`s, the root first and the current page last.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "list-part": {
+          "name": "list",
+          "description": "The ordered list.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible name of the landmark. Defaults to the page language's text (see `setMessages`), in English \"Breadcrumb\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlBreadcrumbAttributes = {\n  /** Accessible name of the landmark. Defaults to the page language's text (see `setMessages`), in English \"Breadcrumb\". */\n  label?: string = \"\";\n}\n```\n\n## Slots\n\n- default: The `pl-breadcrumb-item`s, the root first and the current page last.\n\n## CSS Parts\n\n- list: The ordered list.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "The path to the current page: a navigation landmark holding an ordered list\nof `pl-breadcrumb-item`s. The last item is the current page and carries\n`aria-current=\"page\"`. The chevrons between items are decorative and hidden\nfrom assistive technology. Long trails shrink their items to ellipses, each\noffering its full text.\n\nPut it in the window body, not in a toolbar or status bar.",
+          "name": "PlBreadcrumb",
+          "cssParts": [
+            {
+              "description": "The ordered list.",
+              "name": "list"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `pl-breadcrumb-item`s, the root first and the current page last.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the landmark. Defaults to the page language's text (see `setMessages`), in English \"Breadcrumb\".",
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the landmark. Defaults to the page language's text (see `setMessages`), in English \"Breadcrumb\".",
+              "default": "\"\"",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-breadcrumb",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

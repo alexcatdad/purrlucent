@@ -1,0 +1,91 @@
+{
+  "components": {
+    "feedback-progress": {
+      "id": "feedback-progress",
+      "name": "pl-progress",
+      "path": "./src/components/progress/progress.stories.ts",
+      "stories": {
+        "feedback-progress--playground": {
+          "id": "feedback-progress--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-progress label=${undefined} value=${undefined}></pl-progress>`",
+          "template": [
+            "html`<pl-progress label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "} value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "undefined"
+            },
+            "}></pl-progress>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Upload\", value: [50, 0, 25, 75, 100] })` could not be resolved statically."
+        },
+        "feedback-progress--default": {
+          "id": "feedback-progress--default",
+          "name": "Default",
+          "snippet": "html`<pl-progress id=\"progress\" label=\"Upload\" value=\"50\"></pl-progress>`",
+          "template": [
+            "html`<pl-progress id=\"progress\" label=\"Upload\" value=\"50\"></pl-progress>`"
+          ]
+        },
+        "feedback-progress--determinate": {
+          "id": "feedback-progress--determinate",
+          "name": "Determinate",
+          "snippet": "column(\n  [0, 25, 50, 75, 100].map(\n    (value) =>\n      html`<pl-progress\n        label=\"Upload ${value}%\"\n        value=${value}\n      ></pl-progress>`,\n  ),\n)",
+          "template": [
+            "column(\n  [0, 25, 50, 75, 100].map(\n    (value) =>\n      html`<pl-progress\n        label=\"Upload ${value}%\"\n        value=${value}\n      ></pl-progress>`,\n  ),\n)"
+          ]
+        },
+        "feedback-progress--tones": {
+          "id": "feedback-progress--tones",
+          "name": "Tones",
+          "snippet": "column([\n  html`<pl-progress label=\"Downloading, 60%\" value=\"60\"></pl-progress>`,\n  html`<pl-progress\n    id=\"success\"\n    label=\"Archived\"\n    tone=\"success\"\n    value=\"100\"\n  ></pl-progress>`,\n  html`<pl-progress\n    label=\"Behind, 30%\"\n    tone=\"warning\"\n    value=\"30\"\n  ></pl-progress>`,\n  html`<pl-progress\n    label=\"Failed at 45%\"\n    tone=\"destructive\"\n    value=\"45\"\n  ></pl-progress>`,\n])",
+          "template": [
+            "column([\n  html`<pl-progress label=\"Downloading, 60%\" value=\"60\"></pl-progress>`,\n  html`<pl-progress\n    id=\"success\"\n    label=\"Archived\"\n    tone=\"success\"\n    value=\"100\"\n  ></pl-progress>`,\n  html`<pl-progress\n    label=\"Behind, 30%\"\n    tone=\"warning\"\n    value=\"30\"\n  ></pl-progress>`,\n  html`<pl-progress\n    label=\"Failed at 45%\"\n    tone=\"destructive\"\n    value=\"45\"\n  ></pl-progress>`,\n])"
+          ],
+          "description": "A tone colors the fill; the label still says the state."
+        },
+        "feedback-progress--indeterminate": {
+          "id": "feedback-progress--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "html`<pl-progress label=\"Preparing\"></pl-progress>`",
+          "template": [
+            "html`<pl-progress label=\"Preparing\"></pl-progress>`"
+          ]
+        },
+        "feedback-progress--updates": {
+          "id": "feedback-progress--updates",
+          "name": "Updates",
+          "snippet": "html`<pl-progress\n  id=\"progress\"\n  label=\"Files\"\n  max=\"8\"\n  value=\"2\"\n></pl-progress>`",
+          "template": [
+            "html`<pl-progress\n  id=\"progress\"\n  label=\"Files\"\n  max=\"8\"\n  value=\"2\"\n></pl-progress>`"
+          ],
+          "description": "A custom max scales the value; changing the value updates the bar."
+        },
+        "feedback-progress--rtl": {
+          "id": "feedback-progress--rtl",
+          "name": "Rtl",
+          "snippet": "column([\n  html`<pl-progress label=\"Upload\" value=\"25\"></pl-progress>`,\n  html`<pl-progress label=\"Preparing\"></pl-progress>`,\n])",
+          "template": [
+            "column([\n  html`<pl-progress label=\"Upload\" value=\"25\"></pl-progress>`,\n  html`<pl-progress label=\"Preparing\"></pl-progress>`,\n])"
+          ]
+        },
+        "feedback-progress--glass": {
+          "id": "feedback-progress--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  column([\n    html`<pl-progress label=\"Upload\" value=\"50\"></pl-progress>`,\n    html`<pl-progress label=\"Preparing\"></pl-progress>`,\n  ]),\n)",
+          "template": [
+            "underGlass(\n  column([\n    html`<pl-progress label=\"Upload\" value=\"50\"></pl-progress>`,\n    html`<pl-progress label=\"Preparing\"></pl-progress>`,\n  ]),\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

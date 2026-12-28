@@ -1,0 +1,34 @@
+{
+  "components": {
+    "patterns-settings": {
+      "id": "patterns-settings",
+      "name": "Settings",
+      "path": "./src/patterns/settings.stories.ts",
+      "stories": {
+        "patterns-settings--default": {
+          "id": "patterns-settings--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "Three tabs of settings. Save checks the email; a valid save shows a toast."
+        },
+        "patterns-settings--errors": {
+          "id": "patterns-settings--errors",
+          "name": "Errors",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "After a failed save: the email is empty, its field is invalid and says what to fix."
+        },
+        "patterns-settings--rtl": {
+          "id": "patterns-settings--rtl",
+          "name": "Rtl",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "patterns-settings--glass": {
+          "id": "patterns-settings--glass",
+          "name": "Glass",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

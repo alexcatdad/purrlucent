@@ -1,0 +1,42 @@
+{
+  "components": {
+    "forms-date-time-picker": {
+      "id": "forms-date-time-picker",
+      "name": "pl-date-time-picker",
+      "path": "./src/components/date-time-picker/date-time-picker.stories.ts",
+      "stories": {
+        "forms-date-time-picker--playground": {
+          "id": "forms-date-time-picker--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-date-time-picker size=${undefined} value=\"2026-11-18T09:30\"\n  >${undefined}</pl-date-time-picker\n>`",
+          "template": [
+            "html`<pl-date-time-picker size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "undefined"
+            },
+            "} value=\"2026-11-18T09:30\"\n  >${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}</pl-date-time-picker\n>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Appointment\", size: [\"sm\", \"md\", \"lg\", \"xl\"] }, [ \"pl-input\", \"pl-change\", ])` could not be resolved statically."
+        },
+        "forms-date-time-picker--in-form": {
+          "id": "forms-date-time-picker--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form id=\"form\">\n    <label for=\"picker\">Appointment</label>\n    <pl-date-time-picker\n      id=\"picker\"\n      name=\"appointment\"\n      value=\"2026-11-18T09:30\"\n      min=\"2026-11-18T09:00\"\n      max=\"2026-11-20T17:30\"\n      step=\"1800\"\n      required\n    ></pl-date-time-picker>\n    <button type=\"reset\">Reset appointment</button>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\">\n    <label for=\"picker\">Appointment</label>\n    <pl-date-time-picker\n      id=\"picker\"\n      name=\"appointment\"\n      value=\"2026-11-18T09:30\"\n      min=\"2026-11-18T09:00\"\n      max=\"2026-11-20T17:30\"\n      step=\"1800\"\n      required\n    ></pl-date-time-picker>\n    <button type=\"reset\">Reset appointment</button>\n  </form>\n`"
+          ],
+          "description": "A required local date and time within the appointment window."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

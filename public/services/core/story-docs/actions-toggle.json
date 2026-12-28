@@ -1,0 +1,85 @@
+{
+  "components": {
+    "actions-toggle": {
+      "id": "actions-toggle",
+      "name": "pl-toggle",
+      "path": "./src/components/toggle/toggle.stories.ts",
+      "stories": {
+        "actions-toggle--playground": {
+          "id": "actions-toggle--playground",
+          "name": "Playground",
+          "warning": "Incomplete snippet: `...playground( { label: \"Favorite\", pressed: false, size: [\"md\", \"lg\", \"xl\"], disabled: false, }, [\"pl-change\"], )` could not be resolved statically.\nIncomplete snippet: `({ label, pressed, size, disabled }) => { const [, updateArgs] = useArgs(); return html`<pl-toggle .pressed=${pressed} @pl-change=${(event: CustomEvent<{ pressed: boolean }>) => updateArgs({ pressed: event.detail.pressed })} size=${size} ?disabled=${disabled} >${star}${label}</pl-toggle >`; }` could not be resolved statically.\nNo static snippet: `...playground( { label: \"Favorite\", pressed: false, size: [\"md\", \"lg\", \"xl\"], disabled: false, }, [\"pl-change\"], )` could not be resolved statically."
+        },
+        "actions-toggle--default": {
+          "id": "actions-toggle--default",
+          "name": "Default",
+          "snippet": "html`<pl-toggle id=\"toggle\">Favorite</pl-toggle>`",
+          "template": [
+            "html`<pl-toggle id=\"toggle\">Favorite</pl-toggle>`"
+          ]
+        },
+        "actions-toggle--states": {
+          "id": "actions-toggle--states",
+          "name": "States",
+          "snippet": "row([\n  html`<pl-toggle>${star}Favorite</pl-toggle>`,\n  html`<pl-toggle pressed>${star}Favorite</pl-toggle>`,\n  html`<pl-toggle>Favorite</pl-toggle>`,\n  html`<pl-toggle pressed>Favorite</pl-toggle>`,\n])",
+          "template": [
+            "row([\n  html`<pl-toggle>${star}Favorite</pl-toggle>`,\n  html`<pl-toggle pressed>${star}Favorite</pl-toggle>`,\n  html`<pl-toggle>Favorite</pl-toggle>`,\n  html`<pl-toggle pressed>Favorite</pl-toggle>`,\n])"
+          ],
+          "description": "Off and on, with and without an icon."
+        },
+        "actions-toggle--sizes": {
+          "id": "actions-toggle--sizes",
+          "name": "Sizes",
+          "snippet": "row([\n  ...sizes.map(\n    (size) =>\n      html`<pl-toggle size=${size} pressed>${star}Favorite</pl-toggle>`,\n  ),\n  ...sizes.map(\n    (size) =>\n      html`<pl-toggle size=${size} icon aria-label=\"Favorite\"\n        >${star}</pl-toggle\n      >`,\n  ),\n  ...sizes.map(\n    (size) =>\n      html`<pl-toggle size=${size} icon pressed aria-label=\"Favorite\"\n        >${star}</pl-toggle\n      >`,\n  ),\n])",
+          "template": [
+            "row([\n  ...sizes.map(\n    (size) =>\n      html`<pl-toggle size=${size} pressed>${star}Favorite</pl-toggle>`,\n  ),\n  ...sizes.map(\n    (size) =>\n      html`<pl-toggle size=${size} icon aria-label=\"Favorite\"\n        >${star}</pl-toggle\n      >`,\n  ),\n  ...sizes.map(\n    (size) =>\n      html`<pl-toggle size=${size} icon pressed aria-label=\"Favorite\"\n        >${star}</pl-toggle\n      >`,\n  ),\n])"
+          ]
+        },
+        "actions-toggle--disabled": {
+          "id": "actions-toggle--disabled",
+          "name": "Disabled",
+          "snippet": "row([\n  html`<pl-toggle disabled>${star}Favorite</pl-toggle>`,\n  html`<pl-toggle disabled pressed>${star}Favorite</pl-toggle>`,\n])",
+          "template": [
+            "row([\n  html`<pl-toggle disabled>${star}Favorite</pl-toggle>`,\n  html`<pl-toggle disabled pressed>${star}Favorite</pl-toggle>`,\n])"
+          ]
+        },
+        "actions-toggle--behavior": {
+          "id": "actions-toggle--behavior",
+          "name": "Behavior",
+          "snippet": "html`<pl-toggle id=\"toggle\">${star}Favorite</pl-toggle>`",
+          "template": [
+            "html`<pl-toggle id=\"toggle\">${star}Favorite</pl-toggle>`"
+          ],
+          "description": "A click, Enter and Space each flip the state and fire pl-change."
+        },
+        "actions-toggle--cancelable": {
+          "id": "actions-toggle--cancelable",
+          "name": "Cancelable",
+          "snippet": "html`<pl-toggle id=\"toggle\">${star}Favorite</pl-toggle>`",
+          "template": [
+            "html`<pl-toggle id=\"toggle\">${star}Favorite</pl-toggle>`"
+          ],
+          "description": "A listener that calls preventDefault on pl-change keeps the state."
+        },
+        "actions-toggle--in-fieldset": {
+          "id": "actions-toggle--in-fieldset",
+          "name": "In Fieldset",
+          "snippet": "html`<fieldset\n  id=\"fieldset\"\n  disabled\n  style=\"border:0;padding:var(--pl-space-4)\"\n>\n  <pl-toggle id=\"toggle\" pressed>${star}Favorite</pl-toggle>\n</fieldset>`",
+          "template": [
+            "html`<fieldset\n  id=\"fieldset\"\n  disabled\n  style=\"border:0;padding:var(--pl-space-4)\"\n>\n  <pl-toggle id=\"toggle\" pressed>${star}Favorite</pl-toggle>\n</fieldset>`"
+          ],
+          "description": "A disabled fieldset disables the toggle."
+        },
+        "actions-toggle--glass": {
+          "id": "actions-toggle--glass",
+          "name": "Glass",
+          "snippet": "row([\n  html`<pl-toggle>${star}Favorite</pl-toggle>`,\n  html`<pl-toggle pressed>${star}Favorite</pl-toggle>`,\n  html`<pl-toggle disabled pressed>${star}Favorite</pl-toggle>`,\n])",
+          "template": [
+            "row([\n  html`<pl-toggle>${star}Favorite</pl-toggle>`,\n  html`<pl-toggle pressed>${star}Favorite</pl-toggle>`,\n  html`<pl-toggle disabled pressed>${star}Favorite</pl-toggle>`,\n])"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

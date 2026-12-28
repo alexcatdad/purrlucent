@@ -1,0 +1,42 @@
+{
+  "components": {
+    "forms-time-picker": {
+      "id": "forms-time-picker",
+      "name": "pl-time-picker",
+      "path": "./src/components/time-picker/time-picker.stories.ts",
+      "stories": {
+        "forms-time-picker--playground": {
+          "id": "forms-time-picker--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-time-picker size=${undefined} value=\"09:30\">${undefined}</pl-time-picker>`",
+          "template": [
+            "html`<pl-time-picker size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "undefined"
+            },
+            "} value=\"09:30\">${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}</pl-time-picker>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Start time\", size: [\"sm\", \"md\", \"lg\", \"xl\"] }, [ \"pl-input\", \"pl-change\", ])` could not be resolved statically."
+        },
+        "forms-time-picker--in-form": {
+          "id": "forms-time-picker--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form id=\"form\">\n    <fieldset id=\"schedule\">\n      <legend>Schedule</legend>\n      <pl-time-picker\n        id=\"picker\"\n        name=\"start\"\n        value=\"09:30\"\n        min=\"09:00\"\n        max=\"17:30\"\n        step=\"1800\"\n        required\n        >Start time</pl-time-picker\n      >\n    </fieldset>\n    <button type=\"reset\">Reset schedule</button>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\">\n    <fieldset id=\"schedule\">\n      <legend>Schedule</legend>\n      <pl-time-picker\n        id=\"picker\"\n        name=\"start\"\n        value=\"09:30\"\n        min=\"09:00\"\n        max=\"17:30\"\n        step=\"1800\"\n        required\n        >Start time</pl-time-picker\n      >\n    </fieldset>\n    <button type=\"reset\">Reset schedule</button>\n  </form>\n`"
+          ],
+          "description": "Times are required and available at half-hour intervals during business hours."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

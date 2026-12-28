@@ -1,0 +1,362 @@
+{
+  "components": {
+    "navigation-sidebar": {
+      "id": "navigation-sidebar",
+      "name": "pl-sidebar",
+      "path": "./src/components/sidebar/sidebar.stories.ts",
+      "stories": {
+        "navigation-sidebar--playground": {
+          "id": "navigation-sidebar--playground",
+          "name": "Playground",
+          "snippet": "render({ child: undefined, open: undefined })",
+          "template": [
+            "render({ child: ",
+            {
+              "kind": "code",
+              "arg": "selectChild",
+              "text": "undefined"
+            },
+            ", open: ",
+            {
+              "kind": "code",
+              "arg": "selectChild",
+              "text": "undefined"
+            },
+            " })"
+          ],
+          "warning": "Incomplete snippet: `...playground({ selectChild: false }, [\"pl-change\", \"pl-collapse\"])` could not be resolved statically."
+        },
+        "navigation-sidebar--default": {
+          "id": "navigation-sidebar--default",
+          "name": "Default",
+          "snippet": "render()",
+          "template": [
+            "render()"
+          ],
+          "description": "A selected top-level item and a closed group."
+        },
+        "navigation-sidebar--group-open": {
+          "id": "navigation-sidebar--group-open",
+          "name": "Group Open",
+          "snippet": "render({ open: true })",
+          "template": [
+            "render({ open: true })"
+          ],
+          "description": "A group opened to show its level 2 items."
+        },
+        "navigation-sidebar--child-selected": {
+          "id": "navigation-sidebar--child-selected",
+          "name": "Child Selected",
+          "snippet": "render({ child: true })",
+          "template": [
+            "render({ child: true })"
+          ],
+          "description": "Selection inside a group opens the group."
+        },
+        "navigation-sidebar--parent-link": {
+          "id": "navigation-sidebar--parent-link",
+          "name": "Parent Link",
+          "snippet": "html`\n  <pl-sidebar id=\"sidebar\" label=\"Library\">\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n    <pl-sidebar-item id=\"albums\" href=\"#albums\">Albums</pl-sidebar-item>\n    <pl-sidebar-item id=\"recent\" level=\"2\" href=\"#recent\"\n      >Recently added</pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"favorites\" level=\"2\" href=\"#favorites\"\n      >Favorites</pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"settings\" href=\"#settings\">Settings</pl-sidebar-item>\n  </pl-sidebar>\n`",
+          "template": [
+            "html`\n  <pl-sidebar id=\"sidebar\" label=\"Library\">\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n    <pl-sidebar-item id=\"albums\" href=\"#albums\">Albums</pl-sidebar-item>\n    <pl-sidebar-item id=\"recent\" level=\"2\" href=\"#recent\"\n      >Recently added</pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"favorites\" level=\"2\" href=\"#favorites\"\n      >Favorites</pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"settings\" href=\"#settings\">Settings</pl-sidebar-item>\n  </pl-sidebar>\n`"
+          ],
+          "description": "A parent row with an href is a link that selects, with its own disclosure button."
+        },
+        "navigation-sidebar--collapsed": {
+          "id": "navigation-sidebar--collapsed",
+          "name": "Collapsed",
+          "snippet": "render({ collapsed: true })",
+          "template": [
+            "render({ collapsed: true })"
+          ],
+          "description": "The sidebar hidden, leaving only its toggle."
+        },
+        "navigation-sidebar--glass-dark-rtl": {
+          "id": "navigation-sidebar--glass-dark-rtl",
+          "name": "Glass Dark Rtl",
+          "snippet": "render({ open: true })",
+          "template": [
+            "render({ open: true })"
+          ],
+          "description": "Glass material, dark theme, right-to-left."
+        },
+        "navigation-sidebar--more-contrast": {
+          "id": "navigation-sidebar--more-contrast",
+          "name": "More Contrast",
+          "snippet": "render({ open: true })",
+          "template": [
+            "render({ open: true })"
+          ],
+          "description": "Increased contrast."
+        },
+        "navigation-sidebar--sections": {
+          "id": "navigation-sidebar--sections",
+          "name": "Sections",
+          "snippet": "folders()",
+          "template": [
+            "folders()"
+          ],
+          "description": "Sections with headings, a leading icon and trailing detail text."
+        },
+        "navigation-sidebar--chevron-start": {
+          "id": "navigation-sidebar--chevron-start",
+          "name": "Chevron Start",
+          "snippet": "folders({ chevron: \"start\" })",
+          "template": [
+            "folders({ chevron: \"start\" })"
+          ],
+          "description": "The group chevron before the icon, as in earlier versions."
+        },
+        "navigation-sidebar--large": {
+          "id": "navigation-sidebar--large",
+          "name": "Large",
+          "snippet": "folders({ size: \"lg\" })",
+          "template": [
+            "folders({ size: \"lg\" })"
+          ],
+          "description": "Larger rows, headings and icons."
+        },
+        "navigation-sidebar--sections-glass-dark-rtl": {
+          "id": "navigation-sidebar--sections-glass-dark-rtl",
+          "name": "Sections Glass Dark Rtl",
+          "snippet": "folders()",
+          "template": [
+            "folders()"
+          ]
+        },
+        "navigation-sidebar--header-footer": {
+          "id": "navigation-sidebar--header-footer",
+          "name": "Header Footer",
+          "snippet": "html`\n  <pl-sidebar id=\"sidebar\" label=\"Library\">\n    <span slot=\"header\" id=\"brand\">Acme</span>\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n    <pl-sidebar-item id=\"settings\" href=\"#settings\">Settings</pl-sidebar-item>\n    <span slot=\"footer\" id=\"version\">Version 1.2.0</span>\n  </pl-sidebar>\n`",
+          "template": [
+            "html`\n  <pl-sidebar id=\"sidebar\" label=\"Library\">\n    <span slot=\"header\" id=\"brand\">Acme</span>\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n    <pl-sidebar-item id=\"settings\" href=\"#settings\">Settings</pl-sidebar-item>\n    <span slot=\"footer\" id=\"version\">Version 1.2.0</span>\n  </pl-sidebar>\n`"
+          ],
+          "description": "Header and footer slots sit outside the navigation landmark."
+        },
+        "navigation-sidebar--collapse-below": {
+          "id": "navigation-sidebar--collapse-below",
+          "name": "Collapse Below",
+          "snippet": "html`\n  <pl-sidebar id=\"sidebar\" label=\"Library\" collapse-below=\"900\">\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n    <pl-sidebar-item id=\"settings\" href=\"#settings\">Settings</pl-sidebar-item>\n  </pl-sidebar>\n`",
+          "template": [
+            "html`\n  <pl-sidebar id=\"sidebar\" label=\"Library\" collapse-below=\"900\">\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n    <pl-sidebar-item id=\"settings\" href=\"#settings\">Settings</pl-sidebar-item>\n  </pl-sidebar>\n`"
+          ],
+          "description": "The sidebar collapses below its own width, here 900px."
+        },
+        "navigation-sidebar--external-control": {
+          "id": "navigation-sidebar--external-control",
+          "name": "External Control",
+          "snippet": "html`\n  <pl-sidebar\n    id=\"sidebar\"\n    label=\"Library\"\n    no-toggle\n    shortcut=\"mod+b\"\n    collapse-below=\"0\"\n  >\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n    <pl-sidebar-item id=\"settings\" href=\"#settings\">Settings</pl-sidebar-item>\n  </pl-sidebar>\n  <div>\n    <pl-button id=\"toggle\" @click=${() => sidebar().toggle()}\n      >Toggle</pl-button\n    >\n    <pl-button id=\"show\" @click=${() => sidebar().show()}>Show</pl-button>\n    <pl-button id=\"hide\" @click=${() => sidebar().hide()}>Hide</pl-button>\n  </div>\n`",
+          "template": [
+            "html`\n  <pl-sidebar\n    id=\"sidebar\"\n    label=\"Library\"\n    no-toggle\n    shortcut=\"mod+b\"\n    collapse-below=\"0\"\n  >\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n    <pl-sidebar-item id=\"settings\" href=\"#settings\">Settings</pl-sidebar-item>\n  </pl-sidebar>\n  <div>\n    <pl-button id=\"toggle\" @click=${() => sidebar().toggle()}\n      >Toggle</pl-button\n    >\n    <pl-button id=\"show\" @click=${() => sidebar().show()}>Show</pl-button>\n    <pl-button id=\"hide\" @click=${() => sidebar().hide()}>Hide</pl-button>\n  </div>\n`"
+          ],
+          "description": "The built-in toggle is hidden; the app's buttons and the shortcut control the sidebar."
+        },
+        "navigation-sidebar--rows": {
+          "id": "navigation-sidebar--rows",
+          "name": "Rows",
+          "snippet": "html`\n  <pl-sidebar id=\"sidebar\" label=\"Workspace\">\n    <pl-sidebar-item id=\"account\" action\n      ><pl-avatar slot=\"icon\" name=\"Ada Lovelace\"></pl-avatar>Ada\n      Lovelace<span slot=\"description\">ada@example.com</span></pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"inbox\" href=\"#inbox\" selected\n      >${inbox}Inbox<span slot=\"description\">3 unread</span></pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"big\" href=\"#big\" size=\"lg\"\n      >${inbox}Larger</pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"new\" action>${inbox}New folder</pl-sidebar-item>\n  </pl-sidebar>\n`",
+          "template": [
+            "html`\n  <pl-sidebar id=\"sidebar\" label=\"Workspace\">\n    <pl-sidebar-item id=\"account\" action\n      ><pl-avatar slot=\"icon\" name=\"Ada Lovelace\"></pl-avatar>Ada\n      Lovelace<span slot=\"description\">ada@example.com</span></pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"inbox\" href=\"#inbox\" selected\n      >${inbox}Inbox<span slot=\"description\">3 unread</span></pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"big\" href=\"#big\" size=\"lg\"\n      >${inbox}Larger</pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"new\" action>${inbox}New folder</pl-sidebar-item>\n  </pl-sidebar>\n`"
+          ],
+          "description": "Rows of other kinds: an action, a larger item, a description and an avatar."
+        },
+        "navigation-sidebar--reorderable": {
+          "id": "navigation-sidebar--reorderable",
+          "name": "Reorderable",
+          "snippet": "html`\n  <pl-sidebar\n    id=\"sidebar\"\n    label=\"Library\"\n    reorderable\n    @pl-reorder=${(event: CustomEvent<{ from: number; to: number }>) => {\n      const { from, to } = event.detail;\n      const item = event.target as PlSidebarItem;\n      const peers = [\n        ...item.parentElement!.querySelectorAll<PlSidebarItem>(\n          \":scope > pl-sidebar-item\",\n        ),\n      ].filter((peer) => peer.level === 1);\n      const destination = peers[to]!;\n      if (from < to) destination.after(item);\n      else destination.before(item);\n    }}\n  >\n    <pl-sidebar-item id=\"first\" href=\"#first\" selected>First</pl-sidebar-item>\n    <pl-sidebar-item id=\"second\" href=\"#second\">Second</pl-sidebar-item>\n    <pl-sidebar-item id=\"third\" href=\"#third\">Third</pl-sidebar-item>\n  </pl-sidebar>\n`",
+          "template": [
+            "html`\n  <pl-sidebar\n    id=\"sidebar\"\n    label=\"Library\"\n    reorderable\n    @pl-reorder=${(event: CustomEvent<{ from: number; to: number }>) => {\n      const { from, to } = event.detail;\n      const item = event.target as PlSidebarItem;\n      const peers = [\n        ...item.parentElement!.querySelectorAll<PlSidebarItem>(\n          \":scope > pl-sidebar-item\",\n        ),\n      ].filter((peer) => peer.level === 1);\n      const destination = peers[to]!;\n      if (from < to) destination.after(item);\n      else destination.before(item);\n    }}\n  >\n    <pl-sidebar-item id=\"first\" href=\"#first\" selected>First</pl-sidebar-item>\n    <pl-sidebar-item id=\"second\" href=\"#second\">Second</pl-sidebar-item>\n    <pl-sidebar-item id=\"third\" href=\"#third\">Third</pl-sidebar-item>\n  </pl-sidebar>\n`"
+          ],
+          "description": "Press a grip for move commands, drag it, or press Alt with an arrow key on an item."
+        },
+        "navigation-sidebar--reorder-menu": {
+          "id": "navigation-sidebar--reorder-menu",
+          "name": "Reorder Menu",
+          "snippet": "html`<pl-sidebar></pl-sidebar>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "_narrow",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "pl-sidebar::part(toggle)",
+              "arg": "toggle-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "pl-sidebar::part(header)",
+              "arg": "header-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "pl-sidebar::part(nav)",
+              "arg": "nav-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "pl-sidebar::part(footer)",
+              "arg": "footer-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "pl-sidebar::part(dialog)",
+              "arg": "dialog-part",
+              "text": ""
+            },
+            "<pl-sidebar",
+            {
+              "kind": "attr",
+              "arg": "toggleLabel",
+              "name": "toggle-label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noToggle",
+              "name": "no-toggle",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapseBelow",
+              "name": "collapse-below",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapsed",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "reorderable",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "chevron",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shortcut",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "header-slot",
+              "name": "header",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "footer-slot",
+              "name": "footer",
+              "text": ""
+            },
+            "</pl-sidebar>`"
+          ],
+          "warning": "Incomplete snippet: `Reorderable.render` could not be resolved statically.",
+          "description": "The menu opens from the grip and reflects the item's available moves."
+        },
+        "navigation-sidebar--truncated-labels": {
+          "id": "navigation-sidebar--truncated-labels",
+          "name": "Truncated Labels",
+          "snippet": "html`\n  <div style=\"display: flex; gap: var(--pl-space-4)\">\n    <pl-sidebar id=\"plain\" label=\"Plain\">\n      <pl-sidebar-item id=\"long\" href=\"#long\"\n        >Compliance Analytics and Regulatory Reporting for Every Region<span\n          slot=\"description\"\n          >Quarterly filings and audit trails across all business units</span\n        ></pl-sidebar-item\n      >\n      <pl-sidebar-item id=\"short\" href=\"#short\">Home</pl-sidebar-item>\n    </pl-sidebar>\n    <pl-sidebar id=\"sortable\" label=\"Sortable\" reorderable>\n      <pl-sidebar-item id=\"sortable-long\" href=\"#sortable-long\"\n        >Compliance Analytics and Regulatory Reporting for Every\n        Region</pl-sidebar-item\n      >\n      <pl-sidebar-item id=\"sortable-short\" href=\"#sortable-short\"\n        >Home</pl-sidebar-item\n      >\n    </pl-sidebar>\n  </div>\n`",
+          "template": [
+            "html`\n  <div style=\"display: flex; gap: var(--pl-space-4)\">\n    <pl-sidebar id=\"plain\" label=\"Plain\">\n      <pl-sidebar-item id=\"long\" href=\"#long\"\n        >Compliance Analytics and Regulatory Reporting for Every Region<span\n          slot=\"description\"\n          >Quarterly filings and audit trails across all business units</span\n        ></pl-sidebar-item\n      >\n      <pl-sidebar-item id=\"short\" href=\"#short\">Home</pl-sidebar-item>\n    </pl-sidebar>\n    <pl-sidebar id=\"sortable\" label=\"Sortable\" reorderable>\n      <pl-sidebar-item id=\"sortable-long\" href=\"#sortable-long\"\n        >Compliance Analytics and Regulatory Reporting for Every\n        Region</pl-sidebar-item\n      >\n      <pl-sidebar-item id=\"sortable-short\" href=\"#sortable-short\"\n        >Home</pl-sidebar-item\n      >\n    </pl-sidebar>\n  </div>\n`"
+          ],
+          "description": "A label and a description wider than the row end in an ellipsis; the full text shows as a title only then. A reorderable sidebar keeps the same label width while its grip is hidden."
+        },
+        "navigation-sidebar--beside-content": {
+          "id": "navigation-sidebar--beside-content",
+          "name": "Beside Content",
+          "snippet": "withContent(html`\n  <pl-sidebar id=\"sidebar\" label=\"Library\">\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected\n      >${inbox}Home</pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"settings\" href=\"#settings\"\n      >${inbox}Settings</pl-sidebar-item\n    >\n  </pl-sidebar>\n`)",
+          "template": [
+            "withContent(html`\n  <pl-sidebar id=\"sidebar\" label=\"Library\">\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected\n      >${inbox}Home</pl-sidebar-item\n    >\n    <pl-sidebar-item id=\"settings\" href=\"#settings\"\n      >${inbox}Settings</pl-sidebar-item\n    >\n  </pl-sidebar>\n`)"
+          ],
+          "description": "Beside the page's content. On a narrow screen the sidebar is collapsed from the first frame, so the page never overflows sideways."
+        },
+        "navigation-sidebar--no-toggle-collapsed": {
+          "id": "navigation-sidebar--no-toggle-collapsed",
+          "name": "No Toggle Collapsed",
+          "snippet": "withContent(html`\n  <pl-sidebar id=\"sidebar\" label=\"Library\" no-toggle collapsed>\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n  </pl-sidebar>\n`)",
+          "template": [
+            "withContent(html`\n  <pl-sidebar id=\"sidebar\" label=\"Library\" no-toggle collapsed>\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n  </pl-sidebar>\n`)"
+          ],
+          "description": "Collapsed with `no-toggle`: the sidebar takes no space, not even a strip."
+        },
+        "navigation-sidebar--account-menu": {
+          "id": "navigation-sidebar--account-menu",
+          "name": "Account Menu",
+          "snippet": "html`\n  <pl-sidebar id=\"sidebar\" label=\"Workspace\" collapse-below=\"0\">\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n    <pl-menu id=\"menu\" slot=\"footer\" label=\"Account\" placement=\"top-start\">\n      <pl-sidebar-item id=\"account\" slot=\"trigger\" action\n        ><pl-avatar slot=\"icon\" name=\"Ada Lovelace\"></pl-avatar>Ada\n        Lovelace</pl-sidebar-item\n      >\n      <pl-menu-item href=\"#profile\">Profile</pl-menu-item>\n      <pl-menu-separator></pl-menu-separator>\n      <pl-menu-item detail=\"English\">\n        Language\n        <pl-menu slot=\"submenu\" label=\"Language\">\n          <pl-menu-item type=\"radio\" value=\"en\" checked>English</pl-menu-item>\n          <pl-menu-item type=\"radio\" value=\"sv\">Svenska</pl-menu-item>\n        </pl-menu>\n      </pl-menu-item>\n      <pl-menu-item detail=\"System\">\n        Theme\n        <pl-menu slot=\"submenu\" label=\"Theme\">\n          <pl-menu-item type=\"radio\" value=\"system\" checked\n            >System</pl-menu-item\n          >\n          <pl-menu-item type=\"radio\" value=\"light\">Light</pl-menu-item>\n          <pl-menu-item type=\"radio\" value=\"dark\">Dark</pl-menu-item>\n        </pl-menu>\n      </pl-menu-item>\n      <pl-menu-separator></pl-menu-separator>\n      <pl-menu-item destructive>Sign Out</pl-menu-item>\n    </pl-menu>\n  </pl-sidebar>\n`",
+          "template": [
+            "html`\n  <pl-sidebar id=\"sidebar\" label=\"Workspace\" collapse-below=\"0\">\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n    <pl-menu id=\"menu\" slot=\"footer\" label=\"Account\" placement=\"top-start\">\n      <pl-sidebar-item id=\"account\" slot=\"trigger\" action\n        ><pl-avatar slot=\"icon\" name=\"Ada Lovelace\"></pl-avatar>Ada\n        Lovelace</pl-sidebar-item\n      >\n      <pl-menu-item href=\"#profile\">Profile</pl-menu-item>\n      <pl-menu-separator></pl-menu-separator>\n      <pl-menu-item detail=\"English\">\n        Language\n        <pl-menu slot=\"submenu\" label=\"Language\">\n          <pl-menu-item type=\"radio\" value=\"en\" checked>English</pl-menu-item>\n          <pl-menu-item type=\"radio\" value=\"sv\">Svenska</pl-menu-item>\n        </pl-menu>\n      </pl-menu-item>\n      <pl-menu-item detail=\"System\">\n        Theme\n        <pl-menu slot=\"submenu\" label=\"Theme\">\n          <pl-menu-item type=\"radio\" value=\"system\" checked\n            >System</pl-menu-item\n          >\n          <pl-menu-item type=\"radio\" value=\"light\">Light</pl-menu-item>\n          <pl-menu-item type=\"radio\" value=\"dark\">Dark</pl-menu-item>\n        </pl-menu>\n      </pl-menu-item>\n      <pl-menu-separator></pl-menu-separator>\n      <pl-menu-item destructive>Sign Out</pl-menu-item>\n    </pl-menu>\n  </pl-sidebar>\n`"
+          ],
+          "description": "An account row in the footer opens a menu upward. Language and Theme are submenus of radio items, and each parent row shows the current choice as its `detail`."
+        },
+        "navigation-sidebar--menu-beside-sidebar": {
+          "id": "navigation-sidebar--menu-beside-sidebar",
+          "name": "Menu Beside Sidebar",
+          "snippet": "html`\n  <pl-sidebar id=\"sidebar\" label=\"Workspace\" collapse-below=\"0\">\n    <pl-menu id=\"menu\" label=\"Account\" placement=\"end-start\">\n      <pl-sidebar-item id=\"account\" slot=\"trigger\" action\n        ><pl-avatar slot=\"icon\" name=\"Ada Lovelace\"></pl-avatar>Ada\n        Lovelace</pl-sidebar-item\n      >\n      <pl-menu-item>Profile</pl-menu-item>\n      <pl-menu-item>Sign Out</pl-menu-item>\n    </pl-menu>\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n  </pl-sidebar>\n`",
+          "template": [
+            "html`\n  <pl-sidebar id=\"sidebar\" label=\"Workspace\" collapse-below=\"0\">\n    <pl-menu id=\"menu\" label=\"Account\" placement=\"end-start\">\n      <pl-sidebar-item id=\"account\" slot=\"trigger\" action\n        ><pl-avatar slot=\"icon\" name=\"Ada Lovelace\"></pl-avatar>Ada\n        Lovelace</pl-sidebar-item\n      >\n      <pl-menu-item>Profile</pl-menu-item>\n      <pl-menu-item>Sign Out</pl-menu-item>\n    </pl-menu>\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n  </pl-sidebar>\n`"
+          ],
+          "description": "A menu with a side placement opens past the sidebar's edge when an `action` item triggers it."
+        },
+        "navigation-sidebar--menu-trigger": {
+          "id": "navigation-sidebar--menu-trigger",
+          "name": "Menu Trigger",
+          "snippet": "html`\n  <pl-sidebar id=\"sidebar\" label=\"Workspace\" collapse-below=\"0\">\n    <pl-menu id=\"menu\" label=\"Account\">\n      <pl-sidebar-item id=\"account\" slot=\"trigger\" action\n        ><pl-avatar slot=\"icon\" name=\"Ada Lovelace\"></pl-avatar>Ada\n        Lovelace</pl-sidebar-item\n      >\n      <pl-menu-item>Profile</pl-menu-item>\n      <pl-menu-item>Sign Out</pl-menu-item>\n    </pl-menu>\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n  </pl-sidebar>\n`",
+          "template": [
+            "html`\n  <pl-sidebar id=\"sidebar\" label=\"Workspace\" collapse-below=\"0\">\n    <pl-menu id=\"menu\" label=\"Account\">\n      <pl-sidebar-item id=\"account\" slot=\"trigger\" action\n        ><pl-avatar slot=\"icon\" name=\"Ada Lovelace\"></pl-avatar>Ada\n        Lovelace</pl-sidebar-item\n      >\n      <pl-menu-item>Profile</pl-menu-item>\n      <pl-menu-item>Sign Out</pl-menu-item>\n    </pl-menu>\n    <pl-sidebar-item id=\"home\" href=\"#home\" selected>Home</pl-sidebar-item>\n  </pl-sidebar>\n`"
+          ],
+          "description": "An `action` item as the trigger of a `pl-menu`: the button that holds focus carries `aria-haspopup` and `aria-expanded`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

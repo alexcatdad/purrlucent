@@ -1,0 +1,36 @@
+{
+  "components": {
+    "forms-rating": {
+      "id": "forms-rating",
+      "name": "pl-rating",
+      "path": "./src/components/rating/rating.stories.ts",
+      "stories": {
+        "forms-rating--default": {
+          "id": "forms-rating--default",
+          "name": "Default",
+          "snippet": "html`<form>\n  <pl-rating label=\"Service quality\" name=\"quality\" value=\"3\"></pl-rating>\n</form>`",
+          "template": [
+            "html`<form>\n  <pl-rating label=\"Service quality\" name=\"quality\" value=\"3\"></pl-rating>\n</form>`"
+          ]
+        },
+        "forms-rating--disabled": {
+          "id": "forms-rating--disabled",
+          "name": "Disabled",
+          "snippet": "html`<pl-rating label=\"Delivery\" value=\"2\" max=\"4\" disabled></pl-rating>`",
+          "template": [
+            "html`<pl-rating label=\"Delivery\" value=\"2\" max=\"4\" disabled></pl-rating>`"
+          ]
+        },
+        "forms-rating--rtl": {
+          "id": "forms-rating--rtl",
+          "name": "Rtl",
+          "snippet": "html`<form>\n  <pl-rating label=\"Service quality\" name=\"quality\" value=\"3\"></pl-rating>\n</form>`",
+          "template": [
+            "html`<form>\n  <pl-rating label=\"Service quality\" name=\"quality\" value=\"3\"></pl-rating>\n</form>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

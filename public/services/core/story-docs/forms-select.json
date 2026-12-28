@@ -1,0 +1,138 @@
+{
+  "components": {
+    "forms-select": {
+      "id": "forms-select",
+      "name": "pl-select",
+      "path": "./src/components/select/select.stories.ts",
+      "stories": {
+        "forms-select--playground": {
+          "id": "forms-select--playground",
+          "name": "Playground",
+          "snippet": "column(\n  html`<pl-select\n    label=${undefined}\n    placeholder=${undefined}\n    ?disabled=${undefined}\n    >${apples}</pl-select\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-select\n    label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}\n    placeholder=${",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "undefined"
+            },
+            "}\n    ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "undefined"
+            },
+            "}\n    >${apples}</pl-select\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground( { label: \"Apple variety\", placeholder: \"Choose a variety\", disabled: false, }, [\"pl-change\"], )` could not be resolved statically."
+        },
+        "forms-select--default": {
+          "id": "forms-select--default",
+          "name": "Default",
+          "snippet": "column(\n  html`<pl-select\n    id=\"select\"\n    label=\"Apple variety\"\n    placeholder=\"Choose a variety\"\n    >${apples}</pl-select\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-select\n    id=\"select\"\n    label=\"Apple variety\"\n    placeholder=\"Choose a variety\"\n    >${apples}</pl-select\n  >`,\n)"
+          ]
+        },
+        "forms-select--preselected": {
+          "id": "forms-select--preselected",
+          "name": "Preselected",
+          "snippet": "column(\n  html`<pl-select label=\"Apple variety\">\n    <pl-option>McIntosh</pl-option>\n    <pl-option selected>Fuji</pl-option>\n    <pl-option>Gala</pl-option>\n  </pl-select>`,\n)",
+          "template": [
+            "column(\n  html`<pl-select label=\"Apple variety\">\n    <pl-option>McIntosh</pl-option>\n    <pl-option selected>Fuji</pl-option>\n    <pl-option>Gala</pl-option>\n  </pl-select>`,\n)"
+          ]
+        },
+        "forms-select--placeholder": {
+          "id": "forms-select--placeholder",
+          "name": "Placeholder",
+          "snippet": "column(\n  html`<pl-select label=\"Apple variety\" placeholder=\"Choose a variety\"\n    >${apples}</pl-select\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-select label=\"Apple variety\" placeholder=\"Choose a variety\"\n    >${apples}</pl-select\n  >`,\n)"
+          ]
+        },
+        "forms-select--widths": {
+          "id": "forms-select--widths",
+          "name": "Widths",
+          "snippet": "widths(\n  (style, label) =>\n    html`<pl-select\n      style=${style}\n      label=${label}\n      placeholder=\"Choose a variety\"\n      >${apples}</pl-select\n    >`,\n)",
+          "template": [
+            "widths(\n  (style, label) =>\n    html`<pl-select\n      style=${style}\n      label=${label}\n      placeholder=\"Choose a variety\"\n      >${apples}</pl-select\n    >`,\n)"
+          ],
+          "description": "The width is the host's `inline-size`: small, medium, large and full."
+        },
+        "forms-select--labelled": {
+          "id": "forms-select--labelled",
+          "name": "Labelled",
+          "snippet": "column(\n  html`<pl-select value=\"Fuji\"\n    ><span slot=\"label\">Apple variety</span>${apples}</pl-select\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-select value=\"Fuji\"\n    ><span slot=\"label\">Apple variety</span>${apples}</pl-select\n  >`,\n)"
+          ]
+        },
+        "forms-select--sizes": {
+          "id": "forms-select--sizes",
+          "name": "Sizes",
+          "snippet": "column(\n  ([\"sm\", \"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-select label=\"Apple variety, ${size}\" size=${size}>\n        <pl-option selected>McIntosh</pl-option>\n        <pl-option>Fuji</pl-option>\n      </pl-select>`,\n  ),\n)",
+          "template": [
+            "column(\n  ([\"sm\", \"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-select label=\"Apple variety, ${size}\" size=${size}>\n        <pl-option selected>McIntosh</pl-option>\n        <pl-option>Fuji</pl-option>\n      </pl-select>`,\n  ),\n)"
+          ]
+        },
+        "forms-select--disabled": {
+          "id": "forms-select--disabled",
+          "name": "Disabled",
+          "snippet": "column([\n  html`<pl-select label=\"Apple variety\" disabled>\n    <pl-option selected>McIntosh</pl-option>\n  </pl-select>`,\n  html`<pl-select\n    label=\"Apple variety, empty\"\n    disabled\n    placeholder=\"Choose\"\n  >\n    <pl-option>McIntosh</pl-option>\n  </pl-select>`,\n])",
+          "template": [
+            "column([\n  html`<pl-select label=\"Apple variety\" disabled>\n    <pl-option selected>McIntosh</pl-option>\n  </pl-select>`,\n  html`<pl-select\n    label=\"Apple variety, empty\"\n    disabled\n    placeholder=\"Choose\"\n  >\n    <pl-option>McIntosh</pl-option>\n  </pl-select>`,\n])"
+          ]
+        },
+        "forms-select--long-list": {
+          "id": "forms-select--long-list",
+          "name": "Long List",
+          "snippet": "column(\n  html`<pl-select id=\"select\" label=\"Number\" value=\"12\">\n    ${Array.from(\n      { length: 40 },\n      (_, i) => html`<pl-option>${i + 1}</pl-option>`,\n    )}\n  </pl-select>`,\n)",
+          "template": [
+            "column(\n  html`<pl-select id=\"select\" label=\"Number\" value=\"12\">\n    ${Array.from(\n      { length: 40 },\n      (_, i) => html`<pl-option>${i + 1}</pl-option>`,\n    )}\n  </pl-select>`,\n)"
+          ]
+        },
+        "forms-select--in-form": {
+          "id": "forms-select--in-form",
+          "name": "In Form",
+          "snippet": "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-select id=\"apple\" name=\"apple\" label=\"Apple variety\">\n        <pl-option value=\"mc\">McIntosh</pl-option>\n        <pl-option value=\"fuji\" selected>Fuji</pl-option>\n        <pl-option value=\"gala\">Gala</pl-option>\n      </pl-select>\n      <pl-select\n        id=\"pick\"\n        name=\"pick\"\n        label=\"Required pick\"\n        placeholder=\"Choose\"\n        required\n      >\n        <pl-option value=\"a\">Alpha</pl-option>\n        <pl-option value=\"b\">Beta</pl-option>\n      </pl-select>\n    </fieldset>\n  </form>\n`",
+          "template": [
+            "html`\n  <form id=\"form\" style=\"padding:var(--pl-space-4)\">\n    <fieldset\n      id=\"fieldset\"\n      style=\"display:grid;justify-items:start;gap:var(--pl-space-3);border:0;padding:0;margin:0\"\n    >\n      <pl-select id=\"apple\" name=\"apple\" label=\"Apple variety\">\n        <pl-option value=\"mc\">McIntosh</pl-option>\n        <pl-option value=\"fuji\" selected>Fuji</pl-option>\n        <pl-option value=\"gala\">Gala</pl-option>\n      </pl-select>\n      <pl-select\n        id=\"pick\"\n        name=\"pick\"\n        label=\"Required pick\"\n        placeholder=\"Choose\"\n        required\n      >\n        <pl-option value=\"a\">Alpha</pl-option>\n        <pl-option value=\"b\">Beta</pl-option>\n      </pl-select>\n    </fieldset>\n  </form>\n`"
+          ],
+          "description": "In a form the select submits like a native one and follows reset and fieldset."
+        },
+        "forms-select--open": {
+          "id": "forms-select--open",
+          "name": "Open",
+          "snippet": "column(\n  html`<pl-select id=\"select\" label=\"Apple variety\" value=\"Fuji\"\n    >${apples}</pl-select\n  >`,\n)",
+          "template": [
+            "column(\n  html`<pl-select id=\"select\" label=\"Apple variety\" value=\"Fuji\"\n    >${apples}</pl-select\n  >`,\n)"
+          ],
+          "description": "Opens the list so the open look is covered by the contrast and spacing checks."
+        },
+        "forms-select--rtl": {
+          "id": "forms-select--rtl",
+          "name": "Rtl",
+          "snippet": "column(\n  html`<pl-select label=\"Apple variety\" value=\"Fuji\">${apples}</pl-select>`,\n)",
+          "template": [
+            "column(\n  html`<pl-select label=\"Apple variety\" value=\"Fuji\">${apples}</pl-select>`,\n)"
+          ]
+        },
+        "forms-select--glass": {
+          "id": "forms-select--glass",
+          "name": "Glass",
+          "snippet": "column(\n  html`<pl-select label=\"Apple variety\" value=\"Fuji\">${apples}</pl-select>`,\n)",
+          "template": [
+            "column(\n  html`<pl-select label=\"Apple variety\" value=\"Fuji\">${apples}</pl-select>`,\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{d as t,n,s as r,t as i}from"./lit-DkQ7ggbD.js";var a;function o(){return(o=e((()=>{i(),a=t`:host{--_s:calc(var(--pl-spacing) * 8);inline-size:var(--_s);block-size:var(--_s);vertical-align:middle;border-radius:var(--pl-radius-full);background-color:var(--pl-color-muted-1);color:var(--pl-color-foreground);font-family:var(--pl-font-sans);font-size:calc(var(--_s) * .4);font-weight:var(--pl-weight-semibold);user-select:none;flex:none;place-items:center;line-height:1;display:inline-grid;overflow:hidden}:host([hidden]){display:none}:host([size=sm]){--_s:calc(var(--pl-spacing) * 6)}:host([size=lg]){--_s:calc(var(--pl-spacing) * 10)}:host([size=xl]){--_s:calc(var(--pl-spacing) * 12)}[part=initials],[part=image]{grid-area:1/1}[part=image]{object-fit:cover;block-size:100%;inline-size:100%;display:block}@media (forced-colors:active){:host{color:canvastext;background:canvas;border:1px solid buttontext}}`})))()}function s(e){let t=e.trim().split(/\s+/).filter(Boolean);return[t[0],t.length>1?t.at(-1):void 0].map(e=>e?Array.from(e)[0]:``).join(``).toLocaleUpperCase()}var c;function l(){return(l=e((()=>{i(),o(),c=class extends n{static styles=a;static properties={src:{},name:{},size:{reflect:!0},_status:{state:!0}};constructor(){super(),this.src=``,this.name=``,this.size=`md`,this._status=`loading`}willUpdate(e){e.has(`src`)&&(this._status=`loading`);let t=(this.name??``).trim();t?(this.setAttribute(`role`,`img`),this.setAttribute(`aria-label`,t)):this.getAttribute(`role`)===`img`&&(this.removeAttribute(`role`),this.removeAttribute(`aria-label`))}render(){let e=this.src&&this._status!==`error`;return r`${this._status===`loaded`&&e?``:r`<span part="initials" aria-hidden="true"
+            >${s(this.name||``)}</span
+          >`}${e?r`<img
+            part="image"
+            alt=""
+            aria-hidden="true"
+            src=${this.src}
+            @load=${()=>this._status=`loaded`}
+            @error=${()=>this._status=`error`}
+          />`:``}`}},customElements.define(`pl-avatar`,c)})))()}export{l as t};

@@ -1,0 +1,99 @@
+{
+  "components": {
+    "cards-lists-avatar": {
+      "id": "cards-lists-avatar",
+      "name": "pl-avatar",
+      "path": "./src/components/avatar/avatar.stories.ts",
+      "stories": {
+        "cards-lists-avatar--playground": {
+          "id": "cards-lists-avatar--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-avatar\n  name=${undefined}\n  size=${undefined}\n  .src=${undefined ? photo : \"\"}\n></pl-avatar>`",
+          "template": [
+            "html`<pl-avatar\n  name=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "undefined"
+            },
+            "}\n  size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "undefined"
+            },
+            "}\n  .src=${",
+            {
+              "kind": "code",
+              "arg": "showPhoto",
+              "text": "undefined"
+            },
+            " ? photo : \"\"}\n></pl-avatar>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ name: \"Ada Lovelace\", size: [\"md\", \"sm\", \"lg\", \"xl\"], showPhoto: false, })` could not be resolved statically."
+        },
+        "cards-lists-avatar--default": {
+          "id": "cards-lists-avatar--default",
+          "name": "Default",
+          "snippet": "html`<pl-avatar id=\"avatar\" name=\"Ada Lovelace\" src=${photo}></pl-avatar>`",
+          "template": [
+            "html`<pl-avatar id=\"avatar\" name=\"Ada Lovelace\" src=${photo}></pl-avatar>`"
+          ]
+        },
+        "cards-lists-avatar--initials": {
+          "id": "cards-lists-avatar--initials",
+          "name": "Initials",
+          "snippet": "row([\n  html`<pl-avatar id=\"two\" name=\"Ada Lovelace\"></pl-avatar>`,\n  html`<pl-avatar id=\"one\" name=\"Grace\"></pl-avatar>`,\n  html`<pl-avatar id=\"three\" name=\"Mary Jane Watson\"></pl-avatar>`,\n])",
+          "template": [
+            "row([\n  html`<pl-avatar id=\"two\" name=\"Ada Lovelace\"></pl-avatar>`,\n  html`<pl-avatar id=\"one\" name=\"Grace\"></pl-avatar>`,\n  html`<pl-avatar id=\"three\" name=\"Mary Jane Watson\"></pl-avatar>`,\n])"
+          ],
+          "description": "With no `src`, the initials of the name show."
+        },
+        "cards-lists-avatar--fallback": {
+          "id": "cards-lists-avatar--fallback",
+          "name": "Fallback",
+          "snippet": "html`<pl-avatar id=\"avatar\" name=\"Ada Lovelace\" src=${broken}></pl-avatar>`",
+          "template": [
+            "html`<pl-avatar id=\"avatar\" name=\"Ada Lovelace\" src=${broken}></pl-avatar>`"
+          ],
+          "description": "An image that fails to load falls back to the initials."
+        },
+        "cards-lists-avatar--sizes": {
+          "id": "cards-lists-avatar--sizes",
+          "name": "Sizes",
+          "snippet": "row(\n  ([\"sm\", \"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-avatar\n        id=${size}\n        size=${size}\n        name=\"Ada Lovelace\"\n        src=${photo}\n      ></pl-avatar>`,\n  ),\n)",
+          "template": [
+            "row(\n  ([\"sm\", \"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-avatar\n        id=${size}\n        size=${size}\n        name=\"Ada Lovelace\"\n        src=${photo}\n      ></pl-avatar>`,\n  ),\n)"
+          ]
+        },
+        "cards-lists-avatar--decorative": {
+          "id": "cards-lists-avatar--decorative",
+          "name": "Decorative",
+          "snippet": "html`<pl-avatar id=\"avatar\" src=${photo}></pl-avatar>`",
+          "template": [
+            "html`<pl-avatar id=\"avatar\" src=${photo}></pl-avatar>`"
+          ],
+          "description": "Without a `name` the avatar is decorative: no role, no name."
+        },
+        "cards-lists-avatar--semantics": {
+          "id": "cards-lists-avatar--semantics",
+          "name": "Semantics",
+          "snippet": "html`<pl-avatar id=\"avatar\" name=\"Ada Lovelace\"></pl-avatar>`",
+          "template": [
+            "html`<pl-avatar id=\"avatar\" name=\"Ada Lovelace\"></pl-avatar>`"
+          ],
+          "description": "The name is on the host; the picture and the initials are hidden."
+        },
+        "cards-lists-avatar--glass": {
+          "id": "cards-lists-avatar--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  row([\n    html`<pl-avatar name=\"Ada Lovelace\" src=${photo}></pl-avatar>`,\n    html`<pl-avatar name=\"Grace Hopper\"></pl-avatar>`,\n  ]),\n)",
+          "template": [
+            "underGlass(\n  row([\n    html`<pl-avatar name=\"Ada Lovelace\" src=${photo}></pl-avatar>`,\n    html`<pl-avatar name=\"Grace Hopper\"></pl-avatar>`,\n  ]),\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

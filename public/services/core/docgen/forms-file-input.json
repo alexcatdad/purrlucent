@@ -1,0 +1,739 @@
+{
+  "components": {
+    "forms-file-input": {
+      "id": "forms-file-input",
+      "name": "pl-file-input",
+      "path": "./src/components/file-input/file-input.stories.ts",
+      "description": "A file picker. A button opens the system file dialog and the chosen names\nare listed beside it; files can also be dropped on the field. The slotted\ntext is a visible label; without it, `label` becomes the group's accessible\nname. The `files` property holds the chosen files as an array and takes a\n`FileList` or an array. It takes part in forms like a native file input: it\nsubmits the files under `name`, a reset clears it, a disabled fieldset\ndisables it, and `required` makes the form invalid while nothing is chosen.\nIt carries its own label, description and message, and also works inside a\n`pl-field`: the host's `aria-invalid`, `aria-describedby` and\n`aria-errormessage` are forwarded to the button, and a `<label for>`\npointing at it names the group. `aria-required` is not, since a button\ncannot be required in ARIA.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "Files were chosen or dropped. `detail.files` holds them.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ files: File[] }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ files: File[] }>"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After each pl-change, as a native file input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "checkValidity-method": {
+          "name": "checkValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "reportValidity-method": {
+          "name": "reportValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "description-slot": {
+          "name": "description",
+          "description": "Help text below the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "description-part": {
+          "name": "description",
+          "description": "The wrapper of the description.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "field-part": {
+          "name": "field",
+          "description": "The shell around the button and the names; files can be dropped on it.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "button-part": {
+          "name": "button",
+          "description": "The button that opens the file dialog.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "names-part": {
+          "name": "names",
+          "description": "The names of the chosen files.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "message-part": {
+          "name": "message",
+          "description": "The icon and validation message below the field while it is invalid.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "_labelled": {
+          "name": "_labelled",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "files": {
+          "name": "files",
+          "description": "The chosen files.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "File"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "File[]"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "form": {
+          "name": "form",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validity": {
+          "name": "validity",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validationMessage": {
+          "name": "validationMessage",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "willValidate": {
+          "name": "willValidate",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name when there is no slotted label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name the files are submitted under.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "The kinds of file allowed: extensions such as `.pdf`, types such as `image/png`, or wildcards such as `image/*`, separated by commas.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "More than one file can be chosen.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while no file is chosen.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, no dropping, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlFileInputAttributes = {\n  /** The accessible name when there is no slotted label. */\n  label?: string | undefined;\n  /** The name the files are submitted under. */\n  name?: string = \"\";\n  /** The kinds of file allowed: extensions such as `.pdf`, types such as `image/png`, or wildcards such as `image/*`, separated by commas. */\n  accept?: string | undefined;\n  /** More than one file can be chosen. */\n  multiple?: boolean = false;\n  /** The form is invalid while no file is chosen. */\n  required?: boolean = false;\n  /** No focus, no dropping, nothing submitted. */\n  disabled?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type PlFileInputProperties = {\n  _labelled?: boolean = false;\n  /** The chosen files. */\n  files?: File[];\n  readonly form: unknown;\n  readonly labels: unknown;\n  readonly validity: unknown;\n  readonly validationMessage: unknown;\n  readonly willValidate: unknown;\n}\n```\n\n## Events\n\n```\nexport type PlFileInputEvents = {\n  /** Files were chosen or dropped. `detail.files` holds them. */\n  'pl-change': CustomEvent<{ files: File[] }>;\n  /** After each pl-change, as a native file input fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlFileInputMethods = {\n  checkValidity(): void;\n  reportValidity(): void;\n  formResetCallback(): void;\n  formDisabledCallback(): void;\n}\n```\n\n## Slots\n\n- default: The visible label.\n- description: Help text below the label.\n\n## CSS Parts\n\n- label: The visible label.\n- description: The wrapper of the description.\n- field: The shell around the button and the names; files can be dropped on it.\n- button: The button that opens the file dialog.\n- names: The names of the chosen files.\n- message: The icon and validation message below the field while it is invalid.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A file picker. A button opens the system file dialog and the chosen names\nare listed beside it; files can also be dropped on the field. The slotted\ntext is a visible label; without it, `label` becomes the group's accessible\nname. The `files` property holds the chosen files as an array and takes a\n`FileList` or an array. It takes part in forms like a native file input: it\nsubmits the files under `name`, a reset clears it, a disabled fieldset\ndisables it, and `required` makes the form invalid while nothing is chosen.\nIt carries its own label, description and message, and also works inside a\n`pl-field`: the host's `aria-invalid`, `aria-describedby` and\n`aria-errormessage` are forwarded to the button, and a `<label for>`\npointing at it names the group. `aria-required` is not, since a button\ncannot be required in ARIA.",
+          "name": "PlFileInput",
+          "cssParts": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The wrapper of the description.",
+              "name": "description"
+            },
+            {
+              "description": "The shell around the button and the names; files can be dropped on it.",
+              "name": "field"
+            },
+            {
+              "description": "The button that opens the file dialog.",
+              "name": "button"
+            },
+            {
+              "description": "The names of the chosen files.",
+              "name": "names"
+            },
+            {
+              "description": "The icon and validation message below the field while it is invalid.",
+              "name": "message"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The visible label.",
+              "name": ""
+            },
+            {
+              "description": "Help text below the label.",
+              "name": "description"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "accept",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "accept",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_labelled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#labelWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#syncLabelled())"
+            },
+            {
+              "kind": "field",
+              "name": "#ariaWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AriaWatch(this, () => this.requestUpdate())"
+            },
+            {
+              "kind": "field",
+              "name": "#files",
+              "privacy": "private",
+              "type": {
+                "text": "File[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#touched",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "files",
+              "type": {
+                "text": "File[]"
+              },
+              "description": "The chosen files."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity"
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity"
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "#toggleState",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#syncLabelled",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "files",
+                  "type": {
+                    "text": "File[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onDescription",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#open",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#dragging",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "DragEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onDragOver",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onDragLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onDrop",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-change",
+              "type": {
+                "text": "CustomEvent<{ files: File[] }>"
+              },
+              "description": "Files were chosen or dropped. `detail.files` holds them."
+            },
+            {
+              "description": "After each pl-change, as a native file input fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The accessible name when there is no slotted label.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name the files are submitted under.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The kinds of file allowed: extensions such as `.pdf`, types such as `image/png`, or wildcards such as `image/*`, separated by commas.",
+              "name": "accept",
+              "fieldName": "accept"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "More than one file can be chosen.",
+              "name": "multiple",
+              "default": "false",
+              "fieldName": "multiple"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The form is invalid while no file is chosen.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No focus, no dropping, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-file-input",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,889 @@
+{
+  "components": {
+    "dialogs-dialog": {
+      "id": "dialogs-dialog",
+      "name": "pl-dialog",
+      "path": "./src/components/dialog/dialog.stories.ts",
+      "description": "A modal dialog. A native `<dialog>` inside opened with `showModal()` gives\nthe top layer, the inert page, the focus trap and Escape. The `alert`\nvariant is a compact, urgent question with an `alertdialog` role; the\n`sheet` variant is a larger panel with a title area, a scrolling body and a\nrow of actions. The accessible name is the slotted title, or `label` when\nthere is none. The description is the default slot of an alert and the\n`description` slot of a sheet, so a sheet's form is not read out as a\ndescription; the `description` attribute gives one when nothing is slotted.\n\nInitial focus goes to the element with `autofocus`, otherwise the default\naction (a `pl-button` with `default`, unless destructive), the cancel\naction (`cancel`) or the first action. Return clicks the default action,\nexcept in a multi-line text field or on a focused button; Escape and\nCommand-Period click the cancel action, and without one Escape closes the\ndialog. A destructive default is ignored and warned about. An alert with\nmore than three actions is warned about and still shows them all. A sheet\nopened while another sheet is open is warned about and still shows; an alert\nover a sheet is not. Focus returns\nto the element that had it before opening. An element\ninside with `data-close=\"value\"` closes the dialog with that return value.\nThe page cannot scroll while a dialog is open.\n\nOpening and closing animate: the dialog fades and scales, and the scrim\nfades. `pl-close` fires as the close starts, not after the animation.\nReduced motion makes both instant, and a browser without the CSS `overlay`\nproperty closes at once.\n\nWith `nonmodal` the dialog opens without blocking the page: the rest of the\npage stays interactive, and there is no scrim, focus trap or scroll lock.\nUse it for a panel that works beside the page, such as an in-context\ntranslation tool, and not for a question that must be answered first.\nEscape and the close button close it while focus is inside it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-cancel-event": {
+          "name": "pl-cancel",
+          "description": "A dismissal requested closure without going through a cancel action. Sheet backdrop presses always use this event when dismissible. Calling `preventDefault()` keeps the dialog open.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-close-event": {
+          "name": "pl-close",
+          "description": "The dialog closed. `detail.returnValue` holds the value it closed with. `detail.reason` is `user` for Escape, an action, the backdrop or the close button, and `programmatic` for `close()` or `open` set to false. It does not fire when `open` is set again before the close completes.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ returnValue: string, reason: \"user\" | \"programmatic\" }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ returnValue: string, reason: \"user\" | \"programmatic\" }>"
+            },
+            "category": "events"
+          }
+        },
+        "show-method": {
+          "name": "show",
+          "description": "Opens the dialog modally, or without blocking the page with `nonmodal`.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "close-method": {
+          "name": "close",
+          "description": "Closes the dialog. `returnValue` is reported by `pl-close`.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(returnValue = \"\")"
+            },
+            "category": "methods"
+          }
+        },
+        "icon-slot": {
+          "name": "icon",
+          "description": "An `svg` shown as a tile.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "title-slot": {
+          "name": "title",
+          "description": "The heading.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "description-slot": {
+          "name": "description",
+          "description": "A short explanation under the sheet's title.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The alert's message, or the sheet's scrolling body.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "actions-slot": {
+          "name": "actions",
+          "description": "`pl-button` elements, in the order they are shown.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "actions-start-slot": {
+          "name": "actions-start",
+          "description": "Content at the start of a sheet's row of actions: a status line, or a secondary `pl-button` such as Reset. A button here is neither the default nor the cancel action, so Return and Escape never click it, and it is not the initial focus.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "dialog-part": {
+          "name": "dialog",
+          "description": "The native dialog.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "surface-part": {
+          "name": "surface",
+          "description": "The padded panel inside it.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "header-part": {
+          "name": "header",
+          "description": "The icon and title.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "close-part": {
+          "name": "close",
+          "description": "The close button of a closable dialog.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "body-part": {
+          "name": "body",
+          "description": "The scrolling content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "actions-part": {
+          "name": "actions",
+          "description": "The row or column of actions.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "--pl-dialog-width": {
+          "name": "--pl-dialog-width",
+          "description": "Dialog width, capped at the viewport minus the page margin. Defaults to 390px for sheets and 360px for alerts.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Close\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "_scrolls": {
+          "name": "_scrolls",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "_actions": {
+          "name": "_actions",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "properties"
+          }
+        },
+        "returnValue": {
+          "name": "returnValue",
+          "description": "The value returned when the dialog last closed.",
+          "type": {
+            "name": "string"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "The dialog is showing. Setting it opens the dialog modally, or without blocking the page with `nonmodal`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`sheet` (default) or `alert`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "alert",
+              "sheet"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"alert\" | \"sheet\""
+            },
+            "defaultValue": {
+              "summary": "\"sheet\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name when there is no slotted title.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "The accessible description when nothing is slotted for it: the `description` slot of a sheet, the default slot of an alert.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "dismissible": {
+          "name": "dismissible",
+          "description": "A backdrop press requests dismissal. Alerts use the cancel action when present.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "closable": {
+          "name": "closable",
+          "description": "Shows a close button in the header. It asks to close like Escape.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "close-label": {
+          "name": "close-label",
+          "description": "The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Close\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "nonmodal": {
+          "name": "nonmodal",
+          "description": "Opens without blocking the page: no scrim, inert page or scroll lock. Set it before opening.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlDialogAttributes = {\n  /** The dialog is showing. Setting it opens the dialog modally, or without blocking the page with `nonmodal`. */\n  open?: boolean = false;\n  /** `sheet` (default) or `alert`. */\n  variant?: \"alert\" | \"sheet\" = \"sheet\";\n  /** The accessible name when there is no slotted title. */\n  label?: string = \"\";\n  /** The accessible description when nothing is slotted for it: the `description` slot of a sheet, the default slot of an alert. */\n  description?: string = \"\";\n  /** A backdrop press requests dismissal. Alerts use the cancel action when present. */\n  dismissible?: boolean = false;\n  /** Shows a close button in the header. It asks to close like Escape. */\n  closable?: boolean = false;\n  /** The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Close\". */\n  'close-label'?: string = \"\"; // property: closeLabel\n  /** Opens without blocking the page: no scrim, inert page or scroll lock. Set it before opening. */\n  nonmodal?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type PlDialogProperties = {\n  _scrolls?: boolean = false;\n  _actions?: number = 0;\n  /** The value returned when the dialog last closed. */\n  readonly returnValue: string;\n}\n```\n\n## Events\n\n```\nexport type PlDialogEvents = {\n  name: CustomEvent;\n  /** A dismissal requested closure without going through a cancel action. Sheet backdrop presses always use this event when dismissible. Calling `preventDefault()` keeps the dialog open. */\n  'pl-cancel': Event;\n  /** The dialog closed. `detail.returnValue` holds the value it closed with. `detail.reason` is `user` for Escape, an action, the backdrop or the close button, and `programmatic` for `close()` or `open` set to false. It does not fire when `open` is set again before the close completes. */\n  'pl-close': CustomEvent<{ returnValue: string, reason: \"user\" | \"programmatic\" }>;\n}\n```\n\n## Methods\n\n```\nexport type PlDialogMethods = {\n  /** Opens the dialog modally, or without blocking the page with `nonmodal`. */\n  show(): void;\n  /** Closes the dialog. `returnValue` is reported by `pl-close`. */\n  close(returnValue = \"\"): void;\n}\n```\n\n## Slots\n\n- icon: An `svg` shown as a tile.\n- title: The heading.\n- description: A short explanation under the sheet's title.\n- default: The alert's message, or the sheet's scrolling body.\n- actions: `pl-button` elements, in the order they are shown.\n- actions-start: Content at the start of a sheet's row of actions: a status line, or a secondary `pl-button` such as Reset. A button here is neither the default nor the cancel action, so Return and Escape never click it, and it is not the initial focus.\n\n## CSS Custom Properties\n\n- --pl-dialog-width: Dialog width, capped at the viewport minus the page margin. Defaults to 390px for sheets and 360px for alerts.\n\n## CSS Parts\n\n- dialog: The native dialog.\n- surface: The padded panel inside it.\n- header: The icon and title.\n- close: The close button of a closable dialog.\n- body: The scrolling content.\n- actions: The row or column of actions.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A modal dialog. A native `<dialog>` inside opened with `showModal()` gives\nthe top layer, the inert page, the focus trap and Escape. The `alert`\nvariant is a compact, urgent question with an `alertdialog` role; the\n`sheet` variant is a larger panel with a title area, a scrolling body and a\nrow of actions. The accessible name is the slotted title, or `label` when\nthere is none. The description is the default slot of an alert and the\n`description` slot of a sheet, so a sheet's form is not read out as a\ndescription; the `description` attribute gives one when nothing is slotted.\n\nInitial focus goes to the element with `autofocus`, otherwise the default\naction (a `pl-button` with `default`, unless destructive), the cancel\naction (`cancel`) or the first action. Return clicks the default action,\nexcept in a multi-line text field or on a focused button; Escape and\nCommand-Period click the cancel action, and without one Escape closes the\ndialog. A destructive default is ignored and warned about. An alert with\nmore than three actions is warned about and still shows them all. A sheet\nopened while another sheet is open is warned about and still shows; an alert\nover a sheet is not. Focus returns\nto the element that had it before opening. An element\ninside with `data-close=\"value\"` closes the dialog with that return value.\nThe page cannot scroll while a dialog is open.\n\nOpening and closing animate: the dialog fades and scales, and the scrim\nfades. `pl-close` fires as the close starts, not after the animation.\nReduced motion makes both instant, and a browser without the CSS `overlay`\nproperty closes at once.\n\nWith `nonmodal` the dialog opens without blocking the page: the rest of the\npage stays interactive, and there is no scrim, focus trap or scroll lock.\nUse it for a panel that works beside the page, such as an in-context\ntranslation tool, and not for a question that must be answered first.\nEscape and the close button close it while focus is inside it.",
+          "name": "PlDialog",
+          "cssProperties": [
+            {
+              "description": "Dialog width, capped at the viewport minus the page margin. Defaults to 390px for sheets and 360px for alerts.",
+              "name": "--pl-dialog-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog.",
+              "name": "dialog"
+            },
+            {
+              "description": "The padded panel inside it.",
+              "name": "surface"
+            },
+            {
+              "description": "The icon and title.",
+              "name": "header"
+            },
+            {
+              "description": "The close button of a closable dialog.",
+              "name": "close"
+            },
+            {
+              "description": "The scrolling content.",
+              "name": "body"
+            },
+            {
+              "description": "The row or column of actions.",
+              "name": "actions"
+            }
+          ],
+          "slots": [
+            {
+              "description": "An `svg` shown as a tile.",
+              "name": "icon"
+            },
+            {
+              "description": "The heading.",
+              "name": "title"
+            },
+            {
+              "description": "A short explanation under the sheet's title.",
+              "name": "description"
+            },
+            {
+              "description": "The alert's message, or the sheet's scrolling body.",
+              "name": ""
+            },
+            {
+              "description": "`pl-button` elements, in the order they are shown.",
+              "name": "actions"
+            },
+            {
+              "description": "Content at the start of a sheet's row of actions: a status line, or a secondary `pl-button` such as Reset. A button here is neither the default nor the cancel action, so Return and Escape never click it, and it is not the initial focus.",
+              "name": "actions-start"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "\"alert\" | \"sheet\""
+              },
+              "default": "\"sheet\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "dismissible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "closable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "close-label"
+            },
+            {
+              "kind": "field",
+              "name": "nonmodal",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "nonmodal",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_scrolls",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_actions",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#returnValue",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#locked",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#pressedBackdrop",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#reason",
+              "privacy": "private",
+              "type": {
+                "text": "CloseReason"
+              },
+              "default": "\"programmatic\""
+            },
+            {
+              "kind": "field",
+              "name": "#opener",
+              "privacy": "private",
+              "type": {
+                "text": "Element | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => this.#measure())"
+            },
+            {
+              "kind": "field",
+              "name": "returnValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value returned when the dialog last closed.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#dialog",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#body",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "Opens the dialog modally, or without blocking the page with `nonmodal`."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "default": "\"\""
+                }
+              ],
+              "description": "Closes the dialog. `returnValue` is reported by `pl-close`."
+            },
+            {
+              "kind": "method",
+              "name": "#finish",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": {
+                    "text": "CloseReason"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#dismiss",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#requestClose",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#unlock",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#measure",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#action",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "role",
+                  "type": {
+                    "text": "\"default\" | \"cancel\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#focusInitial",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "detail",
+                  "optional": true,
+                  "type": {
+                    "text": "object"
+                  }
+                },
+                {
+                  "name": "cancelable",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onCancel",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClose",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerdown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBackdropClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onActivate",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#hasDescription",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "description": "A dismissal requested closure without going through a cancel action. Sheet backdrop presses always use this event when dismissible. Calling `preventDefault()` keeps the dialog open.",
+              "name": "pl-cancel"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ returnValue: string, reason: \"user\" | \"programmatic\" }>"
+              },
+              "description": "The dialog closed. `detail.returnValue` holds the value it closed with. `detail.reason` is `user` for Escape, an action, the backdrop or the close button, and `programmatic` for `close()` or `open` set to false. It does not fire when `open` is set again before the close completes.",
+              "name": "pl-close"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The dialog is showing. Setting it opens the dialog modally, or without blocking the page with `nonmodal`.",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "type": {
+                "text": "\"alert\" | \"sheet\""
+              },
+              "description": "`sheet` (default) or `alert`.",
+              "name": "variant",
+              "default": "\"sheet\"",
+              "fieldName": "variant"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name when there is no slotted title.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible description when nothing is slotted for it: the `description` slot of a sheet, the default slot of an alert.",
+              "name": "description",
+              "default": "\"\"",
+              "fieldName": "description"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A backdrop press requests dismissal. Alerts use the cancel action when present.",
+              "name": "dismissible",
+              "default": "false",
+              "fieldName": "dismissible"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close button in the header. It asks to close like Escape.",
+              "name": "closable",
+              "default": "false",
+              "fieldName": "closable"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Close\".",
+              "name": "close-label",
+              "default": "\"\"",
+              "fieldName": "closeLabel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opens without blocking the page: no scrim, inert page or scroll lock. Set it before opening.",
+              "name": "nonmodal",
+              "default": "false",
+              "fieldName": "nonmodal"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-dialog",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

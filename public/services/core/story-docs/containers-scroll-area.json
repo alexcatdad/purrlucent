@@ -1,0 +1,86 @@
+{
+  "components": {
+    "containers-scroll-area": {
+      "id": "containers-scroll-area",
+      "name": "pl-scroll-area",
+      "path": "./src/components/scroll-area/scroll-area.stories.ts",
+      "stories": {
+        "containers-scroll-area--playground": {
+          "id": "containers-scroll-area--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-scroll-area label=\"Release notes\" style=${frame}\n  >${lines(undefined)}</pl-scroll-area\n>`",
+          "template": [
+            "html`<pl-scroll-area label=\"Release notes\" style=${frame}\n  >${lines(",
+            {
+              "kind": "code",
+              "arg": "lineCount",
+              "text": "undefined"
+            },
+            ")}</pl-scroll-area\n>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ lineCount: [30, 2, 10, 60] })` could not be resolved statically."
+        },
+        "containers-scroll-area--default": {
+          "id": "containers-scroll-area--default",
+          "name": "Default",
+          "snippet": "html`<pl-scroll-area id=\"area\" label=\"Release notes\" style=${frame}\n  >${lines(30)}</pl-scroll-area\n>`",
+          "template": [
+            "html`<pl-scroll-area id=\"area\" label=\"Release notes\" style=${frame}\n  >${lines(30)}</pl-scroll-area\n>`"
+          ]
+        },
+        "containers-scroll-area--fits": {
+          "id": "containers-scroll-area--fits",
+          "name": "Fits",
+          "snippet": "html`<pl-scroll-area id=\"area\" label=\"Notes\" style=${frame}\n  >${lines(2)}</pl-scroll-area\n>`",
+          "template": [
+            "html`<pl-scroll-area id=\"area\" label=\"Notes\" style=${frame}\n  >${lines(2)}</pl-scroll-area\n>`"
+          ],
+          "description": "Short content does not overflow, so the region is not a tab stop."
+        },
+        "containers-scroll-area--with-controls": {
+          "id": "containers-scroll-area--with-controls",
+          "name": "With Controls",
+          "snippet": "html`<pl-scroll-area id=\"area\" label=\"Actions\" style=${frame}\n  >${Array.from(\n    { length: 20 },\n    (_, i) => html`<div><pl-button>Action ${i + 1}</pl-button></div>`,\n  )}</pl-scroll-area\n>`",
+          "template": [
+            "html`<pl-scroll-area id=\"area\" label=\"Actions\" style=${frame}\n  >${Array.from(\n    { length: 20 },\n    (_, i) => html`<div><pl-button>Action ${i + 1}</pl-button></div>`,\n  )}</pl-scroll-area\n>`"
+          ],
+          "description": "Content with its own tab stops keeps them; the region does not add one."
+        },
+        "containers-scroll-area--horizontal": {
+          "id": "containers-scroll-area--horizontal",
+          "name": "Horizontal",
+          "snippet": "html`<pl-scroll-area\n  id=\"area\"\n  label=\"Gallery\"\n  orientation=\"horizontal\"\n  style=\"inline-size:calc(var(--pl-spacing) * 60)\"\n  ><div\n    style=\"inline-size:calc(var(--pl-spacing) * 200);white-space:nowrap\"\n  >\n    A wide strip of content that runs past the edge of the region.\n  </div></pl-scroll-area\n>`",
+          "template": [
+            "html`<pl-scroll-area\n  id=\"area\"\n  label=\"Gallery\"\n  orientation=\"horizontal\"\n  style=\"inline-size:calc(var(--pl-spacing) * 60)\"\n  ><div\n    style=\"inline-size:calc(var(--pl-spacing) * 200);white-space:nowrap\"\n  >\n    A wide strip of content that runs past the edge of the region.\n  </div></pl-scroll-area\n>`"
+          ]
+        },
+        "containers-scroll-area--updates": {
+          "id": "containers-scroll-area--updates",
+          "name": "Updates",
+          "snippet": "html`<pl-scroll-area id=\"area\" label=\"Log\" style=${frame}\n  >${lines(2)}</pl-scroll-area\n>`",
+          "template": [
+            "html`<pl-scroll-area id=\"area\" label=\"Log\" style=${frame}\n  >${lines(2)}</pl-scroll-area\n>`"
+          ],
+          "description": "Content added later makes the region a tab stop."
+        },
+        "containers-scroll-area--rtl": {
+          "id": "containers-scroll-area--rtl",
+          "name": "Rtl",
+          "snippet": "html`<pl-scroll-area id=\"area\" label=\"Release notes\" style=${frame}\n  >${lines(30)}</pl-scroll-area\n>`",
+          "template": [
+            "html`<pl-scroll-area id=\"area\" label=\"Release notes\" style=${frame}\n  >${lines(30)}</pl-scroll-area\n>`"
+          ]
+        },
+        "containers-scroll-area--glass": {
+          "id": "containers-scroll-area--glass",
+          "name": "Glass",
+          "snippet": "underGlass(\n  html`<pl-scroll-area id=\"area\" label=\"Release notes\" style=${frame}\n    >${lines(30)}</pl-scroll-area\n  >`,\n)",
+          "template": [
+            "underGlass(\n  html`<pl-scroll-area id=\"area\" label=\"Release notes\" style=${frame}\n    >${lines(30)}</pl-scroll-area\n  >`,\n)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

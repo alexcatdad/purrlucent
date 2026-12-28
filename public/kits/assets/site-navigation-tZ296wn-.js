@@ -1,0 +1,1 @@
+for(let e of document.querySelectorAll(`details[data-kit-disclosure]`)){let t=e.querySelector(`summary`);e.addEventListener(`keydown`,n=>{n.key===`Escape`&&e.open&&(e.open=!1,t?.focus())}),e.addEventListener(`click`,t=>{t.metaKey||t.ctrlKey||t.shiftKey||t.altKey||t.target instanceof Element&&t.target.closest(`a[href^="#"]`)&&(e.open=!1)})}

@@ -1,0 +1,34 @@
+{
+  "components": {
+    "patterns-dashboard": {
+      "id": "patterns-dashboard",
+      "name": "Dashboard",
+      "path": "./src/patterns/dashboard.stories.ts",
+      "stories": {
+        "patterns-dashboard--default": {
+          "id": "patterns-dashboard--default",
+          "name": "Default",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "The full dashboard: sidebar beside the content, KPI tiles, two charts and the orders table."
+        },
+        "patterns-dashboard--narrow": {
+          "id": "patterns-dashboard--narrow",
+          "name": "Narrow",
+          "warning": "No static snippet: `meta.component` is not set.",
+          "description": "A phone-width container: one column, the sidebar collapsed to its toggle and the table scrolling inside its card."
+        },
+        "patterns-dashboard--rtl": {
+          "id": "patterns-dashboard--rtl",
+          "name": "Rtl",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "patterns-dashboard--glass": {
+          "id": "patterns-dashboard--glass",
+          "name": "Glass",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

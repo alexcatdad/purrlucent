@@ -1,0 +1,1516 @@
+{
+  "components": {
+    "forms-combobox": {
+      "id": "forms-combobox",
+      "name": "pl-combobox",
+      "path": "./src/components/combobox/combobox.stories.ts",
+      "description": "A text field with a list of suggestions. It follows the editable combobox\npattern with list autocomplete: a native input inside does the editing and\nkeeps focus, the `pl-option` children are the choices, and the list shows\nthe ones whose label matches the typed text (starting with it first, then\ncontaining it). It takes part in forms like `pl-input`: it submits `name`\nwith `value`, a form reset returns it to the option marked `selected`, and a\ndisabled fieldset disables it. A `slot=\"label\"` element is a visible label\nthat names the field; without it, `label` becomes the accessible name, and\nwithout both a native `<label for>` names it.\n\nLeaving the field with text that matches no option restores the last chosen\noption's label, or keeps the text as the value when `allow-custom` is set.\nEmpty text means no value. Return with the list closed presses the form's\ndefault button, as in a text field. Once the field has been left, a required\nfield with no value shows the validation message below it. The list is as\nwide as the field: a long option wraps, and a long value ends in an ellipsis.\n\nWith `manual-filter` the list is never narrowed or reordered here: the app\nlistens to `pl-input` and replaces the options itself, as when it searches\non a server. A `pl-option` with the `action` attribute is a row that fires\n`pl-action` instead of choosing a value; it is always listed, and the\n`action-label` attribute adds such a row (\"Add\" and the typed text) while\ntext has been typed. While the app's lookup is running, `busy` keeps the \"no\nresults\" row from showing.\n\nWith `multiple`, the input searches independently of the choices. Choosing\nan option toggles it, and each choice has a remove button. Backspace in an\nempty input removes the last choice. The form submits one entry per choice\nunder the same name, and reset restores the starting choices.\n\nThe default width is 40 spacing units (160px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-input-event": {
+          "name": "pl-input",
+          "description": "The text changed through typing, Escape, or leaving the field (the text was cleared or restored). `detail.text` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ text: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ text: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "In single mode `detail.value` is the chosen value. In multiple mode it is the value added or removed, and `detail.values` holds all current choices.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string; values?: string[] }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string; values?: string[] }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-action-event": {
+          "name": "pl-action",
+          "description": "An action row was chosen. `detail.query` holds the typed text, empty when nothing was typed.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ query: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ query: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "When the search text or multiple selection changes.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After each pl-change.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The `pl-option` children.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-slot": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "action-part": {
+          "name": "action",
+          "description": "The row that `action-label` adds.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "field-part": {
+          "name": "field",
+          "description": "The shell around the input and the button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "control-part": {
+          "name": "control",
+          "description": "The native input.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "button-part": {
+          "name": "button",
+          "description": "The chevron button that toggles the list.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "listbox-part": {
+          "name": "listbox",
+          "description": "The popup.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "empty-part": {
+          "name": "empty",
+          "description": "The \"no results\" row.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "selections-part": {
+          "name": "selections",
+          "description": "The list of selected items in multiple mode.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "selection-part": {
+          "name": "selection",
+          "description": "A selected item.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "remove-part": {
+          "name": "remove",
+          "description": "A selected item's remove button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "message-part": {
+          "name": "message",
+          "description": "The validation message below the field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "values": {
+          "name": "values",
+          "description": "The choices in multiple mode, in selection order. Defaults to the options marked `selected`.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "readonly string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "allowCustom": {
+          "name": "allowCustom",
+          "description": "Text that matches no option becomes the value.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "toggleLabel": {
+          "name": "toggleLabel",
+          "description": "The chevron button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Show options\", which becomes \"<label>, show options\" when the field has a label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "emptyLabel": {
+          "name": "emptyLabel",
+          "description": "The text shown when no option matches. Defaults to the page language's text (see `setMessages`), in English \"No results\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "manualFilter": {
+          "name": "manualFilter",
+          "description": "The app filters the options; the typed text does not narrow the list.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "actionLabel": {
+          "name": "actionLabel",
+          "description": "Shows an action row while text is typed. Its text defaults to the page language's text (see `setMessages`), in English \"Add {query}\"; `{query}` stands for the typed text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "properties"
+          }
+        },
+        "_active": {
+          "name": "_active",
+          "type": {
+            "name": "other",
+            "value": "PlOption"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlOption | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "properties"
+          }
+        },
+        "_labelled": {
+          "name": "_labelled",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The chosen option's value, or the custom text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "text": {
+          "name": "text",
+          "description": "The visible text of the field.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name when there is no slotted label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Hint shown while the field is empty.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while there is no value.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "Allows more than one choice. Use the `values` property to read or set them.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, no list, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "allow-custom": {
+          "name": "allow-custom",
+          "description": "Text that matches no option becomes the value.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "The list is showing.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "toggle-label": {
+          "name": "toggle-label",
+          "description": "The chevron button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Show options\", which becomes \"<label>, show options\" when the field has a label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "empty-label": {
+          "name": "empty-label",
+          "description": "The text shown when no option matches. Defaults to the page language's text (see `setMessages`), in English \"No results\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "manual-filter": {
+          "name": "manual-filter",
+          "description": "The app filters the options; the typed text does not narrow the list.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "busy": {
+          "name": "busy",
+          "description": "The app's lookup is running: the \"no results\" row is not shown, only the action row.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "action-label": {
+          "name": "action-label",
+          "description": "Shows an action row while text is typed. Its text defaults to the page language's text (see `setMessages`), in English \"Add {query}\"; `{query}` stands for the typed text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlComboboxAttributes = {\n  /** The chosen option's value, or the custom text. */\n  value?: string = \"\";\n  /** The visible text of the field. */\n  text?: string = \"\";\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** The accessible name when there is no slotted label. */\n  label?: string = \"\";\n  /** Hint shown while the field is empty. */\n  placeholder?: string = \"\";\n  /** The form is invalid while there is no value. */\n  required?: boolean = false;\n  /** Allows more than one choice. Use the `values` property to read or set them. */\n  multiple?: boolean = false;\n  /** No focus, no list, nothing submitted. */\n  disabled?: boolean = false;\n  /** `md` (default), `lg` or `xl`. */\n  size?: \"md\" | \"lg\" | \"xl\" = \"md\";\n  /** Text that matches no option becomes the value. */\n  'allow-custom'?: boolean = false; // property: allowCustom\n  /** The list is showing. */\n  open?: boolean = false;\n  /** The chevron button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Show options\", which becomes \"<label>, show options\" when the field has a label. */\n  'toggle-label'?: string = \"\"; // property: toggleLabel\n  /** The text shown when no option matches. Defaults to the page language's text (see `setMessages`), in English \"No results\". */\n  'empty-label'?: string = \"\"; // property: emptyLabel\n  /** The app filters the options; the typed text does not narrow the list. */\n  'manual-filter'?: boolean = false; // property: manualFilter\n  /** The app's lookup is running: the \"no results\" row is not shown, only the action row. */\n  busy?: boolean = false;\n  /** Shows an action row while text is typed. Its text defaults to the page language's text (see `setMessages`), in English \"Add {query}\"; `{query}` stands for the typed text. */\n  'action-label'?: string | null = null; // property: actionLabel\n}\n```\n\n## Properties\n\n```\nexport type PlComboboxProperties = {\n  /** The choices in multiple mode, in selection order. Defaults to the options marked `selected`. */\n  values?: readonly string[] = [];\n  _active?: PlOption | null = null;\n  _labelled?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlComboboxEvents = {\n  name: CustomEvent;\n  /** The text changed through typing, Escape, or leaving the field (the text was cleared or restored). `detail.text` holds it. */\n  'pl-input': CustomEvent<{ text: string }>;\n  /** In single mode `detail.value` is the chosen value. In multiple mode it is the value added or removed, and `detail.values` holds all current choices. */\n  'pl-change': CustomEvent<{ value: string; values?: string[] }>;\n  /** An action row was chosen. `detail.query` holds the typed text, empty when nothing was typed. */\n  'pl-action': CustomEvent<{ query: string }>;\n  /** When the search text or multiple selection changes. */\n  input: Event;\n  /** After each pl-change. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlComboboxMethods = {\n  formResetCallback(): void;\n  formStateRestoreCallback(state: string): void;\n  formDisabledCallback(): void;\n}\n```\n\n## Slots\n\n- default: The `pl-option` children.\n- label: The visible label.\n\n## CSS Parts\n\n- label: The visible label.\n- action: The row that `action-label` adds.\n- field: The shell around the input and the button.\n- control: The native input.\n- button: The chevron button that toggles the list.\n- listbox: The popup.\n- empty: The \"no results\" row.\n- selections: The list of selected items in multiple mode.\n- selection: A selected item.\n- remove: A selected item's remove button.\n- message: The validation message below the field.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A text field with a list of suggestions. It follows the editable combobox\npattern with list autocomplete: a native input inside does the editing and\nkeeps focus, the `pl-option` children are the choices, and the list shows\nthe ones whose label matches the typed text (starting with it first, then\ncontaining it). It takes part in forms like `pl-input`: it submits `name`\nwith `value`, a form reset returns it to the option marked `selected`, and a\ndisabled fieldset disables it. A `slot=\"label\"` element is a visible label\nthat names the field; without it, `label` becomes the accessible name, and\nwithout both a native `<label for>` names it.\n\nLeaving the field with text that matches no option restores the last chosen\noption's label, or keeps the text as the value when `allow-custom` is set.\nEmpty text means no value. Return with the list closed presses the form's\ndefault button, as in a text field. Once the field has been left, a required\nfield with no value shows the validation message below it. The list is as\nwide as the field: a long option wraps, and a long value ends in an ellipsis.\n\nWith `manual-filter` the list is never narrowed or reordered here: the app\nlistens to `pl-input` and replaces the options itself, as when it searches\non a server. A `pl-option` with the `action` attribute is a row that fires\n`pl-action` instead of choosing a value; it is always listed, and the\n`action-label` attribute adds such a row (\"Add\" and the typed text) while\ntext has been typed. While the app's lookup is running, `busy` keeps the \"no\nresults\" row from showing.\n\nWith `multiple`, the input searches independently of the choices. Choosing\nan option toggles it, and each choice has a remove button. Backspace in an\nempty input removes the last choice. The form submits one entry per choice\nunder the same name, and reset restores the starting choices.\n\nThe default width is 40 spacing units (160px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+          "name": "PlCombobox",
+          "cssParts": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The row that `action-label` adds.",
+              "name": "action"
+            },
+            {
+              "description": "The shell around the input and the button.",
+              "name": "field"
+            },
+            {
+              "description": "The native input.",
+              "name": "control"
+            },
+            {
+              "description": "The chevron button that toggles the list.",
+              "name": "button"
+            },
+            {
+              "description": "The popup.",
+              "name": "listbox"
+            },
+            {
+              "description": "The \"no results\" row.",
+              "name": "empty"
+            },
+            {
+              "description": "The list of selected items in multiple mode.",
+              "name": "selections"
+            },
+            {
+              "description": "A selected item.",
+              "name": "selection"
+            },
+            {
+              "description": "A selected item's remove button.",
+              "name": "remove"
+            },
+            {
+              "description": "The validation message below the field.",
+              "name": "message"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `pl-option` children.",
+              "name": ""
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, // Only the matching options are assigned, in their ranked order; the // label slot is assigned by hand too. slotAssignment: \"manual\" as const, }"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "values",
+              "privacy": "public",
+              "type": {
+                "text": "readonly string[]"
+              },
+              "default": "[]",
+              "description": "The choices in multiple mode, in selection order. Defaults to the options marked `selected`."
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "text",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "placeholder",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "allowCustom",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "allow-custom",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "toggleLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "toggle-label"
+            },
+            {
+              "kind": "field",
+              "name": "emptyLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "empty-label"
+            },
+            {
+              "kind": "field",
+              "name": "manualFilter",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "manual-filter",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "busy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "actionLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "action-label"
+            },
+            {
+              "kind": "field",
+              "name": "_active",
+              "privacy": "public",
+              "type": {
+                "text": "PlOption | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_labelled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#popup",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PopupController( this, () => this.#field, () => this.#listbox, )"
+            },
+            {
+              "kind": "field",
+              "name": "#watch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver((records) => { if ( records.some( ({ type, target }) => type !== \"attributes\" || target instanceof PlOption, ) ) this.#onOptions(); })"
+            },
+            {
+              "kind": "field",
+              "name": "#filtering",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#start",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#startValues",
+              "privacy": "private",
+              "type": {
+                "text": "readonly string[] | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#selectedLabels",
+              "privacy": "private",
+              "default": "new Map<string, string>()"
+            },
+            {
+              "kind": "field",
+              "name": "#touched",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#labels",
+              "privacy": "private",
+              "type": {
+                "text": "Element[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "PlOption[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#query",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text typed since the list last closed.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#listed",
+              "privacy": "private",
+              "type": {
+                "text": "PlOption[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#builtin",
+              "privacy": "private",
+              "type": {
+                "text": "PlOption | null"
+              },
+              "description": "The row that `action-label` adds, once there is text for it to use.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#rows",
+              "privacy": "private",
+              "type": {
+                "text": "PlOption[]"
+              },
+              "description": "Every row the arrow keys can reach.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#chosen",
+              "privacy": "private",
+              "type": {
+                "text": "PlOption | undefined"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#input",
+              "privacy": "private",
+              "type": {
+                "text": "ActiveDescendantHost"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#field",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#listbox",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#syncForm",
+              "privacy": "private",
+              "description": "The form value, validity and the shown message, kept in step with `value`."
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "#syncText",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "\"pl-input\" | \"pl-change\" | \"pl-action\""
+                  }
+                },
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "object"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#setValue",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#toggleValue",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "label",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#chooseMultiple",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "label",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#close",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "option",
+                  "optional": true,
+                  "type": {
+                    "text": "PlOption"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#hide",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "option",
+                  "optional": true,
+                  "type": {
+                    "text": "PlOption"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#resolve",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#textMatch",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#soleMatch",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "PlOption"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#show",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "active",
+                  "optional": true,
+                  "type": {
+                    "text": "PlOption"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerover",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBlur",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncLabelled",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onOptions",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ text: string }>"
+              },
+              "description": "The text changed through typing, Escape, or leaving the field (the text was cleared or restored). `detail.text` holds it.",
+              "name": "pl-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string; values?: string[] }>"
+              },
+              "description": "In single mode `detail.value` is the chosen value. In multiple mode it is the value added or removed, and `detail.values` holds all current choices.",
+              "name": "pl-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ query: string }>"
+              },
+              "description": "An action row was chosen. `detail.query` holds the typed text, empty when nothing was typed.",
+              "name": "pl-action"
+            },
+            {
+              "description": "When the search text or multiple selection changes.",
+              "name": "input"
+            },
+            {
+              "description": "After each pl-change.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The chosen option's value, or the custom text.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The visible text of the field.",
+              "name": "text",
+              "default": "\"\"",
+              "fieldName": "text"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name when there is no slotted label.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Hint shown while the field is empty.",
+              "name": "placeholder",
+              "default": "\"\"",
+              "fieldName": "placeholder"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The form is invalid while there is no value.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows more than one choice. Use the `values` property to read or set them.",
+              "name": "multiple",
+              "default": "false",
+              "fieldName": "multiple"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No focus, no list, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`md` (default), `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Text that matches no option becomes the value.",
+              "name": "allow-custom",
+              "default": "false",
+              "fieldName": "allowCustom"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The list is showing.",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The chevron button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Show options\", which becomes \"<label>, show options\" when the field has a label.",
+              "name": "toggle-label",
+              "default": "\"\"",
+              "fieldName": "toggleLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The text shown when no option matches. Defaults to the page language's text (see `setMessages`), in English \"No results\".",
+              "name": "empty-label",
+              "default": "\"\"",
+              "fieldName": "emptyLabel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The app filters the options; the typed text does not narrow the list.",
+              "name": "manual-filter",
+              "default": "false",
+              "fieldName": "manualFilter"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The app's lookup is running: the \"no results\" row is not shown, only the action row.",
+              "name": "busy",
+              "default": "false",
+              "fieldName": "busy"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Shows an action row while text is typed. Its text defaults to the page language's text (see `setMessages`), in English \"Add {query}\"; `{query}` stands for the typed text.",
+              "name": "action-label",
+              "default": "null",
+              "fieldName": "actionLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-combobox",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

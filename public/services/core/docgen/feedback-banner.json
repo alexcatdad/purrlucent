@@ -1,0 +1,392 @@
+{
+  "components": {
+    "feedback-banner": {
+      "id": "feedback-banner",
+      "name": "pl-banner",
+      "path": "./src/components/banner/banner.stories.ts",
+      "description": "A notification banner: an icon, a title, a message, optional actions and a\nclose button. It is a live region (`status`, or `alert` for the destructive\ntone) and never takes focus when it appears. The close button hides the\nbanner and fires `pl-close`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-close-event": {
+          "name": "pl-close",
+          "description": "The user closed the banner.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "icon-slot": {
+          "name": "icon",
+          "description": "An `svg` shown as a tile. Without one, the tone draws its own: information for `info`, a check for `success`, a triangle for `warning`, an error mark for `destructive`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "title-slot": {
+          "name": "title",
+          "description": "The heading.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The message.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "actions-slot": {
+          "name": "actions",
+          "description": "Buttons below the message.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "text-part": {
+          "name": "text",
+          "description": "The title and message.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "close-part": {
+          "name": "close",
+          "description": "The close button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Dismiss\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "noIcon": {
+          "name": "noIcon",
+          "description": "Shows no icon, not the tone's own either.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "noClose": {
+          "name": "noClose",
+          "description": "Shows no close button, for a banner that stays until its cause is gone, such as a lost connection.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "The banner is showing.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "`info` (default), `success`, `warning` or `destructive`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "info",
+              "success",
+              "warning",
+              "destructive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"info\" | \"success\" | \"warning\" | \"destructive\""
+            },
+            "defaultValue": {
+              "summary": "\"info\""
+            },
+            "category": "attributes"
+          }
+        },
+        "close-label": {
+          "name": "close-label",
+          "description": "The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Dismiss\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "no-icon": {
+          "name": "no-icon",
+          "description": "Shows no icon, not the tone's own either.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "no-close": {
+          "name": "no-close",
+          "description": "Shows no close button, for a banner that stays until its cause is gone, such as a lost connection.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlBannerAttributes = {\n  /** The banner is showing. */\n  open?: boolean = false;\n  /** `info` (default), `success`, `warning` or `destructive`. */\n  tone?: \"info\" | \"success\" | \"warning\" | \"destructive\" = \"info\";\n  /** The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Dismiss\". */\n  'close-label'?: string = \"\"; // property: closeLabel\n  /** Shows no icon, not the tone's own either. */\n  'no-icon'?: boolean = false; // property: noIcon\n  /** Shows no close button, for a banner that stays until its cause is gone, such as a lost connection. */\n  'no-close'?: boolean = false; // property: noClose\n}\n```\n\n## Events\n\n```\nexport type PlBannerEvents = {\n  /** The user closed the banner. */\n  'pl-close': CustomEvent;\n}\n```\n\n## Slots\n\n- icon: An `svg` shown as a tile. Without one, the tone draws its own: information for `info`, a check for `success`, a triangle for `warning`, an error mark for `destructive`.\n- title: The heading.\n- default: The message.\n- actions: Buttons below the message.\n\n## CSS Parts\n\n- text: The title and message.\n- close: The close button.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A notification banner: an icon, a title, a message, optional actions and a\nclose button. It is a live region (`status`, or `alert` for the destructive\ntone) and never takes focus when it appears. The close button hides the\nbanner and fires `pl-close`.",
+          "name": "PlBanner",
+          "cssParts": [
+            {
+              "description": "The title and message.",
+              "name": "text"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            }
+          ],
+          "slots": [
+            {
+              "description": "An `svg` shown as a tile. Without one, the tone draws its own: information for `info`, a check for `success`, a triangle for `warning`, an error mark for `destructive`.",
+              "name": "icon"
+            },
+            {
+              "description": "The heading.",
+              "name": "title"
+            },
+            {
+              "description": "The message.",
+              "name": ""
+            },
+            {
+              "description": "Buttons below the message.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "\"info\" | \"success\" | \"warning\" | \"destructive\""
+              },
+              "default": "\"info\"",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "close-label"
+            },
+            {
+              "kind": "field",
+              "name": "noIcon",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "no-icon",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noClose",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "no-close",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#role",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "method",
+              "name": "#close",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-close",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The user closed the banner."
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The banner is showing.",
+              "name": "open",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "type": {
+                "text": "\"info\" | \"success\" | \"warning\" | \"destructive\""
+              },
+              "description": "`info` (default), `success`, `warning` or `destructive`.",
+              "name": "tone",
+              "default": "\"info\"",
+              "fieldName": "tone"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The close button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Dismiss\".",
+              "name": "close-label",
+              "default": "\"\"",
+              "fieldName": "closeLabel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows no icon, not the tone's own either.",
+              "name": "no-icon",
+              "default": "false",
+              "fieldName": "noIcon"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows no close button, for a banner that stays until its cause is gone, such as a lost connection.",
+              "name": "no-close",
+              "default": "false",
+              "fieldName": "noClose"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-banner",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "components": {
+    "cards-lists-avatar": {
+      "id": "cards-lists-avatar",
+      "name": "pl-avatar",
+      "path": "./src/components/avatar/avatar.stories.ts",
+      "description": "A round picture of a person. When there is no `src`, or the image fails to\nload, it shows the initials of `name`. With a `name` the host is an image\nnamed by it, and the picture and the initials are hidden from assistive\ntechnology so the name is read once. Without a `name` the avatar is\ndecorative and has no role.",
+      "jsDocTags": {},
+      "argTypes": {
+        "image-part": {
+          "name": "image",
+          "description": "The picture.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "initials-part": {
+          "name": "initials",
+          "description": "The fallback initials.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "_status": {
+          "name": "_status",
+          "type": {
+            "name": "enum",
+            "value": [
+              "loading",
+              "loaded",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"loading\" | \"loaded\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "\"loading\""
+            },
+            "category": "properties"
+          }
+        },
+        "src": {
+          "name": "src",
+          "description": "The image address.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The person's name. It gives the accessible name and the initials.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`sm`, `md` (default), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlAvatarAttributes = {\n  /** The image address. */\n  src?: string = \"\";\n  /** The person's name. It gives the accessible name and the initials. */\n  name?: string = \"\";\n  /** `sm`, `md` (default), `lg` or `xl`. */\n  size?: \"sm\" | \"md\" | \"lg\" | \"xl\" = \"md\";\n}\n```\n\n## Properties\n\n```\nexport type PlAvatarProperties = {\n  _status?: \"loading\" | \"loaded\" | \"error\" = \"loading\";\n}\n```\n\n## CSS Parts\n\n- image: The picture.\n- initials: The fallback initials.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A round picture of a person. When there is no `src`, or the image fails to\nload, it shows the initials of `name`. With a `name` the host is an image\nnamed by it, and the picture and the initials are hidden from assistive\ntechnology so the name is read once. Without a `name` the avatar is\ndecorative and has no role.",
+          "name": "PlAvatar",
+          "cssParts": [
+            {
+              "description": "The picture.",
+              "name": "image"
+            },
+            {
+              "description": "The fallback initials.",
+              "name": "initials"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_status",
+              "privacy": "public",
+              "type": {
+                "text": "\"loading\" | \"loaded\" | \"error\""
+              },
+              "default": "\"loading\""
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The image address.",
+              "name": "src",
+              "default": "\"\"",
+              "fieldName": "src"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The person's name. It gives the accessible name and the initials.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`sm`, `md` (default), `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-avatar",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

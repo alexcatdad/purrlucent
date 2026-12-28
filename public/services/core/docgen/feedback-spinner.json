@@ -1,0 +1,198 @@
+{
+  "components": {
+    "feedback-spinner": {
+      "id": "feedback-spinner",
+      "name": "pl-spinner",
+      "path": "./src/components/spinner/spinner.stories.ts",
+      "description": "A spinner. Without a `value` it shows that work is going on, with no way to\ntell how far along. With a `value` it draws a clockwise arc for how much is\ndone and stops turning. Always give it a `label` so it has an accessible name.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ring-part": {
+          "name": "ring",
+          "description": "The drawing.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name, for example \"Loading\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`sm`, `md` (default), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "How much is done, from 0 to `max`. Leave it out for indeterminate.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The value that means done. Defaults to 100.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlSpinnerAttributes = {\n  /** The accessible name, for example \"Loading\". */\n  label?: string = \"\";\n  /** `sm`, `md` (default), `lg` or `xl`. */\n  size?: \"sm\" | \"md\" | \"lg\" | \"xl\" = \"md\";\n  /** How much is done, from 0 to `max`. Leave it out for indeterminate. */\n  value?: number | undefined;\n  /** The value that means done. Defaults to 100. */\n  max?: number = 100;\n}\n```\n\n## CSS Parts\n\n- ring: The drawing.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A spinner. Without a `value` it shows that work is going on, with no way to\ntell how far along. With a `value` it draws a clockwise arc for how much is\ndone and stops turning. Always give it a `label` so it has an accessible name.",
+          "name": "PlSpinner",
+          "cssParts": [
+            {
+              "description": "The drawing.",
+              "name": "ring"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name, for example \"Loading\".",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`sm`, `md` (default), `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "How much is done, from 0 to `max`. Leave it out for indeterminate.",
+              "name": "value",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The value that means done. Defaults to 100.",
+              "name": "max",
+              "default": "100",
+              "fieldName": "max"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-spinner",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

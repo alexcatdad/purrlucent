@@ -1,0 +1,189 @@
+{
+  "components": {
+    "ai-chat-message": {
+      "id": "ai-chat-message",
+      "name": "pl-message",
+      "path": "./src/components/message/message.stories.ts",
+      "description": "One row of a conversation: an optional avatar beside the content, with a\nheader above and a footer below. It is presentational and has no role of its\nown. Compose the content from bubbles, markers and attachments; the element\nnever parses or renders markdown.\n\n`align=\"end\"` is the person's own message: the row mirrors, so the avatar and\nthe content sit at the inline end. The avatar sits level with the bottom of\nthe content and moves up above the footer when there is one. The header\nstays start-aligned; the footer follows the message side.\n\nIcon-only controls in the `footer` (copy, retry, rate) need an accessible\nname each: give the `pl-button` an `aria-label`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "avatar-slot": {
+          "name": "avatar",
+          "description": "A `pl-avatar`. Give it a `name` so it is named, or leave it decorative.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "header-slot": {
+          "name": "header",
+          "description": "A sender name or a time, above the content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The content: bubbles, markers and attachments, stacked.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "footer-slot": {
+          "name": "footer",
+          "description": "Status or actions below the content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "avatar-part": {
+          "name": "avatar",
+          "description": "The avatar's wrapper.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "header-part": {
+          "name": "header",
+          "description": "The header's wrapper.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "content-part": {
+          "name": "content",
+          "description": "The stack that holds the content.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "footer-part": {
+          "name": "footer",
+          "description": "The footer's wrapper.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "`start` (default) or `end`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlMessageAttributes = {\n  /** `start` (default) or `end`. */\n  align?: \"start\" | \"end\" = \"start\";\n}\n```\n\n## Slots\n\n- avatar: A `pl-avatar`. Give it a `name` so it is named, or leave it decorative.\n- header: A sender name or a time, above the content.\n- default: The content: bubbles, markers and attachments, stacked.\n- footer: Status or actions below the content.\n\n## CSS Parts\n\n- avatar: The avatar's wrapper.\n- header: The header's wrapper.\n- content: The stack that holds the content.\n- footer: The footer's wrapper.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "One row of a conversation: an optional avatar beside the content, with a\nheader above and a footer below. It is presentational and has no role of its\nown. Compose the content from bubbles, markers and attachments; the element\nnever parses or renders markdown.\n\n`align=\"end\"` is the person's own message: the row mirrors, so the avatar and\nthe content sit at the inline end. The avatar sits level with the bottom of\nthe content and moves up above the footer when there is one. The header\nstays start-aligned; the footer follows the message side.\n\nIcon-only controls in the `footer` (copy, retry, rate) need an accessible\nname each: give the `pl-button` an `aria-label`.",
+          "name": "PlMessage",
+          "cssParts": [
+            {
+              "description": "The avatar's wrapper.",
+              "name": "avatar"
+            },
+            {
+              "description": "The header's wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The stack that holds the content.",
+              "name": "content"
+            },
+            {
+              "description": "The footer's wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A `pl-avatar`. Give it a `name` so it is named, or leave it decorative.",
+              "name": "avatar"
+            },
+            {
+              "description": "A sender name or a time, above the content.",
+              "name": "header"
+            },
+            {
+              "description": "The content: bubbles, markers and attachments, stacked.",
+              "name": ""
+            },
+            {
+              "description": "Status or actions below the content.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "\"start\" | \"end\""
+              },
+              "default": "\"start\"",
+              "attribute": "align",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "\"start\" | \"end\""
+              },
+              "description": "`start` (default) or `end`.",
+              "name": "align",
+              "default": "\"start\"",
+              "fieldName": "align"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-message",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

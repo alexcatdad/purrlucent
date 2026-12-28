@@ -1,0 +1,165 @@
+{
+  "components": {
+    "navigation-tabs": {
+      "id": "navigation-tabs",
+      "name": "pl-tabs",
+      "path": "./src/components/tabs/tabs.stories.ts",
+      "stories": {
+        "navigation-tabs--playground": {
+          "id": "navigation-tabs--playground",
+          "name": "Playground",
+          "snippet": "tabs(false, undefined)",
+          "template": [
+            "tabs(false, ",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            ")"
+          ],
+          "warning": "Incomplete snippet: `...playground({ orientation: [\"horizontal\", \"vertical\"] }, [\"pl-change\"])` could not be resolved statically."
+        },
+        "navigation-tabs--default": {
+          "id": "navigation-tabs--default",
+          "name": "Default",
+          "snippet": "tabs(false)",
+          "template": [
+            "tabs(false)"
+          ]
+        },
+        "navigation-tabs--preselected": {
+          "id": "navigation-tabs--preselected",
+          "name": "Preselected",
+          "snippet": "html`\n  <pl-tabs id=\"control\" label=\"Account\" value=\"billing\">\n    <pl-tab value=\"profile\">Profile</pl-tab>\n    <pl-tab value=\"security\">Security</pl-tab>\n    <pl-tab value=\"billing\">Billing</pl-tab>\n    <pl-tab-panel value=\"profile\">Your name and photo.</pl-tab-panel>\n    <pl-tab-panel value=\"security\">Password and sign-in.</pl-tab-panel>\n    <pl-tab-panel value=\"billing\">Plan and invoices.</pl-tab-panel>\n  </pl-tabs>\n`",
+          "template": [
+            "html`\n  <pl-tabs id=\"control\" label=\"Account\" value=\"billing\">\n    <pl-tab value=\"profile\">Profile</pl-tab>\n    <pl-tab value=\"security\">Security</pl-tab>\n    <pl-tab value=\"billing\">Billing</pl-tab>\n    <pl-tab-panel value=\"profile\">Your name and photo.</pl-tab-panel>\n    <pl-tab-panel value=\"security\">Password and sign-in.</pl-tab-panel>\n    <pl-tab-panel value=\"billing\">Plan and invoices.</pl-tab-panel>\n  </pl-tabs>\n`"
+          ],
+          "description": "`value` selects the tab and shows its panel."
+        },
+        "navigation-tabs--vertical": {
+          "id": "navigation-tabs--vertical",
+          "name": "Vertical",
+          "snippet": "html`\n  <pl-tabs id=\"control\" label=\"Account\" orientation=\"vertical\">\n    <pl-tab value=\"profile\">Profile</pl-tab>\n    <pl-tab value=\"security\">Security</pl-tab>\n    <pl-tab value=\"billing\">Billing</pl-tab>\n    <pl-tab-panel value=\"profile\">Your name and photo.</pl-tab-panel>\n    <pl-tab-panel value=\"security\">Password and sign-in.</pl-tab-panel>\n    <pl-tab-panel value=\"billing\">Plan and invoices.</pl-tab-panel>\n  </pl-tabs>\n`",
+          "template": [
+            "html`\n  <pl-tabs id=\"control\" label=\"Account\" orientation=\"vertical\">\n    <pl-tab value=\"profile\">Profile</pl-tab>\n    <pl-tab value=\"security\">Security</pl-tab>\n    <pl-tab value=\"billing\">Billing</pl-tab>\n    <pl-tab-panel value=\"profile\">Your name and photo.</pl-tab-panel>\n    <pl-tab-panel value=\"security\">Password and sign-in.</pl-tab-panel>\n    <pl-tab-panel value=\"billing\">Plan and invoices.</pl-tab-panel>\n  </pl-tabs>\n`"
+          ],
+          "description": "Vertical tabs use Up and Down."
+        },
+        "navigation-tabs--disabled-tab": {
+          "id": "navigation-tabs--disabled-tab",
+          "name": "Disabled Tab",
+          "snippet": "html`\n  <pl-tabs id=\"control\" label=\"Account\">\n    <pl-tab value=\"profile\">Profile</pl-tab>\n    <pl-tab value=\"security\" disabled>Security</pl-tab>\n    <pl-tab value=\"billing\">Billing</pl-tab>\n    <pl-tab-panel value=\"profile\">Your name and photo.</pl-tab-panel>\n    <pl-tab-panel value=\"security\">Password and sign-in.</pl-tab-panel>\n    <pl-tab-panel value=\"billing\">Plan and invoices.</pl-tab-panel>\n  </pl-tabs>\n`",
+          "template": [
+            "html`\n  <pl-tabs id=\"control\" label=\"Account\">\n    <pl-tab value=\"profile\">Profile</pl-tab>\n    <pl-tab value=\"security\" disabled>Security</pl-tab>\n    <pl-tab value=\"billing\">Billing</pl-tab>\n    <pl-tab-panel value=\"profile\">Your name and photo.</pl-tab-panel>\n    <pl-tab-panel value=\"security\">Password and sign-in.</pl-tab-panel>\n    <pl-tab-panel value=\"billing\">Plan and invoices.</pl-tab-panel>\n  </pl-tabs>\n`"
+          ],
+          "description": "An unavailable tab takes no focus and cannot be selected."
+        },
+        "navigation-tabs--hide-scrollbar": {
+          "id": "navigation-tabs--hide-scrollbar",
+          "name": "Hide Scrollbar",
+          "snippet": "html`\n  <div style=\"inline-size:16rem\">\n    <pl-tabs id=\"control\" label=\"Account\" hide-scrollbar>\n      <pl-tab value=\"profile\">Profile</pl-tab>\n      <pl-tab value=\"security\">Security</pl-tab>\n      <pl-tab value=\"billing\">Billing</pl-tab>\n      <pl-tab value=\"notifications\">Notifications</pl-tab>\n      <pl-tab value=\"integrations\">Integrations</pl-tab>\n      <pl-tab-panel value=\"profile\">Your name and photo.</pl-tab-panel>\n      <pl-tab-panel value=\"security\">Password and sign-in.</pl-tab-panel>\n      <pl-tab-panel value=\"billing\">Plan and invoices.</pl-tab-panel>\n      <pl-tab-panel value=\"notifications\">Email and push.</pl-tab-panel>\n      <pl-tab-panel value=\"integrations\">Connected apps.</pl-tab-panel>\n    </pl-tabs>\n  </div>\n`",
+          "template": [
+            "html`\n  <div style=\"inline-size:16rem\">\n    <pl-tabs id=\"control\" label=\"Account\" hide-scrollbar>\n      <pl-tab value=\"profile\">Profile</pl-tab>\n      <pl-tab value=\"security\">Security</pl-tab>\n      <pl-tab value=\"billing\">Billing</pl-tab>\n      <pl-tab value=\"notifications\">Notifications</pl-tab>\n      <pl-tab value=\"integrations\">Integrations</pl-tab>\n      <pl-tab-panel value=\"profile\">Your name and photo.</pl-tab-panel>\n      <pl-tab-panel value=\"security\">Password and sign-in.</pl-tab-panel>\n      <pl-tab-panel value=\"billing\">Plan and invoices.</pl-tab-panel>\n      <pl-tab-panel value=\"notifications\">Email and push.</pl-tab-panel>\n      <pl-tab-panel value=\"integrations\">Connected apps.</pl-tab-panel>\n    </pl-tabs>\n  </div>\n`"
+          ],
+          "description": "`hide-scrollbar` hides the scrollbar of a tab list that overflows; it still scrolls."
+        },
+        "navigation-tabs--stable-height": {
+          "id": "navigation-tabs--stable-height",
+          "name": "Stable Height",
+          "snippet": "html`\n  <pl-tabs id=\"control\" label=\"Order\" stable-height>\n    <pl-tab value=\"request\">Request</pl-tab>\n    <pl-tab value=\"history\">History</pl-tab>\n    <pl-tab-panel value=\"request\" id=\"request\">\n      <p>Item: Oak desk.</p>\n      <p>Quantity: 2.</p>\n      <p>Delivery: Thursday.</p>\n      <p>Note: Leave at reception.</p>\n    </pl-tab-panel>\n    <pl-tab-panel value=\"history\" id=\"history\">\n      <a href=\"#placed\">Placed on Monday.</a>\n    </pl-tab-panel>\n  </pl-tabs>\n  <p id=\"after\">After the tabs.</p>\n`",
+          "template": [
+            "html`\n  <pl-tabs id=\"control\" label=\"Order\" stable-height>\n    <pl-tab value=\"request\">Request</pl-tab>\n    <pl-tab value=\"history\">History</pl-tab>\n    <pl-tab-panel value=\"request\" id=\"request\">\n      <p>Item: Oak desk.</p>\n      <p>Quantity: 2.</p>\n      <p>Delivery: Thursday.</p>\n      <p>Note: Leave at reception.</p>\n    </pl-tab-panel>\n    <pl-tab-panel value=\"history\" id=\"history\">\n      <a href=\"#placed\">Placed on Monday.</a>\n    </pl-tab-panel>\n  </pl-tabs>\n  <p id=\"after\">After the tabs.</p>\n`"
+          ],
+          "description": "`stable-height` keeps the panel area at the tallest panel, so what follows does not move."
+        },
+        "navigation-tabs--segmented": {
+          "id": "navigation-tabs--segmented",
+          "name": "Segmented",
+          "snippet": "segmented()",
+          "template": [
+            "segmented()"
+          ],
+          "description": "`variant=\"segmented\"`: a capsule as wide as its tabs, with the selected tab a raised pill."
+        },
+        "navigation-tabs--segmented-overflow": {
+          "id": "navigation-tabs--segmented-overflow",
+          "name": "Segmented Overflow",
+          "snippet": "segmented(\"16rem\")",
+          "template": [
+            "segmented(\"16rem\")"
+          ],
+          "description": "A segmented list wider than its room scrolls sideways and fades the edge with more tabs."
+        },
+        "navigation-tabs--segmented-glass": {
+          "id": "navigation-tabs--segmented-glass",
+          "name": "Segmented Glass",
+          "snippet": "segmented()",
+          "template": [
+            "segmented()"
+          ]
+        },
+        "navigation-tabs--glass": {
+          "id": "navigation-tabs--glass",
+          "name": "Glass",
+          "snippet": "tabs(false)",
+          "template": [
+            "tabs(false)"
+          ]
+        },
+        "navigation-tabs--light": {
+          "id": "navigation-tabs--light",
+          "name": "Light",
+          "snippet": "tabs(false)",
+          "template": [
+            "tabs(false)"
+          ]
+        },
+        "navigation-tabs--dark": {
+          "id": "navigation-tabs--dark",
+          "name": "Dark",
+          "snippet": "tabs(false)",
+          "template": [
+            "tabs(false)"
+          ]
+        },
+        "navigation-tabs--more-contrast": {
+          "id": "navigation-tabs--more-contrast",
+          "name": "More Contrast",
+          "snippet": "tabs(false)",
+          "template": [
+            "tabs(false)"
+          ]
+        },
+        "navigation-tabs--rtl": {
+          "id": "navigation-tabs--rtl",
+          "name": "Rtl",
+          "snippet": "tabs(true)",
+          "template": [
+            "tabs(true)"
+          ],
+          "description": "Under right-to-left the tabs mirror."
+        },
+        "navigation-tabs--keyboard": {
+          "id": "navigation-tabs--keyboard",
+          "name": "Keyboard",
+          "snippet": "tabs(false)",
+          "template": [
+            "tabs(false)"
+          ],
+          "description": "Tab enters on the selected tab, and ArrowRight selects the next."
+        },
+        "navigation-tabs--keyboard-rtl": {
+          "id": "navigation-tabs--keyboard-rtl",
+          "name": "Keyboard Rtl",
+          "snippet": "tabs(true)",
+          "template": [
+            "tabs(true)"
+          ],
+          "description": "Under right-to-left, the arrow keys follow the visual direction."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

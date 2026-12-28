@@ -1,0 +1,47 @@
+{
+  "components": {
+    "starter-kits": {
+      "id": "starter-kits",
+      "name": "Starter kits",
+      "path": "./src/starter-kits.stories.ts",
+      "stories": {
+        "starter-kits--product-site": {
+          "id": "starter-kits--product-site",
+          "name": "Product site",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "starter-kits--centered-hero": {
+          "id": "starter-kits--centered-hero",
+          "name": "Centered hero and compact footer",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "starter-kits--onboarding": {
+          "id": "starter-kits--onboarding",
+          "name": "Onboarding",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "starter-kits--admin": {
+          "id": "starter-kits--admin",
+          "name": "Admin",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "starter-kits--billing": {
+          "id": "starter-kits--billing",
+          "name": "Billing",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "starter-kits--documentation": {
+          "id": "starter-kits--documentation",
+          "name": "Documentation",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "starter-kits--theming-article": {
+          "id": "starter-kits--theming-article",
+          "name": "Theming article",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

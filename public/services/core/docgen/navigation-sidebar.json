@@ -1,0 +1,981 @@
+{
+  "components": {
+    "navigation-sidebar": {
+      "id": "navigation-sidebar",
+      "name": "pl-sidebar",
+      "path": "./src/components/sidebar/sidebar.stories.ts",
+      "description": "A navigation sidebar: a `nav` landmark holding `pl-sidebar-item` children,\nloose or grouped under `pl-sidebar-section` headings (at most two levels,\nand a group never reaches into the next section). A level 1 item followed by level 2 items becomes a\ndisclosure button that shows and hides them; with an `href` it stays a link\nthat selects, and the disclosure button sits before it. Every button and visible link is\na tab stop. As an extra, Up and Down arrows, Home and End move among all\nvisible items (Left and Right are not used). Space or Enter on a link selects\nit; Escape on a group button or inside its group closes it and focuses the\nbutton. On a narrow screen (`collapse-below`, 600px or less by default) the\nsidebar collapses on its own; shown again, it is a modal panel on the start\nedge over a scrim: the page behind is inert, Escape or a press on the scrim\ncloses it, focus moves into it and returns to the toggle. A collapse it made\nitself is undone when the screen widens; `pl-collapse` also fires for the\nfirst one, once the sidebar has rendered. Whether the screen is narrow is\ndecided when the sidebar connects and again at each width change, before the\nnext frame is drawn, so a narrow screen never shows the inline sidebar. While\nthe panel is open the sidebar itself takes no space in the page.\n\nHiding and showing slides the width, with the motion tokens, and does not\nanimate under `prefers-reduced-motion: reduce`; a collapse caused by the\nscreen width is immediate.\n\n`collapsed` is the state, and an app can control it: set the property or\nattribute, or call `toggle()`, `show()` and `hide()`. Setting `collapsed`\ndoes not fire `pl-collapse`; the toggle button, the methods, the `shortcut`\nand the automatic collapse do. With `no-toggle` the built-in button is\nhidden, for an app that has its own.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-collapse-event": {
+          "name": "pl-collapse",
+          "description": "The sidebar was hidden or shown by its toggle, a method, the shortcut, Escape or the scrim, or by the screen width. `detail.collapsed` holds the new state.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ collapsed: boolean }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ collapsed: boolean }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The selected item changed. `detail.selected` is an array holding the new item.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ selected: PlSidebarItem[] }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ selected: PlSidebarItem[] }>"
+            },
+            "category": "events"
+          }
+        },
+        "toggle-method": {
+          "name": "toggle",
+          "description": "Hides the sidebar when it is shown, and shows it when it is hidden. Fires `pl-collapse`.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "show-method": {
+          "name": "show",
+          "description": "Shows the sidebar. Fires `pl-collapse` when it was hidden.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "hide-method": {
+          "name": "hide",
+          "description": "Hides the sidebar. Fires `pl-collapse` when it was shown.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "`pl-sidebar-item` and `pl-sidebar-section` children.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "header-slot": {
+          "name": "header",
+          "description": "Content pinned above the navigation, such as a logo or the account name. It sits outside the `nav` landmark.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "footer-slot": {
+          "name": "footer",
+          "description": "Content pinned below the navigation, such as preferences, the signed-in person or a version. It sits outside the `nav` landmark.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "toggle-part": {
+          "name": "toggle",
+          "description": "The button that hides and shows the sidebar.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "header-part": {
+          "name": "header",
+          "description": "The wrapper of the `header` slot.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "nav-part": {
+          "name": "nav",
+          "description": "The navigation landmark.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "footer-part": {
+          "name": "footer",
+          "description": "The wrapper of the `footer` slot.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "dialog-part": {
+          "name": "dialog",
+          "description": "The modal panel a narrow screen shows.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "toggleLabel": {
+          "name": "toggleLabel",
+          "description": "The toggle button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Sidebar\", which becomes \"<label> sidebar\" when `label` is set.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "noToggle": {
+          "name": "noToggle",
+          "description": "Hides the built-in toggle button; a collapsed sidebar then takes no space at all. Open and close the sidebar with `toggle()`, `show()`, `hide()`, `collapsed` or `shortcut`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "_narrow": {
+          "name": "_narrow",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "collapseBelow": {
+          "name": "collapseBelow",
+          "description": "The width in px at and below which the sidebar collapses on its own; 0 turns it off.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "collapsed": {
+          "name": "collapsed",
+          "description": "The sidebar is hidden, leaving only its toggle, or nothing with `no-toggle`. Set it to control the sidebar; changing it from outside fires no `pl-collapse`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "collapse-below": {
+          "name": "collapse-below",
+          "description": "The width in px at and below which the sidebar collapses on its own; 0 turns it off.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "no-toggle": {
+          "name": "no-toggle",
+          "description": "Hides the built-in toggle button; a collapsed sidebar then takes no space at all. Open and close the sidebar with `toggle()`, `show()`, `hide()`, `collapsed` or `shortcut`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "reorderable": {
+          "name": "reorderable",
+          "description": "Level 1 items show a grip on hover and keyboard focus, or always on a touch screen. Press it for move commands, drag it, or use Alt with the Up and Down arrows. The sidebar fires `pl-reorder` on the item and the app moves it.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "chevron": {
+          "name": "chevron",
+          "description": "`end` (default) or `start`, where a group's disclosure chevron sits.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "end",
+              "start"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"end\" | \"start\""
+            },
+            "defaultValue": {
+              "summary": "\"end\""
+            },
+            "category": "attributes"
+          }
+        },
+        "shortcut": {
+          "name": "shortcut",
+          "description": "A key combination that toggles the sidebar from anywhere in the page, such as `mod+b`. `mod` is Command on Apple platforms and Control elsewhere; `alt`, `shift` and `ctrl` are also known. A key press needs `mod`, `ctrl` or `alt` to count, so typing is never taken.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "toggle-label": {
+          "name": "toggle-label",
+          "description": "The toggle button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Sidebar\", which becomes \"<label> sidebar\" when `label` is set.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible name of the navigation landmark.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default) or `lg`, the larger rows.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlSidebarAttributes = {\n  /** The sidebar is hidden, leaving only its toggle, or nothing with `no-toggle`. Set it to control the sidebar; changing it from outside fires no `pl-collapse`. */\n  collapsed?: boolean = false;\n  /** The width in px at and below which the sidebar collapses on its own; 0 turns it off. */\n  'collapse-below'?: number; // property: collapseBelow\n  /** Hides the built-in toggle button; a collapsed sidebar then takes no space at all. Open and close the sidebar with `toggle()`, `show()`, `hide()`, `collapsed` or `shortcut`. */\n  'no-toggle'?: boolean = false; // property: noToggle\n  /** Level 1 items show a grip on hover and keyboard focus, or always on a touch screen. Press it for move commands, drag it, or use Alt with the Up and Down arrows. The sidebar fires `pl-reorder` on the item and the app moves it. */\n  reorderable?: boolean = false;\n  /** `end` (default) or `start`, where a group's disclosure chevron sits. */\n  chevron?: \"end\" | \"start\" = \"end\";\n  /** A key combination that toggles the sidebar from anywhere in the page, such as `mod+b`. `mod` is Command on Apple platforms and Control elsewhere; `alt`, `shift` and `ctrl` are also known. A key press needs `mod`, `ctrl` or `alt` to count, so typing is never taken. */\n  shortcut?: string = \"\";\n  /** The toggle button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Sidebar\", which becomes \"<label> sidebar\" when `label` is set. */\n  'toggle-label'?: string = \"\"; // property: toggleLabel\n  /** Accessible name of the navigation landmark. */\n  label?: string = \"\";\n  /** `md` (default) or `lg`, the larger rows. */\n  size?: \"md\" | \"lg\" = \"md\";\n}\n```\n\n## Properties\n\n```\nexport type PlSidebarProperties = {\n  _narrow?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlSidebarEvents = {\n  /** The sidebar was hidden or shown by its toggle, a method, the shortcut, Escape or the scrim, or by the screen width. `detail.collapsed` holds the new state. */\n  'pl-collapse': CustomEvent<{ collapsed: boolean }>;\n  /** The selected item changed. `detail.selected` is an array holding the new item. */\n  'pl-change': CustomEvent<{ selected: PlSidebarItem[] }>;\n}\n```\n\n## Methods\n\n```\nexport type PlSidebarMethods = {\n  /** Hides the sidebar when it is shown, and shows it when it is hidden. Fires `pl-collapse`. */\n  toggle(): void;\n  /** Shows the sidebar. Fires `pl-collapse` when it was hidden. */\n  show(): void;\n  /** Hides the sidebar. Fires `pl-collapse` when it was shown. */\n  hide(): void;\n}\n```\n\n## Slots\n\n- default: `pl-sidebar-item` and `pl-sidebar-section` children.\n- header: Content pinned above the navigation, such as a logo or the account name. It sits outside the `nav` landmark.\n- footer: Content pinned below the navigation, such as preferences, the signed-in person or a version. It sits outside the `nav` landmark.\n\n## CSS Parts\n\n- toggle: The button that hides and shows the sidebar.\n- header: The wrapper of the `header` slot.\n- nav: The navigation landmark.\n- footer: The wrapper of the `footer` slot.\n- dialog: The modal panel a narrow screen shows.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A navigation sidebar: a `nav` landmark holding `pl-sidebar-item` children,\nloose or grouped under `pl-sidebar-section` headings (at most two levels,\nand a group never reaches into the next section). A level 1 item followed by level 2 items becomes a\ndisclosure button that shows and hides them; with an `href` it stays a link\nthat selects, and the disclosure button sits before it. Every button and visible link is\na tab stop. As an extra, Up and Down arrows, Home and End move among all\nvisible items (Left and Right are not used). Space or Enter on a link selects\nit; Escape on a group button or inside its group closes it and focuses the\nbutton. On a narrow screen (`collapse-below`, 600px or less by default) the\nsidebar collapses on its own; shown again, it is a modal panel on the start\nedge over a scrim: the page behind is inert, Escape or a press on the scrim\ncloses it, focus moves into it and returns to the toggle. A collapse it made\nitself is undone when the screen widens; `pl-collapse` also fires for the\nfirst one, once the sidebar has rendered. Whether the screen is narrow is\ndecided when the sidebar connects and again at each width change, before the\nnext frame is drawn, so a narrow screen never shows the inline sidebar. While\nthe panel is open the sidebar itself takes no space in the page.\n\nHiding and showing slides the width, with the motion tokens, and does not\nanimate under `prefers-reduced-motion: reduce`; a collapse caused by the\nscreen width is immediate.\n\n`collapsed` is the state, and an app can control it: set the property or\nattribute, or call `toggle()`, `show()` and `hide()`. Setting `collapsed`\ndoes not fire `pl-collapse`; the toggle button, the methods, the `shortcut`\nand the automatic collapse do. With `no-toggle` the built-in button is\nhidden, for an app that has its own.",
+          "name": "PlSidebar",
+          "cssParts": [
+            {
+              "description": "The button that hides and shows the sidebar.",
+              "name": "toggle"
+            },
+            {
+              "description": "The wrapper of the `header` slot.",
+              "name": "header"
+            },
+            {
+              "description": "The navigation landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The wrapper of the `footer` slot.",
+              "name": "footer"
+            },
+            {
+              "description": "The modal panel a narrow screen shows.",
+              "name": "dialog"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`pl-sidebar-item` and `pl-sidebar-section` children.",
+              "name": ""
+            },
+            {
+              "description": "Content pinned above the navigation, such as a logo or the account name. It sits outside the `nav` landmark.",
+              "name": "header"
+            },
+            {
+              "description": "Content pinned below the navigation, such as preferences, the signed-in person or a version. It sits outside the `nav` landmark.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark.",
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"md\" | \"lg\""
+              },
+              "description": "`md` (default) or `lg`, the larger rows.",
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "toggleLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "toggle-label"
+            },
+            {
+              "kind": "field",
+              "name": "noToggle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "no-toggle",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "reorderable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "chevron",
+              "privacy": "public",
+              "type": {
+                "text": "\"end\" | \"start\""
+              },
+              "description": "`end` (default) or `start`, where a group's disclosure chevron sits.",
+              "default": "\"end\"",
+              "attribute": "chevron",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shortcut",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "shortcut"
+            },
+            {
+              "kind": "field",
+              "name": "_narrow",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#collapseBelow",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "600"
+            },
+            {
+              "kind": "field",
+              "name": "collapseBelow",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The width in px at and below which the sidebar collapses on its own; 0 turns it off.",
+              "attribute": "collapse-below"
+            },
+            {
+              "kind": "field",
+              "name": "#watcher",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver((records) => this.#sync(records.some((record) => record.attributeName === \"selected\")), )"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingFocusController(this, { items: () => this.#items().filter((item) => !item.hidden), orientation: \"vertical\", wrap: false, tabStops: \"all\", ignore: (event) => this.#fromReorderMenu(event), })"
+            },
+            {
+              "kind": "method",
+              "name": "#items",
+              "privacy": "private",
+              "description": "The items in document order, loose or inside a section."
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "reveal",
+                  "default": "false"
+                }
+              ],
+              "description": "Derives each item's disclosure and visibility from the levels in order."
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotchange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#fromReorderMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#peers",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PlSidebarItem"
+                  }
+                }
+              ],
+              "description": "The level 1 items of the item's section, or of the sidebar."
+            },
+            {
+              "kind": "field",
+              "name": "#onReorderSelect",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#reorderStep",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PlSidebarItem"
+                  }
+                },
+                {
+                  "name": "offset",
+                  "type": {
+                    "text": "-1 | 1"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#reorder",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PlSidebarItem"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#drag",
+              "privacy": "private",
+              "type": {
+                "text": "{\n    item: PlSidebarItem;\n    grip: HTMLButtonElement;\n    pointer: number;\n    peers: PlSidebarItem[];\n    from: number;\n    to: number;\n    y: number;\n    min: number;\n    max: number;\n    moved: boolean;\n  } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#draggedGrip",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLButtonElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#suppressDragClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerdown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointermove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerend",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#narrow",
+              "privacy": "private",
+              "type": {
+                "text": "MediaQueryList | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#autoCollapsed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#wasNarrow",
+              "privacy": "private",
+              "type": {
+                "text": "boolean | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#watchNarrow",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onNarrow",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#snap",
+              "privacy": "private",
+              "description": "Switches the collapse animation off until the change has been drawn."
+            },
+            {
+              "kind": "method",
+              "name": "#applyHostState",
+              "privacy": "private",
+              "description": "The attributes the styles read, set now rather than at the next update."
+            },
+            {
+              "kind": "method",
+              "name": "#closePanel",
+              "privacy": "private",
+              "description": "Closes an open modal panel before the render removes it. Removing an open\nmodal dialog leaves the page inert and the engines restore focus on their\nown schedule, so the toggle is focused only afterwards, in `updated()`."
+            },
+            {
+              "kind": "field",
+              "name": "#onShortcut",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "description": "Hides the sidebar when it is shown, and shows it when it is hidden. Fires `pl-collapse`."
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "Shows the sidebar. Fires `pl-collapse` when it was hidden."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "description": "Hides the sidebar. Fires `pl-collapse` when it was shown."
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "description": "A narrow screen shows the open sidebar as a modal panel.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#wasOverlay",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#refocus",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#opener",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#toggleCollapsed",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#setCollapsed",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "collapsed",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "auto",
+                  "default": "false"
+                },
+                {
+                  "name": "deferEvent",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onCancel",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#scrimPress",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#onScrimDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onScrim",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#toggleButton",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "inDialog",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#content",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-collapse",
+              "type": {
+                "text": "CustomEvent<{ collapsed: boolean }>"
+              },
+              "description": "The sidebar was hidden or shown by its toggle, a method, the shortcut, Escape or the scrim, or by the screen width. `detail.collapsed` holds the new state."
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ selected: PlSidebarItem[] }>"
+              },
+              "description": "The selected item changed. `detail.selected` is an array holding the new item.",
+              "name": "pl-change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The sidebar is hidden, leaving only its toggle, or nothing with `no-toggle`. Set it to control the sidebar; changing it from outside fires no `pl-collapse`.",
+              "name": "collapsed",
+              "default": "false",
+              "fieldName": "collapsed"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The width in px at and below which the sidebar collapses on its own; 0 turns it off.",
+              "name": "collapse-below",
+              "fieldName": "collapseBelow"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the built-in toggle button; a collapsed sidebar then takes no space at all. Open and close the sidebar with `toggle()`, `show()`, `hide()`, `collapsed` or `shortcut`.",
+              "name": "no-toggle",
+              "default": "false",
+              "fieldName": "noToggle"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Level 1 items show a grip on hover and keyboard focus, or always on a touch screen. Press it for move commands, drag it, or use Alt with the Up and Down arrows. The sidebar fires `pl-reorder` on the item and the app moves it.",
+              "name": "reorderable",
+              "default": "false",
+              "fieldName": "reorderable"
+            },
+            {
+              "type": {
+                "text": "\"end\" | \"start\""
+              },
+              "description": "`end` (default) or `start`, where a group's disclosure chevron sits.",
+              "name": "chevron",
+              "default": "\"end\"",
+              "fieldName": "chevron"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "A key combination that toggles the sidebar from anywhere in the page, such as `mod+b`. `mod` is Command on Apple platforms and Control elsewhere; `alt`, `shift` and `ctrl` are also known. A key press needs `mod`, `ctrl` or `alt` to count, so typing is never taken.",
+              "name": "shortcut",
+              "default": "\"\"",
+              "fieldName": "shortcut"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The toggle button's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Sidebar\", which becomes \"<label> sidebar\" when `label` is set.",
+              "name": "toggle-label",
+              "default": "\"\"",
+              "fieldName": "toggleLabel"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark.",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"md\" | \"lg\""
+              },
+              "description": "`md` (default) or `lg`, the larger rows.",
+              "default": "\"md\"",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-sidebar",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

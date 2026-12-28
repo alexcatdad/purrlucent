@@ -1,0 +1,1358 @@
+{
+  "components": {
+    "forms-date-picker": {
+      "id": "forms-date-picker",
+      "name": "pl-date-picker",
+      "path": "./src/components/date-picker/date-picker.stories.ts",
+      "description": "A field for one day. The text entry takes the day as the locale writes it\n(`11/22/2026`, `22.11.2026`) or as an ISO day (`2026-11-22`); the button\nbeside it opens a `pl-calendar` in a popover, and choosing a day there fills\nthe field, closes the popover and returns focus to the button. The slotted\ntext is a visible label; without it, `label` becomes the entry's accessible\nname, and without both a native `<label for>` names it. The `value` is the\nISO day, `yyyy-mm-dd`, or empty while the text is not a day that can be\nchosen. It takes part in forms like a native input: it submits `name` with\nits value, a reset returns it to its `value` attribute, a disabled fieldset\ndisables it, and a day that is not real, or is outside `min` and `max` or one\nof the disabled days, makes the form invalid. Alt and Down Arrow in the entry\nopen the calendar.\n\nThe default width is 44 spacing units (176px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "pl-input-event": {
+          "name": "pl-input",
+          "description": "The value changed through typing or the calendar. `detail.value` holds the ISO day, or an empty string while the text is not a day that can be chosen.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The value was committed (blur or Enter after typing, or a day chosen in the calendar). `detail.value` holds it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ value: string }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ value: string }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After each edit, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After each pl-change, as a native input fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "checkValidity-method": {
+          "name": "checkValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "reportValidity-method": {
+          "name": "reportValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "setCustomValidity-method": {
+          "name": "setCustomValidity",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(message: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The visible label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "field-part": {
+          "name": "field",
+          "description": "The shell around the entry and the button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "control-part": {
+          "name": "control",
+          "description": "The native text entry.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "trigger-part": {
+          "name": "trigger",
+          "description": "The button that opens the calendar.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "calendar-part": {
+          "name": "calendar",
+          "description": "The calendar in the popover.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "message-part": {
+          "name": "message",
+          "description": "The icon and validation message below the field while it is invalid.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "disabledDates": {
+          "name": "disabledDates",
+          "description": "Days that cannot be chosen, as ISO days separated by commas or spaces. The `disabledDates` property also takes a function from an ISO day to a boolean.",
+          "type": {
+            "name": "other",
+            "value": "PlCalendarDisabledDates"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlCalendarDisabledDates"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "firstDay": {
+          "name": "firstDay",
+          "description": "The calendar's first day of the week, 1 (Monday) to 7 (Sunday). Defaults to the locale's.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "calendarLabel": {
+          "name": "calendarLabel",
+          "description": "The calendar button's and the popover's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Choose date\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "invalidMessage": {
+          "name": "invalidMessage",
+          "description": "The message for text that is not a day. Defaults to the page language's text (see `setMessages`), in English \"Enter a valid date.\"",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "rangeMessage": {
+          "name": "rangeMessage",
+          "description": "The message for a day outside `min` and `max` or one of the disabled days. Defaults to the page language's text (see `setMessages`), in English \"Choose an available date.\"",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "_text": {
+          "name": "_text",
+          "description": "What the entry shows. It follows `value`, except while the typed text is not a day.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "_labelled": {
+          "name": "_labelled",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "form": {
+          "name": "form",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validity": {
+          "name": "validity",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "validationMessage": {
+          "name": "validationMessage",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "willValidate": {
+          "name": "willValidate",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The starting day, `yyyy-mm-dd`. The `value` property holds the current one.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name when there is no slotted label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Hint shown while the entry is empty, for example the format the locale expects.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The earliest day that can be chosen, `yyyy-mm-dd`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The latest day that can be chosen, `yyyy-mm-dd`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "disabled-dates": {
+          "name": "disabled-dates",
+          "description": "Days that cannot be chosen, as ISO days separated by commas or spaces. The `disabledDates` property also takes a function from an ISO day to a boolean.",
+          "type": {
+            "name": "other",
+            "value": "PlCalendarDisabledDates"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlCalendarDisabledDates"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "attributes"
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "A BCP 47 tag for the day format, names and first weekday. Defaults to the closest `lang`, else the document's, else the browser's.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "first-day": {
+          "name": "first-day",
+          "description": "The calendar's first day of the week, 1 (Monday) to 7 (Sunday). Defaults to the locale's.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "The form is invalid while the field is empty.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "The text can be selected but not edited and the calendar does not open.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "No focus, nothing submitted.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "calendar-label": {
+          "name": "calendar-label",
+          "description": "The calendar button's and the popover's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Choose date\".",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "invalid-message": {
+          "name": "invalid-message",
+          "description": "The message for text that is not a day. Defaults to the page language's text (see `setMessages`), in English \"Enter a valid date.\"",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "range-message": {
+          "name": "range-message",
+          "description": "The message for a day outside `min` and `max` or one of the disabled days. Defaults to the page language's text (see `setMessages`), in English \"Choose an available date.\"",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlDatePickerAttributes = {\n  /** The starting day, `yyyy-mm-dd`. The `value` property holds the current one. */\n  value?: string = \"\";\n  /** The accessible name when there is no slotted label. */\n  label?: string | undefined;\n  /** `md` (default), `lg` or `xl`. */\n  size?: \"md\" | \"lg\" | \"xl\" = \"md\";\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** Hint shown while the entry is empty, for example the format the locale expects. */\n  placeholder?: string | undefined;\n  /** The earliest day that can be chosen, `yyyy-mm-dd`. */\n  min?: string | undefined;\n  /** The latest day that can be chosen, `yyyy-mm-dd`. */\n  max?: string | undefined;\n  /** Days that cannot be chosen, as ISO days separated by commas or spaces. The `disabledDates` property also takes a function from an ISO day to a boolean. */\n  'disabled-dates'?: PlCalendarDisabledDates = []; // property: disabledDates\n  /** A BCP 47 tag for the day format, names and first weekday. Defaults to the closest `lang`, else the document's, else the browser's. */\n  locale?: string | undefined;\n  /** The calendar's first day of the week, 1 (Monday) to 7 (Sunday). Defaults to the locale's. */\n  'first-day'?: number | undefined; // property: firstDay\n  /** The form is invalid while the field is empty. */\n  required?: boolean = false;\n  /** The text can be selected but not edited and the calendar does not open. */\n  readonly?: boolean = false;\n  /** No focus, nothing submitted. */\n  disabled?: boolean = false;\n  /** The calendar button's and the popover's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Choose date\". */\n  'calendar-label'?: string = \"\"; // property: calendarLabel\n  /** The message for text that is not a day. Defaults to the page language's text (see `setMessages`), in English \"Enter a valid date.\" */\n  'invalid-message'?: string = \"\"; // property: invalidMessage\n  /** The message for a day outside `min` and `max` or one of the disabled days. Defaults to the page language's text (see `setMessages`), in English \"Choose an available date.\" */\n  'range-message'?: string = \"\"; // property: rangeMessage\n}\n```\n\n## Properties\n\n```\nexport type PlDatePickerProperties = {\n  /** What the entry shows. It follows `value`, except while the typed text is not a day. */\n  _text?: string = \"\";\n  _labelled?: boolean = false;\n  readonly form: unknown;\n  readonly labels: unknown;\n  readonly validity: unknown;\n  readonly validationMessage: unknown;\n  readonly willValidate: unknown;\n}\n```\n\n## Events\n\n```\nexport type PlDatePickerEvents = {\n  name: CustomEvent;\n  /** The value changed through typing or the calendar. `detail.value` holds the ISO day, or an empty string while the text is not a day that can be chosen. */\n  'pl-input': CustomEvent<{ value: string }>;\n  /** The value was committed (blur or Enter after typing, or a day chosen in the calendar). `detail.value` holds it. */\n  'pl-change': CustomEvent<{ value: string }>;\n  /** After each edit, as a native input fires it. */\n  input: Event;\n  /** After each pl-change, as a native input fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlDatePickerMethods = {\n  checkValidity(): void;\n  reportValidity(): void;\n  setCustomValidity(message: string): void;\n  formResetCallback(): void;\n  formDisabledCallback(): void;\n  formStateRestoreCallback(state: string): void;\n}\n```\n\n## Slots\n\n- default: The visible label.\n\n## CSS Parts\n\n- label: The visible label.\n- field: The shell around the entry and the button.\n- control: The native text entry.\n- trigger: The button that opens the calendar.\n- calendar: The calendar in the popover.\n- message: The icon and validation message below the field while it is invalid.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A field for one day. The text entry takes the day as the locale writes it\n(`11/22/2026`, `22.11.2026`) or as an ISO day (`2026-11-22`); the button\nbeside it opens a `pl-calendar` in a popover, and choosing a day there fills\nthe field, closes the popover and returns focus to the button. The slotted\ntext is a visible label; without it, `label` becomes the entry's accessible\nname, and without both a native `<label for>` names it. The `value` is the\nISO day, `yyyy-mm-dd`, or empty while the text is not a day that can be\nchosen. It takes part in forms like a native input: it submits `name` with\nits value, a reset returns it to its `value` attribute, a disabled fieldset\ndisables it, and a day that is not real, or is outside `min` and `max` or one\nof the disabled days, makes the form invalid. Alt and Down Arrow in the entry\nopen the calendar.\n\nThe default width is 44 spacing units (176px), not the container's. Set `inline-size` on the element, for example `inline-size: 100%`, to change it.",
+          "name": "PlDatePicker",
+          "cssParts": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The shell around the entry and the button.",
+              "name": "field"
+            },
+            {
+              "description": "The native text entry.",
+              "name": "control"
+            },
+            {
+              "description": "The button that opens the calendar.",
+              "name": "trigger"
+            },
+            {
+              "description": "The calendar in the popover.",
+              "name": "calendar"
+            },
+            {
+              "description": "The icon and validation message below the field while it is invalid.",
+              "name": "message"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The visible label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabledDates",
+              "privacy": "public",
+              "type": {
+                "text": "PlCalendarDisabledDates"
+              },
+              "default": "[]",
+              "attribute": "disabled-dates"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "locale",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "firstDay",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "attribute": "first-day"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "calendarLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "calendar-label"
+            },
+            {
+              "kind": "field",
+              "name": "invalidMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "invalid-message"
+            },
+            {
+              "kind": "field",
+              "name": "rangeMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "range-message"
+            },
+            {
+              "kind": "field",
+              "name": "_text",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the entry shows. It follows `value`, except while the typed text is not a day.",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "_labelled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#labelWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.#syncLabelled())"
+            },
+            {
+              "kind": "field",
+              "name": "#ariaWatch",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AriaWatch(this, () => this.#sync())"
+            },
+            {
+              "kind": "field",
+              "name": "#touched",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#typing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#committed",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The value last reported with pl-change."
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "#range",
+              "privacy": "private",
+              "type": {
+                "text": "(RangeLink & { owner: HTMLElement }) | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#input",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#popover",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity"
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity"
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#parse",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The ISO day a text reads as, or undefined."
+            },
+            {
+              "kind": "method",
+              "name": "#off",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "iso",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#read",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The value a text stands for: its day when that can be chosen, else empty."
+            },
+            {
+              "kind": "method",
+              "name": "#showValue",
+              "privacy": "private",
+              "description": "Writes the value into the entry in the locale's format."
+            },
+            {
+              "kind": "field",
+              "name": "#shownIn",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The locale the entry's day is written in."
+            },
+            {
+              "kind": "method",
+              "name": "#setState",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "\"pl-input\" | \"pl-change\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "description": "Reports a committed value, once."
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBlur",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncLabelled",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The value changed through typing or the calendar. `detail.value` holds the ISO day, or an empty string while the text is not a day that can be chosen.",
+              "name": "pl-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The value was committed (blur or Enter after typing, or a day chosen in the calendar). `detail.value` holds it.",
+              "name": "pl-change"
+            },
+            {
+              "description": "After each edit, as a native input fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After each pl-change, as a native input fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The starting day, `yyyy-mm-dd`. The `value` property holds the current one.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The accessible name when there is no slotted label.",
+              "name": "label",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`md` (default), `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Hint shown while the entry is empty, for example the format the locale expects.",
+              "name": "placeholder",
+              "fieldName": "placeholder"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The earliest day that can be chosen, `yyyy-mm-dd`.",
+              "name": "min",
+              "fieldName": "min"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The latest day that can be chosen, `yyyy-mm-dd`.",
+              "name": "max",
+              "fieldName": "max"
+            },
+            {
+              "type": {
+                "text": "PlCalendarDisabledDates"
+              },
+              "description": "Days that cannot be chosen, as ISO days separated by commas or spaces. The `disabledDates` property also takes a function from an ISO day to a boolean.",
+              "name": "disabled-dates",
+              "default": "[]",
+              "fieldName": "disabledDates"
+            },
+            {
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A BCP 47 tag for the day format, names and first weekday. Defaults to the closest `lang`, else the document's, else the browser's.",
+              "name": "locale",
+              "fieldName": "locale"
+            },
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The calendar's first day of the week, 1 (Monday) to 7 (Sunday). Defaults to the locale's.",
+              "name": "first-day",
+              "fieldName": "firstDay"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The form is invalid while the field is empty.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The text can be selected but not edited and the calendar does not open.",
+              "name": "readonly",
+              "default": "false",
+              "fieldName": "readonly"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No focus, nothing submitted.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The calendar button's and the popover's accessible name. Defaults to the page language's text (see `setMessages`), in English \"Choose date\".",
+              "name": "calendar-label",
+              "default": "\"\"",
+              "fieldName": "calendarLabel"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The message for text that is not a day. Defaults to the page language's text (see `setMessages`), in English \"Enter a valid date.\"",
+              "name": "invalid-message",
+              "default": "\"\"",
+              "fieldName": "invalidMessage"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The message for a day outside `min` and `max` or one of the disabled days. Defaults to the page language's text (see `setMessages`), in English \"Choose an available date.\"",
+              "name": "range-message",
+              "default": "\"\"",
+              "fieldName": "rangeMessage"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-date-picker",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

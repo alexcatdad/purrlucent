@@ -1,0 +1,193 @@
+{
+  "components": {
+    "feedback-progress": {
+      "id": "feedback-progress",
+      "name": "pl-progress",
+      "path": "./src/components/progress/progress.stories.ts",
+      "description": "A progress bar. With a `value` it shows how far along the work is; without\none it shows that work is going on. Name it with `label`. It is a block as\nwide as its container; set `inline-size` on it for a shorter bar.",
+      "jsDocTags": {},
+      "argTypes": {
+        "fill-part": {
+          "name": "fill",
+          "description": "The done part of the bar, or the moving segment when indeterminate.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "How much is done, from 0 to `max`. Leave it out for indeterminate.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The value that means done. Defaults to 100.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "The fill's color: the accent (default), `success`, `warning` or `destructive`. Say the state in words too; color alone does not carry it.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "success",
+              "warning",
+              "destructive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"success\" | \"warning\" | \"destructive\" | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlProgressAttributes = {\n  /** How much is done, from 0 to `max`. Leave it out for indeterminate. */\n  value?: number | undefined;\n  /** The value that means done. Defaults to 100. */\n  max?: number = 100;\n  /** The accessible name. */\n  label?: string = \"\";\n  /** The fill's color: the accent (default), `success`, `warning` or `destructive`. Say the state in words too; color alone does not carry it. */\n  tone?: \"success\" | \"warning\" | \"destructive\" | undefined;\n}\n```\n\n## CSS Parts\n\n- fill: The done part of the bar, or the moving segment when indeterminate.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A progress bar. With a `value` it shows how far along the work is; without\none it shows that work is going on. Name it with `label`. It is a block as\nwide as its container; set `inline-size` on it for a shorter bar.",
+          "name": "PlProgress",
+          "cssParts": [
+            {
+              "description": "The done part of the bar, or the moving segment when indeterminate.",
+              "name": "fill"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "\"success\" | \"warning\" | \"destructive\" | undefined"
+              },
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "How much is done, from 0 to `max`. Leave it out for indeterminate.",
+              "name": "value",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "number"
+              },
+              "description": "The value that means done. Defaults to 100.",
+              "name": "max",
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "\"success\" | \"warning\" | \"destructive\" | undefined"
+              },
+              "description": "The fill's color: the accent (default), `success`, `warning` or `destructive`. Say the state in words too; color alone does not carry it.",
+              "name": "tone",
+              "fieldName": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-progress",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

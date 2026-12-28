@@ -1,0 +1,17 @@
+{
+  "components": {
+    "install--docs": {
+      "id": "install--docs",
+      "name": "install--docs",
+      "docs": {
+        "install--docs": {
+          "id": "install--docs",
+          "name": "Docs",
+          "path": "./docs/install.mdx",
+          "title": "Install",
+          "content": "import { Markdown, Meta } from \"@storybook/addon-docs/blocks\";\nimport { guideOptions } from \"../.storybook/guide-markdown\";\nimport install from \"./install.md?raw\";\n\n<Meta title=\"Install\" />\n\n<Markdown options={guideOptions}>\n  {install\n    .replace(\"(./components.md)\", \"(./?path=/docs/components-reference--docs)\")\n    .replace(\"(./kits.md)\", \"(./?path=/docs/starter-kits--docs)\")\n    .replace(\n      \"(./react.md#set-up)\",\n      \"(https://github.com/alexcatdad/purrlucent/blob/main/docs/react.md#set-up)\",\n    )}\n</Markdown>\n"
+        }
+      }
+    }
+  }
+}

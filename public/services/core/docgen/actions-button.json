@@ -1,0 +1,881 @@
+{
+  "components": {
+    "actions-button": {
+      "id": "actions-button",
+      "name": "pl-button",
+      "path": "./src/components/button/button.stories.ts",
+      "description": "A button. The label is the slotted text and is required for an accessible\nname; an `icon` button takes an `aria-label` instead. A destructive button\nnever takes the filled primary look. With `type=\"submit\"` or `type=\"reset\"`\nit submits or resets the form it is in; the default `button` does neither.\n\nWith an `href` it is a link that looks like a button: a real `a` in its\nshadow root takes the focus, so opening in a new tab, the context menu and\ncopying the address work as on any link. The `click` reaches the host and\ncan be cancelled with `preventDefault()` for client-side routing; otherwise\nthe browser follows the link. A disabled link has no address and cannot be\nfocused. An icon link's `aria-label` moves to the inner link; set it again\nto rename the link. `focus()` focuses the inner link, and a `tabindex` set\non the host, as a toolbar's arrow-key focus does, moves to it too.\n\nIn a dialog, `default` marks the button Return activates (not from a\nmulti-line text field) and `cancel` the one Escape or Command-Period\nactivates. The default button draws as primary unless it has another\nvariant. A destructive button cannot be the default; the dialog warns.\n\nA submit button also takes Enter in a native single-line `input` of its\nform, as a native submit button does, and submits the form it names with\n`form` from outside it. Its `name` and `value` are submitted only when it\nis the button that submitted, as a native submit button's are.\nIn a `submit` listener, `event.submitter` is a temporary native button.\nIts `name`, `value` and `form` are available during submission, and\n`event.submitter.closest(\"pl-button\")` returns this component until\nsubmission finishes.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-press-event": {
+          "name": "pl-press",
+          "description": "When the button is activated by pointer, Enter or Space.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "formAssociatedCallback-method": {
+          "name": "formAssociatedCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(form: HTMLFormElement | null)"
+            },
+            "category": "methods"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions)"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "click-method": {
+          "name": "click",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The button label, with an optional leading svg icon.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "description": "The wrapper around the label.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "link-part": {
+          "name": "link",
+          "description": "The inner link, when there is an `href`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "pressable": {
+          "name": "pressable",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "new PressableController(this, { disabled: () => this.busy || this.matches(\":disabled\"), // A link handles Enter itself, and Space does not follow a link. keys: () => !this.href, })"
+            },
+            "category": "properties"
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "tabindex": {
+          "name": "tabindex",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default), `sm` for dense tables and toolbars, `lg` or `xl`.",
+          "type": {
+            "name": "other",
+            "value": "PlButtonSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlButtonSize"
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "form": {
+          "name": "form",
+          "description": "The `id` of the owning form; the browser resolves the owner from the attribute.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name its `value` is submitted under when this button submits the form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value submitted under `name` when this button submits the form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "default": {
+          "name": "default",
+          "description": "The dialog's default button: Return activates it, it draws as primary and it takes initial focus.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "cancel": {
+          "name": "cancel",
+          "description": "The dialog's cancel button: Escape and Command-Period activate it.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "busy": {
+          "name": "busy",
+          "description": "The action is running: a spinner shows before the label, the button ignores presses and stays focusable.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Makes the button a link to this address.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Where the link opens, as on `a`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "The link's relationship, as on `a`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "download": {
+          "name": "download",
+          "description": "The link downloads its address, as on `a`; the value is the suggested file name.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "type": {
+            "name": "other",
+            "value": "PlButtonVariant"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "PlButtonVariant"
+            },
+            "defaultValue": {
+              "summary": "\"secondary\""
+            },
+            "category": "attributes"
+          }
+        },
+        "type": {
+          "name": "type",
+          "type": {
+            "name": "enum",
+            "value": [
+              "button",
+              "submit",
+              "reset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"button\" | \"submit\" | \"reset\""
+            },
+            "defaultValue": {
+              "summary": "\"button\""
+            },
+            "category": "attributes"
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "destructive": {
+          "name": "destructive",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlButtonAttributes = {\n  'aria-label'?: string;\n  tabindex?: string;\n  /** `md` (default), `sm` for dense tables and toolbars, `lg` or `xl`. */\n  size?: PlButtonSize = \"md\";\n  /** The `id` of the owning form; the browser resolves the owner from the attribute. */\n  form?: string | null = null;\n  /** The name its `value` is submitted under when this button submits the form. */\n  name?: string | null = null;\n  /** The value submitted under `name` when this button submits the form. */\n  value?: string | null = null;\n  /** The dialog's default button: Return activates it, it draws as primary and it takes initial focus. */\n  default?: boolean = false;\n  /** The dialog's cancel button: Escape and Command-Period activate it. */\n  cancel?: boolean = false;\n  /** The action is running: a spinner shows before the label, the button ignores presses and stays focusable. */\n  busy?: boolean = false;\n  /** Makes the button a link to this address. */\n  href?: string | null = null;\n  /** Where the link opens, as on `a`. */\n  target?: string | null = null;\n  /** The link's relationship, as on `a`. */\n  rel?: string | null = null;\n  /** The link downloads its address, as on `a`; the value is the suggested file name. */\n  download?: string | null = null;\n  variant?: PlButtonVariant = \"secondary\";\n  type?: \"button\" | \"submit\" | \"reset\" = \"button\";\n  icon?: boolean = false;\n  destructive?: boolean = false;\n  disabled?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type PlButtonProperties = {\n  readonly pressable: unknown = new PressableController(this, { disabled: () => this.busy || this.matches(\":disabled\"), // A link handles Enter itself, and Space does not follow a link. keys: () => !this.href, });\n}\n```\n\n## Events\n\n```\nexport type PlButtonEvents = {\n  /** When the button is activated by pointer, Enter or Space. */\n  'pl-press': Event;\n}\n```\n\n## Methods\n\n```\nexport type PlButtonMethods = {\n  formAssociatedCallback(form: HTMLFormElement | null): void;\n  focus(options?: FocusOptions): void;\n  formDisabledCallback(): void;\n  click(): void;\n}\n```\n\n## Slots\n\n- default: The button label, with an optional leading svg icon.\n\n## CSS Parts\n\n- label: The wrapper around the label.\n- link: The inner link, when there is an `href`.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A button. The label is the slotted text and is required for an accessible\nname; an `icon` button takes an `aria-label` instead. A destructive button\nnever takes the filled primary look. With `type=\"submit\"` or `type=\"reset\"`\nit submits or resets the form it is in; the default `button` does neither.\n\nWith an `href` it is a link that looks like a button: a real `a` in its\nshadow root takes the focus, so opening in a new tab, the context menu and\ncopying the address work as on any link. The `click` reaches the host and\ncan be cancelled with `preventDefault()` for client-side routing; otherwise\nthe browser follows the link. A disabled link has no address and cannot be\nfocused. An icon link's `aria-label` moves to the inner link; set it again\nto rename the link. `focus()` focuses the inner link, and a `tabindex` set\non the host, as a toolbar's arrow-key focus does, moves to it too.\n\nIn a dialog, `default` marks the button Return activates (not from a\nmulti-line text field) and `cancel` the one Escape or Command-Period\nactivates. The default button draws as primary unless it has another\nvariant. A destructive button cannot be the default; the dialog warns.\n\nA submit button also takes Enter in a native single-line `input` of its\nform, as a native submit button does, and submits the form it names with\n`form` from outside it. Its `name` and `value` are submitted only when it\nis the button that submitted, as a native submit button's are.\nIn a `submit` listener, `event.submitter` is a temporary native button.\nIts `name`, `value` and `form` are available during submission, and\n`event.submitter.closest(\"pl-button\")` returns this component until\nsubmission finishes.",
+          "name": "PlButton",
+          "cssParts": [
+            {
+              "description": "The wrapper around the label.",
+              "name": "label"
+            },
+            {
+              "description": "The inner link, when there is an `href`.",
+              "name": "link"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The button label, with an optional leading svg icon.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "PlButtonVariant"
+              },
+              "default": "\"secondary\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "\"button\" | \"submit\" | \"reset\""
+              },
+              "default": "\"button\"",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "PlButtonSize"
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The `id` of the owning form; the browser resolves the owner from the attribute.",
+              "default": "null",
+              "attribute": "form",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "icon",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "destructive",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "destructive",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "default",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "default",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "cancel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "cancel",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "busy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "download",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "download"
+            },
+            {
+              "kind": "field",
+              "name": "pressable",
+              "readonly": true,
+              "default": "new PressableController(this, { disabled: () => this.busy || this.matches(\":disabled\"), // A link handles Enter itself, and Space does not follow a link. keys: () => !this.href, })"
+            },
+            {
+              "kind": "field",
+              "name": "#off",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#tabindex",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#ownRole",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set while the host carries the role this button gave it."
+            },
+            {
+              "kind": "field",
+              "name": "#linkLabel",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "An icon link's name, moved from the host to the inner link."
+            },
+            {
+              "kind": "field",
+              "name": "#linkTabIndex",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "A tabindex set on the host by a roving group, moved to the inner link."
+            },
+            {
+              "kind": "field",
+              "name": "#enterForm",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "default": "null",
+              "description": "The form whose Enter key this submit button answers."
+            },
+            {
+              "kind": "method",
+              "name": "formAssociatedCallback",
+              "parameters": [
+                {
+                  "name": "form",
+                  "type": {
+                    "text": "HTMLFormElement | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#enter",
+              "privacy": "private",
+              "description": "Implicit submission: a native submit button is the form's default button,\nso Enter in a field submits it. A custom button is not one to the browser,\nso with several fields Enter would do nothing; this answers it."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "method",
+              "name": "#asLink",
+              "privacy": "private",
+              "description": "The inner link is the control: the host has no role, tab stop or name of its own."
+            },
+            {
+              "kind": "method",
+              "name": "click"
+            }
+          ],
+          "events": [
+            {
+              "description": "When the button is activated by pointer, Enter or Space.",
+              "name": "pl-press"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "aria-label"
+            },
+            {
+              "name": "tabindex"
+            },
+            {
+              "type": {
+                "text": "PlButtonSize"
+              },
+              "description": "`md` (default), `sm` for dense tables and toolbars, `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The `id` of the owning form; the browser resolves the owner from the attribute.",
+              "name": "form",
+              "default": "null",
+              "fieldName": "form"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The name its `value` is submitted under when this button submits the form.",
+              "name": "name",
+              "default": "null",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The value submitted under `name` when this button submits the form.",
+              "name": "value",
+              "default": "null",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The dialog's default button: Return activates it, it draws as primary and it takes initial focus.",
+              "name": "default",
+              "default": "false",
+              "fieldName": "default"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The dialog's cancel button: Escape and Command-Period activate it.",
+              "name": "cancel",
+              "default": "false",
+              "fieldName": "cancel"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The action is running: a spinner shows before the label, the button ignores presses and stays focusable.",
+              "name": "busy",
+              "default": "false",
+              "fieldName": "busy"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Makes the button a link to this address.",
+              "name": "href",
+              "default": "null",
+              "fieldName": "href"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Where the link opens, as on `a`.",
+              "name": "target",
+              "default": "null",
+              "fieldName": "target"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The link's relationship, as on `a`.",
+              "name": "rel",
+              "default": "null",
+              "fieldName": "rel"
+            },
+            {
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The link downloads its address, as on `a`; the value is the suggested file name.",
+              "name": "download",
+              "default": "null",
+              "fieldName": "download"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "PlButtonVariant"
+              },
+              "default": "\"secondary\"",
+              "fieldName": "variant"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "\"button\" | \"submit\" | \"reset\""
+              },
+              "default": "\"button\"",
+              "fieldName": "type"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "icon"
+            },
+            {
+              "name": "destructive",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "destructive"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-button",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

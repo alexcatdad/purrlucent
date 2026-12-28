@@ -1,0 +1,84 @@
+{
+  "components": {
+    "feedback-spinner": {
+      "id": "feedback-spinner",
+      "name": "pl-spinner",
+      "path": "./src/components/spinner/spinner.stories.ts",
+      "stories": {
+        "feedback-spinner--playground": {
+          "id": "feedback-spinner--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-spinner label=${undefined} size=${undefined}></pl-spinner>`",
+          "template": [
+            "html`<pl-spinner label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "} size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "undefined"
+            },
+            "}></pl-spinner>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Loading\", size: [\"md\", \"sm\", \"lg\"] })` could not be resolved statically."
+        },
+        "feedback-spinner--default": {
+          "id": "feedback-spinner--default",
+          "name": "Default",
+          "snippet": "html`<pl-spinner id=\"spinner\" label=\"Loading\"></pl-spinner>`",
+          "template": [
+            "html`<pl-spinner id=\"spinner\" label=\"Loading\"></pl-spinner>`"
+          ]
+        },
+        "feedback-spinner--sizes": {
+          "id": "feedback-spinner--sizes",
+          "name": "Sizes",
+          "snippet": "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-spinner size=${size} label=\"Loading ${size}\"></pl-spinner>`,\n  ),\n)",
+          "template": [
+            "column(\n  ([\"md\", \"lg\", \"xl\"] as const).map(\n    (size) =>\n      html`<pl-spinner size=${size} label=\"Loading ${size}\"></pl-spinner>`,\n  ),\n)"
+          ]
+        },
+        "feedback-spinner--small": {
+          "id": "feedback-spinner--small",
+          "name": "Small",
+          "snippet": "html`<div\n  style=\"display:flex;align-items:center;gap:var(--pl-space-4);padding:var(--pl-space-4)\"\n>\n  <pl-spinner id=\"small\" size=\"sm\" label=\"Loading small\"></pl-spinner>\n  <pl-spinner id=\"medium\" label=\"Loading medium\"></pl-spinner>\n  <pl-button id=\"control\">Save</pl-button>\n</div>`",
+          "template": [
+            "html`<div\n  style=\"display:flex;align-items:center;gap:var(--pl-space-4);padding:var(--pl-space-4)\"\n>\n  <pl-spinner id=\"small\" size=\"sm\" label=\"Loading small\"></pl-spinner>\n  <pl-spinner id=\"medium\" label=\"Loading medium\"></pl-spinner>\n  <pl-button id=\"control\">Save</pl-button>\n</div>`"
+          ],
+          "description": "The small size suits a line of text or a medium control."
+        },
+        "feedback-spinner--determinate": {
+          "id": "feedback-spinner--determinate",
+          "name": "Determinate",
+          "snippet": "html`<div\n  style=\"display:flex;align-items:center;gap:var(--pl-space-4);padding:var(--pl-space-4)\"\n>\n  ${[0, 25, 50, 75, 100].map(\n    (value) =>\n      html`<pl-spinner\n        label=\"Upload ${value}%\"\n        value=${value}\n      ></pl-spinner>`,\n  )}\n</div>`",
+          "template": [
+            "html`<div\n  style=\"display:flex;align-items:center;gap:var(--pl-space-4);padding:var(--pl-space-4)\"\n>\n  ${[0, 25, 50, 75, 100].map(\n    (value) =>\n      html`<pl-spinner\n        label=\"Upload ${value}%\"\n        value=${value}\n      ></pl-spinner>`,\n  )}\n</div>`"
+          ],
+          "description": "With a `value` the arc shows how much is done and stops turning."
+        },
+        "feedback-spinner--semantics": {
+          "id": "feedback-spinner--semantics",
+          "name": "Semantics",
+          "snippet": "html`<pl-spinner id=\"spinner\" label=\"Loading\"></pl-spinner>`",
+          "template": [
+            "html`<pl-spinner id=\"spinner\" label=\"Loading\"></pl-spinner>`"
+          ],
+          "description": "The role and name come from the host."
+        },
+        "feedback-spinner--glass": {
+          "id": "feedback-spinner--glass",
+          "name": "Glass",
+          "snippet": "underGlass(html`<pl-spinner label=\"Loading\"></pl-spinner>`)",
+          "template": [
+            "underGlass(html`<pl-spinner label=\"Loading\"></pl-spinner>`)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

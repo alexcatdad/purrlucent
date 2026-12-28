@@ -1,0 +1,36 @@
+{
+  "components": {
+    "feedback-error-summary": {
+      "id": "feedback-error-summary",
+      "name": "pl-error-summary",
+      "path": "./src/components/error-summary/error-summary.stories.ts",
+      "stories": {
+        "feedback-error-summary--default": {
+          "id": "feedback-error-summary--default",
+          "name": "Default",
+          "snippet": "html`\n  <form>\n    <pl-error-summary\n      .errors=${[\n        ...errors,\n        { name: \"region\", message: \"Choose a region.\" },\n        { name: \"phone\", message: \"Enter a phone number.\" },\n      ]}\n    ></pl-error-summary>\n    <input\n      id=\"hidden-email\"\n      name=\"email\"\n      aria-label=\"Alternate email address\"\n      required\n      style=\"visibility: hidden\"\n    />\n    <input name=\"region\" aria-label=\"Region\" disabled />\n    ${fields}\n  </form>\n`",
+          "template": [
+            "html`\n  <form>\n    <pl-error-summary\n      .errors=${[\n        ...errors,\n        { name: \"region\", message: \"Choose a region.\" },\n        { name: \"phone\", message: \"Enter a phone number.\" },\n      ]}\n    ></pl-error-summary>\n    <input\n      id=\"hidden-email\"\n      name=\"email\"\n      aria-label=\"Alternate email address\"\n      required\n      style=\"visibility: hidden\"\n    />\n    <input name=\"region\" aria-label=\"Region\" disabled />\n    ${fields}\n  </form>\n`"
+          ]
+        },
+        "feedback-error-summary--separate-form": {
+          "id": "feedback-error-summary--separate-form",
+          "name": "Separate Form",
+          "snippet": "html`\n  <pl-error-summary\n    form=\"team-settings\"\n    heading=\"Review your team settings\"\n    .errors=${errors}\n  ></pl-error-summary>\n  <form id=\"team-settings\">${fields}</form>\n`",
+          "template": [
+            "html`\n  <pl-error-summary\n    form=\"team-settings\"\n    heading=\"Review your team settings\"\n    .errors=${errors}\n  ></pl-error-summary>\n  <form id=\"team-settings\">${fields}</form>\n`"
+          ]
+        },
+        "feedback-error-summary--empty": {
+          "id": "feedback-error-summary--empty",
+          "name": "Empty",
+          "snippet": "html`\n  <form>\n    <pl-error-summary></pl-error-summary>\n    ${fields}\n  </form>\n`",
+          "template": [
+            "html`\n  <form>\n    <pl-error-summary></pl-error-summary>\n    ${fields}\n  </form>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

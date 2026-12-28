@@ -1,0 +1,121 @@
+{
+  "components": {
+    "actions-button-group": {
+      "id": "actions-button-group",
+      "name": "pl-button-group",
+      "path": "./src/components/button-group/button-group.stories.ts",
+      "stories": {
+        "actions-button-group--playground": {
+          "id": "actions-button-group--playground",
+          "name": "Playground",
+          "snippet": "buttonGroup(undefined)",
+          "template": [
+            "buttonGroup(",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            ")"
+          ],
+          "warning": "Incomplete snippet: `...playground({ orientation: [\"horizontal\", \"vertical\"] }, [\"pl-press\"])` could not be resolved statically."
+        },
+        "actions-button-group--default": {
+          "id": "actions-button-group--default",
+          "name": "Default",
+          "snippet": "buttonGroup(\"horizontal\")",
+          "template": [
+            "buttonGroup(\"horizontal\")"
+          ]
+        },
+        "actions-button-group--glass": {
+          "id": "actions-button-group--glass",
+          "name": "Glass",
+          "snippet": "buttonGroup(\"horizontal\")",
+          "template": [
+            "buttonGroup(\"horizontal\")"
+          ]
+        },
+        "actions-button-group--light": {
+          "id": "actions-button-group--light",
+          "name": "Light",
+          "snippet": "buttonGroup(\"horizontal\")",
+          "template": [
+            "buttonGroup(\"horizontal\")"
+          ]
+        },
+        "actions-button-group--dark": {
+          "id": "actions-button-group--dark",
+          "name": "Dark",
+          "snippet": "buttonGroup(\"horizontal\")",
+          "template": [
+            "buttonGroup(\"horizontal\")"
+          ]
+        },
+        "actions-button-group--more-contrast": {
+          "id": "actions-button-group--more-contrast",
+          "name": "More Contrast",
+          "snippet": "buttonGroup(\"horizontal\")",
+          "template": [
+            "buttonGroup(\"horizontal\")"
+          ]
+        },
+        "actions-button-group--vertical": {
+          "id": "actions-button-group--vertical",
+          "name": "Vertical",
+          "snippet": "html`\n  <pl-button-group id=\"control\" label=\"Zoom\" orientation=\"vertical\">\n    <pl-button>Zoom in</pl-button>\n    <pl-button>Zoom out</pl-button>\n    <pl-button>Actual size</pl-button>\n  </pl-button-group>\n`",
+          "template": [
+            "html`\n  <pl-button-group id=\"control\" label=\"Zoom\" orientation=\"vertical\">\n    <pl-button>Zoom in</pl-button>\n    <pl-button>Zoom out</pl-button>\n    <pl-button>Actual size</pl-button>\n  </pl-button-group>\n`"
+          ],
+          "description": "A vertical group stacks the buttons and rounds the top and bottom ends."
+        },
+        "actions-button-group--sizes": {
+          "id": "actions-button-group--sizes",
+          "name": "Sizes",
+          "snippet": "html`\n  <div\n    style=\"display:flex;flex-direction:column;gap:var(--pl-space-4);${pad}\"\n  >\n    ${([\"md\", \"lg\", \"xl\"] as const).map(\n      (size) => html`\n        <pl-button-group label=\"Document actions, ${size}\">\n          <pl-button size=${size}>Cut</pl-button>\n          <pl-button size=${size}>Copy</pl-button>\n          <pl-button size=${size}>Paste</pl-button>\n        </pl-button-group>\n      `,\n    )}\n  </div>\n`",
+          "template": [
+            "html`\n  <div\n    style=\"display:flex;flex-direction:column;gap:var(--pl-space-4);${pad}\"\n  >\n    ${([\"md\", \"lg\", \"xl\"] as const).map(\n      (size) => html`\n        <pl-button-group label=\"Document actions, ${size}\">\n          <pl-button size=${size}>Cut</pl-button>\n          <pl-button size=${size}>Copy</pl-button>\n          <pl-button size=${size}>Paste</pl-button>\n        </pl-button-group>\n      `,\n    )}\n  </div>\n`"
+          ],
+          "description": "Buttons of equal weight share one size and one variant."
+        },
+        "actions-button-group--disabled-button": {
+          "id": "actions-button-group--disabled-button",
+          "name": "Disabled Button",
+          "snippet": "html`\n  <pl-button-group id=\"control\" label=\"Document actions\">\n    <pl-button>Cut</pl-button>\n    <pl-button disabled>Copy</pl-button>\n    <pl-button>Paste</pl-button>\n  </pl-button-group>\n`",
+          "template": [
+            "html`\n  <pl-button-group id=\"control\" label=\"Document actions\">\n    <pl-button>Cut</pl-button>\n    <pl-button disabled>Copy</pl-button>\n    <pl-button>Paste</pl-button>\n  </pl-button-group>\n`"
+          ],
+          "description": "One button is unavailable: it keeps its place and gives no feedback."
+        },
+        "actions-button-group--icons": {
+          "id": "actions-button-group--icons",
+          "name": "Icons",
+          "snippet": "html`\n  <pl-button-group id=\"control\" label=\"Text alignment\">\n    <pl-button icon aria-label=\"Align left\"\n      >${icon(\"M4 6h16M4 12h10M4 18h14\")}</pl-button\n    >\n    <pl-button icon aria-label=\"Align center\"\n      >${icon(\"M4 6h16M7 12h10M5 18h14\")}</pl-button\n    >\n    <pl-button icon aria-label=\"Align right\"\n      >${icon(\"M4 6h16M10 12h10M6 18h14\")}</pl-button\n    >\n  </pl-button-group>\n`",
+          "template": [
+            "html`\n  <pl-button-group id=\"control\" label=\"Text alignment\">\n    <pl-button icon aria-label=\"Align left\"\n      >${icon(\"M4 6h16M4 12h10M4 18h14\")}</pl-button\n    >\n    <pl-button icon aria-label=\"Align center\"\n      >${icon(\"M4 6h16M7 12h10M5 18h14\")}</pl-button\n    >\n    <pl-button icon aria-label=\"Align right\"\n      >${icon(\"M4 6h16M10 12h10M6 18h14\")}</pl-button\n    >\n  </pl-button-group>\n`"
+          ],
+          "description": "Icon buttons: each has an `aria-label`, and the svg is hidden."
+        },
+        "actions-button-group--rtl": {
+          "id": "actions-button-group--rtl",
+          "name": "Rtl",
+          "snippet": "buttonGroup(\"horizontal\")",
+          "template": [
+            "buttonGroup(\"horizontal\")"
+          ],
+          "description": "Under right-to-left the group mirrors: the first button is on the right."
+        },
+        "actions-button-group--keyboard": {
+          "id": "actions-button-group--keyboard",
+          "name": "Keyboard",
+          "snippet": "buttonGroup(\"horizontal\")",
+          "template": [
+            "buttonGroup(\"horizontal\")"
+          ],
+          "description": "Every button is its own tab stop and presses on its own."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

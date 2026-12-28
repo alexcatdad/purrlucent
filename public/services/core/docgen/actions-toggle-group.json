@@ -1,0 +1,538 @@
+{
+  "components": {
+    "actions-toggle-group": {
+      "id": "actions-toggle-group",
+      "name": "pl-toggle-group",
+      "path": "./src/components/toggle-group/toggle-group.stories.ts",
+      "description": "A row of equal-width items that offers one required choice, as a radio\ngroup: choosing the selected item again never deselects it, so one item is\nalways selected. Arrow keys, Home and End move focus and select; they follow the visual\ndirection under `dir=\"rtl\"`. Space, Tab and the arrows follow the APG radio\ngroup pattern; Home and End are extras. Enter does not select, as with a\nnative radio. Always set `label` (or `aria-label`): without either the group\nhas no accessible name. It takes part in forms like a radio group: it\nsubmits `name` with the selected value, a form reset returns it to its\nstarting selection, and a disabled fieldset disables it.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pl-change-event": {
+          "name": "pl-change",
+          "description": "The user is about to change the selection, before it is applied. `detail.selected` is a one-item array. Cancelable: `preventDefault()` keeps the current value and fires no `input` or `change`.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent<{ selected: string[] }>"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent<{ selected: string[] }>"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "After the selection changed, as a native radio fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "After input, as a native radio fires it.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "formResetCallback-method": {
+          "name": "formResetCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "formStateRestoreCallback-method": {
+          "name": "formStateRestoreCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: string)"
+            },
+            "category": "methods"
+          }
+        },
+        "formDisabledCallback-method": {
+          "name": "formDisabledCallback",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "()"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "`pl-toggle-group-item` elements.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "fitContent": {
+          "name": "fitContent",
+          "description": "Each item is as wide as its text instead of all sharing one width, and a group wider than its room scrolls sideways, fading the edges that have more items past them. For many items of different lengths.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the selected item. Defaults to the item marked `selected`, else the first.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name submitted with a form.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the group.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (default), `lg` or `xl`.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            },
+            "category": "attributes"
+          }
+        },
+        "fit-content": {
+          "name": "fit-content",
+          "description": "Each item is as wide as its text instead of all sharing one width, and a group wider than its room scrolls sideways, fading the edges that have more items past them. For many items of different lengths.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables the whole group: no focus, no feedback, nothing submitted. To disable one item, set `disabled` on that item; arrows and Tab skip it.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlToggleGroupAttributes = {\n  /** The value of the selected item. Defaults to the item marked `selected`, else the first. */\n  value?: string = \"\";\n  /** The name submitted with a form. */\n  name?: string = \"\";\n  /** The accessible name of the group. */\n  label?: string = \"\";\n  /** `md` (default), `lg` or `xl`. */\n  size?: \"md\" | \"lg\" | \"xl\" = \"md\";\n  /** Each item is as wide as its text instead of all sharing one width, and a group wider than its room scrolls sideways, fading the edges that have more items past them. For many items of different lengths. */\n  'fit-content'?: boolean = false; // property: fitContent\n  /** Disables the whole group: no focus, no feedback, nothing submitted. To disable one item, set `disabled` on that item; arrows and Tab skip it. */\n  disabled?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type PlToggleGroupEvents = {\n  /** The user is about to change the selection, before it is applied. `detail.selected` is a one-item array. Cancelable: `preventDefault()` keeps the current value and fires no `input` or `change`. */\n  'pl-change': CustomEvent<{ selected: string[] }>;\n  /** After the selection changed, as a native radio fires it. */\n  input: Event;\n  /** After input, as a native radio fires it. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type PlToggleGroupMethods = {\n  formResetCallback(): void;\n  formStateRestoreCallback(state: string): void;\n  formDisabledCallback(): void;\n}\n```\n\n## Slots\n\n- default: `pl-toggle-group-item` elements.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A row of equal-width items that offers one required choice, as a radio\ngroup: choosing the selected item again never deselects it, so one item is\nalways selected. Arrow keys, Home and End move focus and select; they follow the visual\ndirection under `dir=\"rtl\"`. Space, Tab and the arrows follow the APG radio\ngroup pattern; Home and End are extras. Enter does not select, as with a\nnative radio. Always set `label` (or `aria-label`): without either the group\nhas no accessible name. It takes part in forms like a radio group: it\nsubmits `name` with the selected value, a form reset returns it to its\nstarting selection, and a disabled fieldset disables it.",
+          "name": "PlToggleGroup",
+          "slots": [
+            {
+              "description": "`pl-toggle-group-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fitContent",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "fit-content",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#selection",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new SelectionController<string>(this, { mode: \"single\", required: true, })"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingFocusController(this, { items: () => this.#enabled, orientation: \"horizontal\", wrap: true, })"
+            },
+            {
+              "kind": "field",
+              "name": "#items",
+              "privacy": "private",
+              "type": {
+                "text": "PlToggleGroupItem[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#syncing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "True while the selection is synced from `value`: not a user change."
+            },
+            {
+              "kind": "field",
+              "name": "#initial",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The selection a form reset returns to: the first one the group settled on."
+            },
+            {
+              "kind": "field",
+              "name": "#owned",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<string>()",
+              "description": "ARIA attributes the group wrote itself, so it never removes a consumer's."
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The user's choice; the native events follow pl-change, as on a native radio."
+            },
+            {
+              "kind": "field",
+              "name": "#off",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#enabled",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#own",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | null"
+                  }
+                }
+              ],
+              "description": "Sets an attribute the group owns, and removes it only if the group set it."
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback"
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => this.#edges())"
+            },
+            {
+              "kind": "field",
+              "name": "#edges",
+              "privacy": "private",
+              "description": "A fit-content group fades the edges it can scroll toward."
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "description": "A key that moved focus also selects the item that now has it. Up and\nDown move like Left and Right in a radio group; the roving focus controller\nonly handles the horizontal arrows."
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "pl-change",
+              "type": {
+                "text": "CustomEvent<{ selected: string[] }>"
+              },
+              "description": "The user is about to change the selection, before it is applied. `detail.selected` is a one-item array. Cancelable: `preventDefault()` keeps the current value and fires no `input` or `change`."
+            },
+            {
+              "description": "After the selection changed, as a native radio fires it.",
+              "name": "input"
+            },
+            {
+              "description": "After input, as a native radio fires it.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The value of the selected item. Defaults to the item marked `selected`, else the first.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The name submitted with a form.",
+              "name": "name",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name of the group.",
+              "name": "label",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "type": {
+                "text": "\"md\" | \"lg\" | \"xl\""
+              },
+              "description": "`md` (default), `lg` or `xl`.",
+              "name": "size",
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Each item is as wide as its text instead of all sharing one width, and a group wider than its room scrolls sideways, fading the edges that have more items past them. For many items of different lengths.",
+              "name": "fit-content",
+              "default": "false",
+              "fieldName": "fitContent"
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the whole group: no focus, no feedback, nothing submitted. To disable one item, set `disabled` on that item; arrows and Tab skip it.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-toggle-group",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

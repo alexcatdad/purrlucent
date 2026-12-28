@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "docs": {
+    "starter-kits--docs": {
+      "id": "starter-kits--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/starter-kits--docs.json#/components/starter-kits--docs/docs/starter-kits--docs"
+      },
+      "title": "Starter kits",
+      "summary": "export const section = (source, name) => ; export const productSections = [ [\"Header\", pro..."
+    },
+    "components-reference--docs": {
+      "id": "components-reference--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-reference--docs.json#/components/components-reference--docs/docs/components-reference--docs"
+      },
+      "title": "Components reference"
+    },
+    "install--docs": {
+      "id": "install--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/install--docs.json#/components/install--docs/docs/install--docs"
+      },
+      "title": "Install"
+    }
+  }
+}

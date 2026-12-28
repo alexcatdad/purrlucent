@@ -1,0 +1,85 @@
+{
+  "components": {
+    "containers-surface": {
+      "id": "containers-surface",
+      "name": "pl-surface",
+      "path": "./src/components/surface/surface.stories.ts",
+      "description": "A plain background for grouped content. The raised variant follows the surrounding material and elevation settings. Supply your own padding and semantics.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Content on the surface.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "raised": {
+          "name": "raised",
+          "description": "Use the panel material and shadow.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type PlSurfaceAttributes = {\n  /** Use the panel material and shadow. */\n  raised?: boolean = false;\n}\n```\n\n## Slots\n\n- default: Content on the surface.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "dist/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A plain background for grouped content. The raised variant follows the surrounding material and elevation settings. Supply your own padding and semantics.",
+          "name": "PlSurface",
+          "slots": [
+            {
+              "description": "Content on the surface.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "raised",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "raised",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Use the panel material and shadow.",
+              "name": "raised",
+              "default": "false",
+              "fieldName": "raised"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pl-surface",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

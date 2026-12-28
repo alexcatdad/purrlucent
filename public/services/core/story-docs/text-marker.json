@@ -1,0 +1,113 @@
+{
+  "components": {
+    "text-marker": {
+      "id": "text-marker",
+      "name": "pl-marker",
+      "path": "./src/components/marker/marker.stories.ts",
+      "stories": {
+        "text-marker--playground": {
+          "id": "text-marker--playground",
+          "name": "Playground",
+          "snippet": "wrap(\n  html`<pl-marker variant=${undefined} ?shimmer=${undefined}\n    >${check}${undefined}</pl-marker\n  >`,\n)",
+          "template": [
+            "wrap(\n  html`<pl-marker variant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "undefined"
+            },
+            "} ?shimmer=${",
+            {
+              "kind": "code",
+              "arg": "shimmer",
+              "text": "undefined"
+            },
+            "}\n    >${check}${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            "}</pl-marker\n  >`,\n)"
+          ],
+          "warning": "Incomplete snippet: `...playground({ label: \"Explored 4 files\", variant: [\"default\", \"border\", \"separator\"], shimmer: false, })` could not be resolved statically."
+        },
+        "text-marker--default": {
+          "id": "text-marker--default",
+          "name": "Default",
+          "snippet": "wrap(html`<pl-marker>${check}Explored 4 files</pl-marker>`)",
+          "template": [
+            "wrap(html`<pl-marker>${check}Explored 4 files</pl-marker>`)"
+          ]
+        },
+        "text-marker--status": {
+          "id": "text-marker--status",
+          "name": "Status",
+          "snippet": "wrap(\n  html`<pl-marker role=\"status\">\n    <pl-spinner slot=\"icon\" size=\"sm\" label=\"Working\"></pl-spinner>\n    Searching the codebase\n  </pl-marker>`,\n)",
+          "template": [
+            "wrap(\n  html`<pl-marker role=\"status\">\n    <pl-spinner slot=\"icon\" size=\"sm\" label=\"Working\"></pl-spinner>\n    Searching the codebase\n  </pl-marker>`,\n)"
+          ],
+          "description": "An app sets `role=\"status\"` on a row that reports live progress."
+        },
+        "text-marker--border": {
+          "id": "text-marker--border",
+          "name": "Border",
+          "snippet": "wrap(\n  html`<pl-marker variant=\"border\"\n    >${check}Switched to the review model</pl-marker\n  >`,\n)",
+          "template": [
+            "wrap(\n  html`<pl-marker variant=\"border\"\n    >${check}Switched to the review model</pl-marker\n  >`,\n)"
+          ]
+        },
+        "text-marker--separator": {
+          "id": "text-marker--separator",
+          "name": "Separator",
+          "snippet": "wrap(html`<pl-marker variant=\"separator\">Today</pl-marker>`)",
+          "template": [
+            "wrap(html`<pl-marker variant=\"separator\">Today</pl-marker>`)"
+          ],
+          "description": "The label is plain text between two rules; it has no separator role, so it is read."
+        },
+        "text-marker--shimmer": {
+          "id": "text-marker--shimmer",
+          "name": "Shimmer",
+          "snippet": "wrap(\n  html`<pl-marker shimmer role=\"status\">\n    <pl-spinner slot=\"icon\" size=\"sm\" label=\"Working\"></pl-spinner>\n    Thinking…\n  </pl-marker>`,\n)",
+          "template": [
+            "wrap(\n  html`<pl-marker shimmer role=\"status\">\n    <pl-spinner slot=\"icon\" size=\"sm\" label=\"Working\"></pl-spinner>\n    Thinking…\n  </pl-marker>`,\n)"
+          ]
+        },
+        "text-marker--link": {
+          "id": "text-marker--link",
+          "name": "Link",
+          "snippet": "wrap(html`<pl-marker href=\"#files\">${check}Explored 4 files</pl-marker>`)",
+          "template": [
+            "wrap(html`<pl-marker href=\"#files\">${check}Explored 4 files</pl-marker>`)"
+          ]
+        },
+        "text-marker--button": {
+          "id": "text-marker--button",
+          "name": "Button",
+          "snippet": "wrap(html`<pl-marker interactive>${check}Explored 4 files</pl-marker>`)",
+          "template": [
+            "wrap(html`<pl-marker interactive>${check}Explored 4 files</pl-marker>`)"
+          ]
+        },
+        "text-marker--long-text": {
+          "id": "text-marker--long-text",
+          "name": "Long Text",
+          "snippet": "html`<div style=\"max-inline-size:20rem\">\n  <pl-marker>\n    ${check}A status that is long enough that it has to wrap, with a\n    veryveryveryverylongwordthatmustbreak inside it\n  </pl-marker>\n  <pl-marker href=\"#long\" variant=\"border\">\n    ${check}A link that is long enough that it has to wrap, with a\n    veryveryveryverylongwordthatmustbreak inside it\n  </pl-marker>\n</div>`",
+          "template": [
+            "html`<div style=\"max-inline-size:20rem\">\n  <pl-marker>\n    ${check}A status that is long enough that it has to wrap, with a\n    veryveryveryverylongwordthatmustbreak inside it\n  </pl-marker>\n  <pl-marker href=\"#long\" variant=\"border\">\n    ${check}A link that is long enough that it has to wrap, with a\n    veryveryveryverylongwordthatmustbreak inside it\n  </pl-marker>\n</div>`"
+          ]
+        },
+        "text-marker--rtl": {
+          "id": "text-marker--rtl",
+          "name": "Rtl",
+          "snippet": "wrap(html`<pl-marker>${check}Explored 4 files</pl-marker>`)",
+          "template": [
+            "wrap(html`<pl-marker>${check}Explored 4 files</pl-marker>`)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

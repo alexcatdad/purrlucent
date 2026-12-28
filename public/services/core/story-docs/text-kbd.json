@@ -1,0 +1,69 @@
+{
+  "components": {
+    "text-kbd": {
+      "id": "text-kbd",
+      "name": "pl-kbd",
+      "path": "./src/components/kbd/kbd.stories.ts",
+      "stories": {
+        "text-kbd--playground": {
+          "id": "text-kbd--playground",
+          "name": "Playground",
+          "snippet": "html`<pl-kbd>${undefined}</pl-kbd>`",
+          "template": [
+            "html`<pl-kbd>${",
+            {
+              "kind": "code",
+              "arg": "shortcut",
+              "text": "undefined"
+            },
+            "}</pl-kbd>`"
+          ],
+          "warning": "Incomplete snippet: `...playground({ shortcut: \"⌘K\" })` could not be resolved statically."
+        },
+        "text-kbd--default": {
+          "id": "text-kbd--default",
+          "name": "Default",
+          "snippet": "html`<pl-kbd id=\"key\">⌘K</pl-kbd>`",
+          "template": [
+            "html`<pl-kbd id=\"key\">⌘K</pl-kbd>`"
+          ]
+        },
+        "text-kbd--shortcut": {
+          "id": "text-kbd--shortcut",
+          "name": "Shortcut",
+          "snippet": "html`<div style=${row}>\n  <pl-kbd id=\"shortcut\">⌃⌥⇧⌘K</pl-kbd>\n  <pl-kbd>⌘S</pl-kbd>\n  <pl-kbd>Esc</pl-kbd>\n</div>`",
+          "template": [
+            "html`<div style=${row}>\n  <pl-kbd id=\"shortcut\">⌃⌥⇧⌘K</pl-kbd>\n  <pl-kbd>⌘S</pl-kbd>\n  <pl-kbd>Esc</pl-kbd>\n</div>`"
+          ],
+          "description": "Modifiers in the order Control, Option, Shift, Command, then the key."
+        },
+        "text-kbd--separate-keys": {
+          "id": "text-kbd--separate-keys",
+          "name": "Separate Keys",
+          "snippet": "html`<div style=${row}>\n  Press <pl-kbd>⌘</pl-kbd><pl-kbd>K</pl-kbd> to search\n</div>`",
+          "template": [
+            "html`<div style=${row}>\n  Press <pl-kbd>⌘</pl-kbd><pl-kbd>K</pl-kbd> to search\n</div>`"
+          ],
+          "description": "One element for each key."
+        },
+        "text-kbd--rtl": {
+          "id": "text-kbd--rtl",
+          "name": "Rtl",
+          "snippet": "html`<div dir=\"rtl\" style=${row}><pl-kbd id=\"key\">⌘K</pl-kbd> بحث</div>`",
+          "template": [
+            "html`<div dir=\"rtl\" style=${row}><pl-kbd id=\"key\">⌘K</pl-kbd> بحث</div>`"
+          ]
+        },
+        "text-kbd--glass": {
+          "id": "text-kbd--glass",
+          "name": "Glass",
+          "snippet": "underGlass(html`<pl-kbd>⌘K</pl-kbd>`)",
+          "template": [
+            "underGlass(html`<pl-kbd>⌘K</pl-kbd>`)"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
