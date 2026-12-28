@@ -58,8 +58,7 @@ export default {
             ? url.pathname.slice(kitBase.pathname.length)
             : "";
         const publishedStory =
-          url.origin === "https://alexcatdad.github.io" &&
-          url.pathname === "/purrlucent/"
+          url.origin === "https://purrlucent.escu.dev" && url.pathname === "/"
             ? url.searchParams.get("path")
             : null;
         const kit = Object.hasOwn(kitStories, path);

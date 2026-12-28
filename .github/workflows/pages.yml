@@ -41,24 +41,6 @@ jobs:
           name: dist
           path: storybook-static
           if-no-files-found: error
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        with:
-          path: storybook-static
-
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   cloudflare:
     needs: build
@@ -68,3 +50,14 @@ jobs:
     uses: alexcatdad/ci-actions/.github/workflows/cloudflare-static-deploy.yml@c8565961b888546c821d30fdb06c484a2c71ff3e
     with:
       worker-name: purrlucent
+
+  legacy-pages:
+    needs: cloudflare
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: alexcatdad/ci-actions/.github/workflows/pages-redirect.yml@c8565961b888546c821d30fdb06c484a2c71ff3e
+    with:
+      destination: https://purrlucent.escu.dev
