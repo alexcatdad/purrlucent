@@ -35,6 +35,32 @@ export const datePickerStyles = [
       );
     }
 
+    /* Give all seven touch targets room before scrolling the day grid.
+       Trade the panel padding and then the positioner's 8px side insets
+       for space on narrow phones. Keep the vertical arrow gap intact. */
+    @media (pointer: coarse) {
+      pl-popover::part(panel) {
+        --_week: calc(7 * var(--pl-size-lg) + 8 * 1px);
+        --_spare: calc((100vw - var(--_week)) / 2);
+        --_inset: var(--pl-space-2);
+
+        --_gutter: clamp(
+          2px,
+          calc(var(--_spare) - var(--_inset)),
+          var(--pl-pad-panel)
+        );
+
+        inline-size: calc(var(--_week) + 2 * var(--_gutter));
+        max-inline-size: 100vw;
+        margin-inline: clamp(
+          calc(-1 * var(--_inset)),
+          calc(var(--_spare) - var(--_inset) - 2px),
+          0px
+        );
+        padding-inline: var(--_gutter);
+      }
+    }
+
     /* Increased contrast and the forced-colors look are the button's and the calendar's own. */
     @media (prefers-reduced-motion: reduce) {
       pl-popover::part(panel) {

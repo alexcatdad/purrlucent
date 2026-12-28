@@ -51,14 +51,6 @@
       color-mix(in srgb, var(--pl-color-hot-pink) 60%, black),
       color-mix(in srgb, var(--pl-color-hot-pink), white 45%)
     );
-
-    @supports (color: oklch(from red l c h)) {
-      --pl-color-accent-text: light-dark(
-        oklch(from var(--pl-color-hot-pink) 48% c h),
-        color-mix(in srgb, var(--pl-color-hot-pink), white 45%)
-      );
-    }
-
     --pl-color-destructive: color-mix(in srgb, var(--pl-color-red) 90%, black);
     --pl-color-destructive-text: light-dark(
       color-mix(in srgb, var(--pl-color-red) 62%, black),
@@ -97,14 +89,6 @@
       color-mix(in srgb, var(--pl-color-hot-pink) 74%, black),
       var(--pl-color-hot-pink)
     );
-
-    @supports (color: oklch(from red l c h)) {
-      --pl-color-accent-mark: light-dark(
-        oklch(from var(--pl-color-hot-pink) 57% c h),
-        var(--pl-color-hot-pink)
-      );
-    }
-
     --pl-color-success-mark: light-dark(
       var(--pl-color-sea-green),
       color-mix(in srgb, var(--pl-color-sea-green), white 30%)
@@ -317,6 +301,19 @@
         );
   }
 
+  @supports (color: oklch(from red l c h)) {
+    :root {
+      --pl-color-accent-text: light-dark(
+        oklch(from var(--pl-color-hot-pink) 48% c h),
+        color-mix(in srgb, var(--pl-color-hot-pink), white 45%)
+      );
+      --pl-color-accent-mark: light-dark(
+        oklch(from var(--pl-color-hot-pink) 57% c h),
+        var(--pl-color-hot-pink)
+      );
+    }
+  }
+
   /* Increased contrast: stronger text, borders, fills and accents. */
   @media (prefers-contrast: more) {
     :root {
@@ -333,14 +330,6 @@
         color-mix(in srgb, var(--pl-color-hot-pink) 45%, black),
         color-mix(in srgb, var(--pl-color-hot-pink), white 70%)
       );
-
-      @supports (color: oklch(from red l c h)) {
-        --pl-color-accent-text: light-dark(
-          oklch(from var(--pl-color-hot-pink) 40% c h),
-          color-mix(in srgb, var(--pl-color-hot-pink), white 70%)
-        );
-      }
-
       --pl-color-frame: var(--pl-color-border);
       --pl-color-destructive: color-mix(
         in srgb,
@@ -400,6 +389,15 @@
         color-mix(in srgb, var(--pl-color-ink) 60%, transparent),
         color-mix(in srgb, var(--pl-color-paper) 55%, transparent)
       );
+    }
+
+    @supports (color: oklch(from red l c h)) {
+      :root {
+        --pl-color-accent-text: light-dark(
+          oklch(from var(--pl-color-hot-pink) 40% c h),
+          color-mix(in srgb, var(--pl-color-hot-pink), white 70%)
+        );
+      }
     }
   }
 
@@ -530,14 +528,6 @@
       color-mix(in srgb, var(--pl-color-accent) 28%, black),
       color-mix(in srgb, var(--pl-color-accent) 20%, white)
     );
-
-    @supports (color: oklch(from red l c h)) {
-      --pl-material-ring: light-dark(
-        oklch(from var(--pl-color-accent) 26% c h),
-        oklch(from var(--pl-color-accent) 92% c h)
-      );
-    }
-
     --pl-material-selected: var(--pl-material-ring);
 
     /* The text on the glass selection: white on the deepened fill in light,
@@ -596,6 +586,16 @@
     --pl-elevation-panel: var(--pl-shadow-lg);
     --pl-elevation-sheet: var(--pl-shadow-lg);
     --pl-elevation-control: none;
+  }
+
+  @supports (color: oklch(from red l c h)) {
+    :root,
+    [pl-material="solid"] {
+      --pl-material-ring: light-dark(
+        oklch(from var(--pl-color-accent) 26% c h),
+        oklch(from var(--pl-color-accent) 92% c h)
+      );
+    }
   }
 
   @supports (backdrop-filter: blur(1px)) {

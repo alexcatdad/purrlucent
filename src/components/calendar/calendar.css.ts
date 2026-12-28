@@ -2,8 +2,8 @@ import { css } from "lit";
 
 /*
  * A month is a table of seven equal columns. The cell token sets the day
- * height and preferred width, and the columns share the available space
- * when the container is narrower. Selected, today and disabled
+ * height and preferred width. On touch screens only the day grid scrolls
+ * when seven full targets cannot fit. Selected, today and disabled
  * days are told apart by more than colour: the selected day is filled, today is
  * bold, a disabled day is dimmed and not pressable.
  */
@@ -98,6 +98,10 @@ export const calendarStyles = css`
   /* Keep the header stationary and allow local scrolling on narrow phones.
      The grid's roving tab stop brings each focused day into view. */
   @media (pointer: coarse) {
+    :host {
+      inline-size: calc(7 * var(--_cell) + 8 * 1px);
+    }
+
     .days {
       overflow-x: auto;
     }
