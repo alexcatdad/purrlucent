@@ -15,7 +15,10 @@ test("the product site loads its screenshot, links to docs and exposes its FAQ",
   await expect(dashboard).toHaveJSProperty("naturalWidth", 1280);
   await expect(
     main.getByRole("link", { name: "Browse components" }),
-  ).toHaveAttribute("href", /^https:\/\/alexcatdad\.github\.io\/purrlucent\//);
+  ).toHaveAttribute(
+    "href",
+    "https://purrlucent.escu.dev/?path=/story/actions-button--default",
+  );
 
   const item = main.locator('pl-accordion-item[value="framework"]');
   const faq = item.getByRole("button", {

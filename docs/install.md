@@ -41,7 +41,7 @@ The [component reference](./components.md) lists the API for each element. React
 
 ### Large tables
 
-`pl-data-table` displays every row by default. Set `page-size="25"` to display 25 at a time while sorting, filtering and selection still use the complete client-side dataset. [Try the paged example with 1,000 records](https://alexcatdad.github.io/purrlucent/?path=/story/data-data-table--large-paginated).
+`pl-data-table` displays every row by default. Set `page-size="25"` to display 25 at a time while sorting, filtering and selection still use the complete client-side dataset. [Try the paged example with 1,000 records](https://purrlucent.escu.dev/?path=/story/data-data-table--large-paginated).
 
 ### Page background and text
 

@@ -32,7 +32,7 @@ export const Destinations: Story = {
     <ul>
       <li>
         <pl-link
-          href="https://alexcatdad.github.io/purrlucent/"
+          href="https://purrlucent.escu.dev/"
           target="_blank"
           rel="noopener"
           >Open Purrlucent in a new tab</pl-link
